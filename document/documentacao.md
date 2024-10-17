@@ -61,17 +61,63 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 _A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
+### 3.1.3. Descrição da Solução a ser Desenvolvida
+
+&nbsp;&nbsp;&nbsp;&nbsp;Segundo [[X]](#6-referências), é importante compreender profundamente o problema para criar soluções eficazes e apropriadas às necessidades apresentadas. Ademais, de acordo com [[X]](#6-referências), além de entender o impacto das soluções, deve-se ter métricas claras para avaliação e validação contínua da eficácia da solução. Nesse cenário, esta seção tem como objetivo detalhar o problema que a solução proposta busca resolver, bem como a visão de negócios por trás dessa proposta. Outrossim, a solução será descrita em termos de sua aplicação e expor-se-ão os benefícios esperados e os critérios de sucesso que nortearão a avaliação da solução. Dessa forma, o objetivo é garantir que a solução atenda às necessidades identificadas de forma eficiente, trazendo impactos mensuráveis para o contexto em que será aplicada, isto é, para o Instituto Apontar.
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar enfrenta desafios em seu sistema de controle de acesso e frequência, os quais impactam diretamente a segurança da instalação e a eficiência operacional. Nesse sentido, o controle atual é realizado manualmente, por meio de registros em planilhas. Esse método manual é suscetível a erros de digitação, esquecimentos e inconsistências nos dados, o que compromete a precisão das informações registradas. Além disso, o processo exige tempo e esforço das pessoas responsáveis pelo preenchimento, o que pode ser um fator de distração de outras tarefas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda, outro problema é a falta de um mecanismo para restringir o acesso às dependências do instituto de acordo com horários e permissões pré-definidos. Não há controle automatizado sobre quem entra ou sai das instalações, o que representa um risco para a segurança, pois indivíduos podem acessar áreas sem a devida autorização ou fora dos horários estabelecidos. A ausência de monitoramento em tempo real também dificulta a fiscalização da presença de alunos e colaboradores, tornando o acompanhamento da frequência menos confiável.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a inexistência de uma forma precisa e automática de registrar entradas e saídas prejudica a capacidade do Instituto de avaliar a pontualidade e assiduidade dos envolvidos, além de dificultar o rastreamento de quem esteve no local em determinados momentos. Além disso, não há um sistema que barre a entrada em horários não permitidos. Logo, esses problemas geram insegurança e ineficiência, com riscos tanto operacionais quanto de segurança física.
+
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+
+&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta visa a automatizar e otimizar o controle de acesso na instalação do Instituto Apontar na Lapa, garantindo maior eficiência na coleta de dados e maior segurança para o prédio. Desse modo, propõe-se o uso de IoT para automatizar o controle do acesso. O sistema utilizará um leitor biométrico para identificar alunos, colaboradores e visitantes, na entrada e na saída de trechos da instalação. Essa identificação garantirá que o acesso seja exclusivo às pessoas autorizadas, permitindo que elas possam passar apenas no período determinado. Após a leitura biométrica, os dados de presença e controle de acesso serão automaticamente atualizados em uma planilha do Google Sheets; assim, essa integração elimina o processo manual de preenchimento de registros de frequência. A proposta inclui, portanto, a implementação de um sistema que integra a leitura biométrica com ferramentas do Google Workspace para automatizar a atualização dos registros de presença e controle de acesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além de garantir uma coleta de dados mais precisa e confiável, o sistema proposto agiliza a gestão de acesso e frequência, eliminando processos manuais suscetíveis a erros e falhas humanas. Assim, a automação desse processo deve aumentar a eficiência operacional, pois diminui a necessidade de intervenção humana em tarefas rotineiras. Com isso, o gerenciamento de acessos torna-se mais inteligente, seguro e eficiente, facilitando o monitoramento em tempo real das pessoas que estão na instalação. Portanto, a solução não apenas moderniza o controle de acessos, como também contribui para a criação de um ambiente mais conectado e produtivo.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
+&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta será utilizada com a instalação de dispositivos de leitura biométrica nas portas selecionadas do Instituto Apontar. Esses dispositivos estarão configurados para reconhecer alunos e colaboradores através da impressão digital previamente cadastrada. Ao chegar ao local, cada pessoa deverá posicionar seu dedo no leitor biométrico, que autentica a identidade e captura os dados de acesso. Caso a pessoas não esteja cadastrada ou não esteja no horário permitido, o acesso será negado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Assim que o usuário for identificado, os dados de presença, como horário de entrada e saída, serão automaticamente registrados em uma planilha do Google que será visível às pessoas determinadas. Além disso, o sistema contará com um painel de controle acessível via web, permitindo que os responsáveis visualizem, em tempo real, as informações de frequência e acesso ao prédio. Dessa forma, será possível monitorar e gerenciar a presença de alunos e colaboradores de maneira eficiente e integrada.
+
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
+&nbsp;&nbsp;&nbsp;&nbsp;Com a automação do processo e a integração de tecnologias, como a leitura biométrica e o Google Workspace, a implementação do sistema trará uma série de benefícios que impactarão diretamente a eficiência, segurança e confiabilidade das operações diárias. A seguir, destaca-se alguns dos principais ganhos esperados com a adoção dessa solução:
+
+- **Eficiência**: Eliminação de processos manuais de registro de presença, economizando tempo e recursos de pessoas.
+- **Confiabilidade**: A automação reduz a probabilidade de erros humanos, garantindo que os dados de frequência sejam registrados de forma mais precisa e confiável.
+- **Integração com Google Workspace**: Atualizações automáticas nas planilhas do Google facilitam a gestão e a consulta de informações em uma ferramenta que os colaboradores já estão familiarizados.
+- **Segurança**: O controle de acesso será mais rigoroso, permitindo apenas a entrada de pessoas autorizadas e, consequentemente, aumentando a segurança do local.
+- **Monitoramento de Assiduidade**: A coleta automática de dados de frequência possibilitará um monitoramento da pontualidade e assiduidade de alunos e colaboradores, permitindo a identificação de atrasos ou faltas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a solução proposta oferece uma abordagem para a gestão de dados, garantindo maior confiabilidade, segurança e integração com ferramentas já conhecidas pelos colaboradores. Com a eliminação de processos manuais e o monitoramento em tempo real, espera-se um impacto positivo tanto na organização interna quanto no acompanhamento da assiduidade. Dessa forma, o sistema contribui não apenas para a otimização operacional, mas também para a criação de um ambiente mais seguro.
+
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
+&nbsp;&nbsp;&nbsp;&nbsp;Definir critérios de sucesso e estabelecer métricas para avaliá-los busca assegurar que o projeto alcance seus objetivos. Para o sistema de controle de acesso, propomos os seguintes critérios e medidas:
+- **Funcionamento Eficiente do Sistema**
+	- **Métrica**: Taxa de erros na leitura biométrica.
+	- **Objetivo**: Manter a taxa de erros abaixo de 5%.
+- **Integração com Google Workspace**
+	- **Métrica**: Tempo necessário para a atualização dos dados na planilha.
+	- **Objetivo**: Garantir que a atualização ocorra em tempo real ou no máximo dentro de 5 minutos após a leitura.
+- **Facilidade de Uso**
+	- **Métrica**: Feedback dos usuários (colaboradores, alunos e visitantes) sobre a usabilidade do sistema.
+	- **Objetivo**: Alcançar uma média de satisfação de pelo menos 4 em uma escala de 1 a 5.
+- **Segurança**
+	- **Métrica**: Número de incidentes de segurança (ex.: acessos não autorizados) em relação ao total de acessos.
+	- **Objetivo**: Manter o número de incidentes de segurança abaixo de 1%.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para acompanhar essas métricas, algumas das abordagens que podem ser adotadas são:
+- **Feedback dos Usuários**: Conduzir pesquisas de satisfação regulares para coletar opiniões sobre a usabilidade do sistema.
+- **Teste de Integração**: Realizar testes para garantir que o sistema atualize os dados de forma eficaz, verificando a rapidez e precisão da integração com o Google Workspace.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas métricas e critérios serão essenciais para monitorar o progresso do projeto, identificar áreas que necessitam de melhorias e garantir que o sistema atenda às necessidades do Instituto Apontar de maneira eficaz e segura.
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
 
@@ -262,8 +308,6 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c6"></a>6. Referências
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+
+[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.

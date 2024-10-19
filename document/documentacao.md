@@ -83,6 +83,16 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 &nbsp;&nbsp;&nbsp;&nbsp;Além de ser uma ferramenta analítica, a Matriz de Riscos desempenha um papel importante na criação de um plano de ação. Ao avaliar os riscos, a matriz facilita a mitigação de problemas e a definição de estratégias que explorem as oportunidades de forma eficaz. Assim, ela contribui para aumentar as chances de sucesso do projeto, reduzindo incertezas e melhorando a eficiência. Com base nessa análise, a matriz de riscos do presente projeto foi criada e está apresentada na Figura X.
 
+<div align="center">
+  
+  <sup>Figura X - Matriz de riscos e oportunidades<sup>
+  
+  <img src="../assets/Matriz-de-riscos.png" alt="Matriz de risco e oportunidades">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
 &nbsp;&nbsp;&nbsp;&nbsp;A explicação dos numeros encontrados na matriz de riscos e oportunidades pode ser encontrada no quadro 1 e 2
 
 <div align="center">
@@ -92,7 +102,7 @@ Numeração|Descrição do risco|
 ---|---|
 1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
 2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
-3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar multas e má reputação do projeto.
+3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
 4  | **Atrasos nas entregas devido à falta de habilidade técnica da equipe:** A falta de qualificação adequada pode resultar em falhas ou lentidão na execução das tarefas.
 5  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
 6  | **Falta de comunicação entre a equipe:** A falta de uma comunicação clara e eficaz pode gerar mal-entendidos e falhas na execução de atividades.
@@ -147,11 +157,11 @@ Ameaça |Ação de mitigação|
 
 Oportunidade |Ação de aproveitamento|
 ---|---|
-11 | 
-12 | 
-13 | 
-14 | 
-15 | 
+11 | Um bom projeto pode ser utilizado por outras instituições, dado que elas costumam manter relações de parceria e podem trocar experiências entre si.
+12 | Se a solução for inovadora, o instituto pode ter o desejo de realizar uma patenteação.
+13 | Demonstrar bom engajamento para formar futuras parcerias com o instituto.
+14 | Deixar o código de forma organizada, facilitando seu uso em futuros projetos.
+15 | Aproveitar o projeto como uma oportunidade de aprendizado para se aprofundar nas tecnologias envolvidas.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>

@@ -74,7 +74,59 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O Canvas de Proposta de Valor é essencial para análise do por que nosso produto é relevante para o consumidor. Ele nos permite identificar e compreender os desafios enfrentados pelos clientes e como criar uma solução que atenda às suas necessidades. Para isso, utilizamos essa ferramenta para examinar as dores do nosso público-alvo, resultando em uma solução que abordará os seus principais problemas. Na imagem a seguir está uma representação do nosso Canvas e após ela terá uma explicação sobre cada tópico representado no template.
 
+<div align="center">
+  <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
+<img src="../assets/canvas.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+#### 1. Tarefa do Cliente 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos quais são as atividades feitas pelo cliente no seu dia a dia. Isso nos ajuda a entender melhor as necessidades dos clientes e como nosso produto pode ajudá-los.
+- **Marcar presença manualmente:** Os colaboradores precisam registrar manualmente qual é a entrada e saída de cada pessoa no Instituto. 
+- **Gerenciar a frequência de alunos e colaboradores:** Colaboradores precisam  anotar manualmente a presença, faltas e tempo de permanência dos alunos e colaboradores, além de realizar a análise individual de cada pessoa de forma manual. Isso consome tempo, aumenta o risco de erros e dificulta o acompanhamento em tempo real
+- **Verificar Identidade com Precisão:** Os colaboradores precisam garantir que apenas pessoas autorizadas (alunos, colaboradores e visitantes) entrem nas instalações do Instituto. Eles fazem essa verificação manualmente, conferindo listas de autorização, o que pode ser demorado.
+
+
+#### 2. Dores do Cliente:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos  os desafios, riscos, frustrações e obstáculos que o cliente encontra ao tentar realizar suas tarefas. Identificar as dores nos ajuda e criar soluções para minimizá-las ou eliminá-las.
+- **Processo manual e sujeito a erros:** O controle atual é feito de forma manual, o que consome tempo e pode levar a erros de registro e dificuldade de monitoramento 
+- **Falta de relatórios em tempo real:** Os dados de presença e frequência não estão prontamente disponíveis, exigindo uma busca manual e atrasando o acompanhamento.
+- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores.
+
+
+#### 3. Ganhos do Cliente:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes.
+- **Automação e precisão:** O sistema automatizado garantirá que todas as entradas e saídas sejam registradas com precisão, sem necessidade de intervenção manual, melhorando a eficiência.
+- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores
+- **Integração com Google Workspace:** A integração automática com planilhas facilita o acesso e a análise dos dados, permitindo maior flexibilidade no acompanhamento e na geração de relatórios personalizados.
+- **Maior Segurança com Verificação Automática:** Com a automatização do controle de acesso por biometria, o processo de identificação será mais ágil e preciso. Isso será bom, pois apenas pessoas autorizadas podem entrar, reduzindo o risco de erros humanos e aumentando a segurança no Instituto.
+
+
+#### 4. Produto e Serviço:
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos o produto em si e como ele se encaixa nas necessidades, desejos e expectativas dos clientes. Esta seção oferece uma visão geral do que está sendo oferecido e como ele aborda as tarefas, dores, ganhos, criadores de ganho e avaliador. 
+- **Sistema de controle biométrico:** A instalação de leitores biométricos e, futuramente, reconhecimento facial, que registra a entrada e saída automaticamente, atualizando planilhas com dados de presença em tempo real.
+- **Painel de controle de frequência:** Um painel que mostra atrasos, faltas, presenças e gera relatórios de frequência de alunos e colaboradores, disponível para os gestores em qualquer momento.
+- **Integração com Google Workspace:** Ferramenta que permite a geração de planilhas automáticas e o cruzamento de dados, facilitando o acesso e a consulta personalizada de dados históricos de presença.
+
+  
+#### 5. Aliviadores de Dores:
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos como o produto  alivia ou elimina as dores e dificuldades dos clientes. Isso inclui qualquer coisa que cause frustração, incômodo ou custo extra para o cliente.
+
+- **Elimina a necessidade de controle manual de presença:** com a biometria, os colaboradores não vão mais precisar ficar anotando manualmente que horas o aluno chega ou vai embora, isso irá facilitar o checkin e será uma forma muito mais eficaz e rápida de presença.
+- **Sem Interrupções na Rotina:** Com a presença manual que os colaboradores fazem pode gerar uma distração caso seja feito quando alguém já está falando, especialmente se elas precisarem esperar em fila. Com a automatização, a presença é feita de forma rápida e discreta, sem necessidade de intervenção manual, permitindo que as atividades sejam feitas sem pausas ou distrações.
+- **Redução de erros:** Com um sistema automático, podemos minimizar erros feitos pelos colaboradores ao registrar horários de entrada, número de visitas esperadas e realizadas, tempo de permanência no local, e verificar se houve saídas pendentes ao final do dia. Esse sistema oferece maior precisão e eficiência no controle dessas informações, evitando inconsistências e facilitando o acompanhamento dessas importantes métricas. 
+
+#### 6. Criadores de Ganhos:
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes
+
+- **Automação na chamada do alunos:** relatórios automáticos de presença e ausência, facilitando a gestão dos colaboradores e alunos
+- **Gerar dados dos alunos de forma organizada e acessível:** A integração com o Google Planilhas vai gerar dados organizados e acessíveis em tempo real, aumentando a eficiência para os colaboradores. 
+- **Ter uma visão maior do aluno, além da presença:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
+
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
 _O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	

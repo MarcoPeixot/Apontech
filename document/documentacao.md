@@ -173,7 +173,18 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
+    
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
 
+<div align="center">
+  <sub>Figura X- Persona 1 - Ana Carolina  </sub>
+<img src="../assets/ana-persona.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+  
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
+
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
 _Coloque aqui suas Personas:_
 - _Representação fictícia do público-alvo._
 - _Baseada em dados reais e pesquisas._

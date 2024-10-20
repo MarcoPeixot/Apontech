@@ -53,13 +53,16 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.1. Contexto da Indústria (sprint 1)	
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-
 #### Análise 5 Forças de Porter <br>
 
 ##### Introdução 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos. Além da Força já citada, a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial.
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial.
+
+<div align="center">
+<sub>Figura 1 - Análise 5 Forças de Porter</sub>
+<img src="../assets/5forcasdeporterAPONTAR (1).png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
 
 ##### Ameaça de produtos substitutos
 &nbsp;&nbsp;&nbsp;&nbsp;Serviços substitutos seriam outras formas de atendimento a crianças com altas habilidades, como programas online de desenvolvimento, tutoria privada, escolas especializadas, ou mesmo iniciativas governamentais mais abrangentes, porém, devido ao modo com que o Instituto Apontar aborda seus possíveis alunos, elegendo os candidatos viáveis e oferecendo essa oportunidade de desenvolvimento diretamente aos pais e professores, apresentando como uma possibilidade real e visível, é garantido ao Instituto uma posição única nesse setor, se consolidando e diminuindo a ameaça de outros serviços substitutos.
@@ -68,7 +71,7 @@ _O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidor
 &nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar já está consolidado entre as três maiores organizações sociais que trata de crianças com altas habilidades/superdotadas do Rio de Janeiro, se espalhando por 11 polos do estado e contanto com o apoio de grandes investidores, como a Globo, Visagio e muitas outras que contribuem para a permanência do Instituto Apontar nesse mercado. Além disso, contribuindo para a noção de que a ameaça de novos entrantes é baixa, é perceptível o quão nichado no Brasil o setor de apoio à crianças com altas habilidades ainda é. Além disso, e a entrada de novas instituições que ofereçam suporte específico a essa população é improvável, devido ao alto custo de manter programas especializados e de alta qualidade.
 
 ##### Poder de negociação dos clientes
-&nbsp;&nbsp;&nbsp;&nbsp;O poder de barganha dos clientes do Instituto Apontar, que nesse caso são seus alunos, está em seu poder de escolher entre ingressar no Apontar ou optar por outros institutos que fazem o mesmo no Rio de Janeiro, o Instituto Rogério Steinberg e o NAAH/S, o que influencia na popularidade do Instituto, e consequentemente em sua capacidade de reter e manter patrocinadores, desse modo aumentando o poder de negociação dos clientes. Essa possibilidade de escolha apenas reforça a importância do Instituto Apontar em diferenciar seus serviços, oferecendo uma abordagem que vá além do suporte acadêmico, incorporando aspectos emocionais e sociais no desenvolvimento das crianças.
+&nbsp;&nbsp;&nbsp;&nbsp;O poder de barganha dos clientes do Instituto Apontar, que nesse caso são seus alunos, está em seu poder de escolher entre ingressar no Apontar ou optar por outros institutos que fazem o mesmo no Rio de Janeiro, o [Instituto Rogério Steinberg](http://irs.org.br/) e o [NAAH/S](https://www.jusbrasil.com.br/noticias/estado-oferece-programa-especial-para-superdotados/146045), o que influencia na popularidade do Instituto, e consequentemente em sua capacidade de reter e manter patrocinadores, desse modo aumentando o poder de negociação dos clientes. Essa possibilidade de escolha apenas reforça a importância do Instituto Apontar em diferenciar seus serviços, oferecendo uma abordagem que vá além do suporte acadêmico, incorporando aspectos emocionais e sociais no desenvolvimento das crianças.
 
 ##### Poder de negociação dos fornecedores
 &nbsp;&nbsp;&nbsp;&nbsp;Vendo o Instituto Apontar como uma instituição sem fins lucrativos, seus principais fornecedores são seus parceiros de negócios, patrocinadores e aqueles que se voluntariam a oferecer recursos financeiros e apoiar a causa, portanto, se o número de organizações ou pessoas dispostas a apoiar o projeto for limitado, esses "fornecedores" terão maior poder de barganha, influenciando as condições de financiamento ou exigindo maior prestação de contas. <br>
@@ -82,12 +85,6 @@ _O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidor
 &nbsp;&nbsp;&nbsp;&nbsp;A análise das 5 Forças de Porter revela que o Instituto Apontar está em uma posição estratégica sólida no setor de apoio a crianças com altas habilidades no Rio de Janeiro. A ameaça de novos entrantes é baixa devido ao alto custo de manutenção de programas especializados, e a possibilidade de produtos substitutos, como tutoria privada ou programas online, é mitigada pela abordagem personalizada e o relacionamento direto com pais e professores, o que diferencia o Instituto no mercado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No entanto, a concorrência com o Instituto Rogério Steinberg e o NAAH/S é significativa, uma vez que todos disputam por recursos limitados, como doações e voluntários. Mesmo assim, as abordagens distintas de cada instituição permitem a coexistência, e o Apontar pode se destacar por seu foco em um atendimento mais abrangente, que envolve o desenvolvimento emocional e social das crianças, além do acadêmico. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para continuar crescendo e se destacando, o Instituto Apontar deve diversificar suas fontes de financiamento e fortalecer suas parcerias, garantindo que sua proposta de valor permaneça única e atraente para as famílias e patrocinadores. Essa estratégia assegurará sua posição de liderança no setor e permitirá que continue oferecendo oportunidades transformadoras para crianças de baixa renda com altas habilidades.
-
-<div align="center">
-<sub>Figura 1 - Análise 5 Forças de Porter</sub>
-<img src="../assets/5forcasdeporterAPONTAR (1).png" width="100%">
-<sup>Fonte: Material produzido pelos autores (2024)</sup>
-</div>
 
 A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
 
@@ -300,4 +297,6 @@ _Incluir as principais referências de seu projeto, para que seu parceiro possa 
 LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_ <br>
+ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>

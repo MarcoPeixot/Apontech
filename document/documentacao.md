@@ -119,11 +119,12 @@ Numeração|Descrição do risco|
 
 Numeração|Descrição da oportunidade|
 ---|---|
-11 | Extensão do projeto para previsão de partidas de futebol de campeonatos fora do Brasil
-12| Utilização da solução como maneira de calcular o desempenho geral de clubes
-13 | Utilização da solução como maneira de calcular o desempenho geral de atletas
-14 |Implementação de séries temporais para análises em tempo real do jogo
-15 | Utilização da solução para consultorias privadas de times 
+11 | ***Implementação da solução em outras instituições:*** O sucesso do projeto pode abrir portas para a aplicação da solução em diferentes contextos.
+12| ***Possibilidade de reconhecimento e patenteação:*** Se a solução for bem-sucedida e inovadora, pode haver a oportunidade de patenteá-la, garantindo reconhecimento no mercado.
+13 | ***Possibilidade de parceria futura com o instituto apontar:*** O desenvolvimento bem-sucedido pode fortalecer relações com o instituto.
+14 | ***Possibilidade de reutilizar o código para projetos futuros:*** O código desenvolvido pode ser adaptado e utilizado outras vezes.
+15 | ***Ganhar experiência com tecnologias IoT e a linguagem C++:*** A implementação do projeto oferece a oportunidade de aprendizado prático em IoT e C++.
+
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>

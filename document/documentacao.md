@@ -77,7 +77,7 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#6-referências)
+&nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#5-referências)
 
 &nbsp;&nbsp;&nbsp;&nbsp;Além de ser uma ferramenta analítica, a Matriz de Riscos desempenha um papel importante na criação de um plano de ação. Ao avaliar os riscos, a matriz facilita a mitigação de problemas e a definição de estratégias que explorem as oportunidades de forma eficaz. Assim, ela contribui para aumentar as chances de sucesso do projeto, reduzindo incertezas e melhorando a eficiência. Com base nessa análise, a matriz de riscos do presente projeto foi criada e está apresentada na Figura X.
 

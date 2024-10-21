@@ -60,7 +60,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 <div align="center">
 <sub>Figura 1 - Análise 5 Forças de Porter</sub>
-<img src="../assets/5forcasdeporterAPONTAR (1).png" width="100%">
+<img src="../assets/5forcasdeporterAPONTAR (2).png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 

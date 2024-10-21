@@ -208,6 +208,87 @@ Essa política de privacidade visa demonstrar o comprometimento com a proteção
 
 Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
 
+---
+
+<div style="border: 2px solid #ccc; padding: 10px; border-radius: 3px;">
+
+**TERMO DE CONSENTIMENTO PARA TRATAMENTO DE DADOS PESSOAIS**
+
+Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
+
+O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
+
+Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de relatórios de frequência. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+
+---
+
+**Definições**
+
+- **Dados Pessoais:** Qualquer informação que identifique ou possa identificar uma pessoa natural, como nome, CPF, identificação de matrícula.
+- **Dados Sensíveis:** Dados relacionados à biometria (impressões digitais) utilizados para controle de acesso.
+- **Tratamento de Dados Pessoais:** Qualquer operação realizada com os dados pessoais, como coleta, armazenamento, utilização, processamento e eliminação.
+- **Leis de Proteção de Dados:** Todas as normas legais que regulam o tratamento de dados pessoais, incluindo a Lei nº 13.709/18 (LGPD).
+
+---
+
+**1. Uso dos Dados Pessoais**
+
+Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
+- **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
+- **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
+- **Geração de Relatórios:** Criar relatórios de frequência e presença para fins de auditoria e gestão interna.
+
+---
+
+**2. Compartilhamento de Dados**
+
+Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
+- **INTELI (Instituto de Tecnologia e Liderança):** Atuará como **Operador de Dados**, processando as informações de acordo com as instruções do Instituto Apontar.
+- **Fornecedores de Tecnologia e Segurança:** Empresas contratadas para prestar serviços de manutenção, suporte técnico e segurança para o sistema de controle de acesso e armazenamento de dados.
+
+O compartilhamento de dados será limitado às finalidades estabelecidas neste termo, e não haverá o uso dos dados pessoais para fins comerciais ou de publicidade.
+
+---
+
+**3. Segurança dos Dados**
+
+O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
+- **Criptografia dos dados:** Durante o armazenamento e transmissão dos dados biométricos e de frequência.
+- **Controle de Acesso Restrito:** Somente pessoas autorizadas podem acessar as informações.
+- **Monitoramento e Auditoria:** Revisão periódica dos processos de tratamento de dados.
+
+---
+
+**4. Período de Retenção dos Dados**
+
+Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até **12 meses**. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
+
+---
+
+**5. Direitos dos Titulares de Dados**
+
+Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
+- Acessar, corrigir ou atualizar seus dados pessoais.
+- Solicitar a exclusão ou bloqueio de dados que não sejam mais necessários para as finalidades estabelecidas.
+- Solicitar informações sobre o compartilhamento de seus dados pessoais.
+- Revogar o consentimento, quando aplicável.
+
+O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
+
+---
+
+**Declaração de Consentimento:**
+
+Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
+
+**Nome do Titular: __________________________________________**  
+**Data: ______________________________________________________**  
+**Assinatura: ________________________________________________**
+
+</div>
+
+
+
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 

@@ -56,7 +56,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 #### Análise 5 Forças de Porter <br>
 
 ##### Introdução 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial.
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
 
 <div align="center">
 <sub>Figura 1 - Análise 5 Forças de Porter</sub>
@@ -85,8 +85,6 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 &nbsp;&nbsp;&nbsp;&nbsp;A análise das 5 Forças de Porter revela que o Instituto Apontar está em uma posição estratégica sólida no setor de apoio a crianças com altas habilidades no Rio de Janeiro. A ameaça de novos entrantes é baixa devido ao alto custo de manutenção de programas especializados, e a possibilidade de produtos substitutos, como tutoria privada ou programas online, é mitigada pela abordagem personalizada e o relacionamento direto com pais e professores, o que diferencia o Instituto no mercado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No entanto, a concorrência com o Instituto Rogério Steinberg e o NAAH/S é significativa, uma vez que todos disputam por recursos limitados, como doações e voluntários. Mesmo assim, as abordagens distintas de cada instituição permitem a coexistência, e o Apontar pode se destacar por seu foco em um atendimento mais abrangente, que envolve o desenvolvimento emocional e social das crianças, além do acadêmico. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para continuar crescendo e se destacando, o Instituto Apontar deve diversificar suas fontes de financiamento e fortalecer suas parcerias, garantindo que sua proposta de valor permaneça única e atraente para as famílias e patrocinadores. Essa estratégia assegurará sua posição de liderança no setor e permitirá que continue oferecendo oportunidades transformadoras para crianças de baixa renda com altas habilidades.
-
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
@@ -298,5 +296,5 @@ LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_ <br>
-ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>

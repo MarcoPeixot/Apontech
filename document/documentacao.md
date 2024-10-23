@@ -185,7 +185,95 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._     
+&nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#5-referências)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além de ser uma ferramenta analítica, a Matriz de Riscos desempenha um papel importante na criação de um plano de ação. Ao avaliar os riscos, a matriz facilita a mitigação de problemas e a definição de estratégias que explorem as oportunidades de forma eficaz. Assim, ela contribui para aumentar as chances de sucesso do projeto, reduzindo incertezas e melhorando a eficiência. Com base nessa análise, a matriz de riscos do presente projeto foi criada e está apresentada na Figura X.
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de riscos e oportunidades<sup>
+  
+  <img src="../assets/Matriz-de-riscos.png" alt="Matriz de risco e oportunidades">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A explicação dos numeros encontrados na matriz de riscos e oportunidades pode ser encontrada no quadro 1 e 2
+
+<div align="center">
+<sup>Quadro 1 - Legenda da matriz de risco: ameaças</sup>
+
+Numeração|Descrição do risco|
+---|---|
+1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
+2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
+3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
+4  | **Atrasos nas entregas devido à falta de habilidade técnica da equipe:** A falta de qualificação adequada pode resultar em falhas ou lentidão na execução das tarefas.
+5  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
+6  | **Falta de comunicação entre a equipe:** A falta de uma comunicação clara e eficaz pode gerar mal-entendidos e falhas na execução de atividades.
+7  | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
+8  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
+9  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
+10  |**Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sup>Quadro 2 - Legenda da matriz de risco: oportunidades</sup>
+
+Numeração|Descrição da oportunidade|
+---|---|
+11 | **Implementação da solução em outras instituições:** O sucesso do projeto pode abrir portas para a aplicação da solução em diferentes contextos.
+12| **Possibilidade de reconhecimento e patenteação:** Se a solução for bem-sucedida e inovadora, pode haver a oportunidade de patenteá-la, garantindo reconhecimento no mercado.
+13 | **Possibilidade de parceria futura com o instituto apontar:** O desenvolvimento bem-sucedido pode fortalecer relações com o instituto.
+14 | **Possibilidade de reutilizar o código para projetos futuros:** O código desenvolvido pode ser adaptado e utilizado outras vezes.
+15 | **Ganhar experiência com tecnologias IoT e a linguagem C++:** A implementação do projeto oferece a oportunidade de aprendizado prático em IoT e C++.
+
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Utilizando os conceitos explorados no início da seção, construiu-se um breve plano de mitigação para cada uma das ameaças identificadas que estão descritas no Quadro 3
+
+<div align="center">
+<sup>Quadro 3 - Tabela de mitigação de ameaças</sup>
+
+
+Ameaça |Ação de mitigação|
+---|---|
+1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
+2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
+3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
+4  | Realização de todos os autoestudos para melhor compreensão do conteúdo.
+5  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
+6  | Fazer reuniões rápidas diárias (dailys) e usar o Slack para garantir uma comunicação constante e eficiente.
+7  | Realizar verificações periódicas dos componentes físicos.
+8  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
+9  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
+10 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Da mesma forma, criou-se um plano de aproveitamento para cada uma das oportunidades identificadas, que estão descritas no Quadro 4:
+
+<div align="center">
+<sup>Quadro 4 - Tabela de aproveitamento de oportunidades</sup>
+
+Oportunidade |Ação de aproveitamento|
+---|---|
+11 | Um bom projeto pode ser utilizado por outras instituições, dado que elas costumam manter relações de parceria e podem trocar experiências entre si.
+12 | Se a solução for inovadora, o instituto pode ter o desejo de realizar uma patenteação.
+13 | Demonstrar bom engajamento para formar futuras parcerias com o instituto.
+14 | Deixar o código de forma organizada, facilitando seu uso em futuros projetos.
+15 | Aproveitar o projeto como uma oportunidade de aprendizado para se aprofundar nas tecnologias envolvidas.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com a elaboração da Matriz de Riscos, plano de mitigação e plano de aproveitamento, foi possível obter uma visão mais abrangente das potenciais ameaças e oportunidades ao longo do projeto. Essa análise é de grande ajuda para antecipar problemas e preparar a equipe para lidar com eles de forma eficiente. Além disso, o mapeamento de oportunidades permite explorar novas possibilidades, agregando ainda mais valor à solução e a equipe. Com base nas analises feitas, espera-se que o projeto seja executado de forma assertiva, garantindo resultados mais alinhados aos objetivos propostos.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
@@ -372,3 +460,4 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 [X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
 [X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024.

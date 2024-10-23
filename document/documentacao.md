@@ -171,15 +171,115 @@ _Coloque aqui seu Storyboard:_
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)	
+---
+**RF01**: Coleta de dados
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+**Descrição:** O sistema deve realizar a leitura da digital de colaboradores e alunos da instituição.
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+**Regra de Negócio**: Apenas digitais previamente cadastradas serão reconhecidas pelo sistema.
 
-| **RF#** | **Descrição** | **Regra de negócio** | 
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+**Prioridade:**
+
+---
+**RF02**: Registro de horário de entrada e saída
+
+**Descrição:** O sistema deve registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital.
+
+**Regra de Negócio**: O registro deve ser automático e ocorrer imediatamente após a leitura da digital.
+
+**Prioridade:**
+
+---
+**RF03**: Envio dos dados para a planilha
+
+**Descrição:** O sistema deve enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real.
+
+**Regra de Negócio**: A conexão com a internet deve estar ativa e segura para que os dados sejam enviados corretamente para a planilha.
+
+**Prioridade:**
+
+---
+**RF04**: Controle de Registro e Saída
+
+**Descrição:** O sistema deve garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída.
+
+**Regra de Negócio**: Cada usuário deve ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo.
+
+**Prioridade:**
+
+---
+**RF05**: Consulta de registros em tempo real
+
+**Descrição:** O sistema deve permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard.
+
+**Regra de Negócio**: Apenas usuários com privilégios administrativos podem acessar e modificar as informações na planilha do Google.
+
+**Prioridade:**
+
+---
+**RF06**: Alerta de falta de registro de saída
+
+**Descrição:** O sistema deve alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário.
+
+**Regra de Negócio**: O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido.
+
+**Prioridade:**
+
+---
+
+**RF07:** Alerta de ausência de registro de entrada por muito tempo
+
+**Descrição**: O sistema deve alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias.
+
+**Regra de Negócio:** O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos.
+
+**Prioridade:**
+
+---
+
+**RF08:**
+
+Destravar porta de entrada do instituto para os colaboradores
+
+**Descrição:**
+
+O sistema deve destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário.
+
+**Regra de Negócio:**
+
+A digital precisa estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída.
+
+**Prioridade:**
+
+---
+
+**RF09: Professor validar a presença novamente dos alunos**
+
+**Descrição:**
+
+Quando os alunos estiverem na sala, o professor deve validar novamente a presença, garantindo que alunos que não registraram a digital na entrada possam ter a presença confirmada.
+
+**Regra de Negócio:**
+
+A validação feita pelo professor substitui a leitura de digital, e apenas alunos presentes em sala podem ser validados.
+
+**Prioridade:**
+
+
+---
+**RF10: Notificação e abertura de porta por maçaneta digital**
+
+**Descrição:**
+
+Ao colocar a digital na entrada do instituto, uma notificação deve ser enviada ao professor, que pode verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor pode abrir a porta automaticamente ao colocar sua própria digital.
+
+**Regra de Negócio:**
+
+A digital do professor deve estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados têm essa permissão.
+
+**Prioridade:**
+
+---
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 

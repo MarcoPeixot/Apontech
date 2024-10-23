@@ -281,7 +281,7 @@ A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a parti
 
 Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
 
-Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, que atua como Controlador dos Dados, responsável por definir as finalidades e meios de tratamento dos dados fornecidos. Enquanto o Instituto de Tecnologia e Liderança (INTELI), atua como o Operador dos Dados processando os dados de acordo com as instruções da Controladora e garantindo garantindo o cumprimento da LGPD em todas as etapas de tratamento.
+Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
 
 Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
 
@@ -333,20 +333,20 @@ Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entrad
 Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Garantir que apenas pessoas autorizadas possam acessar as dependências do Instituto, prevenindo acessos não autorizados.
 - **Gestão de Frequência:** Monitorar a presença dos alunos e colaboradores, permitindo que os gestores acompanhem a presença, os horários de entrada e saída, e a permanência dentro da instituição.
-- **Geração de Relatórios:** Criar relatórios de frequência para fins de auditoria interna, segurança e planejamento de atividades.
+- **Geração de Visualização de Presença:** Criar visualização de frequência dos alunos e colaboradores para fins de auditoria interna, segurança e planejamento de atividades.
 - **Segurança:** Garantir um ambiente seguro e controlado, registrando todos os acessos e permitindo a identificação de qualquer incidente ou irregularidade nas dependências do Instituto.
 
 
 #### 3.1.6.6 Onde os dados ficam armazenados
 
-Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde os relatórios são gerados em tempo real e podem ser acessados pelos gestores.
+Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
 
 As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
 
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
-Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de **12 meses**, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
+Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
 
 Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
 
@@ -412,7 +412,7 @@ Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pes
 
 O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
 
-Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de relatórios de frequência. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
 
 ---
 
@@ -430,7 +430,7 @@ Este termo de consentimento tem como finalidade esclarecer as práticas adotadas
 Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
 - **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
-- **Geração de Relatórios:** Criar relatórios de frequência e presença para fins de auditoria e gestão interna.
+- **Geração de Visualização de Presença:** Criar uma visualização para verificar a frequência e presença dos alunos e colaboradores para fins de auditoria e gestão interna.
 
 ---
 

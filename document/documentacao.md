@@ -57,7 +57,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
-&nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
+&nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos, que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos, que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise, a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
 
 <div align="center">
 <sub>Figura 1 - Análise SWOT do Projeto</sub>
@@ -84,7 +84,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 - **Conscientização sobre a superdotação:** Ao promover mais ainda a conscientização do público geral sobre a superdotação, se tornará mais fácil a identificação e assim a integração de mais alunos dentro do sistema da instituição.
 - **Expansão para outras regiões:** Expandindo o escopo da ONG para outros estados, será possível aumentar o impacto da instituição, encontrar mais parceiros, e assim transformar ainda mais vidas.
 - **Implementação de IA:** A introdução de IAs de maneira educada e apropriada pode trazer inúmeros benefícios tanto no aprendizado dos estudantes assim como na própria manutenção do instituto.
-- **Integração com institutos similares:** Ao realizar parcerias ou fusões com outros institutos com objetivos similares, se torna mais plausível a expansão do projeto e o cumprimento da missão social.
+- **Integração com institutos similares:** Ao realizar parcerias ou fusões com outros institutos com objetivos similares, se torna mais plausível a expansão do projeto e o cumprimento da missão social. (Como já aconteceu anteriormente, o Instituto Apontar sendo resultado da fusão de duas entidades em 2018 [[X]](#5-referências))
 
 **Ameaças (_Threats_):**
 
@@ -93,6 +93,8 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 - **Estigma sobre alunos superdotados:** Ao convidar alunos específicos para a instituição, há possibilidade de se gerar um estigma sobre esses alunos, o que pode resultar em bullying ou afetar o aluno de outra maneira psicológica.
 - **Mudanças e conflitos com horários escolares:** Alterações na rotina dos alunos podem impedir eles de frequentarem as classes do instituto, devido a horários conflitantes ou exaustão física ou mental dos alunos.
 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Contudo, a análise SWOT revela uma organização com compromisso e objetivos claros e nobres, e que, devido à sua natureza como ONG, enfrenta alguns riscos diferentes de outras entidades empresariais. A dificuldade na identificação de alunos superdotados foi classificada como uma fraqueza, mas essa atitude do instituto de ativamente buscar e se aproximar dos alunos em diversas escolas para transformar suas vidas também é o que torna o Instituto Apontar único em sua missão. Além disso, o comprometimento em oferecer educação de qualidade a estudantes de baixa renda e o sucesso nas competições acadêmicas são exemplos de como a organização supera limitações financeiras e operacionais, fortalecendo seu impacto social. No entanto, é necessário que o instituto dedique-se para mitigar os riscos e ameaças, tanto financeiros quanto gerenciais, e ao mesmo tempo aproveite de oportunidades de inovação e crescimento. Dito isso, a adoção de novas tecnologias é um bom caminho para o instituto realizar ambas coisas.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
@@ -300,3 +302,5 @@ LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+<br>INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>

@@ -25,19 +25,45 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O problema identificado no Instituto está relacionado à gestão manual da presença dos alunos. O processo atual de controle de entrada e saída nas dependências é pouco eficiente e suscetível a falhas. Assim, é necessária uma solução que automatize a metrificação da presença dos alunos e colaboradores de forma ágil e precisa, permitindo um acompanhamento mais eficiente.
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+&nbsp;&nbsp;&nbsp;&nbsp;O principal objetivo do Instituto Apontar é otimizar o acompanhamento e gestão do tempo de permanência dos alunos e colaboradores em suas instalações, garantindo maior controle, segurança e precisão nos registros de presença.
+
+**Objetivo geral:**
+Automatizar o controle de entrada e saída de alunos e colaboradores, melhorando a gestão de dados de presença e eliminando possíveis erros humanos.
+
+**Objetivos específicos:**
+
+- Monitorar de forma precisa os horários de entrada e saída dos alunos e dos colaboradores.
+- Integrar as informações de presença em tempo real a uma planilha do Google.
+- Proporcionar maior segurança no acesso às dependências.
+- Reduzir o tempo gasto no processo manual de controle.
+- Levantar métricas que permitem acompanhar melhor os alunos.
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta é um sistema de controle de presença que utiliza dispositivos de IoT e biometria, especificamente um leitor de impressões digitais. Este sistema será responsável por registrar automaticamente os horários de entrada e saída de alunos e colaboradores nas dependências do Instituto Apontar. Cada aluno e colaborador terá sua impressão digital cadastrada no sistema, permitindo que, ao realizar a leitura da digital, seja automaticamente registrado o horário de entrada ou saída no sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema integrará hardware (o leitor biométrico) com um software de gestão de presença, que, por sua vez, será vinculado a uma planilha do Google. Assim, todas as informações capturadas pelo leitor de digitais serão enviadas em tempo real para essa planilha, onde poderão ser acessadas e monitoradas pelos gestores e administradores do Instituto. Esse banco de dados será atualizado continuamente, permitindo consultas detalhadas sobre o tempo de permanência de cada aluno ou colaborador.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além de registrar a frequência, o sistema também permitirá a geração de relatórios automáticos com base nos dados registrados, oferecendo uma visão clara de quantas vezes cada aluno compareceu ao Instituto em uma semana, mês ou ano, assim como possíveis atrasos ou faltas. Para o protótipo inicial, o foco será na implementação do controle de entrada por digital, junto à integração com a planilha de logs de horários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse sistema será configurado para funcionar dentro dos horários estabelecidos pelo Instituto, permitindo a liberação de acesso apenas nos momentos programados. A solução visa não apenas substituir o controle manual de presença, mas também fornecer uma base de dados robusta que poderá ser usada para monitorar o desempenho de frequência dos alunos e a assiduidade dos colaboradores.
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+&nbsp;&nbsp;&nbsp;&nbsp;A implementação da solução proposta apresenta uma série de benefícios significativos para o Instituto Apontar. Primeiramente, o sistema de leitura de digitais automatiza um processo que atualmente é feito manualmente, reduzindo erros humanos, como registros incorretos ou dados incompletos. A digitalização do controle de presença também proporciona uma economia de tempo para os funcionários, permitindo que se concentrem em atividades mais importantes do que a coleta manual de informações.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;A integração do sistema com o Google Planilhas permite uma gestão eficaz e transparente dos dados, com a vantagem de que todas as informações podem ser acessadas em tempo real por qualquer dispositivo conectado à internet. Essa funcionalidade facilita o acompanhamento diário, semanal e até anual da frequência dos alunos e colaboradores, gerando um histórico completo de acessos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, a solução aumenta a segurança do ambiente, uma vez que o controle de acesso é feito de forma biométrica, o que garante que apenas indivíduos autorizados possam entrar nas dependências. Esse controle automatizado ajuda a evitar situações em que os alunos ou colaboradores possam deixar o local sem o devido registro de saída, contribuindo para uma gestão mais eficiente dos espaços.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, ao oferecer um sistema que pode ser expandido no futuro para outras tecnologias biométricas, como reconhecimento facial, a solução se mostra flexível e adaptável às necessidades futuras do Instituto. O diferencial dessa solução está em sua capacidade de integração com ferramentas já conhecidas pela equipe do Instituto, como o Google Workspace, e em sua potencial escalabilidade para incorporar novos recursos conforme o projeto evolui.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 

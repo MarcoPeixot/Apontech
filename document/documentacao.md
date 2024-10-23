@@ -329,33 +329,210 @@ Oportunidade |Ação de aproveitamento|
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar  o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
+
+Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
+
+Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
+
+Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
+O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
+
+- **Nome da Empresa:** Instituto Apontar
+- **CNPJ:** 34.050.815/0001-05
+- **Endereço:** Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260
+- **Data de Fundação:** 23/04/1970
+- **Natureza Jurídica:** Associação Privada
+- **Atividade Principal:** Atividades de associações de defesa de direitos sociais
+- **Contato:** (21) 3184-8544
+
+O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
+
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
+
+O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
+
+Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
+
 
 #### 3.1.6.3 Quais são os dados coletados
 
-#### 3.1.6.4 Onde os dados são coletados 
+Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
 
-#### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+Os tipos de dados coletados são:
+- **Dados de Identificação Pessoal:**
+  - Nome completo;
+  - Identificação de matrícula;
+- **Dados Biométricos:**
+  - Impressões digitais;
+- **Dados de Acesso e Frequência:**
+  - Data e hora de entrada;
+  - Data e hora de saída;
+  - Local de entrada e saída;
 
-#### 3.1.6.6 Onde os dados ficam armazenados 
+
+#### 3.1.6.4 Onde os dados são coletados
+
+Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
+
+Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
+
+#### 3.1.6.5 Para quais finalidades os dados serão utilizados
+Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
+- **Controle de Acesso:** Garantir que apenas pessoas autorizadas possam acessar as dependências do Instituto, prevenindo acessos não autorizados.
+- **Gestão de Frequência:** Monitorar a presença dos alunos e colaboradores, permitindo que os gestores acompanhem a presença, os horários de entrada e saída, e a permanência dentro da instituição.
+- **Geração de Visualização de Presença:** Criar visualização de frequência dos alunos e colaboradores para fins de auditoria interna, segurança e planejamento de atividades.
+- **Segurança:** Garantir um ambiente seguro e controlado, registrando todos os acessos e permitindo a identificação de qualquer incidente ou irregularidade nas dependências do Instituto.
+
+
+#### 3.1.6.6 Onde os dados ficam armazenados
+
+Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
+
+As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
+
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
+Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
+
+Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
+
+
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+
+O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
+
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
+Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
+- **INTELI (Instituto de Tecnologia e Liderança):** Atua como Operador de Dados, processando os dados de acordo com as instruções do Instituto Apontar.
+- **Fornecedores de Tecnologia:** Empresas contratadas para prestar suporte técnico ao sistema de biometria digital e garantir a manutenção e operação dos servidores e sistemas em nuvem.
+- **Parceiros de Segurança:** Empresas especializadas em segurança da informação que auxiliam no monitoramento e proteção dos dados armazenados.
+
+Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
+
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+
+O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
+- **Criptografia de Dados:** Todos os dados biométricos e de acesso são criptografados durante a transmissão e o armazenamento.
+- **Controles de Acesso:** Apenas pessoas autorizadas, como gestores e administradores, têm acesso aos dados coletados. Sendo esse acesso controlado por senhas e mecanismos de autenticação.
+- **Auditoria e Monitoramento:** O Instituto realiza auditorias internas periódicas para garantir que as práticas de tratamento de dados estejam em conformidade com a LGPD.
+- **Armazenamento Seguro na Nuvem:** O sistema utiliza provedores de nuvem com certificações de segurança reconhecidas, garantindo a proteção dos dados contra ataques e acessos não autorizados.
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
+O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
+- Acesso aos dados pessoais tratados.
+- Correção de dados incompletos, incorretos ou desatualizados.
+- Solicitação de anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.
+- Informações sobre a possibilidade de não fornecer consentimento e as consequências disso.
+- Revogação do consentimento, quando aplicável.
+
+Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
+
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
+Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
+
+Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
+
+
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+
+O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
+
+- **E-mail:** dpo@institutoapontar.org  
+- **Telefone:** (21) 3184-8544
+
+Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
+
+Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
+
+---
+
+<div style="border: 2px solid #ccc; padding: 10px; border-radius: 3px;">
+
+**TERMO DE CONSENTIMENTO PARA TRATAMENTO DE DADOS PESSOAIS**
+
+Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
+
+O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
+
+Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+
+---
+
+**Definições**
+
+- **Dados Pessoais:** Qualquer informação que identifique ou possa identificar uma pessoa natural, como nome, CPF, identificação de matrícula.
+- **Dados Sensíveis:** Dados relacionados à biometria (impressões digitais) utilizados para controle de acesso.
+- **Tratamento de Dados Pessoais:** Qualquer operação realizada com os dados pessoais, como coleta, armazenamento, utilização, processamento e eliminação.
+- **Leis de Proteção de Dados:** Todas as normas legais que regulam o tratamento de dados pessoais, incluindo a Lei nº 13.709/18 (LGPD).
+
+---
+
+**1. Uso dos Dados Pessoais**
+
+Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
+- **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
+- **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
+- **Geração de Visualização de Presença:** Criar uma visualização para verificar a frequência e presença dos alunos e colaboradores para fins de auditoria e gestão interna.
+
+---
+
+**2. Compartilhamento de Dados**
+
+Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
+- **INTELI (Instituto de Tecnologia e Liderança):** Atuará como **Operador de Dados**, processando as informações de acordo com as instruções do Instituto Apontar.
+- **Fornecedores de Tecnologia e Segurança:** Empresas contratadas para prestar serviços de manutenção, suporte técnico e segurança para o sistema de controle de acesso e armazenamento de dados.
+
+O compartilhamento de dados será limitado às finalidades estabelecidas neste termo, e não haverá o uso dos dados pessoais para fins comerciais ou de publicidade.
+
+---
+
+**3. Segurança dos Dados**
+
+O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
+- **Criptografia dos dados:** Durante o armazenamento e transmissão dos dados biométricos e de frequência.
+- **Controle de Acesso Restrito:** Somente pessoas autorizadas podem acessar as informações.
+- **Monitoramento e Auditoria:** Revisão periódica dos processos de tratamento de dados.
+
+---
+
+**4. Período de Retenção dos Dados**
+
+Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até **12 meses**. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
+
+---
+
+**5. Direitos dos Titulares de Dados**
+
+Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
+- Acessar, corrigir ou atualizar seus dados pessoais.
+- Solicitar a exclusão ou bloqueio de dados que não sejam mais necessários para as finalidades estabelecidas.
+- Solicitar informações sobre o compartilhamento de seus dados pessoais.
+- Revogar o consentimento, quando aplicável.
+
+O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
+
+---
+
+**Declaração de Consentimento:**
+
+Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
+
+**Nome do Titular: __________________________________________**  
+**Data: ______________________________________________________**  
+**Assinatura: ________________________________________________**
+
+</div>
+
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)

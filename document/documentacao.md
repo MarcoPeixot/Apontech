@@ -56,7 +56,7 @@ Automatizar o controle de entrada e saída de alunos e colaboradores, melhorando
 
 ## 1.3 Justificativa
 
-&nbsp;&nbsp;&nbsp;&nbsp;A implementação da solução proposta apresenta uma série de benefícios significativos para o Instituto Apontar. Primeiramente, o sistema de leitura de digitais automatiza um processo que atualmente é feito manualmente, reduzindo erros humanos, como registros incorretos ou a falta de dados completos. A digitalização do controle de presença também proporciona uma economia de tempo para os funcionários, permitindo que se concentrem em atividades mais importantes do que a coleta manual de informações.
+&nbsp;&nbsp;&nbsp;&nbsp;A implementação da solução proposta apresenta uma série de benefícios significativos para o Instituto Apontar. Primeiramente, o sistema de leitura de digitais automatiza um processo que atualmente é feito manualmente, reduzindo erros humanos, como registros incorretos ou dados incompletos. A digitalização do controle de presença também proporciona uma economia de tempo para os funcionários, permitindo que se concentrem em atividades mais importantes do que a coleta manual de informações.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;A integração do sistema com o Google Planilhas permite uma gestão eficaz e transparente dos dados, com a vantagem de que todas as informações podem ser acessadas em tempo real por qualquer dispositivo conectado à internet. Essa funcionalidade facilita o acompanhamento diário, semanal e até anual da frequência dos alunos e colaboradores, gerando um histórico completo de acessos.
@@ -77,63 +77,462 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.1. Contexto da Indústria (sprint 1)	
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+#### Análise 5 Forças de Porter <br>
+
+##### Introdução 
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
+
+<div align="center">
+<sub>Figura 1 - Análise 5 Forças de Porter</sub>
+<img src="../assets/5forcasdeporterAPONTAR (2).png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+##### Ameaça de produtos substitutos
+&nbsp;&nbsp;&nbsp;&nbsp;Serviços substitutos seriam outras formas de atendimento a crianças com altas habilidades, como programas online de desenvolvimento, tutoria privada, escolas especializadas, ou mesmo iniciativas governamentais mais abrangentes, porém, devido ao modo com que o Instituto Apontar aborda seus possíveis alunos, elegendo os candidatos viáveis e oferecendo essa oportunidade de desenvolvimento diretamente aos pais e professores, apresentando como uma possibilidade real e visível, é garantido ao Instituto uma posição única nesse setor, se consolidando e diminuindo a ameaça de outros serviços substitutos.
+
+##### Ameaça de entrada de novos concorrentes
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar já está consolidado entre as três maiores organizações sociais que trata de crianças com altas habilidades/superdotadas do Rio de Janeiro, se espalhando por 11 polos do estado e contanto com o apoio de grandes investidores, como a Globo, Visagio e muitas outras que contribuem para a permanência do Instituto Apontar nesse mercado. Além disso, contribuindo para a noção de que a ameaça de novos entrantes é baixa, é perceptível o quão nichado no Brasil o setor de apoio à crianças com altas habilidades ainda é. Além disso, e a entrada de novas instituições que ofereçam suporte específico a essa população é improvável, devido ao alto custo de manter programas especializados e de alta qualidade.
+
+##### Poder de negociação dos clientes
+&nbsp;&nbsp;&nbsp;&nbsp;O poder de barganha dos clientes do Instituto Apontar, que nesse caso são seus alunos, está em seu poder de escolher entre ingressar no Apontar ou optar por outros institutos que fazem o mesmo no Rio de Janeiro, o [Instituto Rogério Steinberg](http://irs.org.br/) e o [NAAH/S](https://www.jusbrasil.com.br/noticias/estado-oferece-programa-especial-para-superdotados/146045), o que influencia na popularidade do Instituto, e consequentemente em sua capacidade de reter e manter patrocinadores, desse modo aumentando o poder de negociação dos clientes. Essa possibilidade de escolha porém é mitigada pelo fato de que, segundo relatos do próprio Instituto Apontar em entrevista com a Turma 14 do Inteli, as três organizações (IRS, NAAH/S e Apontar) trabalham em conjunto formando parcerias e representando diferentes setores na educação de pessoas com altas habilidades.
+
+##### Poder de negociação dos fornecedores
+&nbsp;&nbsp;&nbsp;&nbsp;Vendo o Instituto Apontar como uma instituição sem fins lucrativos, seus principais fornecedores são seus parceiros de negócios, patrocinadores e aqueles que se voluntariam a oferecer recursos financeiros e apoiar a causa, portanto, se o número de organizações ou pessoas dispostas a apoiar o projeto for limitado, esses "fornecedores" terão maior poder de barganha, influenciando as condições de financiamento ou exigindo maior prestação de contas. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;Para lidar com isso, o Instituto Apontar pode diversificar suas fontes de financiamento, buscando apoio de empresas privadas, doações de indivíduos e fundos governamentais para reduzir a dependência de um único tipo de patrocinador.
+
+##### Rivalidade entre os concorrentes
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Rogério Steinberg e o NAAH/S se mostram fortes concorrentes do Instituto Apontar, com os três atuando na área da educação de crianças com altas habilidades/superdotadas e na mesma região, o Rio de Janeiro. Com isso, é de se imaginar que o Instituto Apontar não tem a garantia e muito menos a segurança de que os alunos ingressarão em suas aulas, porém, se analisarmos bem cada instituto podemos ver que cada um possui a sua própria abordagem e nicho de mercado, o IRS por exemplo trabalha com programas educacionais, esportivos e culturais para desenvolver o potencial de jovens talentosos em situação de vulnerabilidade, enquanto o NAAH/S é uma iniciativa pública, oferecendo apoio pedagógico especializado. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;No final das contas, o impacto desses concorrentes é significativo pois todos disputam recursos limitados, como doações, parcerias e voluntários, no entanto, o fato de serem instituições com diferentes abordagens que trabalham juntas em uma mesma causa (privada, pública e do terceiro setor) pode permitir uma coexistência onde cada um atende nichos específicos. Nesse caso, o Instituto Apontar pode se destacar pelo seu atendimento personalizado e que busca conectar diretamente com a escola e os pais das crianças.
+
+##### Conclusão
+&nbsp;&nbsp;&nbsp;&nbsp;A análise das 5 Forças de Porter revela que o Instituto Apontar está em uma posição estratégica sólida no setor de apoio a crianças com altas habilidades no Rio de Janeiro. A ameaça de novos entrantes é baixa devido ao alto custo de manutenção de programas especializados, e a possibilidade de produtos substitutos, como tutoria privada ou programas online, é mitigada pela abordagem personalizada e o relacionamento direto com pais e professores, o que diferencia o Instituto no mercado. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;No entanto, a concorrência com o Instituto Rogério Steinberg e o NAAH/S é significativa, uma vez que todos disputam por recursos limitados, como doações e voluntários. Mesmo assim, as abordagens distintas de cada instituição permitem a coexistência, e o Apontar pode se destacar por seu foco em um atendimento mais abrangente, que envolve o desenvolvimento emocional e social das crianças, além do acadêmico. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;Para continuar crescendo e se destacando, o Instituto Apontar deve diversificar suas fontes de financiamento e fortalecer suas parcerias, garantindo que sua proposta de valor permaneça única e atraente para as famílias e patrocinadores. Essa estratégia assegurará sua posição de liderança no setor e permitirá que continue oferecendo oportunidades transformadoras para crianças de baixa renda com altas habilidades.
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
 _A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
+### 3.1.3. Descrição da Solução a ser Desenvolvida
+
+&nbsp;&nbsp;&nbsp;&nbsp;Segundo Norman [[X]](#5-referências), é importante compreender profundamente o problema para criar soluções eficazes e apropriadas às necessidades apresentadas. Ademais, de acordo com Ries [[X]](#5-referências), além de entender o impacto das soluções, deve-se ter métricas claras para avaliação e validação contínua da eficácia da solução. Nesse cenário, esta seção tem como objetivo detalhar o desafio abordado pela solução, além de apresentar a visão de negócios por trás da proposta. Outrossim, a solução será descrita em termos de sua aplicação e expor-se-ão os benefícios esperados e os critérios de sucesso que nortearão a avaliação da solução. Dessa forma, o objetivo é garantir que a solução atenda às necessidades identificadas de forma eficiente, trazendo impactos mensuráveis para o contexto em que será aplicada.
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar enfrenta desafios em seu sistema de controle de acesso e frequência, os quais impactam diretamente a segurança dos alunos e a eficiência operacional. Nesse sentido, o controle de presença em sala de aula é realizado manualmente, por meio de formulários do Google, os quais atualizam Planilhas do Google Sheets. Esse método é suscetível a erros de digitação, esquecimentos e inconsistências nos dados, o que compromete a precisão das informações registradas. Além disso, não há uma forma de averiguar a entrada dos alunos no prédio nem os horários de permanência deles.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda, outro desafio enfrentado é a ausência de um mecanismo para restringir o acesso às dependências do instituto de acordo com horários e permissões pré-definidas. Não há controle automatizado sobre quem entra ou sai das instalações, o que representa um risco para a segurança, pois indivíduos podem acessar as áreas fora dos horários estabelecidos. A ausência de monitoramento também dificulta a fiscalização da presença de colaboradores, os quais necessitam assinar um papel constando horários de entrada e saída dificultando o trabalho daequipe financeira ao realizar o balanço mensal.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ademais, outra questão trazida pelo Instituto é a liberação das portas: atualmente, as portas são destrancadas com o uso de chaves, as quais são carregadas pelos funcionário da instituição. Assim, caso alguém esqueça a chave, é necessário esperar algum outro funcionário chegar para abrir a porta. Além disso, as pessoas que estão trabalhando precisam interromper suas ações para liberar o acesso quando a campainha é tocada.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a inexistência de uma forma precisa e automática de registrar entradas e saídas prejudica a capacidade do Instituto de avaliar a pontualidade e assiduidade dos colaboradores, além de dificultar o rastreamento de quem esteve no local em determinados momentos. Além disso, não há um sistema que bloqueie a entrada em horários não permitidos. Logo, esses problemas geram insegurança e ineficiência, com riscos tanto operacionais quanto de segurança física dos alunos.
+
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+
+&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta visa a automatizar e otimizar o controle de acesso na instalação do Instituto Apontar na Lapa, garantindo maior eficiência na coleta de dados e maior segurança para o prédio. Desse modo, propõe-se o uso de IoT para automatizar o controle do acesso. O novo sistema utilizará um leitor biométrico para identificar alunos, colaboradores e visitantes na entrada e na saída de trechos da instalação. Essa identificação garantirá que o acesso seja exclusivo às pessoas autorizadas, permitindo que elas possam passar dentro de um período determinado. Após a leitura biométrica, os dados de presença e controle de acesso serão automaticamente atualizados em uma planilha no Google Sheets. A proposta inclui, portanto, a implementação de um sistema que integra a leitura biométrica com ferramentas do Google Workspace para automatizar a atualização dos registros de acesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além de garantir uma coleta de dados mais precisa e confiável, o sistema proposto agiliza a gestão de acesso e frequência. Assim, a automação desse processo deve aumentar a eficiência operacional, pois diminui a necessidade de atuação humana em tarefas operacionais. Com isso, o gerenciamento de acessos torna-se mais inteligente, seguro e eficiente, facilitando o monitoramento das pessoas que estiveram na instalação. Portanto, a solução não apenas moderniza o controle de acessos, como também contribui para a criação de um ambiente mais produtivo e eficiente.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
+&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta será utilizada com a instalação de dispositivos de leitura biométrica nas portas selecionadas do Instituto Apontar. Esses dispositivos estarão configurados para reconhecer alunos e colaboradores através da impressão digital previamente cadastrada. Ao chegar ao local, cada pessoa deverá posicionar seu dedo no leitor biométrico, que autentica a identidade e captura os dados de acesso. Caso as pessoas não esteja cadastrada ou não esteja no horário permitido, o acesso será negado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Assim que o usuário for identificado, os dados de presença, como horário de entrada e saída, serão automaticamente registrados em uma planilha do Google que será visível às pessoas determinadas. Além disso, o sistema contará com um painel de controle, permitindo que os responsáveis visualizem as informações de frequência e acesso ao prédio. Dessa forma, será possível monitorar e gerenciar a presença de alunos e colaboradores de maneira eficiente.
+
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
+&nbsp;&nbsp;&nbsp;&nbsp;Com a automação do processo e a integração de tecnologias, como a leitura biométrica e o Google Workspace, a implementação do sistema trará uma série de benefícios que impactarão diretamente a eficiência, segurança e confiabilidade das operações diárias. A seguir, destaca-se alguns dos principais ganhos esperados com a adoção dessa solução:
+
+- **Eficiência**: Eliminação de processos manuais de registro de entrada e saída de colaboradores, economizando tempo da equipe financeira do instituto.
+- **Confiabilidade**: A automação reduz a probabilidade de erros humanos, garantindo que os dados de frequência sejam registrados de forma mais precisa e confiável.
+- **Integração com Google Workspace**: Atualizações automáticas nas planilhas do Google facilitarão a gestão e a consulta de informações em uma ferramenta que os colaboradores já estão familiarizados.
+- **Segurança**: O controle de acesso será mais rigoroso, permitindo apenas a entrada de pessoas autorizadas e, consequentemente, aumentando a segurança do local.
+- **Monitoramento de Assiduidade**: A coleta automática de dados de frequência possibilitará um monitoramento da pontualidade e assiduidade de alunos e colaboradores, permitindo a identificação de atrasos ou faltas.
+- **Eliminação do uso de chave**: Com o uso da biometria, não será mais necessário carregar chaves, as quais podem ser perdidas ou esquecidas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a solução proposta oferece uma abordagem para a gestão de dados, garantindo maior confiabilidade, segurança e integração com ferramentas já conhecidas pelos colaboradores. Com a eliminação de processos manuais, espera-se um impacto positivo tanto na organização interna quanto no acompanhamento da assiduidade e da presença. Dessa forma, o sistema contribui não apenas para a otimização operacional, mas também para a criação de um ambiente mais seguro para os alunos.
+
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
+&nbsp;&nbsp;&nbsp;&nbsp;Definir critérios de sucesso e estabelecer métricas para avaliá-los busca assegurar que o projeto alcance seus objetivos. Para o sistema de controle de acesso, propomos os seguintes critérios e medidas:
+- **Funcionamento Eficiente do Sistema**
+	- **Métrica**: Taxa de erros na leitura biométrica.
+	- **Objetivo**: Manter a taxa de erros abaixo de 5%.
+- **Integração com Google Workspace**
+	- **Métrica**: Tempo necessário para a atualização dos dados na planilha.
+	- **Objetivo**: Garantir que a atualização ocorra em tempo real ou no máximo dentro de 5 minutos após a leitura.
+- **Facilidade de Uso**
+	- **Métrica**: Feedback dos usuários (colaboradores, alunos e visitantes) sobre a usabilidade do sistema.
+	- **Objetivo**: Alcançar uma média de satisfação de pelo menos 4 em uma escala de 1 a 5.
+- **Segurança**
+	- **Métrica**: Número de incidentes de segurança (ex.: acessos não autorizados) em relação ao total de acessos.
+	- **Objetivo**: Manter o número de incidentes de segurança abaixo de 1%.
+- **Eficácia**: 
+    - **Métrica**: Razão entre os dados inseridos automaticamente e os coletados pelos professores
+    - **Objetivo**: Alcançar um valor próximo de 1, com variação de 1% para mais ou para menos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para acompanhar essas métricas, algumas das abordagens que podem ser adotadas são:
+- **Feedback dos Usuários**: Conduzir pesquisas de satisfação regulares para coletar opiniões sobre a usabilidade do sistema.
+- **Teste de Integração**: Realizar testes para garantir que o sistema atualize os dados de forma eficaz, verificando a rapidez e precisão da integração com o Google Workspace.
+- **Cruzamento de dados**: Comparar os dados coletados manualmente com os coletados pelo sistema automatizado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas métricas e critérios servirão para monitorar o progresso do projeto, identificar áreas que necessitam de melhorias e garantir que o sistema atenda às necessidades do Instituto Apontar.
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O Canvas de Proposta de Valor é essencial para análise do por que nosso produto é relevante para o consumidor. Ele nos permite identificar e compreender os desafios enfrentados pelos clientes e como criar uma solução que atenda às suas necessidades. Para isso, utilizamos essa ferramenta para examinar as dores do nosso público-alvo, resultando em uma solução que abordará os seus principais problemas. Na imagem a seguir está uma representação do nosso Canvas e após ela terá uma explicação sobre cada tópico representado no template.
 
+<div align="center">
+  <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
+<img src="../assets/canvas.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+#### 1. Tarefa do Cliente 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos quais são as atividades feitas pelo cliente no seu dia a dia. Isso nos ajuda a entender melhor as necessidades dos clientes e como nosso produto pode ajudá-los.
+- **Marcar presença manualmente:** Os colaboradores precisam registrar manualmente qual é a entrada e saída de cada pessoa no Instituto. 
+- **Gerenciar a frequência de alunos e colaboradores:** Colaboradores precisam  anotar manualmente a presença, faltas e tempo de permanência dos alunos e colaboradores, além de realizar a análise individual de cada pessoa de forma manual. Isso consome tempo, aumenta o risco de erros e dificulta o acompanhamento em tempo real
+- **Verificar Identidade com Precisão:** Os colaboradores precisam garantir que apenas pessoas autorizadas (alunos, colaboradores e visitantes) entrem nas instalações do Instituto. Eles fazem essa verificação manualmente, conferindo listas de autorização, o que pode ser demorado.
+
+
+#### 2. Dores do Cliente:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos  os desafios, riscos, frustrações e obstáculos que o cliente encontra ao tentar realizar suas tarefas. Identificar as dores nos ajuda e criar soluções para minimizá-las ou eliminá-las.
+- **Processo manual e sujeito a erros:** O controle atual é feito de forma manual, o que consome tempo e pode levar a erros de registro e dificuldade de monitoramento 
+- **Falta de relatórios em tempo real:** Os dados de presença e frequência não estão prontamente disponíveis, exigindo uma busca manual e atrasando o acompanhamento.
+- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores.
+
+
+#### 3. Ganhos do Cliente:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes.
+- **Automação e precisão:** O sistema automatizado garantirá que todas as entradas e saídas sejam registradas com precisão, sem necessidade de intervenção manual, melhorando a eficiência.
+- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores
+- **Integração com Google Workspace:** A integração automática com planilhas facilita o acesso e a análise dos dados, permitindo maior flexibilidade no acompanhamento e na geração de relatórios personalizados.
+- **Maior Segurança com Verificação Automática:** Com a automatização do controle de acesso por biometria, o processo de identificação será mais ágil e preciso. Isso será bom, pois apenas pessoas autorizadas podem entrar, reduzindo o risco de erros humanos e aumentando a segurança no Instituto.
+
+
+#### 4. Produto e Serviço:
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos o produto em si e como ele se encaixa nas necessidades, desejos e expectativas dos clientes. Esta seção oferece uma visão geral do que está sendo oferecido e como ele aborda as tarefas, dores, ganhos, criadores de ganho e avaliador. 
+- **Sistema de controle biométrico:** A instalação de leitores biométricos e, futuramente, reconhecimento facial, que registra a entrada e saída automaticamente, atualizando planilhas com dados de presença em tempo real.
+- **Painel de controle de frequência:** Um painel que mostra atrasos, faltas, presenças e gera relatórios de frequência de alunos e colaboradores, disponível para os gestores em qualquer momento.
+- **Integração com Google Workspace:** Ferramenta que permite a geração de planilhas automáticas e o cruzamento de dados, facilitando o acesso e a consulta personalizada de dados históricos de presença.
+
+  
+#### 5. Aliviadores de Dores:
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos como o produto  alivia ou elimina as dores e dificuldades dos clientes. Isso inclui qualquer coisa que cause frustração, incômodo ou custo extra para o cliente.
+
+- **Elimina a necessidade de controle manual de presença:** com a biometria, os colaboradores não vão mais precisar ficar anotando manualmente que horas o aluno chega ou vai embora, isso irá facilitar o checkin e será uma forma muito mais eficaz e rápida de presença.
+- **Sem Interrupções na Rotina:** Com a presença manual que os colaboradores fazem pode gerar uma distração caso seja feito quando alguém já está falando, especialmente se elas precisarem esperar em fila. Com a automatização, a presença é feita de forma rápida e discreta, sem necessidade de intervenção manual, permitindo que as atividades sejam feitas sem pausas ou distrações.
+- **Redução de erros:** Com um sistema automático, podemos minimizar erros feitos pelos colaboradores ao registrar horários de entrada, número de visitas esperadas e realizadas, tempo de permanência no local, e verificar se houve saídas pendentes ao final do dia. Esse sistema oferece maior precisão e eficiência no controle dessas informações, evitando inconsistências e facilitando o acompanhamento dessas importantes métricas. 
+
+#### 6. Criadores de Ganhos:
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes
+
+- **Automação na chamada do alunos:** relatórios automáticos de presença e ausência, facilitando a gestão dos colaboradores e alunos
+- **Gerar dados dos alunos de forma organizada e acessível:** A integração com o Google Planilhas vai gerar dados organizados e acessíveis em tempo real, aumentando a eficiência para os colaboradores. 
+- **Ter uma visão maior do aluno, além da presença:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
+
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
 _O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._     
+&nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#5-referências)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além de ser uma ferramenta analítica, a Matriz de Riscos desempenha um papel importante na criação de um plano de ação. Ao avaliar os riscos, a matriz facilita a mitigação de problemas e a definição de estratégias que explorem as oportunidades de forma eficaz. Assim, ela contribui para aumentar as chances de sucesso do projeto, reduzindo incertezas e melhorando a eficiência. Com base nessa análise, a matriz de riscos do presente projeto foi criada e está apresentada na Figura X.
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de riscos e oportunidades<sup>
+  
+  <img src="../assets/Matriz-de-riscos.png" alt="Matriz de risco e oportunidades">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A explicação dos numeros encontrados na matriz de riscos e oportunidades pode ser encontrada no quadro 1 e 2
+
+<div align="center">
+<sup>Quadro 1 - Legenda da matriz de risco: ameaças</sup>
+
+Numeração|Descrição do risco|
+---|---|
+1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
+2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
+3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
+4  | **Atrasos nas entregas devido à falta de habilidade técnica da equipe:** A falta de qualificação adequada pode resultar em falhas ou lentidão na execução das tarefas.
+5  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
+6  | **Falta de comunicação entre a equipe:** A falta de uma comunicação clara e eficaz pode gerar mal-entendidos e falhas na execução de atividades.
+7  | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
+8  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
+9  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
+10  |**Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sup>Quadro 2 - Legenda da matriz de risco: oportunidades</sup>
+
+Numeração|Descrição da oportunidade|
+---|---|
+11 | **Implementação da solução em outras instituições:** O sucesso do projeto pode abrir portas para a aplicação da solução em diferentes contextos.
+12| **Possibilidade de reconhecimento e patenteação:** Se a solução for bem-sucedida e inovadora, pode haver a oportunidade de patenteá-la, garantindo reconhecimento no mercado.
+13 | **Possibilidade de parceria futura com o instituto apontar:** O desenvolvimento bem-sucedido pode fortalecer relações com o instituto.
+14 | **Possibilidade de reutilizar o código para projetos futuros:** O código desenvolvido pode ser adaptado e utilizado outras vezes.
+15 | **Ganhar experiência com tecnologias IoT e a linguagem C++:** A implementação do projeto oferece a oportunidade de aprendizado prático em IoT e C++.
+
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Utilizando os conceitos explorados no início da seção, construiu-se um breve plano de mitigação para cada uma das ameaças identificadas que estão descritas no Quadro 3
+
+<div align="center">
+<sup>Quadro 3 - Tabela de mitigação de ameaças</sup>
+
+
+Ameaça |Ação de mitigação|
+---|---|
+1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
+2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
+3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
+4  | Realização de todos os autoestudos para melhor compreensão do conteúdo.
+5  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
+6  | Fazer reuniões rápidas diárias (dailys) e usar o Slack para garantir uma comunicação constante e eficiente.
+7  | Realizar verificações periódicas dos componentes físicos.
+8  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
+9  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
+10 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Da mesma forma, criou-se um plano de aproveitamento para cada uma das oportunidades identificadas, que estão descritas no Quadro 4:
+
+<div align="center">
+<sup>Quadro 4 - Tabela de aproveitamento de oportunidades</sup>
+
+Oportunidade |Ação de aproveitamento|
+---|---|
+11 | Um bom projeto pode ser utilizado por outras instituições, dado que elas costumam manter relações de parceria e podem trocar experiências entre si.
+12 | Se a solução for inovadora, o instituto pode ter o desejo de realizar uma patenteação.
+13 | Demonstrar bom engajamento para formar futuras parcerias com o instituto.
+14 | Deixar o código de forma organizada, facilitando seu uso em futuros projetos.
+15 | Aproveitar o projeto como uma oportunidade de aprendizado para se aprofundar nas tecnologias envolvidas.
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com a elaboração da Matriz de Riscos, plano de mitigação e plano de aproveitamento, foi possível obter uma visão mais abrangente das potenciais ameaças e oportunidades ao longo do projeto. Essa análise é de grande ajuda para antecipar problemas e preparar a equipe para lidar com eles de forma eficiente. Além disso, o mapeamento de oportunidades permite explorar novas possibilidades, agregando ainda mais valor à solução e a equipe. Com base nas analises feitas, espera-se que o projeto seja executado de forma assertiva, garantindo resultados mais alinhados aos objetivos propostos.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar  o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
+
+Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
+
+Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
+
+Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
+O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
+
+- **Nome da Empresa:** Instituto Apontar
+- **CNPJ:** 34.050.815/0001-05
+- **Endereço:** Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260
+- **Data de Fundação:** 23/04/1970
+- **Natureza Jurídica:** Associação Privada
+- **Atividade Principal:** Atividades de associações de defesa de direitos sociais
+- **Contato:** (21) 3184-8544
+
+O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
+
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
+
+O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
+
+Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
+
 
 #### 3.1.6.3 Quais são os dados coletados
 
-#### 3.1.6.4 Onde os dados são coletados 
+Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
 
-#### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+Os tipos de dados coletados são:
+- **Dados de Identificação Pessoal:**
+  - Nome completo;
+  - Identificação de matrícula;
+- **Dados Biométricos:**
+  - Impressões digitais;
+- **Dados de Acesso e Frequência:**
+  - Data e hora de entrada;
+  - Data e hora de saída;
+  - Local de entrada e saída;
 
-#### 3.1.6.6 Onde os dados ficam armazenados 
+
+#### 3.1.6.4 Onde os dados são coletados
+
+Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
+
+Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
+
+#### 3.1.6.5 Para quais finalidades os dados serão utilizados
+Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
+- **Controle de Acesso:** Garantir que apenas pessoas autorizadas possam acessar as dependências do Instituto, prevenindo acessos não autorizados.
+- **Gestão de Frequência:** Monitorar a presença dos alunos e colaboradores, permitindo que os gestores acompanhem a presença, os horários de entrada e saída, e a permanência dentro da instituição.
+- **Geração de Visualização de Presença:** Criar visualização de frequência dos alunos e colaboradores para fins de auditoria interna, segurança e planejamento de atividades.
+- **Segurança:** Garantir um ambiente seguro e controlado, registrando todos os acessos e permitindo a identificação de qualquer incidente ou irregularidade nas dependências do Instituto.
+
+
+#### 3.1.6.6 Onde os dados ficam armazenados
+
+Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
+
+As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
+
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
+Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
+
+Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
+
+
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+
+O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
+
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
+Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
+- **INTELI (Instituto de Tecnologia e Liderança):** Atua como Operador de Dados, processando os dados de acordo com as instruções do Instituto Apontar.
+- **Fornecedores de Tecnologia:** Empresas contratadas para prestar suporte técnico ao sistema de biometria digital e garantir a manutenção e operação dos servidores e sistemas em nuvem.
+- **Parceiros de Segurança:** Empresas especializadas em segurança da informação que auxiliam no monitoramento e proteção dos dados armazenados.
+
+Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
+
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+
+O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
+- **Criptografia de Dados:** Todos os dados biométricos e de acesso são criptografados durante a transmissão e o armazenamento.
+- **Controles de Acesso:** Apenas pessoas autorizadas, como gestores e administradores, têm acesso aos dados coletados. Sendo esse acesso controlado por senhas e mecanismos de autenticação.
+- **Auditoria e Monitoramento:** O Instituto realiza auditorias internas periódicas para garantir que as práticas de tratamento de dados estejam em conformidade com a LGPD.
+- **Armazenamento Seguro na Nuvem:** O sistema utiliza provedores de nuvem com certificações de segurança reconhecidas, garantindo a proteção dos dados contra ataques e acessos não autorizados.
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
+O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
+- Acesso aos dados pessoais tratados.
+- Correção de dados incompletos, incorretos ou desatualizados.
+- Solicitação de anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.
+- Informações sobre a possibilidade de não fornecer consentimento e as consequências disso.
+- Revogação do consentimento, quando aplicável.
+
+Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
+
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
+Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
+
+Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
+
+
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+
+O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
+
+- **E-mail:** dpo@institutoapontar.org  
+- **Telefone:** (21) 3184-8544
+
+Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
+
+Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
+
+---
+
+<div style="border: 2px solid #ccc; padding: 10px; border-radius: 3px;">
+
+**TERMO DE CONSENTIMENTO PARA TRATAMENTO DE DADOS PESSOAIS**
+
+Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
+
+O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
+
+Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+
+---
+
+**Definições**
+
+- **Dados Pessoais:** Qualquer informação que identifique ou possa identificar uma pessoa natural, como nome, CPF, identificação de matrícula.
+- **Dados Sensíveis:** Dados relacionados à biometria (impressões digitais) utilizados para controle de acesso.
+- **Tratamento de Dados Pessoais:** Qualquer operação realizada com os dados pessoais, como coleta, armazenamento, utilização, processamento e eliminação.
+- **Leis de Proteção de Dados:** Todas as normas legais que regulam o tratamento de dados pessoais, incluindo a Lei nº 13.709/18 (LGPD).
+
+---
+
+**1. Uso dos Dados Pessoais**
+
+Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
+- **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
+- **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
+- **Geração de Visualização de Presença:** Criar uma visualização para verificar a frequência e presença dos alunos e colaboradores para fins de auditoria e gestão interna.
+
+---
+
+**2. Compartilhamento de Dados**
+
+Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
+- **INTELI (Instituto de Tecnologia e Liderança):** Atuará como **Operador de Dados**, processando as informações de acordo com as instruções do Instituto Apontar.
+- **Fornecedores de Tecnologia e Segurança:** Empresas contratadas para prestar serviços de manutenção, suporte técnico e segurança para o sistema de controle de acesso e armazenamento de dados.
+
+O compartilhamento de dados será limitado às finalidades estabelecidas neste termo, e não haverá o uso dos dados pessoais para fins comerciais ou de publicidade.
+
+---
+
+**3. Segurança dos Dados**
+
+O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
+- **Criptografia dos dados:** Durante o armazenamento e transmissão dos dados biométricos e de frequência.
+- **Controle de Acesso Restrito:** Somente pessoas autorizadas podem acessar as informações.
+- **Monitoramento e Auditoria:** Revisão periódica dos processos de tratamento de dados.
+
+---
+
+**4. Período de Retenção dos Dados**
+
+Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até **12 meses**. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
+
+---
+
+**5. Direitos dos Titulares de Dados**
+
+Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
+- Acessar, corrigir ou atualizar seus dados pessoais.
+- Solicitar a exclusão ou bloqueio de dados que não sejam mais necessários para as finalidades estabelecidas.
+- Solicitar informações sobre o compartilhamento de seus dados pessoais.
+- Revogar o consentimento, quando aplicável.
+
+O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
+
+---
+
+**Declaração de Consentimento:**
+
+Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
+
+**Nome do Titular: __________________________________________**  
+**Data: ______________________________________________________**  
+**Assinatura: ________________________________________________**
+
+</div>
+
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
@@ -145,7 +544,18 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
+    
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
 
+<div align="center">
+  <sub>Figura X- Persona 1 - Ana Carolina  </sub>
+<img src="../assets/ana-persona.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+  
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
+
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
 _Coloque aqui suas Personas:_
 - _Representação fictícia do público-alvo._
 - _Baseada em dados reais e pesquisas._
@@ -386,8 +796,8 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
+[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024.

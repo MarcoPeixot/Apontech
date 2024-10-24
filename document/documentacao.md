@@ -545,7 +545,7 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ### 3.2.1. Personas (sprint 1)	
     
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
 
 <div align="center">
   <sub>Figura X- Persona 1 - Ana Carolina  </sub>
@@ -553,7 +553,7 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
   
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
 **Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
 _Coloque aqui suas Personas:_
@@ -578,118 +578,53 @@ _Coloque aqui seu Storyboard:_
 
 ## 3.3. Solução Técnica	
 
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
+### 3.3.1. Requisitos Funcionais
 
-### 3.3.1. Requisitos Funcionais (sprint 1)	
----
-**RF01**: Coleta de dados
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser definido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é necessário e dá um foco para a equipe responsável pelo projeto.
 
-**Descrição:** O sistema deve realizar a leitura da digital de colaboradores e alunos da instituição.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
-**Regra de Negócio**: Apenas digitais previamente cadastradas serão reconhecidas pelo sistema.
+1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida.
+2. **Requisitos Não Funcionais (RNF)**: esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema.
+3. **Regras de Negócio (RN)**: as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará".
 
-**Prioridade:**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme. 
 
----
-**RF02**: Registro de horário de entrada e saída
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
 
-**Descrição:** O sistema deve registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital.
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
 
-**Regra de Negócio**: O registro deve ser automático e ocorrer imediatamente após a leitura da digital.
+|Requisito Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Nome | Nome curto do RF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição | Descrição do RF |
+| Regra de Negócio | Define a regra de negócio a qual o RF está associado |
 
-**Prioridade:**
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
 
----
-**RF03**: Envio dos dados para a planilha
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
 
-**Descrição:** O sistema deve enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real.
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhower.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
-**Regra de Negócio**: A conexão com a internet deve estar ativa e segura para que os dados sejam enviados corretamente para a planilha.
-
-**Prioridade:**
-
----
-**RF04**: Controle de Registro e Saída
-
-**Descrição:** O sistema deve garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída.
-
-**Regra de Negócio**: Cada usuário deve ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo.
-
-**Prioridade:**
-
----
-**RF05**: Consulta de registros em tempo real
-
-**Descrição:** O sistema deve permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard.
-
-**Regra de Negócio**: Apenas usuários com privilégios administrativos podem acessar e modificar as informações na planilha do Google.
-
-**Prioridade:**
-
----
-**RF06**: Alerta de falta de registro de saída
-
-**Descrição:** O sistema deve alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário.
-
-**Regra de Negócio**: O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido.
-
-**Prioridade:**
-
----
-
-**RF07:** Alerta de ausência de registro de entrada por muito tempo
-
-**Descrição**: O sistema deve alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias.
-
-**Regra de Negócio:** O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos.
-
-**Prioridade:**
-
----
-
-**RF08:**
-
-Destravar porta de entrada do instituto para os colaboradores
-
-**Descrição:**
-
-O sistema deve destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário.
-
-**Regra de Negócio:**
-
-A digital precisa estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída.
-
-**Prioridade:**
-
----
-
-**RF09: Professor validar a presença novamente dos alunos**
-
-**Descrição:**
-
-Quando os alunos estiverem na sala, o professor deve validar novamente a presença, garantindo que alunos que não registraram a digital na entrada possam ter a presença confirmada.
-
-**Regra de Negócio:**
-
-A validação feita pelo professor substitui a leitura de digital, e apenas alunos presentes em sala podem ser validados.
-
-**Prioridade:**
+</div>
 
 
----
-**RF10: Notificação e abertura de porta por maçaneta digital**
-
-**Descrição:**
-
-Ao colocar a digital na entrada do instituto, uma notificação deve ser enviada ao professor, que pode verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor pode abrir a porta automaticamente ao colocar sua própria digital.
-
-**Regra de Negócio:**
-
-A digital do professor deve estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados têm essa permissão.
-
-**Prioridade:**
-
----
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 

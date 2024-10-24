@@ -641,8 +641,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 1 |
-| Descrição | Apenas digitais previamente cadastradas serão reconhecidas pelo sistema. |
-| Regra de Negócio | O registro deve ser automático e ocorrer imediatamente após a leitura da digital |
+| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -661,8 +661,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 1 |
-| Descrição | O sistema deve registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
-| Regra de Negócio | O registro deve ser automático e ocorrer imediatamente após a leitura da digital. |
+| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -681,8 +681,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 4 |
-| Descrição | O sistema deve enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
-| Regra de Negócio | A conexão com a internet deve estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
+| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -701,8 +701,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 3 |
-| Descrição |O sistema deve garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
-| Regra de Negócio | Cada usuário deve ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
+| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -721,8 +721,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 6 |
-| Descrição | O sistema deve permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
-| Regra de Negócio | Apenas usuários com privilégios administrativos podem acessar e modificar as informações na planilha do Google |
+| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -741,7 +741,7 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 5 |
-| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
 | Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
@@ -761,7 +761,7 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 7 |
-| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
 | Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
@@ -781,8 +781,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 2 |
-| Descrição | O sistema deve destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
-| Regra de Negócio | A digital precisa estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
+| Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
+| Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -801,8 +801,8 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 8 |
-| Descrição | Quando os alunos estiverem na sala, o professor deve validar novamente a presença, garantindo que alunos que não registraram a digital na entrada possam ter a presença confirmada |
-| Regra de Negócio | A validação feita pelo professor substitui a leitura de digital, e apenas alunos presentes em sala podem ser validados |
+| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
+| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -821,15 +821,14 @@ _Coloque aqui seu Storyboard:_
 | Autor da Última Alteração | Giovanna Vieira |
 | Versão | 0.1 |
 | Prioridade | 9 |
-| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deve ser enviada ao professor, que pode verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor pode abrir a porta automaticamente ao colocar sua própria digital |
-| Regra de Negócio | A digital do professor deve estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados têm essa permissãoO alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
+| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
-
 
 <div align="center">
   
@@ -841,8 +840,13 @@ _Coloque aqui seu Storyboard:_
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema, porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções críticas, como o registro de entradas e saídas de colaboradores e alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 

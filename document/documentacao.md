@@ -688,7 +688,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
-&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wowki é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ele, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wowki [aqui](https://wokwi.com/projects/412471442617331713). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wowki é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wowki [aqui](https://wokwi.com/projects/412471442617331713). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
 
 <div align="center">
 <sub>Figura X - Simulação no Wowki</sub>
@@ -696,21 +696,24 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, três dos botões representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados e, ainda, há um botão para destravamento da porta. Três dos LEDs indicam se a biometria foi lida com sucesso. Há ainda um LED verde que sinaliza se a porta foi aberta ou não e um led amarelo que funciona como uma campainha, quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta. Quando o botão de destravamento da porta é pressionado, o LED que representa a porta é aceso e o amarelo é apagado.
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
 
 <div align="center">
 <sub>Figura X - Simulação no Wowki</sub>
-<img src="../assets/simulacao.png" width="100%">
+<img src="../assets/simulacao_descricao.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Além disso, um display LCD foi integrado ao sistema para exibir mensagens relacionadas ao status do acesso. Dessa forma, dependendo do botão pressionado, mensagens específicas são exibidas no LCD. Por exemplo, ao pressionar o botão de um colaborador, a mensagem "Colaborador - Bem-vindo!" é exibida e o LED azul é acesso, ao pressionar o botão de um aluno, a mensagem "Aluno - Aguarde!" é exibida e o LED verde é aceso. A seguir (Quadro X), há um quadro com registros de diversas situações de teste do protótipo desenvolvido. Essas situações incluem tanto casos de sucesso quanto de falhas potenciais, cobrindo diversas possibilidades. Cada cenário de teste foi pensado para representar casos de uso reais, levando em consideração não apenas o comportamento esperado das leituras e escritas no sistema, mas também possíveis inconsistências que poderiam surgir.
 
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, um display LCD foi integrado ao sistema para exibir mensagens relacionadas ao status do acesso. Dependendo do botão pressionado, mensagens específicas são mostradas no LCD. Por exemplo, ao pressionar o botão de um colaborador, a mensagem "Colaborador - Bem-vindo!" é exibida e o LED azul é aceso. Já ao pressionar o botão de um aluno, a mensagem "Aluno - Aguarde!" aparece, acompanhada do acionamento do LED verde. Quando uma pessoa sem a digital registrada tenta o acesso, a mensagem "Digital não reconhecida" é exibida e o LED vermelho é aceso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A seguir (Quadro X), encontra-se um registro detalhado das diversas situações de teste do protótipo. Esses testes cobrem tanto casos de sucesso quanto falhas potenciais, representando diferentes possibilidades de uso do sistema. Cada cenário foi cuidadosamente elaborado para simular situações reais, considerando não apenas o comportamento esperado das leituras e escritas, mas também inconsistências que poderiam ocorrer durante o uso.
+
+</div>
 <div align="center">
 <sub>Quadro 1 - Casos de teste</sub>
 </div>
 
-<div align="center">
 
 | #  | Bloco                          | Componente de entrada               | Leitura da entrada                | Componente de saída                 | Leitura da saída                                                                                                                                                 | Descrição                                                                                   |
 |----|---------------------------------|-------------------------------------|-----------------------------------|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
@@ -725,16 +728,17 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 | 09 | Falha de comunicação             | Falha no sistema de leitura        | Nenhum                            | Nenhuma                             | O sistema não responde devido a falha no microcontrolador ou na comunicação                                                                                     | Simula uma falha crítica, onde o sistema não responde e não processa nenhuma leitura          |
 
 </div>
-
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
 
+
+
 <div align="center">
-<sub>Figura X - Protótipo Acesso não autorizado</sub>
-<img src="../assets/prototipo01.jpg" width="100%">
+<sub>Figura X - Protótipo Colaborador</sub>
+<img src="../assets/prototipo03.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
@@ -745,10 +749,11 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 </div>
 
 <div align="center">
-<sub>Figura X - Protótipo Colaborador</sub>
-<img src="../assets/prototipo03.jpg" width="100%">
+<sub>Figura X - Protótipo Acesso não autorizado</sub>
+<img src="../assets/prototipo01.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
+
 
 &nbsp;&nbsp;&nbsp;&nbsp;À vista do apresentado,  o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Além disso, eles ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
@@ -796,3 +801,4 @@ Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 
 Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
 [X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
 Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
+[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

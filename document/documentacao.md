@@ -625,6 +625,224 @@ _Coloque aqui seu Storyboard:_
 </div>
 
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
+
+|Requisito Funcional 01| |
+|---| --- | 
+| Identificador | RF01 |
+| Nome | Coleta de dados | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | Apenas digitais previamente cadastradas serão reconhecidas pelo sistema. |
+| Regra de Negócio | O registro deve ser automático e ocorrer imediatamente após a leitura da digital |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 2 (RF02)</sub>
+
+|Requisito Funcional 02| |
+|---| --- | 
+| Identificador | RF02 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | O sistema deve registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
+| Regra de Negócio | O registro deve ser automático e ocorrer imediatamente após a leitura da digital. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 3 (RF03)</sub>
+
+|Requisito Funcional 03| |
+|---| --- | 
+| Identificador | RF03 |
+| Nome | Envio dos dados para a planilha | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição | O sistema deve enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
+| Regra de Negócio | A conexão com a internet deve estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 4 (RF04)</sub>
+
+|Requisito Funcional 04| |
+|---| --- | 
+| Identificador | RF04 |
+| Nome | Controle de Registro e Saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição |O sistema deve garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
+| Regra de Negócio | Cada usuário deve ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 5 (RF05)</sub>
+
+|Requisito Funcional 05  |  |
+|---| --- | 
+| Identificador | RF05 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição | O sistema deve permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos podem acessar e modificar as informações na planilha do Google |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 6 (RF06)</sub>
+
+|Requisito Funcional 06 | |
+|---| --- | 
+| Identificador | RF06 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
+| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 7 (RF07)</sub>
+
+|Requisito Funcional 07| |
+|---| --- | 
+| Identificador | RF07 |
+| Nome | Alerta de ausência de registro de entrada por muito tempo | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
+| Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 8 (RF08)</sub>
+
+|Requisito Funcional 08| |
+|---| --- | 
+| Identificador | RF08 |
+| Nome | Destravar porta de entrada do instituto para os colaboradores | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição | O sistema deve destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
+| Regra de Negócio | A digital precisa estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 9 (RF09)</sub>
+
+|Requisito Funcional 09| |
+|---| --- | 
+| Identificador | RF09 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 8 |
+| Descrição | Quando os alunos estiverem na sala, o professor deve validar novamente a presença, garantindo que alunos que não registraram a digital na entrada possam ter a presença confirmada |
+| Regra de Negócio | A validação feita pelo professor substitui a leitura de digital, e apenas alunos presentes em sala podem ser validados |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 10 (RF10)</sub>
+
+|Requisito Funcional 10| |
+|---| --- | 
+| Identificador | RF10 |
+| Nome | Notificação e abertura de porta por maçaneta digital | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 9 |
+| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deve ser enviada ao professor, que pode verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor pode abrir a porta automaticamente ao colocar sua própria digital |
+| Regra de Negócio | A digital do professor deve estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados têm essa permissãoO alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
+
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 

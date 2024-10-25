@@ -270,7 +270,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+  
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
@@ -580,24 +580,49 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
-### 3.2.1. Personas (sprint 1)	
+### 3.2.1. Personas 
     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
+  Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+
+Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+
+No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
-  <sub>Figura X- Persona 1 - Ana Carolina  </sub>
-<img src="../assets/ana-persona.png" alt="canvas">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
+<img src="../assets/ana.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
-  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
+
+<div align="center">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+<img src="../assets/ana2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+<img src="../assets/aluno.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+<img src="../assets/aluno2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+   <br></br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
 **Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
-_Coloque aqui suas Personas:_
-- _Representação fictícia do público-alvo._
-- _Baseada em dados reais e pesquisas._
-- _Humaniza o público, facilitando decisões centradas no usuário._
-- _Trabalhar na criação de pelo menos uma Persona_
+
+**Ezequiel Oliveira:** Nossa solução vai atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
+
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
@@ -950,18 +975,281 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ## 3.4. Resultados	
 
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
+### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+<div align="center">
+<sub>Figura X - Simulação no Wowki</sub>
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+<img src="../assets/simulacao.png" width="100%">
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
 
-**#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição**
-|----------|----------|----------|----------|----------|----------|----------|
-|01|ex. medidor de umidade relativa do ar|ex. “sensor de umidade XPTO”| < 100 | ex. led amarelo | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
+
+<div align="center">
+<sub>Figura X - Simulação no Wowki</sub>
+<img src="../assets/simulacao_descricao.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, um display LCD foi integrado ao sistema para exibir mensagens relacionadas ao status do acesso. Dependendo do botão pressionado, mensagens específicas são mostradas no LCD. Por exemplo, ao pressionar o botão de um colaborador, a mensagem "Colaborador - Bem-vindo!" é exibida e o LED azul é aceso. Já ao pressionar o botão de um aluno, a mensagem "Aluno - Aguarde!" aparece, acompanhada do acionamento do LED verde. Quando uma pessoa sem a digital registrada tenta o acesso, a mensagem "Digital não reconhecida" é exibida e o LED vermelho é aceso.
+
+#### 3.4.1.1. Explicação Técnica
+
+&nbsp;&nbsp;&nbsp;&nbsp; Objetivando facilitar o entendimento do funcionamento do sistema de controle de acesso biométrico baseado em ESP32, foi feita a descrição dos componentes físicos do código e dos testes realizados no simulador Wokwi. Sendo assim, conforme demonstrado anteriormente, os componentes utilizados nesse projeto e suas funções compreende:
+
+- **ESP32-WROOM-32U**: 
+  O ESP32 é o microcontrolador principal, responsável por gerenciar as entradas e saídas do sistema. Ele também suporta comunicação via Wi-Fi, o que permite a integração do sistema com serviços na nuvem ou dashboards online. Nesse sistema ele é responsável pelo gerenciamento do controle de LEDs, botões e o display LCD.
+
+- **Display LCD 16x2**: 
+  Este display é usado para fornecer feedback visual ao usuário. O display 16x2 significa que ele tem 16 colunas e 2 linhas, sendo capaz de mostrar mensagens como "Colaborador - Bem-vindo!" ou "Digital não reconhecida". Ele é controlado pelo ESP32, que envia as mensagens apropriadas para exibição.
+
+- **LEDs (Azul, Verdes, Vermelho, Amarelo)**:
+  Os LEDs são usados como indicadores visuais para mostrar o status da biometria e do sistema:
+  - **LED Azul**: Indica que a biometria de um colaborador foi reconhecida.
+  - **LED Verde 01**: Indica que a biometria de um aluno foi reconhecida.
+  - **LED Vermelho**: Indica que a biometria não está cadastrada no sistema.
+  - **LED Verde 02**: Indica que a porta foi destravada.
+  - **LED Amarelo**: Indica que um aluno está aguardando a porta ser aberta.
+- **Botões**: 
+  Os botões simulam a leitura da biometria de diferentes usuários:
+  - **Botão 1**: Representa a biometria de um colaborador.
+  - **Botão 2**: Representa a biometria de um aluno.
+  - **Botão 3**: Representa uma biometria não cadastrada.
+  - **Botão 4**: É o botão de destravamento da porta, acionado manualmente por um colaborador após a leitura da biometria de um aluno.
+
+- **Resistores**:
+  Os resistores limitam a corrente que passa pelos LEDs para evitar danos aos componentes e garantir que eles funcionem corretamente. Cada LED tem seu próprio resistor, e os valores dos resistores são escolhidos para garantir que a corrente esteja dentro do limite de segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, os componentes por si só não são capazes de realizar algo se eles não estiverem conectados, sendo assim, as principais conexões realizadas nesse sistema são:
+
+- **ESP32 e LEDs**:
+  Cada LED está conectado a um pino digital do ESP32, que controla seu estado (ligado ou desligado) dependendo das condições de entrada:
+  - **LED Azul** (Colaborador): Conectado ao pino 23 do ESP32.
+  - **LED Verde 01** (Aluno): Conectado ao pino 6.
+  - **LED Vermelho** (Não Cadastrado): Conectado ao pino 4.
+  - **LED Verde 02** (Porta): Conectado ao pino 2.
+  - **LED Amarelo** (Campainha): Conectado ao pino 15.
+
+- **Botões**:
+  Cada botão é conectado a um pino de entrada digital do ESP32. Quando pressionado, ele simula a leitura de uma biometria e ativa o circuito apropriado:
+  - **Botão 1 (Colaborador)**: Conectado ao pino 18.
+  - **Botão 2 (Aluno)**: Conectado ao pino 19.
+  - **Botão 3 (Não Cadastrado)**: Conectado ao pino 17.
+  - **Botão 4 (Destravamento da Porta)**: Conectado ao pino 33.
+
+- **Display LCD 16x2**:
+  O display é conectado ao ESP32 através de uma interface I2C (pinos SDA e SCL). Esses pinos permitem que o ESP32 envie informações para o display de forma serial, economizando pinos GPIO.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Por fim, após realizada as conexões detalhadas acima, o sistema apresenta o seguinte funcionamento:
+
+1. **Colaborador Identificado**: Quando o botão 1 é pressionado, o sistema simula o reconhecimento da biometria de um colaborador. O LED azul acende e a mensagem "Colaborador - Bem-vindo!" é exibida no display. Esse feedback é mantido por 2 segundos.
+
+2. **Aluno Identificado**: Quando o botão 2 é pressionado, o sistema reconhece um aluno. A mensagem "Aluno - Aguarde!" aparece no display, o LED verde acende e o LED amarelo (campainha) continua ligado até que o botão de destravamento da porta (botão 4) seja pressionado. Ao apertar o botão 4, o LED verde permanece aceso e o LED amarelo apaga, indicando que a porta foi destravada.
+
+3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
+
+#### 3.4.1.2. Detalhamento do Código
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+
+1. **Bibliotecas Utilizadas**
+
+```cpp
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+```
+Essas bibliotecas são necessárias para controlar o display LCD através do protocolo I2C (Inter-Integrated Circuit), uma interface que permite a comunicação com o display usando apenas dois pinos: SDA e SCL. A biblioteca `LiquidCrystal_I2C` facilita o controle do LCD por meio de funções predefinidas.
+
+2. **Configuração do Display LCD**
+
+```cpp
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+```
+O objeto `lcd` é inicializado com o endereço I2C padrão (`0x27`) e define o tamanho do display como 16 colunas por 2 linhas. Isso permite que o sistema escreva mensagens de até 16 caracteres em duas linhas. Caso o endereço do display I2C seja diferente, ele poderá ser ajustado.
+
+3. **Definição dos Pinos para Botões e LEDs**
+
+```cpp
+const int button1Pin = 18; // Coleta biometria colaborador
+const int button2Pin = 19; // Coleta biometria aluno
+const int button3Pin = 17; // Coleta biometria não cadastrada
+const int button4Pin = 33; // Botão de destravamento da porta
+```
+
+Os botões estão conectados a diferentes pinos do microcontrolador (ESP32), cada um representando um tipo de evento no sistema: coleta de biometria de colaborador, aluno, pessoa não cadastrada, e o botão de destravamento da porta.
+
+```cpp
+const int led1Pin = 23; // LED para colaborador
+const int led2Pin = 5;  // LED para aluno
+const int led3Pin = 4;  // LED para biometria não cadastrada
+const int led4Pin = 2;  // LED para porta destravada
+const int led5Pin = 15; // LED de notificação para destravar a porta
+```
+
+Cada LED foi mapeado para um pino específico. Esses LEDs servem como feedback visual para indicar o sucesso ou falha de uma ação. Por exemplo, o `led1Pin` acende quando a biometria de um colaborador é reconhecida, enquanto o `led4Pin` acende quando a porta é destravada.
+
+4. **Debounce e Controle de Tempo**
+
+```cpp
+const unsigned long debounceDelay = 50;
+```
+O código usa uma técnica chamada "debounce" para evitar leituras incorretas dos botões quando pressionados. Isso acontece porque os botões mecânicos podem gerar "ruído" elétrico ao serem acionados, fazendo com que o sistema detecte múltiplas pressões em vez de uma única. O `debounceDelay` define o tempo de estabilização do botão.
+
+5. **Classe para Gerenciamento dos LEDs**
+
+```cpp
+class GerenciadorDeLED {
+    public:
+    int ledPin;
+    int ledState;
+    unsigned long ledOnTime;
+
+    // Construtor da classe
+    GerenciadorDeLED(int pin) {
+      ledPin = pin;
+      ledState = LOW;
+      ledOnTime = 0;
+      pinMode(ledPin, OUTPUT);
+    }
+
+    // Método para acender o LED e controlar seu estado
+    void ligarLED() {
+      ledState = HIGH;
+      ledOnTime = millis(); // Armazena o tempo de início
+      digitalWrite(ledPin, ledState); // Liga o LED
+    }
+
+    // Método para desligar o LED
+    void desligarLED() {
+      ledState = LOW;
+      digitalWrite(ledPin, ledState); // Desliga o LED
+    }
+
+    // Método para verificar o tempo e desligar o LED após o intervalo definido
+    void atualizarLED() {
+      if (ledState == HIGH && millis() - ledOnTime >= screenTimeout) { // 2 segundos
+        desligarLED(); // Desliga o LED após o tempo
+      }
+    }
+}
+```
+A classe `GerenciadorDeLED` é responsável por gerenciar o estado dos LEDs, ligando-os quando um evento é detectado e apagando-os automaticamente após um tempo definido (`screenTimeout`). Isso garante que os LEDs só fiquem acesos por um curto período, evitando consumo desnecessário de energia e indicando visualmente o status apenas enquanto necessário.
+
+6. **Mensagens no Display LCD**
+
+```cpp
+const char* messages[4][2] = {
+  {"Colaborador ", "Bem-vindo!"},
+  {"Aluno ", "Aguarde!"},
+  {"Digital não", "reconhecida"},
+  {"Aluno", "Acesso liberado"}
+};
+```
+As mensagens exibidas no LCD são armazenadas em uma matriz de strings. Dependendo do botão pressionado, o sistema escolhe a mensagem apropriada para ser mostrada. Por exemplo, quando o botão de um colaborador é pressionado, a mensagem "Colaborador - Bem-vindo!" é exibida.
+
+7. **Funções para Verificar Botões**
+
+`verificarBotao`
+
+Essa função verifica o estado dos botões e atualiza os LEDs e o display LCD de acordo com a biometria coletada (colaborador, aluno ou não cadastrado).
+
+```cpp
+void verificarBotao(int buttonState, bool &lastButtonState, unsigned long currentTime, int i, unsigned long &lastDebounceTime, GerenciadorDeLED &led, GerenciadorDeLED &outroLed1, GerenciadorDeLED &outroLed2, int buttonPin, bool openDoor, bool ringDoorbell) {
+    //Consultar o simulador para acessar o código completo
+}
+```
+- **buttonState**: O estado atual do botão.
+- **lastButtonState**: Armazena o último estado do botão para detectar mudanças.
+- **currentTime**: Tempo atual obtido pela função `millis()`.
+- **i**: Índice que identifica qual mensagem deve ser exibida no LCD.
+- **led**: O LED correspondente ao botão pressionado.
+- **openDoor/ringDoorbell**: Flags que determinam se a porta deve ser destravada ou se a campainha deve tocar.
+
+Essa função desliga LEDs relacionados a outras biometrias quando um novo botão é pressionado, evita a leitura duplicada de um botão (debounce) e liga o LED associado ao botão pressionado.
+
+`verificarCampainha`
+
+A função `verificarCampainha` trata exclusivamente o botão de destravamento da porta, que aciona o LED da porta quando pressionado e desliga a notificação de campainha.
+
+8. **Função `setup()`**
+
+```cpp
+void setup() {
+    Serial.begin(9600);
+    lcd.init();
+    lcd.backlight();
+    pinMode(button1Pin, INPUT);
+    pinMode(button2Pin, INPUT);
+    pinMode(button3Pin, INPUT);
+    pinMode(button4Pin, INPUT);
+}
+```
+A função `setup()` é executada uma vez no início do programa. Ela inicializa a comunicação serial a 9600 bps para depuração, configura o LCD para exibir informações e define os pinos dos botões como entrada.
+
+9. **Função `loop()`**
+
+```cpp
+void loop() {
+    // Implementação...
+}
+```
+A função `loop()` é executada repetidamente enquanto o programa estiver rodando. Ela lê o estado de cada botão e chama as funções `verificarBotao()` e `verificarCampainha()` para atualizar o estado do sistema, LEDs e LCD. Se nenhum botão for pressionado por 2 segundos, a tela do LCD é apagada para economizar energia.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Após compreender quais componentes foram utilizados, como eles se conectam e como o código foi implementado de forma a atender às necessidades do sistema, é preciso compreender quais casos de teste foram considerados para representar os possíveis usos do sistema.
+
+#### 3.4.1.3. Casos de Teste
+
+&nbsp;&nbsp;&nbsp;&nbsp;A seguir (Quadro X), encontra-se um registro detalhado das diversas situações de teste do protótipo. Esses testes cobrem tanto casos de sucesso quanto falhas potenciais, representando diferentes possibilidades de uso do sistema. Cada cenário foi cuidadosamente elaborado para simular situações reais, considerando não apenas o comportamento esperado das leituras e escritas, mas também inconsistências que poderiam ocorrer durante o uso.
+
+</div>
+<div align="center">
+<sub>Quadro 1 - Casos de teste</sub>
+</div>
+
+
+| #  | Bloco                          | Componente de entrada               | Leitura da entrada                | Componente de saída                 | Leitura da saída                                                                                                                                                 | Descrição                                                                                   |
+|----|---------------------------------|-------------------------------------|-----------------------------------|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Leitor biométrico representado pelo botão | Botão 1                           | Botão pressionado                 | Led Azul, display LCD               | Mensagem "Colaborador - Bem-vindo!" no display por 2 segundos, Led Azul acende por 2 segundos                                                                   | Quando um colaborador é identificado, é fornecido um feedback visual                         |
+| 02 | Leitor biométrico representado pelo botão | Botão 2                           | Botão pressionado                 | Led Verde, display LCD, Led Amarelo | Mensagem "Aluno - Aguarde!" no display, Led Verde aceso por 2 segundos, Led Amarelo acende até que o botão de destravamento da porta seja pressionado.             | Quando um aluno é identificado, o sistema solicita ao colaborador que destrave a porta.        |
+| 03 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display por 2 segundos, Led Vermelho acende por 2 segundos                                                                | Quando uma biometria não cadastrada é identificada, o sistema informa o erro e não abre a porta |
+| 04 | Leitor biométrico representado pelo botão | Botão 4                           | Botão pressionado                 | Led Verde, display LCD              | Mensagem "Aluno - Acesso liberado" no display por 2 segundos, Led Verde aceso por 2 segundos, Led Amarelo apagado                                                | Quando o botão de destravamento da porta é pressionado, o sistema abre a porta para o aluno    |
+| 05 | Leitor biométrico representado pelo botão | Botão 1 não pressionado corretamente | Botão parcialmente pressionado    | Nenhum                               | Nenhuma resposta do sistema                                                                                                                                    | O botão foi pressionado de forma incorreta, sem resposta do sistema                           |
+| 06 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display, mas Led Vermelho não acende devido a falha no LED                                                                 | Simulação de falha do LED, onde a mensagem no display é correta, mas o LED não responde        |
+| 07 | Sistema de controle de porta     | Botão 4                           | Botão pressionado                 | Led Verde                           | Led Verde não acende após botão ser pressionado devido a falha de comunicação                                                                                   | Simulação de falha no botão de destravamento da porta                                         |
+| 08 | Teste de simultaneidade          | Botão 1 e 2 pressionados simultaneamente | Botão pressionado ao mesmo tempo | Led Azul, Led Verde, display LCD    | Apenas a primeira biometria reconhecida é processada, a segunda é ignorada, Led Azul acende, Led Verde não acende                                                | Testa o comportamento do sistema quando duas biometrias são inseridas ao mesmo tempo          |
+| 09 | Falha de comunicação             | Falha no sistema de leitura        | Nenhum                            | Nenhuma                             | O sistema não responde devido a falha no microcontrolador ou na comunicação                                                                                     | Simula uma falha crítica, onde o sistema não responde e não processa nenhuma leitura          |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+#### 3.4.1.4. Simulação Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
+
+<div align="center">
+<sub>Figura X - Protótipo Colaborador</sub>
+<img src="../assets/prototipo03.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sub>Figura X - Protótipo Aluno</sub>
+<img src="../assets/prototipo02.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sub>Figura X - Protótipo Acesso não autorizado</sub>
+<img src="../assets/prototipo01.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
@@ -1012,3 +1300,4 @@ Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 
 
 
 ‌
+[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

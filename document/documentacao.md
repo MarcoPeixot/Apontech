@@ -85,7 +85,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
 <sub>Figura 1 - Análise 5 Forças de Porter</sub>
-<img src="../assets/5forcasdeporterAPONTAR (2).png" width="100%">
+<img src="../assets/5forcasdeporterAPONTAR.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
@@ -132,7 +132,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 - **Dificuldade na identificação de alunos candidatos** Uma vez que o próprio instituto se responsabiliza de encontrar e convidar estudantes, encontra-se o desafio de identificar todos os alunos, uma vez que o próprio problema que o instituto visa solucionar é também um desafio a ser enfrentado, com alunos superdotados muitas vezes sendo invisíveis ao sistema, dificultando a identificação de seus potenciais.
 - **Dependência em doações para funcionamento:** Por natureza de ser uma ONG, a ausência de uma fonte de lucro limita os riscos que o instituto pode tomar, pois enquanto a organização não é gerenciada pelos seus parceiros, ela é influenciada pela vontade deles.
-- **Extensão limitada a RJ:** Há apenas uma sede da instituição, sendo um prédio no Rio de Janeiro, o que limita o alcance da ONG e seus benefícios e inovações a apenas a essa região.
+- **Espaço físico limitado à apenas um prédio no Rio de Janeiro:** Há apenas uma sede da instituição, sendo um prédio no Rio de Janeiro, o que limita o alcance da ONG e seus benefícios e inovações a apenas a essa região.
 - **Monitoramento de presença insuficiente:** A instituição expressa dificuldade com o monitoramento de presença de seus estudantes, e atualmente busca por uma solução para esse problema.
 
 **Oportunidades (_Opportunities_):**
@@ -223,10 +223,10 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 <div align="center">
   <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
 <img src="../assets/canvas.png" alt="canvas">
-<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+<sup>Fonte: Material adaptado do Strategyzer pelo grupo X (2024)</sup>
 </div>
 
-#### 1. Tarefa do Cliente 
+#### 1. Tarefas do Cliente 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos quais são as atividades feitas pelo cliente no seu dia a dia. Isso nos ajuda a entender melhor as necessidades dos clientes e como nosso produto pode ajudá-los.
 - **Marcar presença manualmente:** Os colaboradores precisam registrar manualmente qual é a entrada e saída de cada pessoa no Instituto. 
 - **Gerenciar a frequência de alunos e colaboradores:** Colaboradores precisam  anotar manualmente a presença, faltas e tempo de permanência dos alunos e colaboradores, além de realizar a análise individual de cada pessoa de forma manual. Isso consome tempo, aumenta o risco de erros e dificulta o acompanhamento em tempo real
@@ -267,11 +267,10 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 - **Automação na chamada do alunos:** relatórios automáticos de presença e ausência, facilitando a gestão dos colaboradores e alunos
 - **Gerar dados dos alunos de forma organizada e acessível:** A integração com o Google Planilhas vai gerar dados organizados e acessíveis em tempo real, aumentando a eficiência para os colaboradores. 
-- **Ter uma visão maior do aluno, além da presença:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
+- **Ter uma noção da Frequência dos alunos no instituto:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
 
 
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
 
 ### 3.1.5. Matriz de Riscos	
 

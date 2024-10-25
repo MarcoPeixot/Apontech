@@ -611,7 +611,7 @@ No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma sol
 
 <div align="center">
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
-<img src="../assets/3.png" alt="canvas">
+<img src="../assets/4.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
   

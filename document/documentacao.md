@@ -270,7 +270,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+  
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
@@ -580,24 +580,49 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
-### 3.2.1. Personas (sprint 1)	
+### 3.2.1. Personas 
     
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
+  Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+
+Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+
+No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
-  <sub>Figura X- Persona 1 - Ana Carolina  </sub>
-<img src="../assets/ana-persona.png" alt="canvas">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
+<img src="../assets/ana.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
-  
+
+<div align="center">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+<img src="../assets/ana2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+<img src="../assets/aluno.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+<img src="../assets/aluno2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+   <br></br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
 **Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
-_Coloque aqui suas Personas:_
-- _Representação fictícia do público-alvo._
-- _Baseada em dados reais e pesquisas._
-- _Humaniza o público, facilitando decisões centradas no usuário._
-- _Trabalhar na criação de pelo menos uma Persona_
+
+**Ezequiel Oliveira:** Nossa solução vai atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
+
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 

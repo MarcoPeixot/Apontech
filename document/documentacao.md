@@ -84,9 +84,13 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 &nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
 
 <div align="center">
+
 <sub>Figura 1 - Análise 5 Forças de Porter</sub>
+
 <img src="../assets/5forcasdeporterAPONTAR.png" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 #### Ameaça de produtos substitutos
@@ -116,9 +120,13 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 &nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos, que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos, que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise, a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
 
 <div align="center">
+
 <sub>Figura 1 - Análise SWOT do Projeto</sub>
+
 <img src="../assets/swot.png" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 **Forças (_Strengths_):**
@@ -221,9 +229,13 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O Canvas de Proposta de Valor é essencial para análise do por que nosso produto é relevante para o consumidor. Ele nos permite identificar e compreender os desafios enfrentados pelos clientes e como criar uma solução que atenda às suas necessidades. Para isso, utilizamos essa ferramenta para examinar as dores do nosso público-alvo, resultando em uma solução que abordará os seus principais problemas. Na imagem a seguir está uma representação do nosso Canvas e após ela terá uma explicação sobre cada tópico representado no template.
 
 <div align="center">
+
   <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
+
 <img src="../assets/canvas.png" alt="canvas">
+
 <sup>Fonte: Material adaptado do Strategyzer pelo grupo X (2024)</sup>
+
 </div>
 
 #### 1. Tarefas do Cliente 
@@ -645,37 +657,53 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.1. Personas 
     
-  Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
 
-Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
 
-No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
+
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
+
 <img src="../assets/ana.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 <div align="center">
+
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+
 <img src="../assets/ana2.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
 <div align="center">
+
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+
 <img src="../assets/aluno.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
 
 <div align="center">
+
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+
 <img src="../assets/aluno2.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
@@ -705,9 +733,9 @@ _Coloque aqui seu Storyboard:_
 
 ### 3.3.1. Requisitos Funcionais
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
 1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida [G].
 
@@ -721,9 +749,9 @@ _Coloque aqui seu Storyboard:_
 
     **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
 
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
@@ -745,7 +773,7 @@ _Coloque aqui seu Storyboard:_
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
 
 <div align="center">
   
@@ -758,7 +786,7 @@ _Coloque aqui seu Storyboard:_
 </div>
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
 
 <div align="center">
 <sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
@@ -961,7 +989,7 @@ _Coloque aqui seu Storyboard:_
 </div>
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
 <div align="center">
   
@@ -973,13 +1001,13 @@ _Coloque aqui seu Storyboard:_
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
@@ -1052,9 +1080,13 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 &nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
 
 <div align="center">
+
 <sub>Figura X - Simulação no Wowki</sub>
+
 <img src="../assets/simulacao_descricao.png" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 
@@ -1295,21 +1327,33 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 &nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
 
 <div align="center">
+
 <sub>Figura X - Protótipo Colaborador</sub>
+
 <img src="../assets/prototipo03.jpg" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 <div align="center">
+
 <sub>Figura X - Protótipo Aluno</sub>
+
 <img src="../assets/prototipo02.jpg" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 <div align="center">
+
 <sub>Figura X - Protótipo Acesso não autorizado</sub>
+
 <img src="../assets/prototipo01.jpg" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.

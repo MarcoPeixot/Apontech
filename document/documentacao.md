@@ -686,7 +686,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 ## 3.4. Resultados	
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
-&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wowki é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wowki [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
 
 <div align="center">
 <sub>Figura X - Simulação no Wowki</sub>
@@ -717,12 +717,13 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 - **Display LCD 16x2**: 
   Este display é usado para fornecer feedback visual ao usuário. O display 16x2 significa que ele tem 16 colunas e 2 linhas, sendo capaz de mostrar mensagens como "Colaborador - Bem-vindo!" ou "Digital não reconhecida". Ele é controlado pelo ESP32, que envia as mensagens apropriadas para exibição.
 
-- **LEDs (Azul, Verde, Vermelho)**:
+- **LEDs (Azul, Verdes, Vermelho, Amarelo)**:
   Os LEDs são usados como indicadores visuais para mostrar o status da biometria e do sistema:
   - **LED Azul**: Indica que a biometria de um colaborador foi reconhecida.
-  - **LED Verde**: Indica que a biometria de um aluno foi reconhecida.
+  - **LED Verde 01**: Indica que a biometria de um aluno foi reconhecida.
   - **LED Vermelho**: Indica que a biometria não está cadastrada no sistema.
-
+  - **LED Verde 02**: Indica que a porta foi destravada.
+  - **LED Amarelo**: Indica que um aluno está aguardando a porta ser aberta.
 - **Botões**: 
   Os botões simulam a leitura da biometria de diferentes usuários:
   - **Botão 1**: Representa a biometria de um colaborador.
@@ -738,8 +739,10 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 - **ESP32 e LEDs**:
   Cada LED está conectado a um pino digital do ESP32, que controla seu estado (ligado ou desligado) dependendo das condições de entrada:
   - **LED Azul** (Colaborador): Conectado ao pino 23 do ESP32.
-  - **LED Verde** (Aluno): Conectado ao pino 6.
+  - **LED Verde 01** (Aluno): Conectado ao pino 6.
   - **LED Vermelho** (Não Cadastrado): Conectado ao pino 4.
+  - **LED Verde 02** (Porta): Conectado ao pino 2.
+  - **LED Amarelo** (Campainha): Conectado ao pino 15.
 
 - **Botões**:
   Cada botão é conectado a um pino de entrada digital do ESP32. Quando pressionado, ele simula a leitura de uma biometria e ativa o circuito apropriado:

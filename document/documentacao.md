@@ -112,7 +112,44 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
+&nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos, que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos, que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise, a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
+
+<div align="center">
+<sub>Figura 1 - Análise SWOT do Projeto</sub>
+<img src="../assets/swot.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+**Forças (_Strengths_):**
+
+- **Ambiente de ensino inovador e transformador:** O Instituto Apontar conta com métodos de ensino alternativos, mais adaptados para jovens superdotados; Tomam vantagem de novas metodologias e tecnologias para aprimorar o ensino, tornando o aprendizado em uma experiência mais estimulante e interativa;
+- **Oportunidades e apoio para alunos e famílias de baixa renda:** A organização tem missão social clara e bem definida, preenchendo lacuna importante no sistema educacional ao fornecer recursos adequados para famílias de baixa renda, inclusive em relação a estudos, permitindo acesso a ensino muito mais vigoroso comparado ao ensino público.
+- **Alto índice de sucesso em competições:** As metodologias implementadas pelo instituto são validadas pelos resultados obtidos pelos seus alunos em competições de conhecimento e vestibulares, expondo em suas redes sociais numerosas medalhas e placares com os nomes de seus estudantes.
+- **Diversidade de parceiros:** Por se tratar de uma ONG, o instituto garante maior estabilidade ao receber fundos de uma grande variedade de parceiros, reduzindo os impactos de cessações de doações repentinas.
+
+**Fraquezas (_Weakness_):**
+
+- **Dificuldade na identificação de alunos candidatos** Uma vez que o próprio instituto se responsabiliza de encontrar e convidar estudantes, encontra-se o desafio de identificar todos os alunos, uma vez que o próprio problema que o instituto visa solucionar é também um desafio a ser enfrentado, com alunos superdotados muitas vezes sendo invisíveis ao sistema, dificultando a identificação de seus potenciais.
+- **Dependência em doações para funcionamento:** Por natureza de ser uma ONG, a ausência de uma fonte de lucro limita os riscos que o instituto pode tomar, pois enquanto a organização não é gerenciada pelos seus parceiros, ela é influenciada pela vontade deles.
+- **Extensão limitada a RJ:** Há apenas uma sede da instituição, sendo um prédio no Rio de Janeiro, o que limita o alcance da ONG e seus benefícios e inovações a apenas a essa região.
+- **Monitoramento de presença insuficiente:** A instituição expressa dificuldade com o monitoramento de presença de seus estudantes, e atualmente busca por uma solução para esse problema.
+
+**Oportunidades (_Opportunities_):**
+
+- **Conscientização sobre a superdotação:** Ao promover mais ainda a conscientização do público geral sobre a superdotação, se tornará mais fácil a identificação e assim a integração de mais alunos dentro do sistema da instituição.
+- **Expansão para outras regiões:** Expandindo o escopo da ONG para outros estados, será possível aumentar o impacto da instituição, encontrar mais parceiros, e assim transformar ainda mais vidas.
+- **Implementação de IA:** A introdução de IAs de maneira educada e apropriada pode trazer inúmeros benefícios tanto no aprendizado dos estudantes assim como na própria manutenção do instituto.
+- **Integração com institutos similares:** Ao realizar parcerias ou fusões com outros institutos com objetivos similares, se torna mais plausível a expansão do projeto e o cumprimento da missão social. (Como já aconteceu anteriormente, o Instituto Apontar sendo resultado da fusão de duas entidades em 2018 [[X]](#5-referências))
+
+**Ameaças (_Threats_):**
+
+- **Financiamento incerto:** A qualquer momento a ONG pode perder grande parte de seus fundos, a perda de parceiros sendo então um risco constante.
+- **Perda de contato com colaboradores:** É crucial que o instituto mantenha contato saudável e constante com seus colaboradores, pois a perda de contato com eles resulta novamente na perda de fundos da ONG. O instituto já possui um departamento dedicado às relações com colaboradores.
+- **Estigma sobre alunos superdotados:** Ao convidar alunos específicos para a instituição, há possibilidade de se gerar um estigma sobre esses alunos, o que pode resultar em bullying ou afetar o aluno de outra maneira psicológica.
+- **Mudanças e conflitos com horários escolares:** Alterações na rotina dos alunos podem impedir eles de frequentarem as classes do instituto, devido a horários conflitantes ou exaustão física ou mental dos alunos.
+
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Contudo, a análise SWOT revela uma organização com compromisso e objetivos claros e nobres, e que, devido à sua natureza como ONG, enfrenta alguns riscos diferentes de outras entidades empresariais. A dificuldade na identificação de alunos superdotados foi classificada como uma fraqueza, mas essa atitude do instituto de ativamente buscar e se aproximar dos alunos em diversas escolas para transformar suas vidas também é o que torna o Instituto Apontar único em sua missão. Além disso, o comprometimento em oferecer educação de qualidade a estudantes de baixa renda e o sucesso nas competições acadêmicas são exemplos de como a organização supera limitações financeiras e operacionais, fortalecendo seu impacto social. No entanto, é necessário que o instituto dedique-se para mitigar os riscos e ameaças, tanto financeiros quanto gerenciais, e ao mesmo tempo aproveite de oportunidades de inovação e crescimento. Dito isso, a adoção de novas tecnologias é um bom caminho para o instituto realizar ambas coisas.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida
 
@@ -953,8 +990,12 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
+
 [X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
 [X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
 [X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024.
+[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
+Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
+[X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>

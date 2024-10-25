@@ -6,15 +6,15 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2); // Altere o endereço se necessário
 
 // Definição dos pinos dos botões e LEDs
-const int button1Pin = 2; // Representa a coleta da biometria de um colaborador
-const int button2Pin = 3; // Representa a coleta da biometria de um aluno
-const int button3Pin = 4;  // Representa a coleta de uma biometria não cadastrada
-const int button4Pin = 10; // Representa o botão de destravamento da porta 
-const int led1Pin = 5; // Representa que a biometria de um colaborador foi lida
-const int led2Pin = 6; // Representa que a biometria de um caluno foi lida
-const int led3Pin = 7; // Representa que uma biometria não cadastarda foi lida
-const int led4Pin = 8; // Representa que a porta foi destravada
-const int led5Pin = 9; // Representa que uma notificação para abrir a porta foi enviada a um colaborador
+const int button1Pin = 18; // Representa a coleta da biometria de um colaborador
+const int button2Pin = 19; // Representa a coleta da biometria de um aluno
+const int button3Pin = 17;  // Representa a coleta de uma biometria não cadastrada
+const int button4Pin = 33; // Representa o botão de destravamento da porta 
+const int led1Pin = 23; // Representa que a biometria de um colaborador foi lida
+const int led2Pin = 5; // Representa que a biometria de um caluno foi lida
+const int led3Pin = 4; // Representa que uma biometria não cadastarda foi lida
+const int led4Pin = 2; // Representa que a porta foi destravada
+const int led5Pin = 15; // Representa que uma notificação para abrir a porta foi enviada a um colaborador
 
 // Armazenamento do último estado do botão, iniciando-o como LOW
 bool lastButtonState1 = LOW;

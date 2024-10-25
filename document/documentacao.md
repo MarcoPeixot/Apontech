@@ -1,7 +1,5 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
 ## Nome do Grupo
 
 #### Nomes dos integrantes do grupo
@@ -23,7 +21,7 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução
 
 &nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
 
@@ -34,15 +32,20 @@
 &nbsp;&nbsp;&nbsp;&nbsp;O principal objetivo do Instituto Apontar é otimizar o acompanhamento e gestão do tempo de permanência dos alunos e colaboradores em suas instalações, garantindo maior controle, segurança e precisão nos registros de presença.
 
 **Objetivo geral:**
-Automatizar o controle de entrada e saída de alunos e colaboradores, melhorando a gestão de dados de presença e eliminando possíveis erros humanos.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Desenvolver um sistema de controle de presença automatizado para o Instituto Apontar, utilizando tecnologia de biometria digital para monitoramento de acesso e frequência dos alunos e colaboradores. Somado a isso, esse sistema deverá integrar-se ao Google Workspace para geração de registros em tempo real, proporcionando maior segurança e precisão nos dados de entrada e saída dos usuários, além de otimizar o controle de frequência.
 
 **Objetivos específicos:**
 
-- Monitorar de forma precisa os horários de entrada e saída dos alunos e dos colaboradores.
-- Integrar as informações de presença em tempo real a uma planilha do Google.
-- Proporcionar maior segurança no acesso às dependências.
-- Reduzir o tempo gasto no processo manual de controle.
-- Levantar métricas que permitem acompanhar melhor os alunos.
+&nbsp;&nbsp;&nbsp;&nbsp; A partir do objetivo geral estabelecido, é possível determinar os objetivos específicos, sendo esses:
+
+- **Implementar o Controle de Acesso por Biometria**: Configurar um sistema de leitura biométrica digital para identificar e registrar automaticamente as entradas e saídas dos atendidos e colaboradores..
+
+- **Integrar o Sistema ao Google Workspace**: Conectar o sistema de controle biométrico a uma planilha do Google, permitindo a atualização automática dos registros de presença e acesso em tempo real.
+
+- **Estabelecer Regras e Limites de Acesso**: Configurar o sistema para que respeite os horários permitidos de acesso para cada usuário, garantindo que as portas sejam liberadas somente nos horários estabelecidos pelo instituto e monitorando a conformidade com as regras de presença.
+
+- **Assegurar a Privacidade e Segurança dos Dados**: Garantir que todas as operações do sistema atendam aos requisitos da Lei Geral de Proteção de Dados (LGPD), protegendo as informações pessoais dos usuários.
 
 ## 1.2 Proposta da solução
 
@@ -73,11 +76,9 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
+### 3.1.1. Contexto da Indústria
 
-### 3.1.1. Contexto da Indústria (sprint 1)	
-
-#### Análise 5 Forças de Porter <br>
+### Análise 5 Forças de Porter
 
 ##### Introdução 
 &nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
@@ -88,29 +89,29 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-##### Ameaça de produtos substitutos
+#### Ameaça de produtos substitutos
 &nbsp;&nbsp;&nbsp;&nbsp;Serviços substitutos seriam outras formas de atendimento a crianças com altas habilidades, como programas online de desenvolvimento, tutoria privada, escolas especializadas, ou mesmo iniciativas governamentais mais abrangentes, porém, devido ao modo com que o Instituto Apontar aborda seus possíveis alunos, elegendo os candidatos viáveis e oferecendo essa oportunidade de desenvolvimento diretamente aos pais e professores, apresentando como uma possibilidade real e visível, é garantido ao Instituto uma posição única nesse setor, se consolidando e diminuindo a ameaça de outros serviços substitutos.
 
-##### Ameaça de entrada de novos concorrentes
+#### Ameaça de entrada de novos concorrentes
 &nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar já está consolidado entre as três maiores organizações sociais que trata de crianças com altas habilidades/superdotadas do Rio de Janeiro, se espalhando por 11 polos do estado e contanto com o apoio de grandes investidores, como a Globo, Visagio e muitas outras que contribuem para a permanência do Instituto Apontar nesse mercado. Além disso, contribuindo para a noção de que a ameaça de novos entrantes é baixa, é perceptível o quão nichado no Brasil o setor de apoio à crianças com altas habilidades ainda é. Além disso, e a entrada de novas instituições que ofereçam suporte específico a essa população é improvável, devido ao alto custo de manter programas especializados e de alta qualidade.
 
-##### Poder de negociação dos clientes
+#### Poder de negociação dos clientes
 &nbsp;&nbsp;&nbsp;&nbsp;O poder de barganha dos clientes do Instituto Apontar, que nesse caso são seus alunos, está em seu poder de escolher entre ingressar no Apontar ou optar por outros institutos que fazem o mesmo no Rio de Janeiro, o [Instituto Rogério Steinberg](http://irs.org.br/) e o [NAAH/S](https://www.jusbrasil.com.br/noticias/estado-oferece-programa-especial-para-superdotados/146045), o que influencia na popularidade do Instituto, e consequentemente em sua capacidade de reter e manter patrocinadores, desse modo aumentando o poder de negociação dos clientes. Essa possibilidade de escolha porém é mitigada pelo fato de que, segundo relatos do próprio Instituto Apontar em entrevista com a Turma 14 do Inteli, as três organizações (IRS, NAAH/S e Apontar) trabalham em conjunto formando parcerias e representando diferentes setores na educação de pessoas com altas habilidades.
 
-##### Poder de negociação dos fornecedores
+#### Poder de negociação dos fornecedores
 &nbsp;&nbsp;&nbsp;&nbsp;Vendo o Instituto Apontar como uma instituição sem fins lucrativos, seus principais fornecedores são seus parceiros de negócios, patrocinadores e aqueles que se voluntariam a oferecer recursos financeiros e apoiar a causa, portanto, se o número de organizações ou pessoas dispostas a apoiar o projeto for limitado, esses "fornecedores" terão maior poder de barganha, influenciando as condições de financiamento ou exigindo maior prestação de contas. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para lidar com isso, o Instituto Apontar pode diversificar suas fontes de financiamento, buscando apoio de empresas privadas, doações de indivíduos e fundos governamentais para reduzir a dependência de um único tipo de patrocinador.
 
-##### Rivalidade entre os concorrentes
+#### Rivalidade entre os concorrentes
 &nbsp;&nbsp;&nbsp;&nbsp;O Instituto Rogério Steinberg e o NAAH/S se mostram fortes concorrentes do Instituto Apontar, com os três atuando na área da educação de crianças com altas habilidades/superdotadas e na mesma região, o Rio de Janeiro. Com isso, é de se imaginar que o Instituto Apontar não tem a garantia e muito menos a segurança de que os alunos ingressarão em suas aulas, porém, se analisarmos bem cada instituto podemos ver que cada um possui a sua própria abordagem e nicho de mercado, o IRS por exemplo trabalha com programas educacionais, esportivos e culturais para desenvolver o potencial de jovens talentosos em situação de vulnerabilidade, enquanto o NAAH/S é uma iniciativa pública, oferecendo apoio pedagógico especializado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No final das contas, o impacto desses concorrentes é significativo pois todos disputam recursos limitados, como doações, parcerias e voluntários, no entanto, o fato de serem instituições com diferentes abordagens que trabalham juntas em uma mesma causa (privada, pública e do terceiro setor) pode permitir uma coexistência onde cada um atende nichos específicos. Nesse caso, o Instituto Apontar pode se destacar pelo seu atendimento personalizado e que busca conectar diretamente com a escola e os pais das crianças.
 
-##### Conclusão
+#### Conclusão
 &nbsp;&nbsp;&nbsp;&nbsp;A análise das 5 Forças de Porter revela que o Instituto Apontar está em uma posição estratégica sólida no setor de apoio a crianças com altas habilidades no Rio de Janeiro. A ameaça de novos entrantes é baixa devido ao alto custo de manutenção de programas especializados, e a possibilidade de produtos substitutos, como tutoria privada ou programas online, é mitigada pela abordagem personalizada e o relacionamento direto com pais e professores, o que diferencia o Instituto no mercado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No entanto, a concorrência com o Instituto Rogério Steinberg e o NAAH/S é significativa, uma vez que todos disputam por recursos limitados, como doações e voluntários. Mesmo assim, as abordagens distintas de cada instituição permitem a coexistência, e o Apontar pode se destacar por seu foco em um atendimento mais abrangente, que envolve o desenvolvimento emocional e social das crianças, além do acadêmico. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para continuar crescendo e se destacando, o Instituto Apontar deve diversificar suas fontes de financiamento e fortalecer suas parcerias, garantindo que sua proposta de valor permaneça única e atraente para as famílias e patrocinadores. Essa estratégia assegurará sua posição de liderança no setor e permitirá que continue oferecendo oportunidades transformadoras para crianças de baixa renda com altas habilidades.
 
-### 3.1.2. Análise SWOT (sprint 1)	
+### 3.1.2. Análise SWOT
 
 &nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos, que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos, que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise, a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
 
@@ -216,7 +217,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 &nbsp;&nbsp;&nbsp;&nbsp;Essas métricas e critérios servirão para monitorar o progresso do projeto, identificar áreas que necessitam de melhorias e garantir que o sistema atenda às necessidades do Instituto Apontar.
 	
-### 3.1.4. Value Proposition Canvas (sprint 1)	
+### 3.1.4. Value Proposition Canvas
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O Canvas de Proposta de Valor é essencial para análise do por que nosso produto é relevante para o consumidor. Ele nos permite identificar e compreender os desafios enfrentados pelos clientes e como criar uma solução que atenda às suas necessidades. Para isso, utilizamos essa ferramenta para examinar as dores do nosso público-alvo, resultando em uma solução que abordará os seus principais problemas. Na imagem a seguir está uma representação do nosso Canvas e após ela terá uma explicação sobre cada tópico representado no template.
 
 <div align="center">
@@ -272,7 +273,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
 _O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
 
-### 3.1.5. Matriz de Riscos (sprint 1)	
+### 3.1.5. Matriz de Riscos	
 
 &nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#5-referências)
 
@@ -298,13 +299,11 @@ Numeração|Descrição do risco|
 1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
 2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
 3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
-4  | **Atrasos nas entregas devido à falta de habilidade técnica da equipe:** A falta de qualificação adequada pode resultar em falhas ou lentidão na execução das tarefas.
-5  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
-6  | **Falta de comunicação entre a equipe:** A falta de uma comunicação clara e eficaz pode gerar mal-entendidos e falhas na execução de atividades.
-7  | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
-8  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
-9  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
-10  |**Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
+4  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
+5 | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
+6  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
+7  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
+8  | **Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -316,9 +315,7 @@ Numeração|Descrição da oportunidade|
 ---|---|
 11 | **Implementação da solução em outras instituições:** O sucesso do projeto pode abrir portas para a aplicação da solução em diferentes contextos.
 12| **Possibilidade de reconhecimento e patenteação:** Se a solução for bem-sucedida e inovadora, pode haver a oportunidade de patenteá-la, garantindo reconhecimento no mercado.
-13 | **Possibilidade de parceria futura com o instituto apontar:** O desenvolvimento bem-sucedido pode fortalecer relações com o instituto.
-14 | **Possibilidade de reutilizar o código para projetos futuros:** O código desenvolvido pode ser adaptado e utilizado outras vezes.
-15 | **Ganhar experiência com tecnologias IoT e a linguagem C++:** A implementação do projeto oferece a oportunidade de aprendizado prático em IoT e C++.
+
 
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
@@ -335,13 +332,11 @@ Ameaça |Ação de mitigação|
 1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
 2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
 3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
-4  | Realização de todos os autoestudos para melhor compreensão do conteúdo.
-5  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
-6  | Fazer reuniões rápidas diárias (dailys) e usar o Slack para garantir uma comunicação constante e eficiente.
-7  | Realizar verificações periódicas dos componentes físicos.
-8  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
-9  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
-10 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+4  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
+5  | Realizar verificações periódicas dos componentes físicos.
+6  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
+7  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
+8 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -355,28 +350,25 @@ Oportunidade |Ação de aproveitamento|
 ---|---|
 11 | Um bom projeto pode ser utilizado por outras instituições, dado que elas costumam manter relações de parceria e podem trocar experiências entre si.
 12 | Se a solução for inovadora, o instituto pode ter o desejo de realizar uma patenteação.
-13 | Demonstrar bom engajamento para formar futuras parcerias com o instituto.
-14 | Deixar o código de forma organizada, facilitando seu uso em futuros projetos.
-15 | Aproveitar o projeto como uma oportunidade de aprendizado para se aprofundar nas tecnologias envolvidas.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;Com a elaboração da Matriz de Riscos, plano de mitigação e plano de aproveitamento, foi possível obter uma visão mais abrangente das potenciais ameaças e oportunidades ao longo do projeto. Essa análise é de grande ajuda para antecipar problemas e preparar a equipe para lidar com eles de forma eficiente. Além disso, o mapeamento de oportunidades permite explorar novas possibilidades, agregando ainda mais valor à solução e a equipe. Com base nas analises feitas, espera-se que o projeto seja executado de forma assertiva, garantindo resultados mais alinhados aos objetivos propostos.
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
+### 3.1.6. Política de Privacidade de acordo com a LGPD	
 
-A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
+&nbsp;&nbsp;&nbsp;&nbsp; A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
 
-Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
 
-Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
+&nbsp;&nbsp;&nbsp;&nbsp; Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
 
-Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
+&nbsp;&nbsp;&nbsp;&nbsp; Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
 
 - **Nome da Empresa:** Instituto Apontar
 - **CNPJ:** 34.050.815/0001-05
@@ -386,21 +378,21 @@ O Instituto Apontar é uma organização sem fins lucrativos, com a missão de a
 - **Atividade Principal:** Atividades de associações de defesa de direitos sociais
 - **Contato:** (21) 3184-8544
 
-O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
 
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
-O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
+&nbsp;&nbsp;&nbsp;&nbsp; O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
 
-Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
+&nbsp;&nbsp;&nbsp;&nbsp; Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
 
 
 #### 3.1.6.3 Quais são os dados coletados
 
-Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
 
-Os tipos de dados coletados são:
+&nbsp;&nbsp;&nbsp;&nbsp; Os tipos de dados coletados são:
 - **Dados de Identificação Pessoal:**
   - Nome completo;
   - Identificação de matrícula;
@@ -414,12 +406,12 @@ Os tipos de dados coletados são:
 
 #### 3.1.6.4 Onde os dados são coletados
 
-Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
 
-Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
+&nbsp;&nbsp;&nbsp;&nbsp; Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizados
-Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Garantir que apenas pessoas autorizadas possam acessar as dependências do Instituto, prevenindo acessos não autorizados.
 - **Gestão de Frequência:** Monitorar a presença dos alunos e colaboradores, permitindo que os gestores acompanhem a presença, os horários de entrada e saída, e a permanência dentro da instituição.
 - **Geração de Visualização de Presença:** Criar visualização de frequência dos alunos e colaboradores para fins de auditoria interna, segurança e planejamento de atividades.
@@ -428,35 +420,32 @@ Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para 
 
 #### 3.1.6.6 Onde os dados ficam armazenados
 
-Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
 
-As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
-
+&nbsp;&nbsp;&nbsp;&nbsp; As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
-Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
 
-Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
-
+&nbsp;&nbsp;&nbsp;&nbsp; Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
-
+&nbsp;&nbsp;&nbsp;&nbsp; O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
 - **INTELI (Instituto de Tecnologia e Liderança):** Atua como Operador de Dados, processando os dados de acordo com as instruções do Instituto Apontar.
 - **Fornecedores de Tecnologia:** Empresas contratadas para prestar suporte técnico ao sistema de biometria digital e garantir a manutenção e operação dos servidores e sistemas em nuvem.
 - **Parceiros de Segurança:** Empresas especializadas em segurança da informação que auxiliam no monitoramento e proteção dos dados armazenados.
 
-Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
+&nbsp;&nbsp;&nbsp;&nbsp; Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
-O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
 - **Criptografia de Dados:** Todos os dados biométricos e de acesso são criptografados durante a transmissão e o armazenamento.
 - **Controles de Acesso:** Apenas pessoas autorizadas, como gestores e administradores, têm acesso aos dados coletados. Sendo esse acesso controlado por senhas e mecanismos de autenticação.
 - **Auditoria e Monitoramento:** O Instituto realiza auditorias internas periódicas para garantir que as práticas de tratamento de dados estejam em conformidade com a LGPD.
@@ -464,32 +453,32 @@ O Instituto Apontar adota uma série de medidas técnicas e administrativas para
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
-O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
 - Acesso aos dados pessoais tratados.
 - Correção de dados incompletos, incorretos ou desatualizados.
 - Solicitação de anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.
 - Informações sobre a possibilidade de não fornecer consentimento e as consequências disso.
 - Revogação do consentimento, quando aplicável.
 
-Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
+&nbsp;&nbsp;&nbsp;&nbsp; Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
-Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
+&nbsp;&nbsp;&nbsp;&nbsp; Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
 
-Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
 
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
-O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
+&nbsp;&nbsp;&nbsp;&nbsp; O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
 
 - **E-mail:** dpo@institutoapontar.org  
 - **Telefone:** (21) 3184-8544
 
-Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
+&nbsp;&nbsp;&nbsp;&nbsp; Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
 
-Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
+&nbsp;&nbsp;&nbsp;&nbsp; Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
 
 ---
 
@@ -497,11 +486,11 @@ Além disso, foi estabelecido um termo de consentimento para o tratamento de dad
 
 **TERMO DE CONSENTIMENTO PARA TRATAMENTO DE DADOS PESSOAIS**
 
-Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
+&nbsp;&nbsp;&nbsp;&nbsp; Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
 
-O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
 
-Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+&nbsp;&nbsp;&nbsp;&nbsp; Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
 
 ---
 
@@ -516,7 +505,7 @@ Este termo de consentimento tem como finalidade esclarecer as práticas adotadas
 
 **1. Uso dos Dados Pessoais**
 
-Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
 - **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
 - **Geração de Visualização de Presença:** Criar uma visualização para verificar a frequência e presença dos alunos e colaboradores para fins de auditoria e gestão interna.
@@ -525,7 +514,7 @@ Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dado
 
 **2. Compartilhamento de Dados**
 
-Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
 - **INTELI (Instituto de Tecnologia e Liderança):** Atuará como **Operador de Dados**, processando as informações de acordo com as instruções do Instituto Apontar.
 - **Fornecedores de Tecnologia e Segurança:** Empresas contratadas para prestar serviços de manutenção, suporte técnico e segurança para o sistema de controle de acesso e armazenamento de dados.
 
@@ -535,7 +524,7 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 **3. Segurança dos Dados**
 
-O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
 - **Criptografia dos dados:** Durante o armazenamento e transmissão dos dados biométricos e de frequência.
 - **Controle de Acesso Restrito:** Somente pessoas autorizadas podem acessar as informações.
 - **Monitoramento e Auditoria:** Revisão periódica dos processos de tratamento de dados.
@@ -544,25 +533,25 @@ O Instituto Apontar adota medidas técnicas e administrativas adequadas para pro
 
 **4. Período de Retenção dos Dados**
 
-Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até **12 meses**. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até 5 anos. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
 
 ---
 
 **5. Direitos dos Titulares de Dados**
 
-Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
+&nbsp;&nbsp;&nbsp;&nbsp; Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
 - Acessar, corrigir ou atualizar seus dados pessoais.
 - Solicitar a exclusão ou bloqueio de dados que não sejam mais necessários para as finalidades estabelecidas.
 - Solicitar informações sobre o compartilhamento de seus dados pessoais.
 - Revogar o consentimento, quando aplicável.
 
-O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
+&nbsp;&nbsp;&nbsp;&nbsp; O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
 
 ---
 
 **Declaração de Consentimento:**
 
-Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
+&nbsp;&nbsp;&nbsp;&nbsp; Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
 
 **Nome do Titular: __________________________________________**  
 **Data: ______________________________________________________**  

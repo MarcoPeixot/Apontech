@@ -590,20 +590,20 @@ No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma sol
 
 <div align="center">
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
-<img src="../assets/1.png" alt="canvas">
+<img src="../assets/ana.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
 
 <div align="center">
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
-<img src="../assets/2.png" alt="canvas">
+<img src="../assets/ana2.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
 
 
 <div align="center">
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
-<img src="../assets/3.png" alt="canvas">
+<img src="../assets/aluno.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
 
@@ -611,10 +611,12 @@ No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma sol
 
 <div align="center">
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
-<img src="../assets/4.png" alt="canvas">
+<img src="../assets/aluno2.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
-  
+
+
+   <br></br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
 **Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.

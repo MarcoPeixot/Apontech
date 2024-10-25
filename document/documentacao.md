@@ -1,7 +1,5 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
 ## Nome do Grupo
 
 #### Nomes dos integrantes do grupo
@@ -23,7 +21,7 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução
 
 &nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
 
@@ -34,15 +32,20 @@
 &nbsp;&nbsp;&nbsp;&nbsp;O principal objetivo do Instituto Apontar é otimizar o acompanhamento e gestão do tempo de permanência dos alunos e colaboradores em suas instalações, garantindo maior controle, segurança e precisão nos registros de presença.
 
 **Objetivo geral:**
-Automatizar o controle de entrada e saída de alunos e colaboradores, melhorando a gestão de dados de presença e eliminando possíveis erros humanos.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Desenvolver um sistema de controle de presença automatizado para o Instituto Apontar, utilizando tecnologia de biometria digital para monitoramento de acesso e frequência dos alunos e colaboradores. Somado a isso, esse sistema deverá integrar-se ao Google Workspace para geração de registros em tempo real, proporcionando maior segurança e precisão nos dados de entrada e saída dos usuários, além de otimizar o controle de frequência.
 
 **Objetivos específicos:**
 
-- Monitorar de forma precisa os horários de entrada e saída dos alunos e dos colaboradores.
-- Integrar as informações de presença em tempo real a uma planilha do Google.
-- Proporcionar maior segurança no acesso às dependências.
-- Reduzir o tempo gasto no processo manual de controle.
-- Levantar métricas que permitem acompanhar melhor os alunos.
+&nbsp;&nbsp;&nbsp;&nbsp; A partir do objetivo geral estabelecido, é possível determinar os objetivos específicos, sendo esses:
+
+- **Implementar o Controle de Acesso por Biometria**: Configurar um sistema de leitura biométrica digital para identificar e registrar automaticamente as entradas e saídas dos atendidos e colaboradores..
+
+- **Integrar o Sistema ao Google Workspace**: Conectar o sistema de controle biométrico a uma planilha do Google, permitindo a atualização automática dos registros de presença e acesso em tempo real.
+
+- **Estabelecer Regras e Limites de Acesso**: Configurar o sistema para que respeite os horários permitidos de acesso para cada usuário, garantindo que as portas sejam liberadas somente nos horários estabelecidos pelo instituto e monitorando a conformidade com as regras de presença.
+
+- **Assegurar a Privacidade e Segurança dos Dados**: Garantir que todas as operações do sistema atendam aos requisitos da Lei Geral de Proteção de Dados (LGPD), protegendo as informações pessoais dos usuários.
 
 ## 1.2 Proposta da solução
 
@@ -73,51 +76,57 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
+### 3.1.1. Contexto da Indústria
 
-### 3.1.1. Contexto da Indústria (sprint 1)	
-
-#### Análise 5 Forças de Porter <br>
+### Análise 5 Forças de Porter
 
 ##### Introdução 
 &nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
 
 <div align="center">
+
 <sub>Figura 1 - Análise 5 Forças de Porter</sub>
-<img src="../assets/5forcasdeporterAPONTAR (2).png" width="100%">
+
+<img src="../assets/5forcasdeporterAPONTAR.png" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
-##### Ameaça de produtos substitutos
+#### Ameaça de produtos substitutos
 &nbsp;&nbsp;&nbsp;&nbsp;Serviços substitutos seriam outras formas de atendimento a crianças com altas habilidades, como programas online de desenvolvimento, tutoria privada, escolas especializadas, ou mesmo iniciativas governamentais mais abrangentes, porém, devido ao modo com que o Instituto Apontar aborda seus possíveis alunos, elegendo os candidatos viáveis e oferecendo essa oportunidade de desenvolvimento diretamente aos pais e professores, apresentando como uma possibilidade real e visível, é garantido ao Instituto uma posição única nesse setor, se consolidando e diminuindo a ameaça de outros serviços substitutos.
 
-##### Ameaça de entrada de novos concorrentes
+#### Ameaça de entrada de novos concorrentes
 &nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar já está consolidado entre as três maiores organizações sociais que trata de crianças com altas habilidades/superdotadas do Rio de Janeiro, se espalhando por 11 polos do estado e contanto com o apoio de grandes investidores, como a Globo, Visagio e muitas outras que contribuem para a permanência do Instituto Apontar nesse mercado. Além disso, contribuindo para a noção de que a ameaça de novos entrantes é baixa, é perceptível o quão nichado no Brasil o setor de apoio à crianças com altas habilidades ainda é. Além disso, e a entrada de novas instituições que ofereçam suporte específico a essa população é improvável, devido ao alto custo de manter programas especializados e de alta qualidade.
 
-##### Poder de negociação dos clientes
+#### Poder de negociação dos clientes
 &nbsp;&nbsp;&nbsp;&nbsp;O poder de barganha dos clientes do Instituto Apontar, que nesse caso são seus alunos, está em seu poder de escolher entre ingressar no Apontar ou optar por outros institutos que fazem o mesmo no Rio de Janeiro, o [Instituto Rogério Steinberg](http://irs.org.br/) e o [NAAH/S](https://www.jusbrasil.com.br/noticias/estado-oferece-programa-especial-para-superdotados/146045), o que influencia na popularidade do Instituto, e consequentemente em sua capacidade de reter e manter patrocinadores, desse modo aumentando o poder de negociação dos clientes. Essa possibilidade de escolha porém é mitigada pelo fato de que, segundo relatos do próprio Instituto Apontar em entrevista com a Turma 14 do Inteli, as três organizações (IRS, NAAH/S e Apontar) trabalham em conjunto formando parcerias e representando diferentes setores na educação de pessoas com altas habilidades.
 
-##### Poder de negociação dos fornecedores
+#### Poder de negociação dos fornecedores
 &nbsp;&nbsp;&nbsp;&nbsp;Vendo o Instituto Apontar como uma instituição sem fins lucrativos, seus principais fornecedores são seus parceiros de negócios, patrocinadores e aqueles que se voluntariam a oferecer recursos financeiros e apoiar a causa, portanto, se o número de organizações ou pessoas dispostas a apoiar o projeto for limitado, esses "fornecedores" terão maior poder de barganha, influenciando as condições de financiamento ou exigindo maior prestação de contas. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para lidar com isso, o Instituto Apontar pode diversificar suas fontes de financiamento, buscando apoio de empresas privadas, doações de indivíduos e fundos governamentais para reduzir a dependência de um único tipo de patrocinador.
 
-##### Rivalidade entre os concorrentes
+#### Rivalidade entre os concorrentes
 &nbsp;&nbsp;&nbsp;&nbsp;O Instituto Rogério Steinberg e o NAAH/S se mostram fortes concorrentes do Instituto Apontar, com os três atuando na área da educação de crianças com altas habilidades/superdotadas e na mesma região, o Rio de Janeiro. Com isso, é de se imaginar que o Instituto Apontar não tem a garantia e muito menos a segurança de que os alunos ingressarão em suas aulas, porém, se analisarmos bem cada instituto podemos ver que cada um possui a sua própria abordagem e nicho de mercado, o IRS por exemplo trabalha com programas educacionais, esportivos e culturais para desenvolver o potencial de jovens talentosos em situação de vulnerabilidade, enquanto o NAAH/S é uma iniciativa pública, oferecendo apoio pedagógico especializado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No final das contas, o impacto desses concorrentes é significativo pois todos disputam recursos limitados, como doações, parcerias e voluntários, no entanto, o fato de serem instituições com diferentes abordagens que trabalham juntas em uma mesma causa (privada, pública e do terceiro setor) pode permitir uma coexistência onde cada um atende nichos específicos. Nesse caso, o Instituto Apontar pode se destacar pelo seu atendimento personalizado e que busca conectar diretamente com a escola e os pais das crianças.
 
-##### Conclusão
+#### Conclusão
 &nbsp;&nbsp;&nbsp;&nbsp;A análise das 5 Forças de Porter revela que o Instituto Apontar está em uma posição estratégica sólida no setor de apoio a crianças com altas habilidades no Rio de Janeiro. A ameaça de novos entrantes é baixa devido ao alto custo de manutenção de programas especializados, e a possibilidade de produtos substitutos, como tutoria privada ou programas online, é mitigada pela abordagem personalizada e o relacionamento direto com pais e professores, o que diferencia o Instituto no mercado. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;No entanto, a concorrência com o Instituto Rogério Steinberg e o NAAH/S é significativa, uma vez que todos disputam por recursos limitados, como doações e voluntários. Mesmo assim, as abordagens distintas de cada instituição permitem a coexistência, e o Apontar pode se destacar por seu foco em um atendimento mais abrangente, que envolve o desenvolvimento emocional e social das crianças, além do acadêmico. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Para continuar crescendo e se destacando, o Instituto Apontar deve diversificar suas fontes de financiamento e fortalecer suas parcerias, garantindo que sua proposta de valor permaneça única e atraente para as famílias e patrocinadores. Essa estratégia assegurará sua posição de liderança no setor e permitirá que continue oferecendo oportunidades transformadoras para crianças de baixa renda com altas habilidades.
 
-### 3.1.2. Análise SWOT (sprint 1)	
+### 3.1.2. Análise SWOT
 
 &nbsp;&nbsp;&nbsp;&nbsp;A matriz SWOT, também conhecida como matriz FOFA em português, é uma ferramenta que avalia diversos fatores externos e internos de uma empresa ou projeto para facilitar a tomada de decisões, separando-os em quatro categorias: Strengths (Forças), Weaknesses (Fraquezas), Opportunities (Oportunidades) e Threats (Ameaças). As forças e fraquezas representam fatores internos, que oferecem vantagens ou desvantagens dentro do mercado, enquanto as oportunidades e ameaças se referem a fatores externos, que devem ser considerados, que podem ou ser explorados para gerar benefícios ou representar desafios a serem enfrentados eventualmente. Com essa análise, a empresa ou equipe pode construir estratégias antecipadamente para maximizar o aproveitamento de oportunidades assim como se planejar para lidar com futuros obstáculos. No contexto do Instituto Apontar, a seguinte figura representa a matriz SWOT desenvolvida pela nossa equipe após extensa pesquisa.
 
 <div align="center">
+
 <sub>Figura 1 - Análise SWOT do Projeto</sub>
+
 <img src="../assets/swot.png" width="100%">
+
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
+
 </div>
 
 **Forças (_Strengths_):**
@@ -131,7 +140,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 - **Dificuldade na identificação de alunos candidatos** Uma vez que o próprio instituto se responsabiliza de encontrar e convidar estudantes, encontra-se o desafio de identificar todos os alunos, uma vez que o próprio problema que o instituto visa solucionar é também um desafio a ser enfrentado, com alunos superdotados muitas vezes sendo invisíveis ao sistema, dificultando a identificação de seus potenciais.
 - **Dependência em doações para funcionamento:** Por natureza de ser uma ONG, a ausência de uma fonte de lucro limita os riscos que o instituto pode tomar, pois enquanto a organização não é gerenciada pelos seus parceiros, ela é influenciada pela vontade deles.
-- **Extensão limitada a RJ:** Há apenas uma sede da instituição, sendo um prédio no Rio de Janeiro, o que limita o alcance da ONG e seus benefícios e inovações a apenas a essa região.
+- **Espaço físico limitado à apenas um prédio no Rio de Janeiro:** Há apenas uma sede da instituição, sendo um prédio no Rio de Janeiro, o que limita o alcance da ONG e seus benefícios e inovações a apenas a essa região.
 - **Monitoramento de presença insuficiente:** A instituição expressa dificuldade com o monitoramento de presença de seus estudantes, e atualmente busca por uma solução para esse problema.
 
 **Oportunidades (_Opportunities_):**
@@ -216,16 +225,20 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 &nbsp;&nbsp;&nbsp;&nbsp;Essas métricas e critérios servirão para monitorar o progresso do projeto, identificar áreas que necessitam de melhorias e garantir que o sistema atenda às necessidades do Instituto Apontar.
 	
-### 3.1.4. Value Proposition Canvas (sprint 1)	
+### 3.1.4. Value Proposition Canvas
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O Canvas de Proposta de Valor é essencial para análise do por que nosso produto é relevante para o consumidor. Ele nos permite identificar e compreender os desafios enfrentados pelos clientes e como criar uma solução que atenda às suas necessidades. Para isso, utilizamos essa ferramenta para examinar as dores do nosso público-alvo, resultando em uma solução que abordará os seus principais problemas. Na imagem a seguir está uma representação do nosso Canvas e após ela terá uma explicação sobre cada tópico representado no template.
 
 <div align="center">
+
   <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
+
 <img src="../assets/canvas.png" alt="canvas">
-<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+<sup>Fonte: Material adaptado do Strategyzer pelo grupo X (2024)</sup>
+
 </div>
 
-#### 1. Tarefa do Cliente 
+#### 1. Tarefas do Cliente 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos quais são as atividades feitas pelo cliente no seu dia a dia. Isso nos ajuda a entender melhor as necessidades dos clientes e como nosso produto pode ajudá-los.
 - **Marcar presença manualmente:** Os colaboradores precisam registrar manualmente qual é a entrada e saída de cada pessoa no Instituto. 
 - **Gerenciar a frequência de alunos e colaboradores:** Colaboradores precisam  anotar manualmente a presença, faltas e tempo de permanência dos alunos e colaboradores, além de realizar a análise individual de cada pessoa de forma manual. Isso consome tempo, aumenta o risco de erros e dificulta o acompanhamento em tempo real
@@ -266,13 +279,12 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 - **Automação na chamada do alunos:** relatórios automáticos de presença e ausência, facilitando a gestão dos colaboradores e alunos
 - **Gerar dados dos alunos de forma organizada e acessível:** A integração com o Google Planilhas vai gerar dados organizados e acessíveis em tempo real, aumentando a eficiência para os colaboradores. 
-- **Ter uma visão maior do aluno, além da presença:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
+- **Ter uma noção da Frequência dos alunos no instituto:** Além da integração com o Google Workspace fazer a integração plataformas educacionais, permitindo uma visão 360º dos alunos — como frequências correlacionadas com desempenho acadêmico ou necessidades de intervenção. 
 
 
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
-  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com essa análise, conseguimos entender por que nosso produto é relevante, focando nas dores dos clientes, como o controle manual e erros, e nas tarefas diárias dos colaboradores. Com a automação do sistema de presença e a integração com o Google Workspace, oferecemos uma solução eficiente, que melhora o monitoramento em tempo real e aumenta a segurança com controle de acesso biométrico, assim atendendo às principais necessidades do Instituto Apontar.
 
-### 3.1.5. Matriz de Riscos (sprint 1)	
+### 3.1.5. Matriz de Riscos	
 
 &nbsp;&nbsp;&nbsp;&nbsp;A Matriz de Riscos é uma ferramenta estratégica de gerenciamento de projetos, amplamente utilizada para identificar, analisar e classificar potenciais ameaças e oportunidades que podem surgir ao longo da execução de um projeto. Ela relaciona a probabilidade de ocorrência de um evento com o impacto que esse evento teria sobre o projeto, proporcionando uma visão abrangente dos riscos e oportunidades. Esse recurso apoia a tomada de decisões de forma a minimizar impactos negativos e maximizar os positivos. [[X]](#5-referências)
 
@@ -298,13 +310,11 @@ Numeração|Descrição do risco|
 1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
 2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
 3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
-4  | **Atrasos nas entregas devido à falta de habilidade técnica da equipe:** A falta de qualificação adequada pode resultar em falhas ou lentidão na execução das tarefas.
-5  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
-6  | **Falta de comunicação entre a equipe:** A falta de uma comunicação clara e eficaz pode gerar mal-entendidos e falhas na execução de atividades.
-7  | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
-8  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
-9  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
-10  |**Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
+4  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
+5 | **Quebra dos componentes físicos da solução:** Danos aos componentes físicos utilizados no projeto podem causar interrupções e a necessidade de reposição ou reparos imprevistos.
+6  | **Ciberataques que podem comprometer a segurança do local:** A invasão de sistemas por hackers pode comprometer a integridade dos dados e a segurança física das instalações.
+7  | **Curto-circuito:** Falhas elétricas podem danificar equipamentos, interromper operações e representar riscos à segurança.
+8  | **Escassez de recursos financeiros:** A falta de orçamento suficiente pode limitar a execução de atividades e o andamento do projeto.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -316,9 +326,7 @@ Numeração|Descrição da oportunidade|
 ---|---|
 11 | **Implementação da solução em outras instituições:** O sucesso do projeto pode abrir portas para a aplicação da solução em diferentes contextos.
 12| **Possibilidade de reconhecimento e patenteação:** Se a solução for bem-sucedida e inovadora, pode haver a oportunidade de patenteá-la, garantindo reconhecimento no mercado.
-13 | **Possibilidade de parceria futura com o instituto apontar:** O desenvolvimento bem-sucedido pode fortalecer relações com o instituto.
-14 | **Possibilidade de reutilizar o código para projetos futuros:** O código desenvolvido pode ser adaptado e utilizado outras vezes.
-15 | **Ganhar experiência com tecnologias IoT e a linguagem C++:** A implementação do projeto oferece a oportunidade de aprendizado prático em IoT e C++.
+
 
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
@@ -335,13 +343,11 @@ Ameaça |Ação de mitigação|
 1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
 2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
 3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
-4  | Realização de todos os autoestudos para melhor compreensão do conteúdo.
-5  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
-6  | Fazer reuniões rápidas diárias (dailys) e usar o Slack para garantir uma comunicação constante e eficiente.
-7  | Realizar verificações periódicas dos componentes físicos.
-8  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
-9  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
-10 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+4  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
+5  | Realizar verificações periódicas dos componentes físicos.
+6  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
+7  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
+8 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -355,28 +361,25 @@ Oportunidade |Ação de aproveitamento|
 ---|---|
 11 | Um bom projeto pode ser utilizado por outras instituições, dado que elas costumam manter relações de parceria e podem trocar experiências entre si.
 12 | Se a solução for inovadora, o instituto pode ter o desejo de realizar uma patenteação.
-13 | Demonstrar bom engajamento para formar futuras parcerias com o instituto.
-14 | Deixar o código de forma organizada, facilitando seu uso em futuros projetos.
-15 | Aproveitar o projeto como uma oportunidade de aprendizado para se aprofundar nas tecnologias envolvidas.
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;Com a elaboração da Matriz de Riscos, plano de mitigação e plano de aproveitamento, foi possível obter uma visão mais abrangente das potenciais ameaças e oportunidades ao longo do projeto. Essa análise é de grande ajuda para antecipar problemas e preparar a equipe para lidar com eles de forma eficiente. Além disso, o mapeamento de oportunidades permite explorar novas possibilidades, agregando ainda mais valor à solução e a equipe. Com base nas analises feitas, espera-se que o projeto seja executado de forma assertiva, garantindo resultados mais alinhados aos objetivos propostos.
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
+### 3.1.6. Política de Privacidade de acordo com a LGPD	
 
-A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
+&nbsp;&nbsp;&nbsp;&nbsp; A Lei Geral de Proteção de Dados (LGPD), ou Lei n. 13.709/2018, surgiu a partir da necessidade global de garantir o direito à privacidade e legitimar o direito do cidadão para exercer maior controle sobre o fluxo e o tratamento dos seus dados. Sendo assim, essa lei garante a transparência do tratamentos dos dados, dando autonomia para que o cidadão conceda ou não o uso dessas informações.
 
-Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, a LGPD se aplica a todas as pessoas físicas ou jurídicas, de direito público ou privado, que realizam qualquer operação de tratamento de dados pessoais, visando isso, ela possui como fundamentos o respeito à privacidade, a autodeterminação informativa, a inviolabilidade da intimidade e os direitos humanos, o livre desenvolvimento e a dignidade das pessoas.
 
-Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
+&nbsp;&nbsp;&nbsp;&nbsp; Posto isso, para o desenvolvimento desse projeto, no qual se utiliza dados pessoais sensíveis de alunos do Instituto Apontar, é preciso garantir o tratamento seguro e adequado desses dados. Sendo assim, esse instituto atua como Controlador dos Dados, e é responsável por definir as finalidades e os meios de tratamento, enquanto o Instituto de Tecnologia e Liderança (INTELI), na função de Operador dos Dados, processa essas informações de acordo com as instruções do Controlador, assegurando o cumprimento da LGPD em todas as etapas do tratamento.
 
-Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
+&nbsp;&nbsp;&nbsp;&nbsp; Nesse sentido, para melhor entendimento do gerenciamentos dos dados utilizados pelo projeto, foi feita a definição da política de privacidade, conforme consta abaixo.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar é uma organização sem fins lucrativos, com a missão de atender alunos com altas habilidades e superdotação, proporcionando suporte educacional especializado. A empresa foi fundada em 23 de abril de 1970 e está sediada no Rio de Janeiro. O Instituto Apontar realiza atividades relacionadas à defesa de direitos sociais, com foco no desenvolvimento humano e educacional.
 
 - **Nome da Empresa:** Instituto Apontar
 - **CNPJ:** 34.050.815/0001-05
@@ -386,21 +389,21 @@ O Instituto Apontar é uma organização sem fins lucrativos, com a missão de a
 - **Atividade Principal:** Atividades de associações de defesa de direitos sociais
 - **Contato:** (21) 3184-8544
 
-O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar é o **Controlador de Dados**, sendo responsável pela definição das finalidades e meios de tratamento dos dados pessoais, conforme as disposições da LGPD.
 
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
-O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
+&nbsp;&nbsp;&nbsp;&nbsp; O tratamento de dados realizado pelo Instituto Apontar envolve todas as operações necessárias para coletar, armazenar, processar e compartilhar dados pessoais de alunos e colaboradores. As operações de tratamento são feitas com base nas finalidades de controle de acesso, gestão de frequência e segurança, conforme estabelecido pelo Instituto.
 
-Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
+&nbsp;&nbsp;&nbsp;&nbsp; Nesse sentido, o Instituto Apontar atua como o Controlador de Dados, enquanto o INTELI (Instituto de Tecnologia e Liderança) atua como Operador de Dados, processando as informações de acordo com as instruções do Instituto Apontar. Além disso, o tratamento dos dados segue as práticas de segurança, respeitando as disposições da LGPD e garantindo a privacidade e proteção das informações tratadas.
 
 
 #### 3.1.6.3 Quais são os dados coletados
 
-Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo Instituto Apontar no projeto de controle de acesso e frequência por biometria digital incluem informações pessoais e sensíveis necessárias para a identificação segura de alunos e colaboradores.
 
-Os tipos de dados coletados são:
+&nbsp;&nbsp;&nbsp;&nbsp; Os tipos de dados coletados são:
 - **Dados de Identificação Pessoal:**
   - Nome completo;
   - Identificação de matrícula;
@@ -414,12 +417,12 @@ Os tipos de dados coletados são:
 
 #### 3.1.6.4 Onde os dados são coletados
 
-Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados são coletados diretamente dos dispositivos de leitura biométrica (IoT) instalados nas entradas e saídas do Instituto Apontar. Esses dispositivos capturam a impressão digital dos usuários, junto com informações de data, hora e local de acesso, no momento em que o aluno ou colaborador utiliza o sistema.
 
-Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
+&nbsp;&nbsp;&nbsp;&nbsp; Além disso, a coleta pode ocorrer em pontos de controle adicionais, como entradas específicas de salas ou áreas restritas, conforme necessário para o controle de acesso e segurança.
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizados
-Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Garantir que apenas pessoas autorizadas possam acessar as dependências do Instituto, prevenindo acessos não autorizados.
 - **Gestão de Frequência:** Monitorar a presença dos alunos e colaboradores, permitindo que os gestores acompanhem a presença, os horários de entrada e saída, e a permanência dentro da instituição.
 - **Geração de Visualização de Presença:** Criar visualização de frequência dos alunos e colaboradores para fins de auditoria interna, segurança e planejamento de atividades.
@@ -428,35 +431,32 @@ Os dados coletados pelo Instituto Apontar serão utilizados exclusivamente para 
 
 #### 3.1.6.6 Onde os dados ficam armazenados
 
-Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados coletados pelo sistema de biometria digital do Instituto Apontar são armazenados em um ambiente seguro na nuvem, utilizando serviços de armazenamento com criptografia. Os dados de acesso e frequência são sincronizados automaticamente com o Google Planilhas, onde as visualizações são gerados em tempo real e podem ser acessados pelos gestores.
 
-As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
-
+&nbsp;&nbsp;&nbsp;&nbsp; As informações armazenadas na nuvem são protegidas por protocolos de segurança, como criptografia e controles de acesso restrito.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
-Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados pelo Instituto Apontar serão armazenados pelo período necessário para cumprir as finalidades descritas nesta política. Em geral, os dados de acesso e frequência serão mantidos por um período de 5 anos, após o qual poderão ser anonimizados ou excluídos, de acordo com a necessidade do Instituto e as exigências legais.
 
-Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
-
+&nbsp;&nbsp;&nbsp;&nbsp; Em casos onde o armazenamento por mais tempo seja necessário, por exemplo, para fins de auditoria ou obrigações legais, o Instituto poderá estender esse período conforme as exigências aplicáveis.
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
-
+&nbsp;&nbsp;&nbsp;&nbsp; O projeto de controle de acesso e frequência do Instituto Apontar não utiliza cookies ou tecnologias semelhantes, uma vez que a coleta de dados ocorre exclusivamente por meio dos dispositivos biométricos (IoT) instalados nas entradas e saídas do Instituto. Portanto, não há coleta de dados via navegadores ou dispositivos digitais para este fim.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados poderão ser compartilhados com os seguintes parceiros:
 - **INTELI (Instituto de Tecnologia e Liderança):** Atua como Operador de Dados, processando os dados de acordo com as instruções do Instituto Apontar.
 - **Fornecedores de Tecnologia:** Empresas contratadas para prestar suporte técnico ao sistema de biometria digital e garantir a manutenção e operação dos servidores e sistemas em nuvem.
 - **Parceiros de Segurança:** Empresas especializadas em segurança da informação que auxiliam no monitoramento e proteção dos dados armazenados.
 
-Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
+&nbsp;&nbsp;&nbsp;&nbsp; Todos os parceiros envolvidos no tratamento dos dados seguem as diretrizes da LGPD e são contratualmente obrigados a garantir a confidencialidade e a segurança dos dados.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
-O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar adota uma série de medidas técnicas e administrativas para garantir a segurança e a privacidade dos dados coletados, incluindo:
 - **Criptografia de Dados:** Todos os dados biométricos e de acesso são criptografados durante a transmissão e o armazenamento.
 - **Controles de Acesso:** Apenas pessoas autorizadas, como gestores e administradores, têm acesso aos dados coletados. Sendo esse acesso controlado por senhas e mecanismos de autenticação.
 - **Auditoria e Monitoramento:** O Instituto realiza auditorias internas periódicas para garantir que as práticas de tratamento de dados estejam em conformidade com a LGPD.
@@ -464,32 +464,32 @@ O Instituto Apontar adota uma série de medidas técnicas e administrativas para
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
-O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar respeita e atende aos direitos dos titulares de dados, conforme garantido pela LGPD. Esses direitos incluem:
 - Acesso aos dados pessoais tratados.
 - Correção de dados incompletos, incorretos ou desatualizados.
 - Solicitação de anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.
 - Informações sobre a possibilidade de não fornecer consentimento e as consequências disso.
 - Revogação do consentimento, quando aplicável.
 
-Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
+&nbsp;&nbsp;&nbsp;&nbsp; Para exercer esses direitos, o titular dos dados pode entrar em contato com o Instituto Apontar por meio dos canais indicados nesta política.
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
-Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
+&nbsp;&nbsp;&nbsp;&nbsp; Os titulares dos dados podem exercer seus direitos previstos pela LGPD entrando em contato diretamente com o Encarregado de Proteção de Dados (DPO) do Instituto Apontar. Para isso, devem enviar uma solicitação, especificando quais direitos desejam exercer.
 
-Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, o Instituto Apontar se compromete a atender a todas as solicitações dentro dos prazos estabelecidos pela legislação, fornecendo respostas sobre o tratamento dos dados pessoais.
 
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
-O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
+&nbsp;&nbsp;&nbsp;&nbsp; O Encarregado de Proteção de Dados (DPO) do Instituto Apontar é responsável por garantir que todas as práticas de tratamento de dados pessoais estejam em conformidade com a LGPD. Para qualquer dúvida, solicitação ou exercício de direitos, o titular dos dados pode entrar em contato com o DPO pelos seguintes canais:
 
 - **E-mail:** dpo@institutoapontar.org  
 - **Telefone:** (21) 3184-8544
 
-Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
+&nbsp;&nbsp;&nbsp;&nbsp; Essa política de privacidade visa demonstrar o comprometimento com a proteção dos dados pessoais dos alunos e colaboradores. Sendo que, todas as práticas de tratamento de dados descritas nesta Política de Privacidade são regidas pelos princípios estabelecidos pela Lei Geral de Proteção de Dados (LGPD), garantindo transparência, segurança e respeito aos direitos dos titulares.
 
-Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
+&nbsp;&nbsp;&nbsp;&nbsp; Além disso, foi estabelecido um termo de consentimento para o tratamento de dados pessoais dos alunos e colaboradores do Instituto Apontar. Este termo tem como objetivo esclarecer as práticas adotadas pela equipe responsável pelo projeto, no que diz respeito ao tratamento dos dados pessoais coletados, conforme consta abaixo.
 
 ---
 
@@ -497,11 +497,11 @@ Além disso, foi estabelecido um termo de consentimento para o tratamento de dad
 
 **TERMO DE CONSENTIMENTO PARA TRATAMENTO DE DADOS PESSOAIS**
 
-Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
+&nbsp;&nbsp;&nbsp;&nbsp; Em conformidade com a Lei n.º 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD), o presente termo tem como objetivo registrar a autorização para o uso de dados pessoais coletados e tratados pelo **Instituto Apontar**, pessoa jurídica de direito privado, inscrita no CNPJ n.º 34.050.815/0001-05, com sede na Rua Morais e Vale, 111, Andar 1, Centro, Rio de Janeiro - RJ, CEP 20021-260, doravante denominada Controladora.
 
-O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar, no desenvolvimento de seus projetos e atividades, coleta e trata dados pessoais de seus alunos e colaboradores com o propósito de controle de acesso e frequência, segurança e monitoramento, conforme descrito neste termo, sempre em conformidade com as disposições da LGPD.
 
-Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
+&nbsp;&nbsp;&nbsp;&nbsp; Este termo de consentimento tem como finalidade esclarecer as práticas adotadas pelo Instituto Apontar no que diz respeito ao tratamento dos dados pessoais coletados, particularmente no uso de informações biométricas e de frequência para fins de controle de acesso e geração de visualização de presença. Todos os procedimentos serão realizados de acordo com as diretrizes da LGPD, garantindo a privacidade e a segurança dos dados tratados.
 
 ---
 
@@ -516,7 +516,7 @@ Este termo de consentimento tem como finalidade esclarecer as práticas adotadas
 
 **1. Uso dos Dados Pessoais**
 
-Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dados de entrada e saída, serão utilizados exclusivamente para os seguintes fins:
 - **Controle de Acesso:** Permitir que apenas pessoas autorizadas entrem nas dependências do Instituto Apontar.
 - **Monitoramento de Frequência:** Monitorar a presença de alunos e colaboradores no Instituto.
 - **Geração de Visualização de Presença:** Criar uma visualização para verificar a frequência e presença dos alunos e colaboradores para fins de auditoria e gestão interna.
@@ -525,7 +525,7 @@ Os dados pessoais fornecidos pelo titular, incluindo impressões digitais e dado
 
 **2. Compartilhamento de Dados**
 
-Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais coletados poderão ser compartilhados com os seguintes terceiros:
 - **INTELI (Instituto de Tecnologia e Liderança):** Atuará como **Operador de Dados**, processando as informações de acordo com as instruções do Instituto Apontar.
 - **Fornecedores de Tecnologia e Segurança:** Empresas contratadas para prestar serviços de manutenção, suporte técnico e segurança para o sistema de controle de acesso e armazenamento de dados.
 
@@ -535,7 +535,7 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 **3. Segurança dos Dados**
 
-O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
+&nbsp;&nbsp;&nbsp;&nbsp; O Instituto Apontar adota medidas técnicas e administrativas adequadas para proteger os dados pessoais contra acessos não autorizados, perda acidental, destruição ou qualquer forma de tratamento inadequado. Entre as medidas adotadas, incluem-se:
 - **Criptografia dos dados:** Durante o armazenamento e transmissão dos dados biométricos e de frequência.
 - **Controle de Acesso Restrito:** Somente pessoas autorizadas podem acessar as informações.
 - **Monitoramento e Auditoria:** Revisão periódica dos processos de tratamento de dados.
@@ -544,25 +544,25 @@ O Instituto Apontar adota medidas técnicas e administrativas adequadas para pro
 
 **4. Período de Retenção dos Dados**
 
-Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até **12 meses**. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
+&nbsp;&nbsp;&nbsp;&nbsp; Os dados pessoais serão mantidos pelo Instituto Apontar pelo período necessário para o cumprimento das finalidades descritas neste termo, sendo retidos por até 5 anos. Após esse período, os dados serão anonimizados ou excluídos, exceto quando houver exigência legal para retenção por um período maior.
 
 ---
 
 **5. Direitos dos Titulares de Dados**
 
-Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
+&nbsp;&nbsp;&nbsp;&nbsp; Os titulares dos dados têm os seguintes direitos, garantidos pela LGPD:
 - Acessar, corrigir ou atualizar seus dados pessoais.
 - Solicitar a exclusão ou bloqueio de dados que não sejam mais necessários para as finalidades estabelecidas.
 - Solicitar informações sobre o compartilhamento de seus dados pessoais.
 - Revogar o consentimento, quando aplicável.
 
-O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
+&nbsp;&nbsp;&nbsp;&nbsp; O titular pode exercer seus direitos entrando em contato com o Instituto Apontar por meio dos canais de contato fornecidos ao final deste termo.
 
 ---
 
 **Declaração de Consentimento:**
 
-Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
+&nbsp;&nbsp;&nbsp;&nbsp; Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratamento de meus dados pessoais pelo Instituto Apontar, de acordo com as finalidades descritas acima.
 
 **Nome do Titular: __________________________________________**  
 **Data: ______________________________________________________**  
@@ -572,48 +572,138 @@ Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratam
 
 
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+### 3.1.7. Bill of Material (BOM)
+&nbsp;&nbsp;&nbsp;&nbsp; O Bill of Material (BOM), ou Lista de Materiais, é um documento que descreve todos os componentes, peças e materiais necessários para fabricar, construir ou reparar um produto. Essa lista é utilizada para garantir que todos os itens necessários estejam disponíveis para o desenvolvimento do projeto, além de facilitar a logística e o controle de estoque. Sendo que, cada um desses itens do BOM contém informações, como descrições, quantidades necessárias, especificações técnicas, e em alguns casos, fornecedores e prazos de entrega. 
+
+&nbsp;&nbsp;&nbsp;&nbsp; No contexto desse projeto, o Bill of Materials (BOM) é baseado em componentes eletrônicos para funcionamento de um leitor biométrico conectado a uma rede, permitindo o monitoramento e controle de entradas e saídas, conforme consta na tabela abaixo.
+
+<div align="center">
+<sup>Tabela Y - Bill of Materials</sup>
+
+**Bill of Materials - Controle de Acesso Biométrico**
+
+| **Categorias**           | **Quantidades** | **Referências dos Componentes na PCI** | **Códigos dos Componentes (Fabricante)** |
+|--------------------------|-----------------|----------------------------------------|-----------------------------------------|
+| **Microcontroladores**    | 1               | Placa de Arduino Uno                  | ATMEGA328P                              |
+| **Microcontroladores**    | 1               | ESP32                                 | ESP32-WROOM-32U                         |
+| **Antenas**               | 1               | Antena                                | 433MHz 3dbi + Cabo Pigtail UFL/IPX4     |
+| **Displays**              | 1               | Arduino Display LCD                   | LCD 16x2                                |
+| **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
+| **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
+| **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
+| **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
+| **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
+| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Resistores**            | 4               | Resistor 10K 1/4W                     | Resistor 10K                            |
+| **Resistores**            | 4               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
+| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+
+<sub>Fonte: material produzido pelos autores (2024)</sub>
+</div>
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; A partir dessa tabela, é possível verificar os seguintes componentes do projeto:
+
+1. **Microcontroladores**
+- **Placa de Arduino Uno (ATMEGA328P)**: Responsável por controlar os outros componentes eletrônicos e sensores. Sendo que, o microcontrolador ATMEGA328P oferece recursos de processamento para gerenciar a leitura dos dados biométricos e a interface com outros dispositivos.
+  
+- **ESP32-WROOM-32U**: Um microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
+
+2. **Antenas**
+- **Antena 433MHz 3dbi com Cabo Pigtail UFL/IPX4**: Utilizada para comunicação sem fio em frequências de 433MHz, permitindo que os dados sejam enviados entre o dispositivo e o servidor de controle de acesso.
+
+3. **Displays**
+- **Arduino Display LCD 16x2**: Um display que permite exibir informações sobre o status do sistema, como indicações de acesso autorizado, tempo de resposta ou erro no processo de leitura biométrica.
+
+4. **Sensores Biométricos**
+- **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
+
+5. **Relés e Atuadores**
+- **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
+
+- **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
+
+6. **Indicadores Visuais**
+- **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
+
+- **LED Difuso 5mm Verde**: Indica o sucesso na leitura da impressão digital e a autorização do acesso. No qual, o LED verde é aceso para confirmar visualmente que o usuário foi identificado corretamente.
+
+7. **Placas de Montagem**
+- **Protoboard 830 Pontos**: Utilizado para montagem e testes dos circuitos sem a necessidade de soldagem. 
+
+8. **Cabos**
+- **Cabo USB para Micro USB**: Utilizado para fornecer energia ao microcontrolador ESP32 e também para comunicação com o Arduino.
+
+- **Cabos Jumper Macho x Macho 20 cm**: Usados para conectar os diferentes componentes na protoboard, facilitando o design do sistema e a interconexão entre o microcontrolador, sensores e atuadores.
+
+9. **Resistores**
+- **Resistor 10K 1/4W**: Usado em circuitos para controlar os níveis de tensão em sinais digitais, garantindo que os sinais de entrada e saída sejam lidos corretamente.
+
+- **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
+
+10. **Capacitores**
+- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O **Bill of Materials (BOM)** descrito nesta seção apresenta os componentes necessários para a construção do sistema de controle e acesso para o Instituto Apontar, incluindo desde microcontroladores e sensores biométricos até atuadores e indicadores visuais, no qual cada possui um papel para o funcionamento eficiente da solução. Sendo assim, o BOM foi desenvolvido visando garantir a compatibilidade de todos os componentes, além de facilitar a montagem, manutenção e possíveis expansões do sistema. 
+
+Para consultar a lista completa dos materiais basta acessar a [planilha do Google](https://docs.google.com/spreadsheets/d/1EjXS_Zc9LpcHZLSF6SvObl5p_cktWt3We0OatSsMb38/edit?usp=sharing) ou [arquivo](./outros/Bill%20Of%20Materials.pdf) presente nesse repositório.
 
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas 
     
-  Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
 
-Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
 
-No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 
 <div align="center">
+
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
 <img src="../assets/certo1.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 <div align="center">
+
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+
 <img src="../assets/certo2.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
 <div align="center">
+
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+
 <img src="../assets/aluno.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
 
 <div align="center">
+
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+
 <img src="../assets/aluno2.png" alt="canvas">
+
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
 </div>
 
 
@@ -641,18 +731,283 @@ _Coloque aqui seu Storyboard:_
 
 ## 3.3. Solução Técnica	
 
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
+### 3.3.1. Requisitos Funcionais
 
-### 3.3.1. Requisitos Funcionais (sprint 1)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida [G].
 
-| **RF#** | **Descrição** | **Regra de negócio** | 
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+    **Exemplo**: Em um sistema de loja online, um requisito funcional poderia ser “permitir que o cliente adicione produtos ao carrinho” ou “realizar o pagamento por cartão de crédito”.
+
+2. **Requisitos Não Funcionais (RNF):** esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema[G].
+
+    **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
+
+3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+
+    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Nome | Nome curto do RF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição | Descrição do RF |
+| Regra de Negócio | Define a regra de negócio a qual o RF está associado |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhower.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
+
+|Requisito Funcional 01| |
+|---| --- | 
+| Identificador | RF01 |
+| Nome | Coleta de dados | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 2 (RF02)</sub>
+
+|Requisito Funcional 02| |
+|---| --- | 
+| Identificador | RF02 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 3 (RF03)</sub>
+
+|Requisito Funcional 03| |
+|---| --- | 
+| Identificador | RF03 |
+| Nome | Envio dos dados para a planilha | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
+| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 4 (RF04)</sub>
+
+|Requisito Funcional 04| |
+|---| --- | 
+| Identificador | RF04 |
+| Nome | Controle de Registro e Saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
+| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 5 (RF05)</sub>
+
+|Requisito Funcional 05  |  |
+|---| --- | 
+| Identificador | RF05 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 6 (RF06)</sub>
+
+|Requisito Funcional 06 | |
+|---| --- | 
+| Identificador | RF06 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
+| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 7 (RF07)</sub>
+
+|Requisito Funcional 07| |
+|---| --- | 
+| Identificador | RF07 |
+| Nome | Alerta de ausência de registro de entrada por muito tempo | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
+| Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 8 (RF08)</sub>
+
+|Requisito Funcional 08| |
+|---| --- | 
+| Identificador | RF08 |
+| Nome | Destravar porta de entrada do instituto para os colaboradores | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
+| Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 9 (RF09)</sub>
+
+|Requisito Funcional 09| |
+|---| --- | 
+| Identificador | RF09 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 8 |
+| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
+| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 10 (RF10)</sub>
+
+|Requisito Funcional 10| |
+|---| --- | 
+| Identificador | RF10 |
+| Nome | Notificação e abertura de porta por maçaneta digital | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 9 |
+| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
+| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
@@ -711,18 +1066,297 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ## 3.4. Resultados	
 
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
+### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+<div align="center">
+<sub>Figura X - Simulação no Wowki</sub>
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+<img src="../assets/simulacao.png" width="100%">
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
 
-**#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição**
-|----------|----------|----------|----------|----------|----------|----------|
-|01|ex. medidor de umidade relativa do ar|ex. “sensor de umidade XPTO”| < 100 | ex. led amarelo | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
+
+<div align="center">
+
+<sub>Figura X - Simulação no Wowki</sub>
+
+<img src="../assets/simulacao_descricao.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, um display LCD foi integrado ao sistema para exibir mensagens relacionadas ao status do acesso. Dependendo do botão pressionado, mensagens específicas são mostradas no LCD. Por exemplo, ao pressionar o botão de um colaborador, a mensagem "Colaborador - Bem-vindo!" é exibida e o LED azul é aceso. Já ao pressionar o botão de um aluno, a mensagem "Aluno - Aguarde!" aparece, acompanhada do acionamento do LED verde. Quando uma pessoa sem a digital registrada tenta o acesso, a mensagem "Digital não reconhecida" é exibida e o LED vermelho é aceso.
+
+#### 3.4.1.1. Explicação Técnica
+
+&nbsp;&nbsp;&nbsp;&nbsp; Objetivando facilitar o entendimento do funcionamento do sistema de controle de acesso biométrico baseado em ESP32, foi feita a descrição dos componentes físicos do código e dos testes realizados no simulador Wokwi. Sendo assim, conforme demonstrado anteriormente, os componentes utilizados nesse projeto e suas funções compreende:
+
+- **ESP32-WROOM-32U**: 
+  O ESP32 é o microcontrolador principal, responsável por gerenciar as entradas e saídas do sistema. Ele também suporta comunicação via Wi-Fi, o que permite a integração do sistema com serviços na nuvem ou dashboards online. Nesse sistema ele é responsável pelo gerenciamento do controle de LEDs, botões e o display LCD.
+
+- **Display LCD 16x2**: 
+  Este display é usado para fornecer feedback visual ao usuário. O display 16x2 significa que ele tem 16 colunas e 2 linhas, sendo capaz de mostrar mensagens como "Colaborador - Bem-vindo!" ou "Digital não reconhecida". Ele é controlado pelo ESP32, que envia as mensagens apropriadas para exibição.
+
+- **LEDs (Azul, Verdes, Vermelho, Amarelo)**:
+  Os LEDs são usados como indicadores visuais para mostrar o status da biometria e do sistema:
+  - **LED Azul**: Indica que a biometria de um colaborador foi reconhecida.
+  - **LED Verde 01**: Indica que a biometria de um aluno foi reconhecida.
+  - **LED Vermelho**: Indica que a biometria não está cadastrada no sistema.
+  - **LED Verde 02**: Indica que a porta foi destravada.
+  - **LED Amarelo**: Indica que um aluno está aguardando a porta ser aberta.
+- **Botões**: 
+  Os botões simulam a leitura da biometria de diferentes usuários:
+  - **Botão 1**: Representa a biometria de um colaborador.
+  - **Botão 2**: Representa a biometria de um aluno.
+  - **Botão 3**: Representa uma biometria não cadastrada.
+  - **Botão 4**: É o botão de destravamento da porta, acionado manualmente por um colaborador após a leitura da biometria de um aluno.
+
+- **Resistores**:
+  Os resistores limitam a corrente que passa pelos LEDs para evitar danos aos componentes e garantir que eles funcionem corretamente. Cada LED tem seu próprio resistor, e os valores dos resistores são escolhidos para garantir que a corrente esteja dentro do limite de segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, os componentes por si só não são capazes de realizar algo se eles não estiverem conectados, sendo assim, as principais conexões realizadas nesse sistema são:
+
+- **ESP32 e LEDs**:
+  Cada LED está conectado a um pino digital do ESP32, que controla seu estado (ligado ou desligado) dependendo das condições de entrada:
+  - **LED Azul** (Colaborador): Conectado ao pino 23 do ESP32.
+  - **LED Verde 01** (Aluno): Conectado ao pino 6.
+  - **LED Vermelho** (Não Cadastrado): Conectado ao pino 4.
+  - **LED Verde 02** (Porta): Conectado ao pino 2.
+  - **LED Amarelo** (Campainha): Conectado ao pino 15.
+
+- **Botões**:
+  Cada botão é conectado a um pino de entrada digital do ESP32. Quando pressionado, ele simula a leitura de uma biometria e ativa o circuito apropriado:
+  - **Botão 1 (Colaborador)**: Conectado ao pino 18.
+  - **Botão 2 (Aluno)**: Conectado ao pino 19.
+  - **Botão 3 (Não Cadastrado)**: Conectado ao pino 17.
+  - **Botão 4 (Destravamento da Porta)**: Conectado ao pino 33.
+
+- **Display LCD 16x2**:
+  O display é conectado ao ESP32 através de uma interface I2C (pinos SDA e SCL). Esses pinos permitem que o ESP32 envie informações para o display de forma serial, economizando pinos GPIO.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Por fim, após realizada as conexões detalhadas acima, o sistema apresenta o seguinte funcionamento:
+
+1. **Colaborador Identificado**: Quando o botão 1 é pressionado, o sistema simula o reconhecimento da biometria de um colaborador. O LED azul acende e a mensagem "Colaborador - Bem-vindo!" é exibida no display. Esse feedback é mantido por 2 segundos.
+
+2. **Aluno Identificado**: Quando o botão 2 é pressionado, o sistema reconhece um aluno. A mensagem "Aluno - Aguarde!" aparece no display, o LED verde acende e o LED amarelo (campainha) continua ligado até que o botão de destravamento da porta (botão 4) seja pressionado. Ao apertar o botão 4, o LED verde permanece aceso e o LED amarelo apaga, indicando que a porta foi destravada.
+
+3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
+
+#### 3.4.1.2. Detalhamento do Código
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+
+1. **Bibliotecas Utilizadas**
+
+```cpp
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+```
+Essas bibliotecas são necessárias para controlar o display LCD através do protocolo I2C (Inter-Integrated Circuit), uma interface que permite a comunicação com o display usando apenas dois pinos: SDA e SCL. A biblioteca `LiquidCrystal_I2C` facilita o controle do LCD por meio de funções predefinidas.
+
+2. **Configuração do Display LCD**
+
+```cpp
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+```
+O objeto `lcd` é inicializado com o endereço I2C padrão (`0x27`) e define o tamanho do display como 16 colunas por 2 linhas. Isso permite que o sistema escreva mensagens de até 16 caracteres em duas linhas. Caso o endereço do display I2C seja diferente, ele poderá ser ajustado.
+
+3. **Definição dos Pinos para Botões e LEDs**
+
+```cpp
+const int button1Pin = 18; // Coleta biometria colaborador
+const int button2Pin = 19; // Coleta biometria aluno
+const int button3Pin = 17; // Coleta biometria não cadastrada
+const int button4Pin = 33; // Botão de destravamento da porta
+```
+
+Os botões estão conectados a diferentes pinos do microcontrolador (ESP32), cada um representando um tipo de evento no sistema: coleta de biometria de colaborador, aluno, pessoa não cadastrada, e o botão de destravamento da porta.
+
+```cpp
+const int led1Pin = 23; // LED para colaborador
+const int led2Pin = 5;  // LED para aluno
+const int led3Pin = 4;  // LED para biometria não cadastrada
+const int led4Pin = 2;  // LED para porta destravada
+const int led5Pin = 15; // LED de notificação para destravar a porta
+```
+
+Cada LED foi mapeado para um pino específico. Esses LEDs servem como feedback visual para indicar o sucesso ou falha de uma ação. Por exemplo, o `led1Pin` acende quando a biometria de um colaborador é reconhecida, enquanto o `led4Pin` acende quando a porta é destravada.
+
+4. **Debounce e Controle de Tempo**
+
+```cpp
+const unsigned long debounceDelay = 50;
+```
+O código usa uma técnica chamada "debounce" para evitar leituras incorretas dos botões quando pressionados. Isso acontece porque os botões mecânicos podem gerar "ruído" elétrico ao serem acionados, fazendo com que o sistema detecte múltiplas pressões em vez de uma única. O `debounceDelay` define o tempo de estabilização do botão.
+
+5. **Classe para Gerenciamento dos LEDs**
+
+```cpp
+class GerenciadorDeLED {
+    public:
+    int ledPin;
+    int ledState;
+    unsigned long ledOnTime;
+
+    // Construtor da classe
+    GerenciadorDeLED(int pin) {
+      ledPin = pin;
+      ledState = LOW;
+      ledOnTime = 0;
+      pinMode(ledPin, OUTPUT);
+    }
+
+    // Método para acender o LED e controlar seu estado
+    void ligarLED() {
+      ledState = HIGH;
+      ledOnTime = millis(); // Armazena o tempo de início
+      digitalWrite(ledPin, ledState); // Liga o LED
+    }
+
+    // Método para desligar o LED
+    void desligarLED() {
+      ledState = LOW;
+      digitalWrite(ledPin, ledState); // Desliga o LED
+    }
+
+    // Método para verificar o tempo e desligar o LED após o intervalo definido
+    void atualizarLED() {
+      if (ledState == HIGH && millis() - ledOnTime >= screenTimeout) { // 2 segundos
+        desligarLED(); // Desliga o LED após o tempo
+      }
+    }
+}
+```
+A classe `GerenciadorDeLED` é responsável por gerenciar o estado dos LEDs, ligando-os quando um evento é detectado e apagando-os automaticamente após um tempo definido (`screenTimeout`). Isso garante que os LEDs só fiquem acesos por um curto período, evitando consumo desnecessário de energia e indicando visualmente o status apenas enquanto necessário.
+
+6. **Mensagens no Display LCD**
+
+```cpp
+const char* messages[4][2] = {
+  {"Colaborador ", "Bem-vindo!"},
+  {"Aluno ", "Aguarde!"},
+  {"Digital não", "reconhecida"},
+  {"Aluno", "Acesso liberado"}
+};
+```
+As mensagens exibidas no LCD são armazenadas em uma matriz de strings. Dependendo do botão pressionado, o sistema escolhe a mensagem apropriada para ser mostrada. Por exemplo, quando o botão de um colaborador é pressionado, a mensagem "Colaborador - Bem-vindo!" é exibida.
+
+7. **Funções para Verificar Botões**
+
+`verificarBotao`
+
+Essa função verifica o estado dos botões e atualiza os LEDs e o display LCD de acordo com a biometria coletada (colaborador, aluno ou não cadastrado).
+
+```cpp
+void verificarBotao(int buttonState, bool &lastButtonState, unsigned long currentTime, int i, unsigned long &lastDebounceTime, GerenciadorDeLED &led, GerenciadorDeLED &outroLed1, GerenciadorDeLED &outroLed2, int buttonPin, bool openDoor, bool ringDoorbell) {
+    //Consultar o simulador para acessar o código completo
+}
+```
+- **buttonState**: O estado atual do botão.
+- **lastButtonState**: Armazena o último estado do botão para detectar mudanças.
+- **currentTime**: Tempo atual obtido pela função `millis()`.
+- **i**: Índice que identifica qual mensagem deve ser exibida no LCD.
+- **led**: O LED correspondente ao botão pressionado.
+- **openDoor/ringDoorbell**: Flags que determinam se a porta deve ser destravada ou se a campainha deve tocar.
+
+Essa função desliga LEDs relacionados a outras biometrias quando um novo botão é pressionado, evita a leitura duplicada de um botão (debounce) e liga o LED associado ao botão pressionado.
+
+`verificarCampainha`
+
+A função `verificarCampainha` trata exclusivamente o botão de destravamento da porta, que aciona o LED da porta quando pressionado e desliga a notificação de campainha.
+
+8. **Função `setup()`**
+
+```cpp
+void setup() {
+    Serial.begin(9600);
+    lcd.init();
+    lcd.backlight();
+    pinMode(button1Pin, INPUT);
+    pinMode(button2Pin, INPUT);
+    pinMode(button3Pin, INPUT);
+    pinMode(button4Pin, INPUT);
+}
+```
+A função `setup()` é executada uma vez no início do programa. Ela inicializa a comunicação serial a 9600 bps para depuração, configura o LCD para exibir informações e define os pinos dos botões como entrada.
+
+9. **Função `loop()`**
+
+```cpp
+void loop() {
+    // Implementação...
+}
+```
+A função `loop()` é executada repetidamente enquanto o programa estiver rodando. Ela lê o estado de cada botão e chama as funções `verificarBotao()` e `verificarCampainha()` para atualizar o estado do sistema, LEDs e LCD. Se nenhum botão for pressionado por 2 segundos, a tela do LCD é apagada para economizar energia.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Após compreender quais componentes foram utilizados, como eles se conectam e como o código foi implementado de forma a atender às necessidades do sistema, é preciso compreender quais casos de teste foram considerados para representar os possíveis usos do sistema.
+
+#### 3.4.1.3. Casos de Teste
+
+&nbsp;&nbsp;&nbsp;&nbsp;A seguir (Quadro X), encontra-se um registro detalhado das diversas situações de teste do protótipo. Esses testes cobrem tanto casos de sucesso quanto falhas potenciais, representando diferentes possibilidades de uso do sistema. Cada cenário foi cuidadosamente elaborado para simular situações reais, considerando não apenas o comportamento esperado das leituras e escritas, mas também inconsistências que poderiam ocorrer durante o uso.
+
+</div>
+<div align="center">
+<sub>Quadro 1 - Casos de teste</sub>
+</div>
+
+
+| #  | Bloco                          | Componente de entrada               | Leitura da entrada                | Componente de saída                 | Leitura da saída                                                                                                                                                 | Descrição                                                                                   |
+|----|---------------------------------|-------------------------------------|-----------------------------------|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Leitor biométrico representado pelo botão | Botão 1                           | Botão pressionado                 | Led Azul, display LCD               | Mensagem "Colaborador - Bem-vindo!" no display por 2 segundos, Led Azul acende por 2 segundos                                                                   | Quando um colaborador é identificado, é fornecido um feedback visual                         |
+| 02 | Leitor biométrico representado pelo botão | Botão 2                           | Botão pressionado                 | Led Verde, display LCD, Led Amarelo | Mensagem "Aluno - Aguarde!" no display, Led Verde aceso por 2 segundos, Led Amarelo acende até que o botão de destravamento da porta seja pressionado.             | Quando um aluno é identificado, o sistema solicita ao colaborador que destrave a porta.        |
+| 03 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display por 2 segundos, Led Vermelho acende por 2 segundos                                                                | Quando uma biometria não cadastrada é identificada, o sistema informa o erro e não abre a porta |
+| 04 | Leitor biométrico representado pelo botão | Botão 4                           | Botão pressionado                 | Led Verde, display LCD              | Mensagem "Aluno - Acesso liberado" no display por 2 segundos, Led Verde aceso por 2 segundos, Led Amarelo apagado                                                | Quando o botão de destravamento da porta é pressionado, o sistema abre a porta para o aluno    |
+| 05 | Leitor biométrico representado pelo botão | Botão 1 não pressionado corretamente | Botão parcialmente pressionado    | Nenhum                               | Nenhuma resposta do sistema                                                                                                                                    | O botão foi pressionado de forma incorreta, sem resposta do sistema                           |
+| 06 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display, mas Led Vermelho não acende devido a falha no LED                                                                 | Simulação de falha do LED, onde a mensagem no display é correta, mas o LED não responde        |
+| 07 | Sistema de controle de porta     | Botão 4                           | Botão pressionado                 | Led Verde                           | Led Verde não acende após botão ser pressionado devido a falha de comunicação                                                                                   | Simulação de falha no botão de destravamento da porta                                         |
+| 08 | Teste de simultaneidade          | Botão 1 e 2 pressionados simultaneamente | Botão pressionado ao mesmo tempo | Led Azul, Led Verde, display LCD    | Apenas a primeira biometria reconhecida é processada, a segunda é ignorada, Led Azul acende, Led Verde não acende                                                | Testa o comportamento do sistema quando duas biometrias são inseridas ao mesmo tempo          |
+| 09 | Falha de comunicação             | Falha no sistema de leitura        | Nenhum                            | Nenhuma                             | O sistema não responde devido a falha no microcontrolador ou na comunicação                                                                                     | Simula uma falha crítica, onde o sistema não responde e não processa nenhuma leitura          |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+#### 3.4.1.4. Simulação Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
+
+<div align="center">
+
+<sub>Figura X - Protótipo Colaborador</sub>
+
+<img src="../assets/prototipo03.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X - Protótipo Aluno</sub>
+
+<img src="../assets/prototipo02.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X - Protótipo Acesso não autorizado</sub>
+
+<img src="../assets/prototipo01.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
@@ -760,11 +1394,17 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
+[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
 Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
 Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
+[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+
+‌
+[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

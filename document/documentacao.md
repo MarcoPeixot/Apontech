@@ -617,15 +617,23 @@ _Coloque aqui seu Storyboard:_
 
 ### 3.3.1. Requisitos Funcionais
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser definido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é necessário e dá um foco para a equipe responsável pelo projeto.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
-1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida.
-2. **Requisitos Não Funcionais (RNF)**: esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema.
-3. **Regras de Negócio (RN)**: as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará".
+1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida [G].
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme. 
+    **Exemplo**: Em um sistema de loja online, um requisito funcional poderia ser “permitir que o cliente adicione produtos ao carrinho” ou “realizar o pagamento por cartão de crédito”.
+
+2. **Requisitos Não Funcionais (RNF):** esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema[G].
+
+    **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
+
+3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+
+    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
 
@@ -877,9 +885,9 @@ _Coloque aqui seu Storyboard:_
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema, porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções críticas, como o registro de entradas e saídas de colaboradores e alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
 
@@ -991,11 +999,16 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
+[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
 Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
 Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
+[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+
+‌

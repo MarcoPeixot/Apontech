@@ -588,15 +588,16 @@ Da mesma forma, as personas são representações fictícias de usuários ideais
 
 No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
+
 <div align="center">
-  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
-<img src="../assets/ana.png" alt="canvas">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
+<img src="../assets/certo1.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
 
 <div align="center">
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
-<img src="../assets/ana2.png" alt="canvas">
+<img src="../assets/certo2.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
 
@@ -619,9 +620,9 @@ No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma sol
    <br></br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
-**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência de cada aluno.
 
-**Ezequiel Oliveira:** Nossa solução vai atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
+**Ezequiel Oliveira:** Nossa solução visa atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	

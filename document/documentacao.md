@@ -763,7 +763,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
 
 #### 3.4.1.2. Detalhamento do Código
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o código desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi desenvolvido para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
 
 1. **Bibliotecas Utilizadas**
 

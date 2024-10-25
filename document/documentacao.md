@@ -640,18 +640,283 @@ _Coloque aqui seu Storyboard:_
 
 ## 3.3. Solução Técnica	
 
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
+### 3.3.1. Requisitos Funcionais
 
-### 3.3.1. Requisitos Funcionais (sprint 1)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida [G].
 
-| **RF#** | **Descrição** | **Regra de negócio** | 
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+    **Exemplo**: Em um sistema de loja online, um requisito funcional poderia ser “permitir que o cliente adicione produtos ao carrinho” ou “realizar o pagamento por cartão de crédito”.
+
+2. **Requisitos Não Funcionais (RNF):** esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema[G].
+
+    **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
+
+3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+
+    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Nome | Nome curto do RF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição | Descrição do RF |
+| Regra de Negócio | Define a regra de negócio a qual o RF está associado |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhower.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
+
+|Requisito Funcional 01| |
+|---| --- | 
+| Identificador | RF01 |
+| Nome | Coleta de dados | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 2 (RF02)</sub>
+
+|Requisito Funcional 02| |
+|---| --- | 
+| Identificador | RF02 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 3 (RF03)</sub>
+
+|Requisito Funcional 03| |
+|---| --- | 
+| Identificador | RF03 |
+| Nome | Envio dos dados para a planilha | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
+| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 4 (RF04)</sub>
+
+|Requisito Funcional 04| |
+|---| --- | 
+| Identificador | RF04 |
+| Nome | Controle de Registro e Saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
+| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 5 (RF05)</sub>
+
+|Requisito Funcional 05  |  |
+|---| --- | 
+| Identificador | RF05 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 6 (RF06)</sub>
+
+|Requisito Funcional 06 | |
+|---| --- | 
+| Identificador | RF06 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
+| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 7 (RF07)</sub>
+
+|Requisito Funcional 07| |
+|---| --- | 
+| Identificador | RF07 |
+| Nome | Alerta de ausência de registro de entrada por muito tempo | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
+| Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 8 (RF08)</sub>
+
+|Requisito Funcional 08| |
+|---| --- | 
+| Identificador | RF08 |
+| Nome | Destravar porta de entrada do instituto para os colaboradores | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
+| Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 9 (RF09)</sub>
+
+|Requisito Funcional 09| |
+|---| --- | 
+| Identificador | RF09 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 8 |
+| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
+| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 10 (RF10)</sub>
+
+|Requisito Funcional 10| |
+|---| --- | 
+| Identificador | RF10 |
+| Nome | Notificação e abertura de porta por maçaneta digital | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 9 |
+| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
+| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
@@ -1022,12 +1287,17 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
+[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
 Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
 Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
+[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+
+‌
 [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

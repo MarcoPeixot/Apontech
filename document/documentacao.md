@@ -572,10 +572,85 @@ Declaro que li e compreendi os termos aqui apresentados, e consinto com o tratam
 
 
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+### 3.1.7. Bill of Material (BOM)
+&nbsp;&nbsp;&nbsp;&nbsp; O Bill of Material (BOM), ou Lista de Materiais, é um documento que descreve todos os componentes, peças e materiais necessários para fabricar, construir ou reparar um produto. Essa lista é utilizada para garantir que todos os itens necessários estejam disponíveis para o desenvolvimento do projeto, além de facilitar a logística e o controle de estoque. Sendo que, cada um desses itens do BOM contém informações, como descrições, quantidades necessárias, especificações técnicas, e em alguns casos, fornecedores e prazos de entrega. 
+
+&nbsp;&nbsp;&nbsp;&nbsp; No contexto desse projeto, o Bill of Materials (BOM) é baseado em componentes eletrônicos para funcionamento de um leitor biométrico conectado a uma rede, permitindo o monitoramento e controle de entradas e saídas, conforme consta na tabela abaixo.
+
+<div align="center">
+<sup>Tabela Y - Bill of Materials</sup>
+
+**Bill of Materials - Controle de Acesso Biométrico**
+
+| **Categorias**           | **Quantidades** | **Referências dos Componentes na PCI** | **Códigos dos Componentes (Fabricante)** |
+|--------------------------|-----------------|----------------------------------------|-----------------------------------------|
+| **Microcontroladores**    | 1               | Placa de Arduino Uno                  | ATMEGA328P                              |
+| **Microcontroladores**    | 1               | ESP32                                 | ESP32-WROOM-32U                         |
+| **Antenas**               | 1               | Antena                                | 433MHz 3dbi + Cabo Pigtail UFL/IPX4     |
+| **Displays**              | 1               | Arduino Display LCD                   | LCD 16x2                                |
+| **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
+| **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
+| **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
+| **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
+| **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
+| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Resistores**            | 4               | Resistor 10K 1/4W                     | Resistor 10K                            |
+| **Resistores**            | 4               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
+| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+
+<sub>Fonte: material produzido pelos autores (2024)</sub>
+</div>
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; A partir dessa tabela, é possível verificar os seguintes componentes do projeto:
+
+1. **Microcontroladores**
+- **Placa de Arduino Uno (ATMEGA328P)**: Responsável por controlar os outros componentes eletrônicos e sensores. Sendo que, o microcontrolador ATMEGA328P oferece recursos de processamento para gerenciar a leitura dos dados biométricos e a interface com outros dispositivos.
+  
+- **ESP32-WROOM-32U**: Um microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
+
+2. **Antenas**
+- **Antena 433MHz 3dbi com Cabo Pigtail UFL/IPX4**: Utilizada para comunicação sem fio em frequências de 433MHz, permitindo que os dados sejam enviados entre o dispositivo e o servidor de controle de acesso.
+
+3. **Displays**
+- **Arduino Display LCD 16x2**: Um display que permite exibir informações sobre o status do sistema, como indicações de acesso autorizado, tempo de resposta ou erro no processo de leitura biométrica.
+
+4. **Sensores Biométricos**
+- **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
+
+5. **Relés e Atuadores**
+- **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
+
+- **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
+
+6. **Indicadores Visuais**
+- **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
+
+- **LED Difuso 5mm Verde**: Indica o sucesso na leitura da impressão digital e a autorização do acesso. No qual, o LED verde é aceso para confirmar visualmente que o usuário foi identificado corretamente.
+
+7. **Placas de Montagem**
+- **Protoboard 830 Pontos**: Utilizado para montagem e testes dos circuitos sem a necessidade de soldagem. 
+
+8. **Cabos**
+- **Cabo USB para Micro USB**: Utilizado para fornecer energia ao microcontrolador ESP32 e também para comunicação com o Arduino.
+
+- **Cabos Jumper Macho x Macho 20 cm**: Usados para conectar os diferentes componentes na protoboard, facilitando o design do sistema e a interconexão entre o microcontrolador, sensores e atuadores.
+
+9. **Resistores**
+- **Resistor 10K 1/4W**: Usado em circuitos para controlar os níveis de tensão em sinais digitais, garantindo que os sinais de entrada e saída sejam lidos corretamente.
+
+- **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
+
+10. **Capacitores**
+- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O **Bill of Materials (BOM)** descrito nesta seção apresenta os componentes necessários para a construção do sistema de controle e acesso para o Instituto Apontar, incluindo desde microcontroladores e sensores biométricos até atuadores e indicadores visuais, no qual cada possui um papel para o funcionamento eficiente da solução. Sendo assim, o BOM foi desenvolvido visando garantir a compatibilidade de todos os componentes, além de facilitar a montagem, manutenção e possíveis expansões do sistema. 
+
+Para consultar a lista completa dos materiais basta acessar a [planilha do Google](https://docs.google.com/spreadsheets/d/1EjXS_Zc9LpcHZLSF6SvObl5p_cktWt3We0OatSsMb38/edit?usp=sharing) ou [arquivo](./outros/Bill%20Of%20Materials.pdf) presente nesse repositório.
 
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 

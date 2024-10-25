@@ -560,32 +560,132 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+### 3.1.7. Bill of Material (BOM)
+&nbsp;&nbsp;&nbsp;&nbsp; O Bill of Material (BOM), ou Lista de Materiais, é um documento que descreve todos os componentes, peças e materiais necessários para fabricar, construir ou reparar um produto. Essa lista é utilizada para garantir que todos os itens necessários estejam disponíveis para o desenvolvimento do projeto, além de facilitar a logística e o controle de estoque. Sendo que, cada um desses itens do BOM contém informações, como descrições, quantidades necessárias, especificações técnicas, e em alguns casos, fornecedores e prazos de entrega. 
+
+&nbsp;&nbsp;&nbsp;&nbsp; No contexto desse projeto, o Bill of Materials (BOM) é baseado em componentes eletrônicos para funcionamento de um leitor biométrico conectado a uma rede, permitindo o monitoramento e controle de entradas e saídas, conforme consta na tabela abaixo.
+
+<div align="center">
+<sup>Tabela Y - Bill of Materials</sup>
+
+**Bill of Materials - Controle de Acesso Biométrico**
+
+| **Categorias**           | **Quantidades** | **Referências dos Componentes na PCI** | **Códigos dos Componentes (Fabricante)** |
+|--------------------------|-----------------|----------------------------------------|-----------------------------------------|
+| **Microcontroladores**    | 1               | Placa de Arduino Uno                  | ATMEGA328P                              |
+| **Microcontroladores**    | 1               | ESP32                                 | ESP32-WROOM-32U                         |
+| **Antenas**               | 1               | Antena                                | 433MHz 3dbi + Cabo Pigtail UFL/IPX4     |
+| **Displays**              | 1               | Arduino Display LCD                   | LCD 16x2                                |
+| **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
+| **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
+| **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
+| **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
+| **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
+| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Resistores**            | 4               | Resistor 10K 1/4W                     | Resistor 10K                            |
+| **Resistores**            | 4               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
+| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+
+<sub>Fonte: material produzido pelos autores (2024)</sub>
+</div>
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; A partir dessa tabela, é possível verificar os seguintes componentes do projeto:
+
+1. **Microcontroladores**
+- **Placa de Arduino Uno (ATMEGA328P)**: Responsável por controlar os outros componentes eletrônicos e sensores. Sendo que, o microcontrolador ATMEGA328P oferece recursos de processamento para gerenciar a leitura dos dados biométricos e a interface com outros dispositivos.
+  
+- **ESP32-WROOM-32U**: Um microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
+
+2. **Antenas**
+- **Antena 433MHz 3dbi com Cabo Pigtail UFL/IPX4**: Utilizada para comunicação sem fio em frequências de 433MHz, permitindo que os dados sejam enviados entre o dispositivo e o servidor de controle de acesso.
+
+3. **Displays**
+- **Arduino Display LCD 16x2**: Um display que permite exibir informações sobre o status do sistema, como indicações de acesso autorizado, tempo de resposta ou erro no processo de leitura biométrica.
+
+4. **Sensores Biométricos**
+- **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
+
+5. **Relés e Atuadores**
+- **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
+
+- **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
+
+6. **Indicadores Visuais**
+- **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
+
+- **LED Difuso 5mm Verde**: Indica o sucesso na leitura da impressão digital e a autorização do acesso. No qual, o LED verde é aceso para confirmar visualmente que o usuário foi identificado corretamente.
+
+7. **Placas de Montagem**
+- **Protoboard 830 Pontos**: Utilizado para montagem e testes dos circuitos sem a necessidade de soldagem. 
+
+8. **Cabos**
+- **Cabo USB para Micro USB**: Utilizado para fornecer energia ao microcontrolador ESP32 e também para comunicação com o Arduino.
+
+- **Cabos Jumper Macho x Macho 20 cm**: Usados para conectar os diferentes componentes na protoboard, facilitando o design do sistema e a interconexão entre o microcontrolador, sensores e atuadores.
+
+9. **Resistores**
+- **Resistor 10K 1/4W**: Usado em circuitos para controlar os níveis de tensão em sinais digitais, garantindo que os sinais de entrada e saída sejam lidos corretamente.
+
+- **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
+
+10. **Capacitores**
+- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O **Bill of Materials (BOM)** descrito nesta seção apresenta os componentes necessários para a construção do sistema de controle e acesso para o Instituto Apontar, incluindo desde microcontroladores e sensores biométricos até atuadores e indicadores visuais, no qual cada possui um papel para o funcionamento eficiente da solução. Sendo assim, o BOM foi desenvolvido visando garantir a compatibilidade de todos os componentes, além de facilitar a montagem, manutenção e possíveis expansões do sistema. 
+
+Para consultar a lista completa dos materiais basta acessar a [planilha do Google](https://docs.google.com/spreadsheets/d/1EjXS_Zc9LpcHZLSF6SvObl5p_cktWt3We0OatSsMb38/edit?usp=sharing) ou [arquivo](./outros/Bill%20Of%20Materials.pdf) presente nesse repositório.
 
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
-### 3.2.1. Personas (sprint 1)	
+### 3.2.1. Personas 
     
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;As personas são representações fictícias de usuários ideais baseadas em pesquisas, fundamentais para guiar estratégias no desenvolvimento de um produto. Elas permitem que empresas e equipes compreendam profundamente as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços à produção das personas, as organizações podem melhorar a conformidade do projeto com as expectativas do cliente, tornando-se mais próximas de um mercado cada vez mais orientado pelo consumidor. Até o momento, identificamos duas personas: uma colaboradora do Apontar, representada por Ana Carolina, e um aluno do instituto, representado por Ezequiel Oliveira. A seguir, cada persona será detalhada.
+  Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+
+Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+
+No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
-  <sub>Figura X- Persona 1 - Ana Carolina  </sub>
-<img src="../assets/ana-persona.png" alt="canvas">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1 </sub>
+<img src="../assets/ana.png" alt="canvas">
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 </div>
-  
+
+<div align="center">
+  <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+<img src="../assets/ana2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+<img src="../assets/aluno.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+
+<div align="center">
+  <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+<img src="../assets/aluno2.png" alt="canvas">
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+</div>
+
+
+   <br></br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
 **Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência dos alunos.
-_Coloque aqui suas Personas:_
-- _Representação fictícia do público-alvo._
-- _Baseada em dados reais e pesquisas._
-- _Humaniza o público, facilitando decisões centradas no usuário._
-- _Trabalhar na criação de pelo menos uma Persona_
+
+**Ezequiel Oliveira:** Nossa solução vai atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
+
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
@@ -603,18 +703,283 @@ _Coloque aqui seu Storyboard:_
 
 ## 3.3. Solução Técnica	
 
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
+### 3.3.1. Requisitos Funcionais
 
-### 3.3.1. Requisitos Funcionais (sprint 1)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme o Tribunal Regional do Trabalho da 9ª Região, um requisito pode ser entendido como a definição documentada de uma propriedade ou comportamento que o produto deve atender. Sendo assim, esse termo define o que é preciso desenvolver e dá um foco para a equipe responsável pelo projeto [F].
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, é possível considerar que os requisitos levam em conta as necessidades do usuário, as exigências do negócio e os desejos da empresa para construir um determinando sistema [G]. Para atingir esses três fatores, existem três tipos de requisitos, sendo esses:
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
+1. **Requisitos Funcionais (RF)**: que são as funções que um sistema deve atender ou realizar, podendo ser uma exigência, solicitação, desejo e/ou necessidade. Dessa forma, o requisito funcional não é necessariamente uma funcionalidade, mas uma necessidade funcional (ou função) a ser atendida [G].
 
-| **RF#** | **Descrição** | **Regra de negócio** | 
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+    **Exemplo**: Em um sistema de loja online, um requisito funcional poderia ser “permitir que o cliente adicione produtos ao carrinho” ou “realizar o pagamento por cartão de crédito”.
+
+2. **Requisitos Não Funcionais (RNF):** esse tipo de requisito não é necessariamente uma funcionalidade, mas é algo que precisa ser realizado para que o produto atenda ao seu objetivo. Esse tipo de requisito está associado ao desempenho, disponibilidade, segurança, usabilidade e compatibilidade do sistema. Em resumo, ele funciona como "regras" implícitas para garantir o bom funcionamento do sistema[G].
+
+    **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
+
+3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+
+    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Nome | Nome curto do RF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição | Descrição do RF |
+| Regra de Negócio | Define a regra de negócio a qual o RF está associado |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, para fazer a definição de prioridade de cada um desses requisitos foi utilizado a matriz de Eisenhower (figura abaixo) e uma escala numérica de 1 a 10, sendo que os requisitos com prioridade 1 a 3 estão no quadrante 1 (Urgente e Importante), de 4 a 6 no quadrante 2 (importante e não urgente), de 7 a 8 no quadrante 3 (Urgente e não importante) e de 9 a 10 estão no quadrante 4 (não urgente e não importante). 
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhower.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
+
+|Requisito Funcional 01| |
+|---| --- | 
+| Identificador | RF01 |
+| Nome | Coleta de dados | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 2 (RF02)</sub>
+
+|Requisito Funcional 02| |
+|---| --- | 
+| Identificador | RF02 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
+| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 3 (RF03)</sub>
+
+|Requisito Funcional 03| |
+|---| --- | 
+| Identificador | RF03 |
+| Nome | Envio dos dados para a planilha | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
+| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 4 (RF04)</sub>
+
+|Requisito Funcional 04| |
+|---| --- | 
+| Identificador | RF04 |
+| Nome | Controle de Registro e Saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
+| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 5 (RF05)</sub>
+
+|Requisito Funcional 05  |  |
+|---| --- | 
+| Identificador | RF05 |
+| Nome | Registro de horário de entrada e saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 6 (RF06)</sub>
+
+|Requisito Funcional 06 | |
+|---| --- | 
+| Identificador | RF06 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
+| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 7 (RF07)</sub>
+
+|Requisito Funcional 07| |
+|---| --- | 
+| Identificador | RF07 |
+| Nome | Alerta de ausência de registro de entrada por muito tempo | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
+| Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 8 (RF08)</sub>
+
+|Requisito Funcional 08| |
+|---| --- | 
+| Identificador | RF08 |
+| Nome | Destravar porta de entrada do instituto para os colaboradores | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
+| Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 9 (RF09)</sub>
+
+|Requisito Funcional 09| |
+|---| --- | 
+| Identificador | RF09 |
+| Nome | Alerta de falta de registro de saída | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 8 |
+| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
+| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 10 (RF10)</sub>
+
+|Requisito Funcional 10| |
+|---| --- | 
+| Identificador | RF10 |
+| Nome | Notificação e abertura de porta por maçaneta digital | 
+| Módulo | Não se Aplica | 
+| Data de Criação | 22/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 23/10/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.1 |
+| Prioridade | 9 |
+| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
+| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
+
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, dentre os requisitos definidos são incluídos desde funções essenciais, como o registro de entradas e saídas de colaboradores e de alunos (RF01 e RF02), até funcionalidades adicionais, como envio de dados para planilhas em tempo real (RF03) e alertas de ausência ou falta de registro (RF06 e RF07). Além disso, também foram estabelecidas regras de negócio (RN) para assegurar o funcionamento automatizado e seguro do sistema, atendendo às demandas de segurança e usabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Somado a isso, foi utilizado a Matriz de Eisenhower como uma ferramenta para priorização, que permite a análise de quais requisitos possuem maior impacto e urgência na operação do sistema. Sendo assim, requisitos como a coleta de dados biométricos (RF01) e o registro de horários (RF02) foram classificados como prioritários, pois são essenciais para o funcionamento básico do sistema, estando no quadrante 1 (Urgente e Importante). Enquanto outros requisitos, como o alerta de falta de registro de saída (RF06) e a consulta de registros via dashboard (RF05), foram classificados como importantes, mas não urgentes, permitindo o seu desenvolvimento em fases subsequentes do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
@@ -673,18 +1038,281 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ## 3.4. Resultados	
 
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
+### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+<div align="center">
+<sub>Figura X - Simulação no Wowki</sub>
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+<img src="../assets/simulacao.png" width="100%">
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
 
-**#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição**
-|----------|----------|----------|----------|----------|----------|----------|
-|01|ex. medidor de umidade relativa do ar|ex. “sensor de umidade XPTO”| < 100 | ex. led amarelo | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
+
+<div align="center">
+<sub>Figura X - Simulação no Wowki</sub>
+<img src="../assets/simulacao_descricao.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, um display LCD foi integrado ao sistema para exibir mensagens relacionadas ao status do acesso. Dependendo do botão pressionado, mensagens específicas são mostradas no LCD. Por exemplo, ao pressionar o botão de um colaborador, a mensagem "Colaborador - Bem-vindo!" é exibida e o LED azul é aceso. Já ao pressionar o botão de um aluno, a mensagem "Aluno - Aguarde!" aparece, acompanhada do acionamento do LED verde. Quando uma pessoa sem a digital registrada tenta o acesso, a mensagem "Digital não reconhecida" é exibida e o LED vermelho é aceso.
+
+#### 3.4.1.1. Explicação Técnica
+
+&nbsp;&nbsp;&nbsp;&nbsp; Objetivando facilitar o entendimento do funcionamento do sistema de controle de acesso biométrico baseado em ESP32, foi feita a descrição dos componentes físicos do código e dos testes realizados no simulador Wokwi. Sendo assim, conforme demonstrado anteriormente, os componentes utilizados nesse projeto e suas funções compreende:
+
+- **ESP32-WROOM-32U**: 
+  O ESP32 é o microcontrolador principal, responsável por gerenciar as entradas e saídas do sistema. Ele também suporta comunicação via Wi-Fi, o que permite a integração do sistema com serviços na nuvem ou dashboards online. Nesse sistema ele é responsável pelo gerenciamento do controle de LEDs, botões e o display LCD.
+
+- **Display LCD 16x2**: 
+  Este display é usado para fornecer feedback visual ao usuário. O display 16x2 significa que ele tem 16 colunas e 2 linhas, sendo capaz de mostrar mensagens como "Colaborador - Bem-vindo!" ou "Digital não reconhecida". Ele é controlado pelo ESP32, que envia as mensagens apropriadas para exibição.
+
+- **LEDs (Azul, Verdes, Vermelho, Amarelo)**:
+  Os LEDs são usados como indicadores visuais para mostrar o status da biometria e do sistema:
+  - **LED Azul**: Indica que a biometria de um colaborador foi reconhecida.
+  - **LED Verde 01**: Indica que a biometria de um aluno foi reconhecida.
+  - **LED Vermelho**: Indica que a biometria não está cadastrada no sistema.
+  - **LED Verde 02**: Indica que a porta foi destravada.
+  - **LED Amarelo**: Indica que um aluno está aguardando a porta ser aberta.
+- **Botões**: 
+  Os botões simulam a leitura da biometria de diferentes usuários:
+  - **Botão 1**: Representa a biometria de um colaborador.
+  - **Botão 2**: Representa a biometria de um aluno.
+  - **Botão 3**: Representa uma biometria não cadastrada.
+  - **Botão 4**: É o botão de destravamento da porta, acionado manualmente por um colaborador após a leitura da biometria de um aluno.
+
+- **Resistores**:
+  Os resistores limitam a corrente que passa pelos LEDs para evitar danos aos componentes e garantir que eles funcionem corretamente. Cada LED tem seu próprio resistor, e os valores dos resistores são escolhidos para garantir que a corrente esteja dentro do limite de segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, os componentes por si só não são capazes de realizar algo se eles não estiverem conectados, sendo assim, as principais conexões realizadas nesse sistema são:
+
+- **ESP32 e LEDs**:
+  Cada LED está conectado a um pino digital do ESP32, que controla seu estado (ligado ou desligado) dependendo das condições de entrada:
+  - **LED Azul** (Colaborador): Conectado ao pino 23 do ESP32.
+  - **LED Verde 01** (Aluno): Conectado ao pino 6.
+  - **LED Vermelho** (Não Cadastrado): Conectado ao pino 4.
+  - **LED Verde 02** (Porta): Conectado ao pino 2.
+  - **LED Amarelo** (Campainha): Conectado ao pino 15.
+
+- **Botões**:
+  Cada botão é conectado a um pino de entrada digital do ESP32. Quando pressionado, ele simula a leitura de uma biometria e ativa o circuito apropriado:
+  - **Botão 1 (Colaborador)**: Conectado ao pino 18.
+  - **Botão 2 (Aluno)**: Conectado ao pino 19.
+  - **Botão 3 (Não Cadastrado)**: Conectado ao pino 17.
+  - **Botão 4 (Destravamento da Porta)**: Conectado ao pino 33.
+
+- **Display LCD 16x2**:
+  O display é conectado ao ESP32 através de uma interface I2C (pinos SDA e SCL). Esses pinos permitem que o ESP32 envie informações para o display de forma serial, economizando pinos GPIO.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Por fim, após realizada as conexões detalhadas acima, o sistema apresenta o seguinte funcionamento:
+
+1. **Colaborador Identificado**: Quando o botão 1 é pressionado, o sistema simula o reconhecimento da biometria de um colaborador. O LED azul acende e a mensagem "Colaborador - Bem-vindo!" é exibida no display. Esse feedback é mantido por 2 segundos.
+
+2. **Aluno Identificado**: Quando o botão 2 é pressionado, o sistema reconhece um aluno. A mensagem "Aluno - Aguarde!" aparece no display, o LED verde acende e o LED amarelo (campainha) continua ligado até que o botão de destravamento da porta (botão 4) seja pressionado. Ao apertar o botão 4, o LED verde permanece aceso e o LED amarelo apaga, indicando que a porta foi destravada.
+
+3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
+
+#### 3.4.1.2. Detalhamento do Código
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+
+1. **Bibliotecas Utilizadas**
+
+```cpp
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+```
+Essas bibliotecas são necessárias para controlar o display LCD através do protocolo I2C (Inter-Integrated Circuit), uma interface que permite a comunicação com o display usando apenas dois pinos: SDA e SCL. A biblioteca `LiquidCrystal_I2C` facilita o controle do LCD por meio de funções predefinidas.
+
+2. **Configuração do Display LCD**
+
+```cpp
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+```
+O objeto `lcd` é inicializado com o endereço I2C padrão (`0x27`) e define o tamanho do display como 16 colunas por 2 linhas. Isso permite que o sistema escreva mensagens de até 16 caracteres em duas linhas. Caso o endereço do display I2C seja diferente, ele poderá ser ajustado.
+
+3. **Definição dos Pinos para Botões e LEDs**
+
+```cpp
+const int button1Pin = 18; // Coleta biometria colaborador
+const int button2Pin = 19; // Coleta biometria aluno
+const int button3Pin = 17; // Coleta biometria não cadastrada
+const int button4Pin = 33; // Botão de destravamento da porta
+```
+
+Os botões estão conectados a diferentes pinos do microcontrolador (ESP32), cada um representando um tipo de evento no sistema: coleta de biometria de colaborador, aluno, pessoa não cadastrada, e o botão de destravamento da porta.
+
+```cpp
+const int led1Pin = 23; // LED para colaborador
+const int led2Pin = 5;  // LED para aluno
+const int led3Pin = 4;  // LED para biometria não cadastrada
+const int led4Pin = 2;  // LED para porta destravada
+const int led5Pin = 15; // LED de notificação para destravar a porta
+```
+
+Cada LED foi mapeado para um pino específico. Esses LEDs servem como feedback visual para indicar o sucesso ou falha de uma ação. Por exemplo, o `led1Pin` acende quando a biometria de um colaborador é reconhecida, enquanto o `led4Pin` acende quando a porta é destravada.
+
+4. **Debounce e Controle de Tempo**
+
+```cpp
+const unsigned long debounceDelay = 50;
+```
+O código usa uma técnica chamada "debounce" para evitar leituras incorretas dos botões quando pressionados. Isso acontece porque os botões mecânicos podem gerar "ruído" elétrico ao serem acionados, fazendo com que o sistema detecte múltiplas pressões em vez de uma única. O `debounceDelay` define o tempo de estabilização do botão.
+
+5. **Classe para Gerenciamento dos LEDs**
+
+```cpp
+class GerenciadorDeLED {
+    public:
+    int ledPin;
+    int ledState;
+    unsigned long ledOnTime;
+
+    // Construtor da classe
+    GerenciadorDeLED(int pin) {
+      ledPin = pin;
+      ledState = LOW;
+      ledOnTime = 0;
+      pinMode(ledPin, OUTPUT);
+    }
+
+    // Método para acender o LED e controlar seu estado
+    void ligarLED() {
+      ledState = HIGH;
+      ledOnTime = millis(); // Armazena o tempo de início
+      digitalWrite(ledPin, ledState); // Liga o LED
+    }
+
+    // Método para desligar o LED
+    void desligarLED() {
+      ledState = LOW;
+      digitalWrite(ledPin, ledState); // Desliga o LED
+    }
+
+    // Método para verificar o tempo e desligar o LED após o intervalo definido
+    void atualizarLED() {
+      if (ledState == HIGH && millis() - ledOnTime >= screenTimeout) { // 2 segundos
+        desligarLED(); // Desliga o LED após o tempo
+      }
+    }
+}
+```
+A classe `GerenciadorDeLED` é responsável por gerenciar o estado dos LEDs, ligando-os quando um evento é detectado e apagando-os automaticamente após um tempo definido (`screenTimeout`). Isso garante que os LEDs só fiquem acesos por um curto período, evitando consumo desnecessário de energia e indicando visualmente o status apenas enquanto necessário.
+
+6. **Mensagens no Display LCD**
+
+```cpp
+const char* messages[4][2] = {
+  {"Colaborador ", "Bem-vindo!"},
+  {"Aluno ", "Aguarde!"},
+  {"Digital não", "reconhecida"},
+  {"Aluno", "Acesso liberado"}
+};
+```
+As mensagens exibidas no LCD são armazenadas em uma matriz de strings. Dependendo do botão pressionado, o sistema escolhe a mensagem apropriada para ser mostrada. Por exemplo, quando o botão de um colaborador é pressionado, a mensagem "Colaborador - Bem-vindo!" é exibida.
+
+7. **Funções para Verificar Botões**
+
+`verificarBotao`
+
+Essa função verifica o estado dos botões e atualiza os LEDs e o display LCD de acordo com a biometria coletada (colaborador, aluno ou não cadastrado).
+
+```cpp
+void verificarBotao(int buttonState, bool &lastButtonState, unsigned long currentTime, int i, unsigned long &lastDebounceTime, GerenciadorDeLED &led, GerenciadorDeLED &outroLed1, GerenciadorDeLED &outroLed2, int buttonPin, bool openDoor, bool ringDoorbell) {
+    //Consultar o simulador para acessar o código completo
+}
+```
+- **buttonState**: O estado atual do botão.
+- **lastButtonState**: Armazena o último estado do botão para detectar mudanças.
+- **currentTime**: Tempo atual obtido pela função `millis()`.
+- **i**: Índice que identifica qual mensagem deve ser exibida no LCD.
+- **led**: O LED correspondente ao botão pressionado.
+- **openDoor/ringDoorbell**: Flags que determinam se a porta deve ser destravada ou se a campainha deve tocar.
+
+Essa função desliga LEDs relacionados a outras biometrias quando um novo botão é pressionado, evita a leitura duplicada de um botão (debounce) e liga o LED associado ao botão pressionado.
+
+`verificarCampainha`
+
+A função `verificarCampainha` trata exclusivamente o botão de destravamento da porta, que aciona o LED da porta quando pressionado e desliga a notificação de campainha.
+
+8. **Função `setup()`**
+
+```cpp
+void setup() {
+    Serial.begin(9600);
+    lcd.init();
+    lcd.backlight();
+    pinMode(button1Pin, INPUT);
+    pinMode(button2Pin, INPUT);
+    pinMode(button3Pin, INPUT);
+    pinMode(button4Pin, INPUT);
+}
+```
+A função `setup()` é executada uma vez no início do programa. Ela inicializa a comunicação serial a 9600 bps para depuração, configura o LCD para exibir informações e define os pinos dos botões como entrada.
+
+9. **Função `loop()`**
+
+```cpp
+void loop() {
+    // Implementação...
+}
+```
+A função `loop()` é executada repetidamente enquanto o programa estiver rodando. Ela lê o estado de cada botão e chama as funções `verificarBotao()` e `verificarCampainha()` para atualizar o estado do sistema, LEDs e LCD. Se nenhum botão for pressionado por 2 segundos, a tela do LCD é apagada para economizar energia.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Após compreender quais componentes foram utilizados, como eles se conectam e como o código foi implementado de forma a atender às necessidades do sistema, é preciso compreender quais casos de teste foram considerados para representar os possíveis usos do sistema.
+
+#### 3.4.1.3. Casos de Teste
+
+&nbsp;&nbsp;&nbsp;&nbsp;A seguir (Quadro X), encontra-se um registro detalhado das diversas situações de teste do protótipo. Esses testes cobrem tanto casos de sucesso quanto falhas potenciais, representando diferentes possibilidades de uso do sistema. Cada cenário foi cuidadosamente elaborado para simular situações reais, considerando não apenas o comportamento esperado das leituras e escritas, mas também inconsistências que poderiam ocorrer durante o uso.
+
+</div>
+<div align="center">
+<sub>Quadro 1 - Casos de teste</sub>
+</div>
+
+
+| #  | Bloco                          | Componente de entrada               | Leitura da entrada                | Componente de saída                 | Leitura da saída                                                                                                                                                 | Descrição                                                                                   |
+|----|---------------------------------|-------------------------------------|-----------------------------------|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Leitor biométrico representado pelo botão | Botão 1                           | Botão pressionado                 | Led Azul, display LCD               | Mensagem "Colaborador - Bem-vindo!" no display por 2 segundos, Led Azul acende por 2 segundos                                                                   | Quando um colaborador é identificado, é fornecido um feedback visual                         |
+| 02 | Leitor biométrico representado pelo botão | Botão 2                           | Botão pressionado                 | Led Verde, display LCD, Led Amarelo | Mensagem "Aluno - Aguarde!" no display, Led Verde aceso por 2 segundos, Led Amarelo acende até que o botão de destravamento da porta seja pressionado.             | Quando um aluno é identificado, o sistema solicita ao colaborador que destrave a porta.        |
+| 03 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display por 2 segundos, Led Vermelho acende por 2 segundos                                                                | Quando uma biometria não cadastrada é identificada, o sistema informa o erro e não abre a porta |
+| 04 | Leitor biométrico representado pelo botão | Botão 4                           | Botão pressionado                 | Led Verde, display LCD              | Mensagem "Aluno - Acesso liberado" no display por 2 segundos, Led Verde aceso por 2 segundos, Led Amarelo apagado                                                | Quando o botão de destravamento da porta é pressionado, o sistema abre a porta para o aluno    |
+| 05 | Leitor biométrico representado pelo botão | Botão 1 não pressionado corretamente | Botão parcialmente pressionado    | Nenhum                               | Nenhuma resposta do sistema                                                                                                                                    | O botão foi pressionado de forma incorreta, sem resposta do sistema                           |
+| 06 | Leitor biométrico representado pelo botão | Botão 3                           | Botão pressionado                 | Led Vermelho, display LCD           | Mensagem "Digital não reconhecida" no display, mas Led Vermelho não acende devido a falha no LED                                                                 | Simulação de falha do LED, onde a mensagem no display é correta, mas o LED não responde        |
+| 07 | Sistema de controle de porta     | Botão 4                           | Botão pressionado                 | Led Verde                           | Led Verde não acende após botão ser pressionado devido a falha de comunicação                                                                                   | Simulação de falha no botão de destravamento da porta                                         |
+| 08 | Teste de simultaneidade          | Botão 1 e 2 pressionados simultaneamente | Botão pressionado ao mesmo tempo | Led Azul, Led Verde, display LCD    | Apenas a primeira biometria reconhecida é processada, a segunda é ignorada, Led Azul acende, Led Verde não acende                                                | Testa o comportamento do sistema quando duas biometrias são inseridas ao mesmo tempo          |
+| 09 | Falha de comunicação             | Falha no sistema de leitura        | Nenhum                            | Nenhuma                             | O sistema não responde devido a falha no microcontrolador ou na comunicação                                                                                     | Simula uma falha crítica, onde o sistema não responde e não processa nenhuma leitura          |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+#### 3.4.1.4. Simulação Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
+
+<div align="center">
+<sub>Figura X - Protótipo Colaborador</sub>
+<img src="../assets/prototipo03.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sub>Figura X - Protótipo Aluno</sub>
+<img src="../assets/prototipo02.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+<div align="center">
+<sub>Figura X - Protótipo Acesso não autorizado</sub>
+<img src="../assets/prototipo01.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
@@ -722,11 +1350,17 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[X] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[X] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
+[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
+[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
 Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[X] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[X] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
+[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
 Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[X] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
+[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
 Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
+[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+
+‌
+[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

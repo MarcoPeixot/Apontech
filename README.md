@@ -11,7 +11,7 @@
 ## Apontech
 
 ## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/danielaraujogon%C3%A7alves/">Daniel Augusto Gonçalves</a>
+- <a href="https://www.linkedin.com/in/danielaraujogon%C3%A7alves/">Daniel Augusto de Araújo Gonçalves</a>
 - <a href="https://www.linkedin.com/in/giovanna-britto/">Giovanna Fátima de Britto Vieira</a>
 - <a href="https://www.linkedin.com/in/gucolombini/">Gustavo Colombini</a> 
 - <a href="https://www.linkedin.com/in/isadoragatto/">Isadora Tribst Gatto</a> 

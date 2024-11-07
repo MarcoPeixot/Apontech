@@ -717,6 +717,32 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
+Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
+
+A Jornada do Usuário é o caminho completo que o usuário final irá percorrrer quando ele entra em contato com um determinado produto, ou até mesmo a jornada do usuário antes de conhecer o produto. Nesse sentido, a jornada representa todas as etapas, experiências e sentimentos vividos pelos os usuários durante todo o processo.
+
+Muitas são as maneiras de desenvolver um produto, mas a formulação da jornada é essencial para entender as experiências e os sentimentos dos usuários em cada etapa, permitindo que sejam encontradas oportunidades de melhorar a eficácia de seus produtos, serviços e suportes oferecidos por alguma empresa, assim como sejam delimitadas as responsabilidades da equipe sobre cada uma das etapas do processo.
+
+Neste contexto, a seguir é apresentada as jornadas dos usuários das personas desenvolvidas:
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ezequiel Oliveira </sub>
+
+<img src="../assets/jornadaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+A jornada do usuário de Ezequiel Oliveira começa com sua chegada ao Instituto Apontar, onde ele se sente cansado do trajeto, mas com expectativa para as aulas. Ele se dirige ao primeiro andar e aproxima-se da porta com leitura biométrica. Ao colocar o dedo no sensor, sente uma leve ansiedade, mas com confiança de que o sistema irá facilitar seu acesso. Após o leitor biométrico confirmar sua entrada, a porta é destravada automaticamente, permitindo que ele a empurre e entre no Instituto. Nessa etapa, ele se sente satisfeito com a rapidez e simplicidade do processo.
+
+Durante as aulas, Ezequiel participa das atividades, interage com o conteúdo e responde à chamada do professor. Ele demonstra empolgação com os novos conhecimentos adquiridos e fica tranquilo ao saber que sua presença foi registrada e confirmada. O Instituto oferece uma experiência de aprendizado produtiva e satisfatória, reforçando a importância de um ambiente que reconheça e registre a presença dos alunos de maneira eficiente.
+
+Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele a atravessa e fecha, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o dia e preparado para voltar para casa, com uma experiência positiva e ágil em cada interação com o sistema.
+
+
+
 _Coloque aqui seu Mapa de Jornada do Usuário:_
 - _Ferramenta visual da sequência de interações do usuário._
 - _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._

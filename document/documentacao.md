@@ -1024,15 +1024,7 @@ _Coloque aqui seu Storyboard:_
 - **Manutenibilidade:** Avalia a facilidade de modificar e corrigir o sistema.
 - **Portabilidade:** Verifica a adaptação do software a diferentes ambientes e plataformas.
 
-
-
-
- 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos não funcionais. Para isso, foi seguida a seguinte estrutura:
-
-
-
-
 
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
@@ -1055,7 +1047,7 @@ _Coloque aqui seu Storyboard:_
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por conseguinte, foram desenvolvidos os seguintes Requisitos Não Funcionais:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por conseguinte, foram desenvolvidos os seguintes Requisitos Não Funcionais:
 
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
@@ -1248,6 +1240,125 @@ _Coloque aqui seu Storyboard:_
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
 </div>
+
+
+Casos de Teste para Requisitos Não Funcionais
+
+
+### RNF01 - Taxa de precisão mínima de 93% na identificação das digitais
+
+- **Objetivo**: Validar que o sistema atinge uma precisão mínima de 93% na identificação correta das digitais cadastradas.
+- **Pré-condições**:
+  - O sistema deve ter digitais cadastradas e estar configurado para capturar e identificar digitais.
+- **Passos**:
+  1. Realizar 100 tentativas de verificação utilizando digitais cadastradas e não cadastradas.
+  2. Registrar o número de identificações corretas, falsos positivos e falsos negativos.
+- **Critério de Sucesso**: O sistema deve identificar corretamente ao menos 93% das tentativas, evitando falsos positivos (identificação de não autorizados) e falsos negativos (rejeição de autorizados).
+- **Resultados Esperados**: 
+  - Precisão >= 93% nas identificações corretas.
+  - Erros mantidos dentro da margem de 7%.
+
+
+
+### RNF02 - Alterar a luz vermelha em menos de 2 segundos após a verificação da digital
+
+- **Objetivo**: Garantir que a transição da luz vermelha para verde ocorra em menos de 2 segundos após a digital ser verificada positivamente.
+- **Pré-condições**:
+  - O sistema deve estar configurado para alterar a luz com base na verificação de digital.
+- **Passos**:
+  1. Colocar uma digital cadastrada no sensor.
+  2. Medir o tempo desde a verificação positiva da digital até a transição da luz de vermelha para verde.
+  3. Repetir o teste pelo menos 10 vezes para consistência.
+- **Critério de Sucesso**: A luz deve mudar de vermelha para verde em menos de 2 segundos em todas as tentativas.
+- **Resultados Esperados**:
+  - Tempo de resposta <= 2 segundos em pelo menos 90% dos casos de tentativa.
+
+
+
+### RNF03 - Registro confiável de informações de presença
+
+- **Objetivo**: Assegurar que o sistema salve automaticamente as informações de presença e recupere esses dados em caso de falhas.
+- **Pré-condições**:
+  - O sistema deve estar configurado para salvar e recuperar dados automaticamente.
+- **Passos**:
+  1. Registrar várias presenças no sistema.
+  2. Simular uma queda de energia abrupta.
+  3. Reiniciar o sistema.
+  4. Verificar se as informações de presença registradas antes da queda de energia estão disponíveis.
+- **Critério de Sucesso**: Todos os dados de presença registrados antes da queda devem estar intactos e recuperados após o reinício.
+- **Resultados Esperados**:
+  - Integridade dos dados de presença preservada após interrupções em pelo menos 95% dos casos.
+
+
+
+### RNF04 - Feedback visual para orientar visitantes enquanto aguardam liberação.
+
+- **Objetivo**: Verificar se o sistema exibe uma mensagem de espera clara e visível para visitantes aguardando liberação.
+- **Pré-condições**:
+  - O sistema deve estar configurado para exibir mensagens de status.
+- **Passos**:
+  1. Simular uma tentativa de entrada sem liberação imediata.
+  2. Verificar se a mensagem "Aguarde" é exibida em local visível e com legibilidade adequada.
+  3. Realizar o teste em condições de iluminação variadas para garantir visibilidade.
+- **Critério de Sucesso**: A mensagem "Aguarde" deve ser clara, legível e visível em todas as condições testadas.
+- **Resultados Esperados**:
+  - Mensagem "Aguarde" exibida corretamente e visível em todas as tentativas.
+
+
+
+### RNF05 - Garantir a privacidade dos dados biométricos
+
+- **Objetivo**: Verificar se os dados biométricos estão protegidos e criptografados conforme as normas de segurança.
+- **Pré-condições**:
+  - Dados biométricos devem ser armazenados no sistema e criptografados.
+- **Passos**:
+  1. Realizar cadastro de uma digital no sistema.
+  2. Tentar acessar os dados biométricos diretamente no banco de dados sem a devida autenticação.
+  3. Validar a presença de criptografia e a impossibilidade de visualizar dados sem autenticação.
+- **Critério de Sucesso**: Os dados biométricos devem estar criptografados e inacessíveis sem as credenciais apropriadas.
+- **Resultados Esperados**:
+  - Criptografia aplicada aos dados.
+  - Proteção contra acesso não autorizado confirmada.
+
+
+
+### RNF06 - Registrar e exibir erros técnicos de forma clara, com instruções básicas de resolução
+
+- **Objetivo**: Assegurar que mensagens de erro sejam claras e contenham instruções para resolução.
+- **Pré-condições**:
+  - O sistema deve estar configurado para exibir mensagens de erro.
+- **Passos**:
+  1. Colocar uma digital não cadastrada no sensor.
+  2. Observar a mensagem de erro exibida pelo sistema.
+  3. Verificar se a mensagem contém instruções claras, como "Tente novamente ou registre sua digital".
+- **Critério de Sucesso**: A mensagem "Digital não reconhecida" deve ser exibida com instruções apropriadas para resolução do erro.
+- **Resultados Esperados**:
+  - Mensagem de erro clara, com instruções para próxima ação.
+
+
+
+### RNF07 - Integração com pelo menos dois sistemas externos
+
+- **Objetivo**: Verificar a capacidade de integração do sistema com Google Workspace e sistema de gerenciamento de visitantes.
+- **Pré-condições**:
+  - O sistema deve estar preparado para integração com sistemas externos.
+- **Passos**:
+  1. Configurar a integração com Google Workspace e um sistema de gerenciamento de visitantes.
+  2. Enviar informações de presença para ambos os sistemas.
+  3. Verificar o recebimento e armazenamento corretos das informações nos sistemas integrados.
+- **Critério de Sucesso**: As informações de presença devem ser compartilhadas e armazenadas corretamente em ambos os sistemas externos.
+- **Resultados Esperados**:
+  - Dados de presença transmitidos com sucesso e integrados aos sistemas externos.
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A definição e implementação dos requisitos não funcionais proporcionaram a equipe valiosos aprendizados, sobretudo no que se refere aos aspectos de qualidade da norma ISO 25010. Ao estabelecer critérios de adequação funcional, usabilidade, confiabilidade, segurança e portabilidade, evidenciou-se que os RNFs não são apenas requisitos técnicos, mas também são necessários para garantir uma experiência de uso segura, consistente e de qualidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Esse processo permitiu à equipe um entendimento mais aprofundado sobre os elementos, como a adequação funcional (RNF01) na biometria, que exige uma precisão mínima de 98%, assegurando confiabilidade ao minimizar erros de autorização. Adicionalmente, foi reforçada a importância da eficiência de performance (RNF02), com o tempo de resposta definido para que a luz de verificação mude de cor em menos de 2 segundos, oferecendo agilidade e fluidez ao usuário. No aspecto de confiabilidade, o requisito de recuperabilidade de dados (RNF03) garante robustez ao sistema, prevenindo a perda de informações em caso de falhas. Além disso, a portabilidade (RNF07), por meio da integração com sistemas externos, facilitou a interoperabilidade e otimização de processos, expandindo as possibilidades de uso do sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A atenção cuidadosa aos requisitos não funcionais eleva a sustentabilidade e adaptabilidade do sistema, promovendo um produto final eficiente e preparado para atender as necessidades e demandas futuras.
+
+
 ### 3.3.4. Arquitetura da Solução (sprint 3)
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
@@ -1281,7 +1392,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
 | **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
+|-------|----------|----------|
 |E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
 |E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 

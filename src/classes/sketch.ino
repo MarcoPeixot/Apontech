@@ -1,12 +1,12 @@
-#include <Keypad.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
-#include "rele.h"
+#include "rele.h"    // Inclui o arquivo da classe Rele
+#include "teclado.h" // Inclui o arquivo da classe Teclado
 
 #define PINO_RELE 14
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);  // Endereço I2C do LCD, 16 colunas e 2 linhas
-Rele rele(PINO_RELE, &lcd);  // Instância do relé com LCD
+Rele rele(PINO_RELE, &lcd);          // Instância do relé com LCD
 
 const byte LINHAS = 4;
 const byte COLUNAS = 4;
@@ -21,15 +21,25 @@ char teclas[LINHAS][COLUNAS] = {
 byte pinosLinhas[LINHAS] = {18, 5, 17, 16};
 byte pinosColunas[COLUNAS] = {4, 0, 2, 15};
 
-Keypad teclado = Keypad(makeKeymap(teclas), pinosLinhas, pinosColunas, LINHAS, COLUNAS);
+// Instância da classe Teclado
+Teclado teclado(pinosLinhas, pinosColunas, teclas);
 
 // Configurações de senha
-String senhaCorreta = "1234";
-String senhaDigitada = "";
+String senhaCorreta = "1235";
+
+// Função para exibir a senha enquanto é digitada
+void atualizarDisplay() {
+  lcd.clear();
+  lcd.print("Digite a senha:");
+  lcd.setCursor(0, 1);
+  for (int i = 0; i < teclado.getSenhaDigitada().length(); i++) {
+    lcd.print('*');  // Exibe '*' para cada caractere digitado
+  }
+}
 
 // Função para verificar a senha
 void verificarSenha() {
-  if (senhaDigitada == senhaCorreta) {
+  if (teclado.getSenhaDigitada() == senhaCorreta) {
     rele.destrancar();
   } else {
     lcd.clear();
@@ -37,16 +47,21 @@ void verificarSenha() {
     delay(2000);
     lcd.clear();
   }
-  senhaDigitada = "";  // Reinicia a senha após tentativa
+  teclado.limparSenha();  // Reinicia a senha após tentativa
 }
 
-// Função para exibir a senha enquanto é digitada
-void atualizarDisplay() {
-  lcd.clear();
-  lcd.print("Digite a senha:");
-  lcd.setCursor(0, 1);
-  for (int i = 0; i < senhaDigitada.length(); i++) {
-    lcd.print('*');  // Exibe '*' para cada caractere digitado
+void verificarTecla(){
+  char tecla = teclado.obterTecla();  // Verifica a tecla pressionada
+  if (tecla) {
+    if (tecla == '#') {  // '#' como tecla de confirmação
+      verificarSenha();
+    } else if (tecla == '*') {  // '*' para apagar a última entrada
+      teclado.apagarUltimaTecla();
+      atualizarDisplay();
+    } else {
+      teclado.adicionarTecla(tecla);  // Adiciona a tecla à senha
+      atualizarDisplay();
+    }
   }
 }
 
@@ -60,18 +75,5 @@ void setup() {
 }
 
 void loop() {
-  char tecla = teclado.getKey();  // Verifica a tecla pressionada
-  if (tecla) {
-    if (tecla == '#') {  // '#' como tecla de confirmação
-      verificarSenha();
-    } else if (tecla == '*') {  // '*' para apagar a última entrada
-      if (senhaDigitada.length() > 0) {
-        senhaDigitada.remove(senhaDigitada.length() - 1);
-      }
-      atualizarDisplay();
-    } else {
-      senhaDigitada += tecla;  // Adiciona a tecla à senha
-      atualizarDisplay();
-    }
-  }
+  verificarTecla();
 }

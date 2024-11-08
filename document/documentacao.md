@@ -717,12 +717,6 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e  objetivando facilitar o entendimento da solução desenvolvida para controlar o  acesso e presença do Instituto Apontar, foram criados dois Storyboards de forma a também atender as personas definidas pelo grupo. Dessa forma, o primeiro tem como personagem principal o Ezequiel, um estudante do Instituto Apontar, enquanto o segundo storyboard tem a Ana Carolina (coordenadora da Instituição) como personagem principal.
@@ -736,7 +730,11 @@ _Coloque aqui seu Mapa de Jornada do Usuário:_
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No final do dia, a aula chega ao fim, e Ezequiel se prepara para sair do Instituto. No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
 
+**Storyboard 2: Ana recebendo um doador** 
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador em potencial, para apresentar o sistema de segurança e monitoramento do Instituto. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. João Carlos chega ao Instituto segurando um cartão de acesso RFID. Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após uma luz verde confirmar seu acesso. João entra no Instituto e segue até a sala de Ana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quando ele chega à sala, Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
 
 ## 3.3. Solução Técnica	
 

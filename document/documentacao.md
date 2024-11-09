@@ -763,7 +763,36 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída, mas agora, acessando o leitor presente no lado de dentro do instituto. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele vai para casa, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o seu dia, com uma experiência positiva e ágil nas  interações com o sistema.
 
-[COLOCAR AQUI AS JORNADA DO USUÁRIO DA ANA CAROLINA]
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Cadastro da digital de aluno </sub>
+
+<img src="../assets/jornadaAnaCadastro.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com a solução já implementada, a jornada do cadastro inicia-se com Ana Carolina, coordenadora do instituto, conecta o dispositivo com sensor biométrico em seu computador. Ana sente um pouco de receio sobre a possibilidade do dispositivo não ser reconhecido pelo computador, ou até mesmo não funcionar, felizmente nenhuma desses problemas acontecem. Ana acessa a aplicação no computador e realiza seu login, clica no botão de cadastro e então chama por Ezequiel, o aluno a ser cadastrado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; São exibidas na tela do computador instruções para o cadastro da biometria, solicitando então que o dedo a ser registrado seja colocado no sensor (As instruções devem ser claras e fáceis de acompanhar). O aluno então coloca o seu dedo por breves segundos até a mensagem de confirmação aparecer no computador, trocando para uma tela com simples formulário, pedindo por algumas informações de identificação do aluno que, após inseridas, sinaliza que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Finalmente, Ezequiel se dirige para a porta para validar o seu cadastro, e após colocar o seu dedo no sensor biométrico na parede, a porta se destranca com sucesso, e esse acesso é notificado dentro da aplicação no computador da Ana. Espera-se que a coordenadora fique impressionada com a rapidez e eficiência do processo, pois em poucos minutos o acesso ao instituto do aluno e o registro de presença do mesmo tornou-se completamente automatizado.
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Acesso às informações de presença </sub>
+
+<img src="../assets/jornadaAnaPresenca.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O ponto do projeto é facilitar e automatizar o máximo possível do registro de presença de pessoas no instituto. Nesse escopo, o acesso às informações deve ser algo extremamente rápido, com essa jornada focando exatamente nisso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A coordenadora Ana Carolina deseja acessar as informações de presença de um aluno específico, Ezequiel, na instituição. Uma vez que, com a solução implementada, todo o sistema de registro de presença torna-se automatizado, e a checagem desses dados requer que Ana apenas acesse o documento em que essas informações são armazenadas, algo que pode ser realizado tanto por dentro da aplicação quanto no próprio Google Workspace, dando Ana o acesso ao documento em uma planilha Google. O acesso a esses dados deve requerir o mínimo de trabalho possível da coordenadora enquanto ainda mantêm a segurança deles de acordo com a LGPD.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compreender a jornada do usuário permite realização de melhorias para a experiência do usuário, atendendo melhor às suas necessidades, expectativas e sentimentos. No caso do Ezequiel, cada etapa da jornada mostra como ele interage com a aplicação biométrica e quais são os seus sentimentos durante o processo. No caso  da Ana Carolina, sua jornada mostra sua interação com o sistema web e realizar a checagem das informações relacionados a presença de cada aluno.  Ao focar nas responsabilidades e nas oportunidades identificadas, o instituto pode não apenas aumentar a qualidade do seu produto, mas também reforçar a confiança e a satisfação do usuário ao longo de toda a jornada.
 

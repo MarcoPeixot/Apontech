@@ -717,37 +717,61 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
 
-A Jornada do Usuário é o caminho completo que o usuário final irá percorrrer quando ele entra em contato com um determinado produto, ou até mesmo a jornada do usuário antes de conhecer o produto. Nesse sentido, a jornada representa todas as etapas, experiências e sentimentos vividos pelos os usuários durante todo o processo.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Jornada do Usuário é o caminho completo que o usuário final irá percorrrer quando ele entra em contato com um determinado produto, ou até mesmo a jornada do usuário antes de conhecer o produto. Nesse sentido, a jornada representa todas as etapas, experiências e sentimentos vividos pelos os usuários durante todo o processo.
 
-Muitas são as maneiras de desenvolver um produto, mas a formulação da jornada é essencial para entender as experiências e os sentimentos dos usuários em cada etapa, permitindo que sejam encontradas oportunidades de melhorar a eficácia de seus produtos, serviços e suportes oferecidos por alguma empresa, assim como sejam delimitadas as responsabilidades da equipe sobre cada uma das etapas do processo.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitas são as maneiras de desenvolver um produto, mas a formulação da jornada é essencial para entender as experiências e os sentimentos dos usuários em cada etapa, permitindo que sejam encontradas oportunidades de melhorar a eficácia de seus produtos, serviços e suportes oferecidos por alguma empresa, assim como sejam delimitadas as responsabilidades da equipe sobre cada uma das etapas do processo.
 
-Neste contexto, a seguir é apresentada as jornadas dos usuários das personas desenvolvidas:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Neste contexto, a seguir é apresentada as jornadas dos usuários das personas desenvolvidas:
+
+
+**1. Jornada do Ezequiel antes da solução**
 
 <div align="center">
 
-  <sub>Jornada do Usuário- Ezequiel Oliveira </sub>
-
-<img src="../assets/jornadaEzequiel.png" alt="canvas">
+  <sub>Jornada Usuário antes da solução - Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaPassadaEzequiel.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
 </div>
 
-A jornada do usuário de Ezequiel Oliveira começa com sua chegada ao Instituto Apontar, onde ele se sente cansado do trajeto, mas com expectativa para as aulas. Ele se dirige ao primeiro andar e aproxima-se da porta com leitura biométrica. Ao colocar o dedo no sensor, sente uma leve ansiedade, mas com confiança de que o sistema irá facilitar seu acesso. Após o leitor biométrico confirmar sua entrada, a porta é destravada automaticamente, permitindo que ele a empurre e entre no Instituto. Nessa etapa, ele se sente satisfeito com a rapidez e simplicidade do processo.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada de Ezequiel Oliveira antes da solução proposta começa com sua chegada no primeiro andar do prédio do Instituto Apontar. Cansado do percurso e das atividades escolares, ele possui como expectativa ter um dia produtivo. Ao chegar, Ezequiel toca a campainha e espera ser autorizado para entrar, sentindo um pouco de incômodo sobre o tempo que levará para obter o acesso.
 
-Durante as aulas, Ezequiel participa das atividades, interage com o conteúdo e responde à chamada do professor. Ele demonstra empolgação com os novos conhecimentos adquiridos e fica tranquilo ao saber que sua presença foi registrada e confirmada. O Instituto oferece uma experiência de aprendizado produtiva e satisfatória, reforçando a importância de um ambiente que reconheça e registre a presença dos alunos de maneira eficiente.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Depois que uma colaborador ir até a porta para destrancar a fechadura, Ezequiel entra no Instituto, ainda se sentindo levemente incomodado pela espera. Durante as aulas, ele se envolve ativamente com o conteúdo, participando das discussões e respondendo às perguntas do professor.
 
-Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele a atravessa e fecha, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o dia e preparado para voltar para casa, com uma experiência positiva e ágil em cada interação com o sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Ao final do dia, Ezequiel está cansado, mas realizado com o que aprendeu. Ele pode sair do Instituto sem necessidade de autorização, o que facilita sua saída. Com a sensação de dever cumprido e de um dia produtivo, ele se sente animado para voltar para casa, encerrando a jornada com um sentimento positivo e gratificante.
+
+
+**2. Jornada do Ezequiel depois da solução**
+
+<div align="center">
+
+  <sub>Jornada Usuário depois da solução- Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaFuturaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada do usuário Ezequiel Oliveira após a implementação da solução na instituição começa com sua chegada ao Instituto Apontar, ele se sente cansado do trajeto, mas com expectativa para as aulas. Ele se dirige para o primeiro andar e se aproxima da porta que possui leitura biométrica. Ao colocar o dedo no sensor, sente uma leve ansiedade, mas com confiança de que o sistema irá facilitar seu acesso. Após o leitor biométrico confirmar sua entrada, a porta é destravada automaticamente, permitindo que ele a empurre e entre no Instituto. Nessa etapa, ele se sente satisfeito com a rapidez e simplicidade do processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Durante as aulas, Ezequiel participa das atividades, interage com o conteúdo e responde à chamada do professor. Ele demonstra empolgação com os novos conhecimentos adquiridos e fica tranquilo ao saber que sua presença foi registrada e confirmada. O Instituto oferece uma experiência de aprendizado produtiva e satisfatória, reforçando a importância de um ambiente que reconheça e registre a presença dos alunos de maneira eficiente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída, mas agora, acessando o leitor presente no lado de dentro do instituto. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele vai para casa, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o seu dia, com uma experiência positiva e ágil nas  interações com o sistema.
+
+[COLOCAR AQUI AS JORNADA DO USUÁRIO DA ANA CAROLINA]
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compreender a jornada do usuário permite realização de melhorias para a experiência do usuário, atendendo melhor às suas necessidades, expectativas e sentimentos. No caso do Ezequiel, cada etapa da jornada mostra como ele interage com a aplicação biométrica e quais são os seus sentimentos durante o processo. No caso  da Ana Carolina, sua jornada mostra sua interação com o sistema web e realizar a checagem das informações relacionados a presença de cada aluno.  Ao focar nas responsabilidades e nas oportunidades identificadas, o instituto pode não apenas aumentar a qualidade do seu produto, mas também reforçar a confiança e a satisfação do usuário ao longo de toda a jornada.
 
 
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+
+
+
 
 _Coloque aqui seu Storyboard:_
 - _Ilustração sequencial da interação do usuário com a solução._

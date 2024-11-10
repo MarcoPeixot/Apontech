@@ -657,17 +657,18 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.1. Personas 
     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+&nbsp;&nbsp;&nbsp;&nbsp;Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+&nbsp;&nbsp;&nbsp;&nbsp;Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Neste momento, optamos por construir personas baseadas nas informações preliminares sobre o Instituto, sem entrevistas diretas. No entanto, planejamos aprofundar nossa compreensão durante o workshop com o parceiro, onde fizemos perguntas específicas para entender melhor o dia a dia no Instituto e o perfil dos alunos e colaboradores.
 
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, foram criadas duas personas principais: Ana Carolina, uma coordenadora, e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
-<img src="../assets/certo1.png" alt="canvas">
+<img src="../assets/ana1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -677,7 +678,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
 
-<img src="../assets/certo2.png" alt="canvas">
+<img src="../assets/ana2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -688,7 +689,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
 
-<img src="../assets/aluno.png" alt="canvas">
+<img src="../assets/e1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -700,7 +701,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
 
-<img src="../assets/aluno2.png" alt="canvas">
+<img src="../assets/e2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -708,9 +709,35 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 
    <br></br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Como vimos no template, cada persona apresenta uma dor, uma necessidade e um desejo específicos que direcionam suas expectativas em relação ao projeto. Por isso, aprofundamos e hierarquizamos essas características para facilitar o entendimento dos problemas e motivações de cada persona. Assim, podemos observar com clareza as áreas de maior impacto e como nossa solução pode atender melhor a cada uma delas. Abaixo, segue um resumo detalhado das necessidades, dores e desejos identificados para cada persona.<br></br>
+  ### Ana Carolina:
+  - **Necessidades:**
+1. Economizar tempo nas tarefas administrativas, como o registro de presença dos alunos, para focar mais no desenvolvimento pedagógico.
+2. Acesso rápido e preciso aos dados de frequência dos alunos para facilitar o acompanhamento e gerar relatórios mais organizados.
+3. Integração de tecnologia no ambiente escolar, permitindo uma gestão mais prática e eficiente.
+- **Dores:**
+1. Sobrecarga de tarefas manuais, como o preenchimento de planilhas de frequência, que a impede de se dedicar plenamente ao acompanhamento pedagógico dos alunos.
+2. Falta de precisão e confiabilidade dos dados manuais, o que dificulta a visualização clara da frequência dos alunos e gera retrabalho.
+- **Desejos:**
+1. Manter o Instituto atualizado com novas tecnologias que promovam um ambiente educacional mais eficiente e acolhedor.
+2. Dedicar mais tempo ao desenvolvimento das crianças, sentindo que contribui diretamente para o crescimento acadêmico e emocional delas.
+
+### Ezequiel Oliveira
+- **Necessidades:**
+1. Ambiente seguro e acolhedor, onde professores acompanhem seu progresso e ofereçam apoio emocional para fortalecer sua confiança.
+2. Evitar interrupções nos estudos para responder à chamada, permitindo mais concentração nas atividades escolares.
+3. Proteção de seus dados pessoais, uma vez que está começando a entender a importância da segurança nas tecnologias.
+- **Dores:**
+1. Interrupções constantes nas aulas para chamada manual, que afetam sua concentração e tiram seu foco dos estudos.
+2. Desconforto com a ideia de compartilhar informações pessoais, já que ele ainda não entende totalmente o processo de segurança dos dados biométricos.
+- **Desejos:**
+1. Aprender mais sobre tecnologia e programação, explorando linguagens como Java e desenvolvendo suas habilidades técnicas.
+2. Explorar sua criatividade em um ambiente seguro, sem preocupações com insegurança ao redor.
+
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
-**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência de cada aluno.
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace irá ajudar Ana Carolina a economizar tempo, eliminando a necessidade de registros manuais de presença dos alunos e colaboradores. Com acesso rápido e preciso aos dados de frequência, o sistema proporcionará uma visão mais clara e organizada do comportamento e frequência de cada aluno, facilitando o acompanhamento e permitindo que Ana se concentre mais nas questões pedagógicas.
 
 **Ezequiel Oliveira:** Nossa solução visa atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
 

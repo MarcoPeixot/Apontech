@@ -1,8 +1,8 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-## Nome do Grupo
+## Apontech
 
-#### Nomes dos integrantes do grupo
+#### Daniel Gonçalves, Giovanna Britto, Gustavo Colombini, Isadora Gatto, Karine Paixão, Lucas Ramenzoni, Sophia Senne
 
 <img src="../assets/inteli.png">
 
@@ -1374,10 +1374,10 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 ## 3.4. Resultados	
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
-&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [sketch.ino](../src/wokwi_sprint01/sketch.ino).
 
 <div align="center">
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no wokwi</sub>
 
 <img src="../assets/simulacao.png" width="100%">
 
@@ -1388,7 +1388,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 <div align="center">
 
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no Wokwi</sub>
 
 <img src="../assets/simulacao_descricao.png" width="100%">
 
@@ -1455,7 +1455,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
 
 #### 3.4.1.2. Detalhamento do Código
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wokwi_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
 
 1. **Bibliotecas Utilizadas**
 

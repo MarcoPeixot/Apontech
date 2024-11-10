@@ -744,18 +744,64 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
 
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e  objetivando facilitar o entendimento da solução desenvolvida para controlar o  acesso e presença do Instituto Apontar, foram criados dois Storyboards de forma a também atender as personas definidas pelo grupo. Dessa forma, o primeiro tem como personagem principal o Ezequiel, um estudante do Instituto Apontar, enquanto o segundo storyboard tem a Ana Carolina (coordenadora da Instituição) como personagem principal.
 
+
+**Storyboard 1: Dia a Dia do Ezequiel** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 1 - Ezequiel Oliveira  </sub>
+
+<img src="../assets/storyboard1.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ezequiel é um estudante do Instituto Apontar, e hoje é um dia como qualquer outro. (1) Ele chega cedo, mochila nas costas, pronto para mais uma aula. Diante da porta de entrada, ele encontra o sensor biométrico. (2) Com um gesto simples, ele coloca o dedo no sensor e em segundos, (3) um LED confirma seu acesso, (4) e a porta se destranca automaticamente, permitindo que ele entre com segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (5) Uma vez dentro, Ezequiel segue até sua sala de aula. Lá, o(a) professor(a) utiliza o sistema de presença digital para confirmar os alunos presentes. (6) Quando o nome de Ezequiel aparece, ele levanta a mão, garantindo que sua presença seja registrada no sistema de forma rápida e precisa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (7) No final do dia, a aula chega ao fim, (8) e Ezequiel se prepara para sair do Instituto. (9) No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, (10) e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
+
+**Storyboard 2: Ana recebendo um doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 2 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard2.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador do Instituto, para apresentar o novo sistema de segurança e monitoramento. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. (1) João Carlos chega ao Instituto segurando um cartão de acesso RFID. (2) Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após um LED confirmar seu acesso. (3) João entra no Instituto e segue até a sala de Ana. Quando ele chega à sala, (4) Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
+
+
+**Storyboard 3: Entrada de um possível doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 3 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard3.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letícia é uma possível parceira do Instituto Apontar. Ela conheceu o Instituto através de notícias no Instagram e ficou encantada com sua missão: transformar a vida de jovens de baixa renda com altas habilidades/superdotação, oferecendo apoio por meio da assistência social. Inspirada por essa ideia, Letícia decidiu visitar o local pessoalmente para avaliar se seus interesses estavam alinhados e se seria possível estabelecer uma parceria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Em um determinado dia, Letícia vai até o Instituto. Ao chegar, ela vê a campainha ao lado da porta e a aciona para informar sua chegada. (1) Assim que toca a campainha, Ana recebe uma notificação informando que há alguém na entrada. (2) Por meio de uma camera de segurança, Ana pode visualizar quem está na porta, (3) e a Letícia tenta se comunicar por ela também. (4) Com um simples clicar do mouse, Letícia é autorizada remotamente. (5) Ao entrar, (6) ela é recebida por Ana, coordenadora do Instituto, que a apresenta pessoalmente à organização e compartilha seus objetivos.
+
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Para concluir, o desenvolvimento desses storyboards nos ajudou a ilustrar o fluxo de interação e a experiência dos usuários com o novo sistema de controle de acesso e presença do Instituto Apontar. Com isso, foi possível validar e alinhar a proposta da solução com as necessidades das personas definidas, assegurando que tanto estudantes como potenciais doadores possam vivenciar uma experiência segura, ágil e acolhedora.
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais

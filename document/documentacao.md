@@ -1358,7 +1358,130 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 &nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)	
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, apresenta-se o protótipo físico do sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar. O sistema utiliza três métodos de autenticação para garantir flexibilidade: leitura biométrica, RFID e entrada de senha via teclado matricial. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;A montagem foi realizada com diversos componentes eletrônicos, como o ESP-32 para processamento e o display LCD para fornecer feedback visual aos usuários. A seguir (Quadro X e Figuras X a X), detalha-se esses componentes e sua montagem.
+
+</div>
+<div align="center">
+<sub>Quadro X - Componentes do Protótipo</sub>
+</div>
+
+|#| Componente         | Quantidade | Descrição                                                      |
+|---|--------------------|------------|----------------------------------------------------------------|
+|01| ESP-32             | 1          | É um microcontrolador com Wi-Fi e Bluetooth integrados, com capacidade para realizar processamento de dados. Atua como o "cérebro" do sistema, gerenciando a lógica de autenticação e processamento das informações recebidas dos sensores (biometria, RFID, teclado). Ele também envia os comandos para a abertura e fechamento da fechadura.|
+|02| Protoboard         | 1          | Um suporte para montar circuitos temporários sem necessidade de solda, facilitando a criação e testes de protótipos. Assim, permite a conexão rápida e fácil dos componentes entre si e com o ESP-32, formando o circuito completo do sistema. |
+|03| Jumpers            | Diversos     | Fios de conexão utilizados para fazer ligações entre os componentes na protoboard ou diretamente entre si.|
+|04| Display LCD        | 1          | Módulo de tela que exibe caracteres e números em duas linhas e com uma capacidade de até 16 caracteres por linha. Exibe mensagens para o usuário, como “Acesso Permitido” ou “Senha Incorreta”, proporcionando feedback visual sobre o status do acesso e o funcionamento do sistema. |
+|05| Teclado Matricial  | 1          | Teclado composto por uma matriz de botões 4x4, que permite entrada de números e caracteres. Serve para a inserção de senhas numéricas.|
+|06| Sensor Biométrico  | 1          | Sensor de impressão digital capaz de capturar e verificar digitais de usuários. Fornece autenticação biométrica ao verificar a impressão digital do usuário, retornando se a pessoa está cadastrada no sistema.|
+|07| Leitor RFID        | 1          | Dispositivo que lê informações de etiquetas ou cartões RFID (Radio-Frequency Identification). Permite que o usuário utilize um cartão RFID como método alternativo de autenticação.|
+|08| Botão              | 1          | Componente que permite ao usuário alternar entre o modo de leitura de cartões RFID e o modo de cadastro, tornando o sistema flexível para atualizações e inclusão de novos usuários.|
+|09| Resistor           | 1          | Componente eletrônico que limita o fluxo de corrente em um circuito, protegendo outros componentes sensíveis a correntes mais altas.|
+|10| Circuito Integrado (CI) | 1      | Chip que atua como intermediário entre o ESP-32 e outros dispositivos, como o relé. Facilita a comunicação e o controle entre o ESP-32 e o relé, especialmente para os sinais de controle de corrente necessários para a operação da fechadura elétrica.|
+|11| Relé               | 1          | Interruptor eletromecânico que permite o controle de correntes mais altas com uma corrente mais baixa. Ativa e desativa a fechadura elétrica. O ESP-32 envia um sinal para o relé, que então controla a corrente necessária para abrir ou fechar a fechadura elétrica.|
+|12| Fechadura Elétrica | 1          | Responsável por travar e destravar a porta conforme as informações passadas ao relé.     |
+|13| Fonte 12 V         | 1          | Alimenta a fechadura elétrica. |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra dispostos todos os componentes que foram utilizados para a montagem antes deles serem conectados, incluindo ESP-32, protoboard, jumpers, display LCD, e sensores de autenticação.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 1)</sub>
+
+<img src="../assets/montagem-prototipo01.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X exibe o microcontrolador ESP-32 conectado à protoboard, com as conexões de GND, 5V e 3.3V devidamente distribuídas nas trilhas de energia da protoboard. Essas conexões permitirão a alimentação dos demais componentes do circuito através das linhas de energia e de aterramento da protoboard, facilitando a organização e a distribuição de corrente para todos os dispositivos conectados ao sistema.
+
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 2)</sub>
+
+<img src="../assets/montagem-prototipo03.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra o sensor biométrico conectado ao ESP-32, com suas saídas ligadas nas portas 16 e 17 do microcontrolador. Além disso, o sensor está conectado às trilhas de energia e terra da protoboard, permitindo que seja alimentado corretamente.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 3)</sub>
+
+<img src="../assets/montagem-prototipo08.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do teclado matricial com a protoboard, onde os pinos do teclado estão conectados aos pinos do microcontrolador por meio dos jumpers. As linhas do teclado matricial estão conectadas aos pinos 13, 12, 14 e 27 do microcontrolador, enquanto as colunas, aos pinos 26, 25, 33 e 32. Essas conexões permitem que o microcontrolador identifique quais teclas foram pressionadas ao ler a combinação de linhas e colunas.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 4)</sub>
+
+<img src="../assets/montagem-prototipo05.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra a ligação entre o relé, o circuito integrado (CI) e a fechadura elétrica. Esse conjunto é acionado pelo ESP-32, que controla a liberação física do acesso após autenticação. Nessa montagem, o relé está conectado à fechadura elétrica e ao CI, que por sua vez está ligado ao pino 15 do ESP-32. Essa configuração permite que o microcontrolador acione a fechadura elétrica indiretamente, utilizando o CI para intermediar os sinais de controle necessários para a operação do relé. Quando o ESP-32 envia um sinal ao CI através do pino 15, o CI controla o relé, que então ativa ou desativa a fechadura elétrica.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 5)</sub>
+
+<img src="../assets/montagem-prototipo09.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do display LCD. Nessa montagem, o display está conectado ao ESP-32, com a porta SDA do LCD conectada ao pino 21 do ESP-32 e a porta SCL conectada ao pino 22 do ESP-32. Essas conexões permitem que o microcontrolador envie dados ao display LCD, possibilitando a exibição de mensagens informativas aos usuários. O display é utilizado para fornecer feedback visual, indicando, por exemplo, se a autenticação foi bem-sucedida ou se houve falha na leitura da biometria ou na inserção da senha.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 6)</sub>
+
+<img src="../assets/montagem-prototipo11.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do leitor RFID e do botão com o ESP-32. Nessa montagem, o leitor RFID está conectado ao ESP-32 por meio das conexões necessárias para a comunicação serial, enquanto o botão de alternância de modos está conectado ao pino digital 34. Quando pressionado, o botão envia um sinal ao microcontrolador, que então muda o estado do sistema.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 7)</sub>
+
+<img src="../assets/montagem-prototipo12.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a Figura X ilustra a montagem total do protótipo na Sprint 2, com todos os componentes utilizados até o momento. Para uma demonstração de seu funcionamento, estão disponíveis vídeos nos seguintes links:
+
+- Vídeo 1: [Autenticação por Impressão Digital](/document/outros/video_prototipo03.mp4)
+- Vídeo 2: [Cadastramento por RFID](/document/outros/video_prototipo01.mp4)
+- Vídeo 3: [Autenticação por RFID](/document/outros/video_prototipo02.mp4)
+
+
 
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._

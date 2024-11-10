@@ -724,22 +724,52 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 **Storyboard 1: Dia a Dia do Ezequiel** 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ezequiel é um estudante do Instituto Apontar, e hoje é um dia como qualquer outro. Ele chega cedo, mochila nas costas, pronto para mais uma aula. Diante da porta de entrada, ele encontra o sensor biométrico. Com um gesto simples, ele coloca o dedo no sensor e em segundos, uma luz verde confirma seu acesso, e a porta se destranca automaticamente, permitindo que ele entre com segurança.
+<div align="center">
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Uma vez dentro, Ezequiel segue até sua sala de aula. Lá, o professor utiliza o sistema de presença digital para confirmar os alunos presentes. Quando o nome de Ezequiel aparece, ele levanta a mão, garantindo que sua presença seja registrada no sistema de forma rápida e precisa.
+  <sub>Figura X- Storyboard 1 - Ezequiel Oliveira  </sub>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No final do dia, a aula chega ao fim, e Ezequiel se prepara para sair do Instituto. No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
+<img src="../assets/storyboard1.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ezequiel é um estudante do Instituto Apontar, e hoje é um dia como qualquer outro. (1) Ele chega cedo, mochila nas costas, pronto para mais uma aula. Diante da porta de entrada, ele encontra o sensor biométrico. (2) Com um gesto simples, ele coloca o dedo no sensor e em segundos, (3) um LED confirma seu acesso, (4) e a porta se destranca automaticamente, permitindo que ele entre com segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (5) Uma vez dentro, Ezequiel segue até sua sala de aula. Lá, o(a) professor(a) utiliza o sistema de presença digital para confirmar os alunos presentes. (6) Quando o nome de Ezequiel aparece, ele levanta a mão, garantindo que sua presença seja registrada no sistema de forma rápida e precisa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (7) No final do dia, a aula chega ao fim, (8) e Ezequiel se prepara para sair do Instituto. (9) No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, (10) e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
 
 **Storyboard 2: Ana recebendo um doador** 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador do Instituto, para apresentar o novo sistema de segurança e monitoramento. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. João Carlos chega ao Instituto segurando um cartão de acesso RFID. Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após uma luz verde confirmar seu acesso. João entra no Instituto e segue até a sala de Ana. Quando ele chega à sala, Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
+<div align="center">
+
+  <sub>Figura X- Storyboard 2 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard2.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador do Instituto, para apresentar o novo sistema de segurança e monitoramento. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. (1) João Carlos chega ao Instituto segurando um cartão de acesso RFID. (2) Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após um LED confirmar seu acesso. (3) João entra no Instituto e segue até a sala de Ana. Quando ele chega à sala, (4) Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
 
 
 **Storyboard 3: Entrada de um possível doador** 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pedro é um possível parceiro do Instituto Apontar. Ele conheceu o Instituto através de notícias no Instagram e ficou encantado com sua missão: transformar a vida de jovens de baixa renda com altas habilidades/superdotação, oferecendo apoio por meio da assistência social. Inspirado por essa ideia, Pedro decidiu visitar o local pessoalmente para avaliar se seus interesses estavam alinhados e se seria possível estabelecer uma parceria.
+<div align="center">
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Em um determinado dia, Pedro vai até o Instituto. Ao chegar, ele vê a campainha ao lado da porta e a aciona para informar sua chegada. Assim que toca a campainha, um colaborador recebe uma notificação informando que há alguém na entrada e libera o acesso para Pedro, abrindo a porta automaticamente. Ao entrar, ele é recebido por Ana, coordenadora do Instituto, que o apresenta pessoalmente à organização e compartilha seus objetivos.
+  <sub>Figura X- Storyboard 3 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard3.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letícia é uma possível parceira do Instituto Apontar. Ela conheceu o Instituto através de notícias no Instagram e ficou encantada com sua missão: transformar a vida de jovens de baixa renda com altas habilidades/superdotação, oferecendo apoio por meio da assistência social. Inspirada por essa ideia, Letícia decidiu visitar o local pessoalmente para avaliar se seus interesses estavam alinhados e se seria possível estabelecer uma parceria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Em um determinado dia, Letícia vai até o Instituto. Ao chegar, ela vê a campainha ao lado da porta e a aciona para informar sua chegada. (1) Assim que toca a campainha, Ana recebe uma notificação informando que há alguém na entrada. (2) Por meio de uma camera de segurança, Ana pode visualizar quem está na porta, (3) e a Letícia tenta se comunicar por ela também. (4) Com um simples clicar do mouse, Letícia é autorizada remotamente. (5) Ao entrar, (6) ela é recebida por Ana, coordenadora do Instituto, que a apresenta pessoalmente à organização e compartilha seus objetivos.
 
 
 **Conclusão**

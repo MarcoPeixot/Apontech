@@ -1,8 +1,8 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-## Nome do Grupo
+## Apontech
 
-#### Nomes dos integrantes do grupo
+#### Daniel Gonçalves, Giovanna Britto, Gustavo Colombini, Isadora Gatto, Karine Paixão, Lucas Ramenzoni, Sophia Senne
 
 <img src="../assets/inteli.png">
 
@@ -657,17 +657,18 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.1. Personas 
     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+&nbsp;&nbsp;&nbsp;&nbsp;Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+&nbsp;&nbsp;&nbsp;&nbsp;Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Neste momento, optamos por construir personas baseadas nas informações preliminares sobre o Instituto, sem entrevistas diretas. No entanto, planejamos aprofundar nossa compreensão durante o workshop com o parceiro, onde fizemos perguntas específicas para entender melhor o dia a dia no Instituto e o perfil dos alunos e colaboradores.
 
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, foram criadas duas personas principais: Ana Carolina, uma coordenadora, e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
-<img src="../assets/certo1.png" alt="canvas">
+<img src="../assets/ana1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -677,7 +678,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
 
-<img src="../assets/certo2.png" alt="canvas">
+<img src="../assets/ana2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -688,7 +689,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
 
-<img src="../assets/aluno.png" alt="canvas">
+<img src="../assets/e1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -700,7 +701,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
 
-<img src="../assets/aluno2.png" alt="canvas">
+<img src="../assets/e2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -708,27 +709,180 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 
    <br></br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Como vimos no template, cada persona apresenta uma dor, uma necessidade e um desejo específicos que direcionam suas expectativas em relação ao projeto. Por isso, aprofundamos e hierarquizamos essas características para facilitar o entendimento dos problemas e motivações de cada persona. Assim, podemos observar com clareza as áreas de maior impacto e como nossa solução pode atender melhor a cada uma delas. Abaixo, segue um resumo detalhado das necessidades, dores e desejos identificados para cada persona.<br></br>
+  ### Ana Carolina:
+  - **Necessidades:**
+1. Economizar tempo nas tarefas administrativas, como o registro de presença dos alunos, para focar mais no desenvolvimento pedagógico.
+2. Acesso rápido e preciso aos dados de frequência dos alunos para facilitar o acompanhamento e gerar relatórios mais organizados.
+3. Integração de tecnologia no ambiente escolar, permitindo uma gestão mais prática e eficiente.
+- **Dores:**
+1. Sobrecarga de tarefas manuais, como o preenchimento de planilhas de frequência, que a impede de se dedicar plenamente ao acompanhamento pedagógico dos alunos.
+2. Falta de precisão e confiabilidade dos dados manuais, o que dificulta a visualização clara da frequência dos alunos e gera retrabalho.
+- **Desejos:**
+1. Manter o Instituto atualizado com novas tecnologias que promovam um ambiente educacional mais eficiente e acolhedor.
+2. Dedicar mais tempo ao desenvolvimento das crianças, sentindo que contribui diretamente para o crescimento acadêmico e emocional delas.
+
+### Ezequiel Oliveira
+- **Necessidades:**
+1. Ambiente seguro e acolhedor, onde professores acompanhem seu progresso e ofereçam apoio emocional para fortalecer sua confiança.
+2. Evitar interrupções nos estudos para responder à chamada, permitindo mais concentração nas atividades escolares.
+3. Proteção de seus dados pessoais, uma vez que está começando a entender a importância da segurança nas tecnologias.
+- **Dores:**
+1. Interrupções constantes nas aulas para chamada manual, que afetam sua concentração e tiram seu foco dos estudos.
+2. Desconforto com a ideia de compartilhar informações pessoais, já que ele ainda não entende totalmente o processo de segurança dos dados biométricos.
+- **Desejos:**
+1. Aprender mais sobre tecnologia e programação, explorando linguagens como Java e desenvolvendo suas habilidades técnicas.
+2. Explorar sua criatividade em um ambiente seguro, sem preocupações com insegurança ao redor.
+
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
-**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência de cada aluno.
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace irá ajudar Ana Carolina a economizar tempo, eliminando a necessidade de registros manuais de presença dos alunos e colaboradores. Com acesso rápido e preciso aos dados de frequência, o sistema proporcionará uma visão mais clara e organizada do comportamento e frequência de cada aluno, facilitando o acompanhamento e permitindo que Ana se concentre mais nas questões pedagógicas.
 
 **Ezequiel Oliveira:** Nossa solução visa atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
 
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Jornada do Usuário é o caminho completo que o usuário final irá percorrrer quando ele entra em contato com um determinado produto, ou até mesmo a jornada do usuário antes de conhecer o produto. Nesse sentido, a jornada representa todas as etapas, experiências e sentimentos vividos pelos os usuários durante todo o processo.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitas são as maneiras de desenvolver um produto, mas a formulação da jornada é essencial para entender as experiências e os sentimentos dos usuários em cada etapa, permitindo que sejam encontradas oportunidades de melhorar a eficácia de seus produtos, serviços e suportes oferecidos por alguma empresa, assim como sejam delimitadas as responsabilidades da equipe sobre cada uma das etapas do processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Neste contexto, a seguir é apresentada as jornadas dos usuários das personas desenvolvidas:
+
+
+**1. Jornada do Ezequiel antes da solução**
+
+<div align="center">
+
+  <sub>Jornada Usuário antes da solução - Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaPassadaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada de Ezequiel Oliveira antes da solução proposta começa com sua chegada no primeiro andar do prédio do Instituto Apontar. Cansado do percurso e das atividades escolares, ele possui como expectativa ter um dia produtivo. Ao chegar, Ezequiel toca a campainha e espera ser autorizado para entrar, sentindo um pouco de incômodo sobre o tempo que levará para obter o acesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Depois que uma colaborador ir até a porta para destrancar a fechadura, Ezequiel entra no Instituto, ainda se sentindo levemente incomodado pela espera. Durante as aulas, ele se envolve ativamente com o conteúdo, participando das discussões e respondendo às perguntas do professor.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Ao final do dia, Ezequiel está cansado, mas realizado com o que aprendeu. Ele pode sair do Instituto sem necessidade de autorização, o que facilita sua saída. Com a sensação de dever cumprido e de um dia produtivo, ele se sente animado para voltar para casa, encerrando a jornada com um sentimento positivo e gratificante.
+
+
+**2. Jornada do Ezequiel depois da solução**
+
+<div align="center">
+
+  <sub>Jornada Usuário depois da solução- Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaFuturaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada do usuário Ezequiel Oliveira após a implementação da solução na instituição começa com sua chegada ao Instituto Apontar, ele se sente cansado do trajeto, mas com expectativa para as aulas. Ele se dirige para o primeiro andar e se aproxima da porta que possui leitura biométrica. Ao colocar o dedo no sensor, sente uma leve ansiedade, mas com confiança de que o sistema irá facilitar seu acesso. Após o leitor biométrico confirmar sua entrada, a porta é destravada automaticamente, permitindo que ele a empurre e entre no Instituto. Nessa etapa, ele se sente satisfeito com a rapidez e simplicidade do processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Durante as aulas, Ezequiel participa das atividades, interage com o conteúdo e responde à chamada do professor. Ele demonstra empolgação com os novos conhecimentos adquiridos e fica tranquilo ao saber que sua presença foi registrada e confirmada. O Instituto oferece uma experiência de aprendizado produtiva e satisfatória, reforçando a importância de um ambiente que reconheça e registre a presença dos alunos de maneira eficiente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída, mas agora, acessando o leitor presente no lado de dentro do instituto. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele vai para casa, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o seu dia, com uma experiência positiva e ágil nas  interações com o sistema.
+
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Cadastro da digital de aluno </sub>
+
+<img src="../assets/jornadaAnaCadastro.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com a solução já implementada, a jornada do cadastro inicia-se com Ana Carolina, coordenadora do instituto, conecta o dispositivo com sensor biométrico em seu computador. Ana sente um pouco de receio sobre a possibilidade do dispositivo não ser reconhecido pelo computador, ou até mesmo não funcionar, felizmente nenhuma desses problemas acontecem. Ana acessa a aplicação no computador e realiza seu login, clica no botão de cadastro e então chama por Ezequiel, o aluno a ser cadastrado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; São exibidas na tela do computador instruções para o cadastro da biometria, solicitando então que o dedo a ser registrado seja colocado no sensor (As instruções devem ser claras e fáceis de acompanhar). O aluno então coloca o seu dedo por breves segundos até a mensagem de confirmação aparecer no computador, trocando para uma tela com simples formulário, pedindo por algumas informações de identificação do aluno que, após inseridas, sinaliza que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Finalmente, Ezequiel se dirige para a porta para validar o seu cadastro, e após colocar o seu dedo no sensor biométrico na parede, a porta se destranca com sucesso, e esse acesso é notificado dentro da aplicação no computador da Ana. Espera-se que a coordenadora fique impressionada com a rapidez e eficiência do processo, pois em poucos minutos o acesso ao instituto do aluno e o registro de presença do mesmo tornou-se completamente automatizado.
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Acesso às informações de presença </sub>
+
+<img src="../assets/jornadaAnaPresenca.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O ponto do projeto é facilitar e automatizar o máximo possível do registro de presença de pessoas no instituto. Nesse escopo, o acesso às informações deve ser algo extremamente rápido, com essa jornada focando exatamente nisso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A coordenadora Ana Carolina deseja acessar as informações de presença de um aluno específico, Ezequiel, na instituição. Uma vez que, com a solução implementada, todo o sistema de registro de presença torna-se automatizado, e a checagem desses dados requer que Ana apenas acesse o documento em que essas informações são armazenadas, algo que pode ser realizado tanto por dentro da aplicação quanto no próprio Google Workspace, dando Ana o acesso ao documento em uma planilha Google. O acesso a esses dados deve requerir o mínimo de trabalho possível da coordenadora enquanto ainda mantêm a segurança deles de acordo com a LGPD.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compreender a jornada do usuário permite realização de melhorias para a experiência do usuário, atendendo melhor às suas necessidades, expectativas e sentimentos. No caso do Ezequiel, cada etapa da jornada mostra como ele interage com a aplicação biométrica e quais são os seus sentimentos durante o processo. No caso  da Ana Carolina, sua jornada mostra sua interação com o sistema web e realizar a checagem das informações relacionados a presença de cada aluno.  Ao focar nas responsabilidades e nas oportunidades identificadas, o instituto pode não apenas aumentar a qualidade do seu produto, mas também reforçar a confiança e a satisfação do usuário ao longo de toda a jornada.
+
+### Storyboard
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e  objetivando facilitar o entendimento da solução desenvolvida para controlar o  acesso e presença do Instituto Apontar, foram criados dois Storyboards de forma a também atender as personas definidas pelo grupo. Dessa forma, o primeiro tem como personagem principal o Ezequiel, um estudante do Instituto Apontar, enquanto o segundo storyboard tem a Ana Carolina (coordenadora da Instituição) como personagem principal.
+
+
+**Storyboard 1: Dia a Dia do Ezequiel** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 1 - Ezequiel Oliveira  </sub>
+
+<img src="../assets/storyboard1.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ezequiel é um estudante do Instituto Apontar, e hoje é um dia como qualquer outro. (1) Ele chega cedo, mochila nas costas, pronto para mais uma aula. Diante da porta de entrada, ele encontra o sensor biométrico. (2) Com um gesto simples, ele coloca o dedo no sensor e em segundos, (3) um LED confirma seu acesso, (4) e a porta se destranca automaticamente, permitindo que ele entre com segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (5) Uma vez dentro, Ezequiel segue até sua sala de aula. Lá, o(a) professor(a) utiliza o sistema de presença digital para confirmar os alunos presentes. (6) Quando o nome de Ezequiel aparece, ele levanta a mão, garantindo que sua presença seja registrada no sistema de forma rápida e precisa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (7) No final do dia, a aula chega ao fim, (8) e Ezequiel se prepara para sair do Instituto. (9) No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, (10) e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
+
+**Storyboard 2: Ana recebendo um doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 2 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard2.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador do Instituto, para apresentar o novo sistema de segurança e monitoramento. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. (1) João Carlos chega ao Instituto segurando um cartão de acesso RFID. (2) Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após um LED confirmar seu acesso. (3) João entra no Instituto e segue até a sala de Ana. Quando ele chega à sala, (4) Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
+
+
+**Storyboard 3: Entrada de um possível doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 3 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard3.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letícia é uma possível parceira do Instituto Apontar. Ela conheceu o Instituto através de notícias no Instagram e ficou encantada com sua missão: transformar a vida de jovens de baixa renda com altas habilidades/superdotação, oferecendo apoio por meio da assistência social. Inspirada por essa ideia, Letícia decidiu visitar o local pessoalmente para avaliar se seus interesses estavam alinhados e se seria possível estabelecer uma parceria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Em um determinado dia, Letícia vai até o Instituto. Ao chegar, ela vê a campainha ao lado da porta e a aciona para informar sua chegada. (1) Assim que toca a campainha, Ana recebe uma notificação informando que há alguém na entrada. (2) Por meio de uma camera de segurança, Ana pode visualizar quem está na porta, (3) e a Letícia tenta se comunicar por ela também. (4) Com um simples clicar do mouse, Letícia é autorizada remotamente. (5) Ao entrar, (6) ela é recebida por Ana, coordenadora do Instituto, que a apresenta pessoalmente à organização e compartilha seus objetivos.
+
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Para concluir, o desenvolvimento desses storyboards nos ajudou a ilustrar o fluxo de interação e a experiência dos usuários com o novo sistema de controle de acesso e presença do Instituto Apontar. Com isso, foi possível validar e alinhar a proposta da solução com as necessidades das personas definidas, assegurando que tanto estudantes como potenciais doadores possam vivenciar uma experiência segura, ágil e acolhedora.
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais
@@ -991,15 +1145,15 @@ _Coloque aqui seu Storyboard:_
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
-<div align="center">
-  
-  <sup>Figura X - Matriz de Eisenhower<sup>
-  
-  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
-  
-  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+  <div align="center">
+    
+    <sup>Figura X - Matriz de Eisenhower<sup>
+    
+    <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+    
+    <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
-</div>
+  </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
 
@@ -1010,13 +1164,344 @@ _Coloque aqui seu Storyboard:_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conforme apresentado na seção 3.3.1 sobre Requisitos Funcionais, esses requisitos descrevem o que o sistema deve realizar para cumprir seu propósito, ou seja, suas funcionalidades essenciais. Em contrapartida, os Requisitos Não Funcionais (RNFs) não definem funcionalidades diretamente, mas indicam como o sistema deve operar para alcançar o nível desejado de qualidade e desempenho. Os RNFs são, portanto, características que garantem que o software atenderá às expectativas do projeto em termos de eficiência, usabilidade, segurança e outros aspectos de qualidade.
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, considere um sistema de vendas online. Um requisito funcional seria a capacidade do usuário de visualizar produtos e adicioná-los ao carrinho. Já um requisito não funcional poderia ser a exigência de que as páginas carreguem em no máximo 2 segundos. Esse RNF não define uma função específica, mas sim um atributo de desempenho que impacta diretamente a experiência do usuário, garantindo que o sistema seja ágil e responda de forma adequada.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A definição de um Requisito Não Funcional (RNF) envolve a consideração de aspectos de qualidade especificados pela norma **ISO/IEC 25010**. Essa norma estabelece um modelo para avaliar a qualidade de produtos de software, fornecendo uma estrutura detalhada para garantir que os sistemas atendam a critérios de desempenho, segurança, usabilidade e outros atributos essenciais. A seguir, uma breve explicação sobre cada aspecto de qualidade descrito na ISO/IEC 25010:
+- **Adequação Funcional:** Verifica se o software atende com precisão os requisitos definidos.
+- **Eficiência de Performance:** Mede a rapidez e o uso eficaz de recursos pelo sistema.
+- **Compatibilidade:** Avalia a capacidade de operar em diversos ambientes e integrar com outros sistemas.
+- **Usabilidade:** Examina a facilidade de uso, clareza e eficiência na interação do usuário.
+- **Confiabilidade:** Garante a operação sem falhas e disponibilidade em momentos críticos.
+- **Segurança:** Protege dados e previne acessos não autorizados.
+- **Manutenibilidade:** Avalia a facilidade de modificar e corrigir o sistema.
+- **Portabilidade:** Verifica a adaptação do software a diferentes ambientes e plataformas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos não funcionais. Para isso, foi seguida a seguinte estrutura:
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Categoria |  Aspecto de qualidade do RNF
+| Nome | Nome curto do RNF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição do RNF | Descreve do RNF |
+| Descrição da Categoria | Descreve a categoria do RNF |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por conseguinte, foram desenvolvidos os seguintes Requisitos Não Funcionais:
+
+
+ 
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF01|
+| Categoria | Adequação funcional (precisão)
+| Nome | Taxa de precisão mínima de 93% na identificação das digitais.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 07/11/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição do RNF | Sistema deve ser capaz de reconhecer corretamente as digitais cadastradas, mantendo uma margem de erro baixa. Esse nível de precisão reduz a ocorrência de falsos positivos (autorização indevida de um usuário não autorizado) e falsos negativos (rejeição de um usuário autorizado), assegurando confiabilidade e segurança no controle de acesso. A alta precisão contribui para uma experiência do usuário mais segura e eficiente, mantendo os padrões de qualidade exigidos para sistemas de identificação biométrica.
+| Descrição da Categoria |Indica a necessidade de acurácia ao identificar corretamente as digitais. Esse aspecto de acurácia é essencial para garantir que a função biométrica funcione com precisão esperada, minimizando erros, assim evitando que não autorizados não entre no Instituto.
+
+ 
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF02|
+| Categoria |  	Eficiência de Desempenho
+| Nome | Alterar a luz vermelha em menos de 2 segundos após a verificação da digital.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 29/10/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição do RNF | Quando o sistema não identificar a digital, o usuário deverá ser notificado com uma luz vermelha. Caso o usuário coloque novamente sua digital e o sistema a reconheça, a luz deve mudar de vermelha para verde em menos de 2 segundos.
+| Descrição da Categoria |O aspecto de qualidade é a Eficiência de Performance, mais especificamente o subatributo de Comportamento do Tempo, que abrange o tempo de resposta e processamento. Nesse caso, o requisito define um limite de tempo para que a ação de mudança de luz ocorra após a verificação da digital. A luz deve mudar de vermelha para verde em menos de 2 segundos, estabelecendo um tempo de resposta claro para a transição visual no sistema de biometria. 
+
+
+ 
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF03|
+| Categoria |  Confiabilidade
+| Nome |Registro confiavel de informações de presença.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 29/10/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição do RNF | O sistema deve realizar salvamentos automáticos frequentemente das presença, de modo que, em caso de queda de internet, os dados registrados até o momento não sejam perdidos. Além disso, ao reiniciar, o sistema deve ser capaz de recuperar as informações de presença registradas antes da interrupção. Esse recurso de recuperabilidade assegura que o Instituto não perca informações sobre a presença dos alunos e colaboradores, mesmo em eventos imprevistos, como falhas de internet ou quando houver reinicializações o sistema.
+| Descrição da Categoria |O aspecto de qualidade é Confiabilidade, mais especificamente a subcaracterística de Recuperabilidade. O sistema é projetado para ser para ser confiável porque, ao salvar automaticamente as informações de presença e recuperá-las em caso de interrupção, ele garante que o funcionamento do sistema e a integridade dos dados não sejam comprometidos, mesmo após uma falha. Essa capacidade de salvar e restaurar dados com rapidez após uma falha demonstra que o sistema pode continuar de onde parou, sem perda de informações.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF04|
+| Categoria | Usabilidade
+| Nome | Feedback visual para orientar visitantes enquanto aguardam liberação.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição do RNF |  O sistema deve exibir uma mensagem, como "Aguarde", para informar ao usuário que ele deve esperar até que um colaborador libere a entrada. A mensagem deve ser clara e legível, permitindo que visitantes, como pais de alunos, compreendam facilmente a orientação de espera. Além disso, deve estar em local visível e com fácil leitura, garantindo que os visitantes saibam que sua presença foi registrada e que um colaborador será notificado para abrir a porta.
+| Descrição da Categoria |O requisito RNF04 está relacionado à Usabilidade pois foca em como a informação é apresentada e compreendida pelos visitantes durante a interação com o sistema de biometria. Garantir que a mensagem "Aguarde" seja exibida de forma clara e visível promove uma comunicação visual acessível, ajudando o usuário a entender rapidamente que deve aguardar a autorização de um colaborador. Esse aspecto melhora a experiência do usuário, especialmente para aqueles que não estão familiarizados com o sistema, pois facilita a interação, evita frustrações e reduz a necessidade de assistência adicional.
+
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF05|
+| Categoria | Segurança
+| Nome | Garantir a privacidade dos dados biométricos.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição do RNF | Os dados biométricos capturados, as impressões digitais, devem ser protegidos imediatamente após a captura e armazenados em um banco de dados seguro. Essa medida garante que informações sensíveis dos usuários não sejam acessadas ou comprometidas, em conformidade com regulamentações de proteção de dados.
+| Descrição da Categoria |O aspecto de qualidade é a Segurança, mais precisamente Confidencialidade. A criptografia dos dados biométricos impede que informações pessoais dos usuários sejam expostas ou manipuladas, assegurando a privacidade e a proteção de dados em conformidade com leis de segurança de informações, como a LGPD.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF06|
+| Categoria | Usabilidade e Manutenibilidade
+| Nome | Registrar e exibir erros técnicos de forma clara, com instruções básicas de resolução.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição do RNF |  Em caso de erro, como uma digital não reconhecida, o sistema deve exibir uma mensagem clara, como "Digital não reconhecida" e fornecer instruções básicas, como "Tente novamente ou registre sua digital". Essa comunicação ajuda os usuários a entender a natureza do problema e como resolvê-lo rapidamente.
+| Descrição da Categoria |Este requisito foca na Usabilidade e Manutenibilidade, ajudando usuários e administradores a identificar e resolver problemas de forma eficiente.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF07|
+| Categoria | Portabilidade
+| Nome |  	Integração com pelo menos dois sistemas externos.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição do RNF |  O sistema deve ser projetado para integrar-se facilmente com Google Workspace para gerenciar e compartilhar dados, como informações de presença e relatórios, além de um sistema de gerenciamento de visitantes para otimizar o fluxo e controle de entradas.
+| Descrição da Categoria |Este requisito foca na Portabilidade, permitindo uma maior flexibilidade na operação do sistema e melhorando a experiência do usuário ao permitir a troca de informações entre diferentes plataformas.
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizRNFF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+  ## Casos de Teste para Requisitos Não Funcionais:
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Casos de teste para Requisistos Não Funcionais desempenham um papel de verificação da qualidade do sistema, pois garantem que ele atenda a aspectos críticos como desempenho, segurança, confiabilidade e interoperabilidade. Testar os RNFs é essencial para confirmar que o sistema é robusto o suficiente para funcionar de forma eficaz em cenários do mundo real. Esses testes abrangem desde a capacidade de identificar digitais de maneira precisa até a integração com sistemas externos e a proteção dos dados biométricos dos usuários. Dessa forma, os testes de RNFs garantem que o sistema não apenas funcione tecnicamente, mas também ofereça confiabilidade, privacidade e uma experiência fluida.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cada caso de teste foi documentado de maneira detalhada, seguindo uma estrutura que inclui objetivos claros, pré-condições, passos específicos, critérios de sucesso resultados esperados e prioridade de cada teste. Essa organização permite à equipe de desenvolvimento e QA *(Quality Assurance)*  avaliar cada requisito de forma precisa, permitindo um processo de testes mais objetivo e eficiente.
+
+  ### RNF01 - Taxa de precisão mínima de 93% na identificação das digitais
+
+  - **Objetivo**: Validar que o sistema atinge uma precisão mínima de 93% na identificação correta das digitais cadastradas.
+  - **Prioridade:** 1
+  - **Pré-condições**:
+    - O sistema deve ter digitais cadastradas e estar configurado para capturar e identificar digitais.
+  - **Passos**:
+    1. Realizar 100 tentativas de verificação utilizando digitais cadastradas e não cadastradas.
+    2. Registrar o número de identificações corretas, falsos positivos e falsos negativos.
+  - **Critério de Sucesso**: O sistema deve identificar corretamente ao menos 93% das tentativas, evitando falsos positivos (identificação de não autorizados) e falsos negativos (rejeição de autorizados).
+  - **Resultados Esperados**: 
+    - Precisão >= 93% nas identificações corretas.
+    - Erros mantidos dentro da margem de 7%.
+
+
+
+  ### RNF02 - Alterar a luz vermelha em menos de 2 segundos após a verificação da digital
+
+  - **Objetivo**: Garantir que a transição da luz vermelha para verde ocorra em menos de 2 segundos após a digital ser verificada positivamente.
+  - **Prioridade:** 4
+  - **Pré-condições**:
+    - O sistema deve estar configurado para alterar a luz com base na verificação de digital.
+  - **Passos**:
+    1. Colocar uma digital cadastrada no sensor.
+    2. Medir o tempo desde a verificação positiva da digital até a transição da luz de vermelha para verde.
+    3. Repetir o teste pelo menos 10 vezes para consistência.
+  - **Critério de Sucesso**: A luz deve mudar de vermelha para verde em menos de 2 segundos em todas as tentativas.
+  - **Resultados Esperados**:
+    - Tempo de resposta <= 2 segundos em pelo menos 90% dos casos de tentativa.
+
+
+
+  ### RNF03 - Registro confiável de informações de presença
+
+  - **Objetivo**: Assegurar que o sistema salve automaticamente as informações de presença e recupere esses dados em caso de falhas.
+  - **Prioridade:** 2
+  - **Pré-condições**:
+    - O sistema deve estar configurado para salvar e recuperar dados automaticamente.
+  - **Passos**:
+    1. Registrar várias presenças no sistema.
+    2. Simular uma queda de energia abrupta.
+    3. Reiniciar o sistema.
+    4. Verificar se as informações de presença registradas antes da queda de energia estão disponíveis.
+  - **Critério de Sucesso**: Todos os dados de presença registrados antes da queda devem estar intactos e recuperados após o reinício.
+  - **Resultados Esperados**:
+    - Integridade dos dados de presença preservada após interrupções em pelo menos 95% dos casos.
+
+
+
+  ### RNF04 - Feedback visual para orientar visitantes enquanto aguardam liberação.
+
+  - **Objetivo**: Verificar se o sistema exibe uma mensagem de espera clara e visível para visitantes aguardando liberação.
+  - **Prioridade:** 6
+  - **Pré-condições**:
+    - O sistema deve estar configurado para exibir mensagens de status.
+  - **Passos**:
+    1. Simular uma tentativa de entrada sem liberação imediata.
+    2. Verificar se a mensagem "Aguarde" é exibida em local visível e com legibilidade adequada.
+    3. Realizar o teste em condições de iluminação variadas para garantir visibilidade.
+  - **Critério de Sucesso**: A mensagem "Aguarde" deve ser clara, legível e visível em todas as condições testadas.
+  - **Resultados Esperados**:
+    - Mensagem "Aguarde" exibida corretamente e visível em todas as tentativas.
+
+
+
+  ### RNF05 - Garantir a privacidade dos dados biométricos
+
+  - **Objetivo**: Verificar se os dados biométricos estão protegidos e criptografados conforme as normas de segurança.
+  - **Prioridade:** 3
+  - **Pré-condições**:
+    - Dados biométricos devem ser armazenados no sistema e criptografados.
+  - **Passos**:
+    1. Realizar cadastro de uma digital no sistema.
+    2. Tentar acessar os dados biométricos diretamente no banco de dados sem a devida autenticação.
+    3. Validar a presença de criptografia e a impossibilidade de visualizar dados sem autenticação.
+  - **Critério de Sucesso**: Os dados biométricos devem estar criptografados e inacessíveis sem as credenciais apropriadas.
+  - **Resultados Esperados**:
+    - Criptografia aplicada aos dados.
+    - Proteção contra acesso não autorizado confirmada.
+
+
+
+  ### RNF06 - Registrar e exibir erros técnicos de forma clara, com instruções básicas de resolução
+
+  - **Objetivo**: Assegurar que mensagens de erro sejam claras e contenham instruções para resolução.
+  - **Prioridade:** 7
+  - **Pré-condições**:
+    - O sistema deve estar configurado para exibir mensagens de erro.
+  - **Passos**:
+    1. Colocar uma digital não cadastrada no sensor.
+    2. Observar a mensagem de erro exibida pelo sistema.
+    3. Verificar se a mensagem contém instruções claras, como "Tente novamente ou registre sua digital".
+  - **Critério de Sucesso**: A mensagem "Digital não reconhecida" deve ser exibida com instruções apropriadas para resolução do erro.
+  - **Resultados Esperados**:
+    - Mensagem de erro clara, com instruções para próxima ação.
+
+
+
+  ### RNF07 - Integração com pelo menos dois sistemas externos
+
+  - **Objetivo**: Verificar a capacidade de integração do sistema com Google Workspace e sistema de gerenciamento de visitantes.
+  - **Prioridade:** 5
+  - **Pré-condições**:
+    - O sistema deve estar preparado para integração com sistemas externos.
+  - **Passos**:
+    1. Configurar a integração com Google Workspace e um sistema de gerenciamento de visitantes.
+    2. Enviar informações de presença para ambos os sistemas.
+    3. Verificar o recebimento e armazenamento corretos das informações nos sistemas integrados.
+  - **Critério de Sucesso**: As informações de presença devem ser compartilhadas e armazenadas corretamente em ambos os sistemas externos.
+  - **Resultados Esperados**:
+    - Dados de presença transmitidos com sucesso e integrados aos sistemas externos.
+
+
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A definição e implementação dos requisitos não funcionais proporcionaram a equipe valiosos aprendizados, sobretudo no que se refere aos aspectos de qualidade da norma **ISO 25010**. Ao estabelecer critérios de adequação funcional, usabilidade, confiabilidade, segurança e portabilidade, evidenciou-se que os RNFs não são apenas requisitos técnicos, mas também são necessários para garantir uma experiência de uso segura, consistente e de qualidade.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Esse processo permitiu à equipe um entendimento mais aprofundado sobre os elementos, como a adequação funcional (RNF01) na biometria, que exige uma precisão mínima de 93%, assegurando confiabilidade ao minimizar erros de autorização. Adicionalmente, foi reforçada a importância da eficiência de performance (RNF02), com o tempo de resposta definido para que a luz de verificação mude de cor em menos de 2 segundos, oferecendo agilidade e fluidez ao usuário. No aspecto de confiabilidade, o requisito de recuperabilidade de dados (RNF03) garante robustez ao sistema, prevenindo a perda de informações em caso de falhas. Além disso, a portabilidade (RNF07), por meio da integração com sistemas externos, facilitou a interoperabilidade e otimização de processos, expandindo as possibilidades de uso do sistema.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O cuidado e a atenção aos requisitos não funcionais elevam a sustentabilidade e adaptabilidade do sistema, resultando em um produto final eficiente e preparado para responder a necessidades e demandas futuras. Com isso, a equipe garante que o sistema esteja alinhado aos melhores padrões de qualidade, capaz de se adaptar e evoluir com segurança e eficiência.
+
 
 ### 3.3.4. Arquitetura da Solução (sprint 3)
 
@@ -1051,7 +1536,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
 | **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
+|-------|----------|----------|
 |E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
 |E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 
@@ -1067,10 +1552,10 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 ## 3.4. Resultados	
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
-&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [sketch.ino](../src/wokwi_sprint01/sketch.ino).
 
 <div align="center">
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no wokwi</sub>
 
 <img src="../assets/simulacao.png" width="100%">
 
@@ -1081,7 +1566,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 <div align="center">
 
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no Wokwi</sub>
 
 <img src="../assets/simulacao_descricao.png" width="100%">
 
@@ -1148,7 +1633,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
 
 #### 3.4.1.2. Detalhamento do Código
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wokwi_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
 
 1. **Bibliotecas Utilizadas**
 
@@ -1358,14 +1843,910 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 &nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)	
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, apresenta-se o protótipo físico do sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar. O sistema utiliza três métodos de autenticação para garantir flexibilidade: leitura biométrica, RFID e entrada de senha via teclado matricial. A montagem foi realizada com diversos componentes eletrônicos, como o ESP-32 para processamento e o display LCD para fornecer feedback visual aos usuários. A seguir (Quadro X e Figuras X a X), detalha-se esses componentes e sua montagem.
 
-**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+</div>
+<div align="center">
+<sub>Quadro X - Componentes do Protótipo</sub>
+</div>
+
+|#| Componente         | Quantidade | Descrição                                                      |
+|---|--------------------|------------|----------------------------------------------------------------|
+|01| ESP-32             | 1          | É um microcontrolador com Wi-Fi e Bluetooth integrados, com capacidade para realizar processamento de dados. Atua como o "cérebro" do sistema, gerenciando a lógica de autenticação e processamento das informações recebidas dos sensores (biometria, RFID, teclado). Ele também envia os comandos para a abertura e fechamento da fechadura.|
+|02| Protoboard         | 1          | Um suporte para montar circuitos temporários sem necessidade de solda, facilitando a criação e testes de protótipos. Assim, permite a conexão rápida e fácil dos componentes entre si e com o ESP-32, formando o circuito completo do sistema. |
+|03| Jumpers            | Diversos     | Fios de conexão utilizados para fazer ligações entre os componentes na protoboard ou diretamente entre si.|
+|04| Display LCD        | 1          | Módulo de tela que exibe caracteres e números em duas linhas e com uma capacidade de até 16 caracteres por linha. Exibe mensagens para o usuário, como “Acesso Permitido” ou “Senha Incorreta”, proporcionando feedback visual sobre o status do acesso e o funcionamento do sistema. |
+|05| Teclado Matricial  | 1          | Teclado composto por uma matriz de botões 4x4, que permite entrada de números e caracteres. Serve para a inserção de senhas numéricas.|
+|06| Sensor Biométrico  | 1          | Sensor de impressão digital capaz de capturar e verificar digitais de usuários. Fornece autenticação biométrica ao verificar a impressão digital do usuário, retornando se a pessoa está cadastrada no sistema.|
+|07| Leitor RFID        | 1          | Dispositivo que lê informações de etiquetas ou cartões RFID (Radio-Frequency Identification). Permite que o usuário utilize um cartão RFID como método alternativo de autenticação.|
+|08| Botão              | 1          | Componente que permite ao usuário alternar entre o modo de leitura de cartões RFID e o modo de cadastro, tornando o sistema flexível para atualizações e inclusão de novos usuários.|
+|09| Resistor           | 1          | Componente eletrônico que limita o fluxo de corrente em um circuito, protegendo outros componentes sensíveis a correntes mais altas.|
+|10| Circuito Integrado (CI) | 1      | Chip que atua como intermediário entre o ESP-32 e outros dispositivos, como o relé. Facilita a comunicação e o controle entre o ESP-32 e o relé, especialmente para os sinais de controle de corrente necessários para a operação da fechadura elétrica.|
+|11| Relé               | 1          | Interruptor eletromecânico que permite o controle de correntes mais altas com uma corrente mais baixa. Ativa e desativa a fechadura elétrica. O ESP-32 envia um sinal para o relé, que então controla a corrente necessária para abrir ou fechar a fechadura elétrica.|
+|12| Fechadura Elétrica | 1          | Responsável por travar e destravar a porta conforme as informações passadas ao relé.     |
+|13| Fonte 12 V         | 1          | Alimenta a fechadura elétrica. |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra dispostos todos os componentes que foram utilizados para a montagem antes deles serem conectados, incluindo ESP-32, protoboard, jumpers, display LCD, e sensores de autenticação.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 1)</sub>
+
+<img src="../assets/montagem-prototipo01.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X exibe o microcontrolador ESP-32 conectado à protoboard, com as conexões de GND, 5V e 3.3V devidamente distribuídas nas trilhas de energia da protoboard. Essas conexões permitirão a alimentação dos demais componentes do circuito através das linhas de energia e de aterramento da protoboard, facilitando a organização e a distribuição de corrente para todos os dispositivos conectados ao sistema.
+
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 2)</sub>
+
+<img src="../assets/montagem-prototipo03.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra o sensor biométrico conectado ao ESP-32, com suas saídas ligadas nas portas 16 e 17 do microcontrolador. Além disso, o sensor está conectado às trilhas de energia e terra da protoboard, permitindo que seja alimentado corretamente.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 3)</sub>
+
+<img src="../assets/montagem-prototipo08.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do teclado matricial com a protoboard, onde os pinos do teclado estão conectados aos pinos do microcontrolador por meio dos jumpers. As linhas do teclado matricial estão conectadas aos pinos 13, 12, 14 e 27 do microcontrolador, enquanto as colunas, aos pinos 26, 25, 33 e 32. Essas conexões permitem que o microcontrolador identifique quais teclas foram pressionadas ao ler a combinação de linhas e colunas.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 4)</sub>
+
+<img src="../assets/montagem-prototipo05.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra a ligação entre o relé, o circuito integrado (CI) e a fechadura elétrica. Esse conjunto é acionado pelo ESP-32, que controla a liberação física do acesso após autenticação. Nessa montagem, o relé está conectado à fechadura elétrica e ao CI, que por sua vez está ligado ao pino 15 do ESP-32. Essa configuração permite que o microcontrolador acione a fechadura elétrica indiretamente, utilizando o CI para intermediar os sinais de controle necessários para a operação do relé. Quando o ESP-32 envia um sinal ao CI através do pino 15, o CI controla o relé, que então ativa ou desativa a fechadura elétrica.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 5)</sub>
+
+<img src="../assets/montagem-prototipo09.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do display LCD. Nessa montagem, o display está conectado ao ESP-32, com a porta SDA do LCD conectada ao pino 21 do ESP-32 e a porta SCL conectada ao pino 22 do ESP-32. Essas conexões permitem que o microcontrolador envie dados ao display LCD, possibilitando a exibição de mensagens informativas aos usuários. O display é utilizado para fornecer feedback visual, indicando, por exemplo, se a autenticação foi bem-sucedida ou se houve falha na leitura da biometria ou na inserção da senha.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 6)</sub>
+
+<img src="../assets/montagem-prototipo11.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do leitor RFID e do botão com o ESP-32. Nessa montagem, o leitor RFID está conectado ao ESP-32 por meio das conexões necessárias para a comunicação serial, enquanto o botão de alternância de modos está conectado ao pino digital 34. Quando pressionado, o botão envia um sinal ao microcontrolador, que então muda o estado do sistema.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 7)</sub>
+
+<img src="../assets/montagem-prototipo12.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a Figura X ilustra a montagem total do protótipo na Sprint 2, com todos os componentes utilizados até o momento. Para uma demonstração de seu funcionamento, estão disponíveis vídeos nos seguintes links:
+
+- Vídeo 1: [Autenticação por Impressão Digital](/document/outros/video_prototipo03.mp4)
+- Vídeo 2: [Cadastramento por RFID](/document/outros/video_prototipo01.mp4)
+- Vídeo 3: [Autenticação por RFID](/document/outros/video_prototipo02.mp4)
+
+### 3.4.2.1. Explicação Técnica
+
+Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
+
+**Componentes e Conexões Físicas**
+
+- **ESP32-WROOM-32U**: Microcontrolador responsável pelo processamento de dados do sistema e pela comunicação Wi-Fi para integração com o Google Sheets.
+- **Display LCD 16x2**: Fornece feedback visual sobre o status do acesso.
+- **LEDs**: Indicadores de status (biometria, acesso permitido/negado).
+- **Botões**: Simulam entradas de biometria, RFID e senha.
+- **Relé e Fechadura**: Controlam a abertura da porta após a autenticação bem-sucedida.
+
+**Conexões dos Componentes**
+
+1. **ESP32-WROOM-32U**: Atuando como o núcleo do sistema, o ESP32 está conectado a diversos componentes para autenticação e controle. Cada pino do ESP32 é configurado para uma função específica, como controle de sensores, LEDs, relé e comunicação com a nuvem via Wi-Fi.
+
+2. **Display LCD 16x2 (I2C)**: 
+   - O display LCD está conectado ao ESP32 via interface I2C, o que economiza pinos GPIO ao utilizar apenas dois para comunicação.
+   - **Pinos**:
+     - SDA: Conectado ao pino 21 do ESP32.
+     - SCL: Conectado ao pino 22 do ESP32.
+
+3. **Sensor Biométrico (Adafruit Fingerprint)**:
+   - O sensor biométrico é conectado a duas portas seriais do ESP32 para receber e processar dados de impressão digital.
+   - **Pinos**:
+     - RX do Sensor: Conectado ao pino 17 (TX) do ESP32.
+     - TX do Sensor: Conectado ao pino 16 (RX) do ESP32.
+   - A comunicação serial é inicializada em 57600 bps, garantindo uma transferência de dados rápida e eficiente entre o sensor e o ESP32.
+
+4. **Leitor RFID (MFRC522)**:
+   - O leitor RFID utiliza a comunicação SPI para interagir com o ESP32. Os pinos SPI são conectados de acordo com as especificações do ESP32 e do leitor RFID.
+   - **Pinos**:
+     - SS (Slave Select): Conectado ao pino 5 do ESP32.
+     - RST (Reset): Conectado ao pino 4 do ESP32.
+     - MOSI, MISO, SCK: Conectados aos pinos padrão do ESP32 para SPI.
+   - O leitor é inicializado e configurado para detectar e autenticar cartões RFID.
+
+5. **Teclado Matricial 4x4**:
+   - O teclado matricial possui 4 linhas e 4 colunas, conectando-se a 8 pinos digitais do ESP32 para entrada de senha.
+   - **Pinos**:
+     - Linhas do teclado: Conectadas aos pinos 12, 13, 14 e 27 do ESP32.
+     - Colunas do teclado: Conectadas aos pinos 25, 26, 32 e 33 do ESP32.
+   - A leitura do teclado é feita mapeando cada linha e coluna para identificar a tecla pressionada.
+
+6. **Relé**:
+   - O relé é usado para abrir ou fechar a fechadura elétrica ao controlar a corrente para travar ou destravar a porta.
+   - **Pino**:
+     - IN do Relé: Conectado ao pino 2 do ESP32.
+   - O relé permite que o ESP32 acione a fechadura com segurança, protegendo o circuito com controle de corrente.
+
+7. **Botão de Alternância**:
+   - Um botão adicional foi incluído para alternar entre os modos de autenticação e iniciar o cadastro.
+   - **Pino**:
+     - Conectado ao pino 15 do ESP32.
+   - Este botão permite ao usuário definir o modo de autenticação desejado ou iniciar o cadastro de um novo usuário.
+
+
+### 3.4.2.2. Detalhamento do Código
+
+Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
+
+1. **Clareza e Manutenibilidade**: Cada funcionalidade é  definida em um módulo específico, facilitando o entendimento e a atualização de funcionalidades.
+2. **Modularidade**: Cada módulo pode ser reutilizado ou adaptado para projetos futuros que necessitem das mesmas funções, como controle de relé, autenticação por biometria ou integração com Google Sheets.
+3. **Facilidade na Depuração**: Dividir o código em módulos ajuda a localizar e corrigir problemas com maior rapidez, pois cada biblioteca é testada individualmente.
+
+Dessa forma, as bibliotecas desenvolvidas foram:
+
+1. **[biometria.h](../src/classes/biometria/biometria.h) e [biometria.cpp](../src/classes/biometria/biometria.cpp)**:
+   - Função: Gerencia a leitura, cadastro, verificação e exclusão de impressões digitais.
+   - Descrição: Essa biblioteca encapsula a comunicação com o sensor de impressões digitais e implementa as funções de cadastro e verificação. Ao detectar uma digital, verifica sua validade e ativa o relé para destrancar a porta caso o acesso seja permitido.
+
+2. **[button.h](../src/classes/button/controllButton.h) e [button.cpp](../src/classes/button/controllButton.cpp)**:
+   - Função: Gerencia o botão de alternância de modo, permitindo o cadastro de novas digitais ou cartões RFID.
+   - Descrição: Utiliza um sistema de debounce para garantir que as leituras sejam precisas e evita múltiplas detecções com um único clique. O botão serve para alternar entre o modo de autenticação e o modo de cadastro.
+
+3. **[GoogleSheets.h](../src/classes/GoogleSheets/GoogleSheets.h) e [GoogleSheets.cpp](../src/classes/GoogleSheets/GoogleSheets.cpp)**:
+   - Função: Integra o sistema com o Google Sheets para registro de acessos.
+   - Descrição: Essa biblioteca conecta o ESP-32 à internet e envia dados sobre o tipo de acesso (biometria, RFID ou senha) ao Google Sheets para armazenamento e monitoramento dos acessos em tempo real.
+
+4. **[LCD.h](../src/classes/LCD/lcd.h) e [LCD.cpp](../src/classes/LCD/lcd.cpp)**:
+   - Função: Controla o display LCD que exibe mensagens de feedback para o usuário.
+   - Descrição: Exibe mensagens como “Acesso Permitido”, “Senha Incorreta” ou “Modo de Cadastro”. A biblioteca organiza a exibição das mensagens e mantém uma interface de feedback visual amigável e intuitiva.
+
+5. **[ControlLEDs.h](../src/classes/LED/ControlLEDs.h) e [ControlLEDs.cpp](../src/classes/LED/ControlLEDs.cpp)**:
+   - Função: Gerencia LEDs de indicação que representam diferentes estados do sistema.
+   - Descrição: Cada LED indica um status específico, como sucesso ou falha na autenticação. Os LEDs fornecem uma forma de feedback visual adicional, essencial para indicar ao usuário se o acesso foi permitido ou negado.
+
+6. **[rele.h](../src/classes/rele/rele.h) e [rele.cpp](../src/classes/rele/rele.cpp)**:
+   - Função: Controla o relé responsável por destrancar e trancar a fechadura da porta.
+   - Descrição: A biblioteca ativa o relé por um tempo determinado para destrancar a porta quando uma autenticação bem-sucedida é realizada. Depois, tranca automaticamente a porta para segurança.
+
+7. **[rfid.h](../src/classes/RFID/rfid.h) e [rfid.cpp](../src/classes/RFID/rfid.cpp)**:
+   - Função: Gerencia a leitura e cadastro de cartões RFID.
+   - Descrição: A biblioteca permite que o sistema leia um cartão RFID e verifique seu ID contra os cartões registrados. Em caso de sucesso, o acesso é permitido, e a porta é destrancada.
+
+8. **[teclado.h](../src/classes/teclado/teclado.h) e [teclado.cpp](../src/classes/teclado/teclado.cpp)**:
+   - Função: Gerencia a entrada de senha pelo teclado matricial.
+   - Descrição: Lê e processa os caracteres inseridos pelo usuário, possibilitando a verificação de senha para autenticação. O teclado matricial permite uma alternativa à biometria e RFID.
+
+Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
+
+#### **Biblioteca: Biometria**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Adafruit_Fingerprint.h>
+#include <HardwareSerial.h>
+#include "rele.h"
+#include "lcd.h"
+```
+- **Adafruit_Fingerprint**: Necessária para controlar o sensor de impressão digital, proporcionando funcionalidades para captura e processamento de digitais.
+- **HardwareSerial**: Permite comunicação serial com o sensor de digital, facilitando a transferência de dados de autenticação.
+- **rele.h** e **lcd.h**: Interfaces para controlar o relé (destrancar/trancar) e o display LCD (exibir mensagens de feedback).
+
+2. **Configuração do Sensor de Impressão Digital**
+```cpp
+Adafruit_Fingerprint* sensorDigital;
+sensorDigital = new Adafruit_Fingerprint(&serial);
+sensorDigital->begin(57600);
+```
+O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps. Ele gerencia a captura e verificação das digitais, permitindo interação direta com o hardware.
+
+3. **Configuração do Relé e do Display LCD**
+```cpp
+Rele rele;
+LCD* lcd;
+```
+A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+
+4. **Construtor**
+```cpp
+Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
+    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {
+    sensorDigital = new Adafruit_Fingerprint(&serial);
+    sensorDigital->begin(57600);
+}
+```
+O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+
+5. **Método de Inicialização**
+```cpp
+bool Biometria::inicializar() {
+    if (sensorDigital->verifyPassword()) {
+        Serial.println("Sensor de impressão digital encontrado!");
+        return true;
+    } else {
+        Serial.println("Sensor de impressão digital não encontrado :(");
+        return false;
+    }
+}
+```
+Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+
+6. **Cadastro de Digitais**
+```cpp
+bool Biometria::cadastrarDigital(int id);
+```
+O método `cadastrarDigital` inicia o processo de captura e armazenamento de uma nova digital:
+1. **Validação de ID**: Verifica se o ID está no intervalo de 1 a 240.
+2. **Captura da Digital**: A digital é capturada em duas etapas para garantir a precisão.
+3. **Armazenamento**: A digital é armazenada no sensor com o ID fornecido.
+4. **Feedback**: Mensagens são exibidas no `Serial` e no LCD para indicar o sucesso ou falha do processo.
+
+7. **Verificação de Digitais**
+```cpp
+int Biometria::verificarDigital();
+```
+Este método verifica se a digital capturada está cadastrada:
+1. **Captura**: Captura a imagem da digital.
+2. **Processamento**: Converte a imagem capturada em dados para verificação.
+3. **Comparação**: Compara a digital capturada com as armazenadas.
+4. **Acesso**: Se a digital for válida, destranca o relé e exibe “Porta destrancada!” no LCD. Retorna o ID da digital. Caso contrário, exibe “Digital não reconhecida.”
+
+8. **Atualização de Digitais**
+```cpp
+bool Biometria::atualizarDigital(int id);
+```
+Este método atualiza uma digital existente:
+1. **Deleção do ID**: Remove a digital associada ao ID atual.
+2. **Cadastro**: Re-cadastra a digital para o mesmo ID.
+3. **Feedback**: Mensagens de confirmação ou erro são exibidas no `Serial`.
+
+9. **Exclusão de Digitais**
+```cpp
+bool Biometria::deletarDigital(int id);
+```
+Esse método remove uma digital específica, identificada pelo ID fornecido:
+1. **Deleção**: O sensor exclui a digital armazenada.
+2. **Feedback**: Exibe uma mensagem de sucesso ou erro conforme o resultado.
+
+10. **Funções Auxiliares**
+```cpp
+void destrancarRele() { rele.destrancar(); }
+void trancarRele() { rele.trancar(); }
+void atualizarRele() { rele.atualizar(); }
+```
+Essas funções simplificam o controle do relé:
+- `destrancarRele`: Destranca a porta.
+- `trancarRele`: Tranca a porta.
+- `atualizarRele`: Atualiza o estado do relé com base no tempo de destrancamento.
+
+#### **Biblioteca: ControllButton**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+```
+- **Arduino.h**: Esta biblioteca é usada para a execução de códigos em microcontroladores Arduino, fornecendo as funções básicas para manipulação de pinos, controle de tempo e leitura de estados de entradas digitais, como `digitalRead` e `millis`.
+
+2. **Configuração do Botão**
+```cpp
+int buttonPin;
+int buttonState;
+int lastButtonState;
+unsigned long lastDebounceTime;
+unsigned long debounceDelay = 50;
+void (*funcPtr)();
+```
+- **buttonPin**: Define o pino ao qual o botão está conectado.
+- **buttonState** e **lastButtonState**: Variáveis que armazenam o estado atual e o estado anterior do botão, utilizadas para detectar mudanças de estado.
+- **lastDebounceTime**: Armazena o tempo da última leitura do botão, usada para implementar o debounce.
+- **debounceDelay**: Define o intervalo mínimo (em milissegundos) entre leituras para garantir estabilidade na leitura do botão, evitando detecções falsas.
+- **funcPtr**: Ponteiro para uma função callback que será executada quando o botão é pressionado e passa pelo filtro de debounce.
+
+3. **Construtor**
+```cpp
+ControllButton::ControllButton(int pin, void (*callback)())
+```
+O construtor inicializa a instância `ControllButton`:
+1. Define o pino do botão (`buttonPin`) e a função callback (`funcPtr`).
+2. Inicializa variáveis de controle, como `buttonState`, `lastButtonState`, e `lastDebounceTime`.
+
+4. **Método de Inicialização**
+```cpp
+void ControllButton::beginButton()
+```
+Este método configura o `buttonPin` como uma entrada digital, preparando-o para leitura de estado. Deve ser chamado no `setup()` do programa principal.
+
+5. **Leitura e Verificação do Botão**
+```cpp
+void ControllButton::checkButton()
+```
+O método `checkButton` monitora continuamente o estado do botão e executa a função callback quando detecta uma pressão estável (após passar pelo filtro de debounce).
+1. **Leitura do Estado**: Lê o estado atual do botão (`HIGH` ou `LOW`).
+2. **Debounce**: Se o estado do botão mudou desde a última leitura, atualiza `lastDebounceTime`.
+3. **Verificação de Delay**: Após o debounce delay, verifica se o botão foi pressionado.
+4. **Execução do Callback**: Se o botão está em estado pressionado e passou pelo debounce, executa a função callback associada (`funcPtr()`).
+
+
+#### **Biblioteca: GoogleSheets**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <WiFi.h>
+#include <HTTPClient.h>
+```
+- **WiFi**: Fornece a funcionalidade de conexão Wi-Fi, necessária para que o dispositivo se conecte à internet e envie dados para o Google Sheets.
+- **HTTPClient**: Usada para fazer requisições HTTP ao Google Sheets por meio do script URL, permitindo enviar dados remotamente.
+
+2. **Configuração do Google Sheets**
+```cpp
+GoogleSheets::GoogleSheets(const char* url) : scriptURL(url) {}
+```
+O objeto `GoogleSheets` é inicializado com a URL do script do Google Apps, que permite a comunicação com uma planilha do Google Sheets. Essa URL é armazenada na variável `scriptURL` para ser utilizada nas requisições HTTP.
+
+3. **Construtor**
+```cpp
+GoogleSheets::GoogleSheets(const char* url) : scriptURL(url) {}
+```
+O construtor da classe `GoogleSheets` recebe a URL do script do Google Apps como parâmetro e a armazena em `scriptURL`. Isso permite que o objeto seja configurado para enviar dados para uma planilha específica no Google Sheets.
+
+4. **Método para Envio de Dados**
+```cpp
+void GoogleSheets::enviarDados(String tipoAcesso, String id);
+```
+O método `enviarDados` permite enviar informações ao Google Sheets, como o tipo de acesso e um identificador. Ele realiza a comunicação via HTTP e segue os seguintes passos:
+1. **Conexão Wi-Fi**: Verifica se o dispositivo está conectado ao Wi-Fi.
+2. **Construção da URL**: Gera uma URL personalizada para a requisição, incluindo parâmetros de consulta como `tipoAcesso` e `id`.
+3. **Requisição HTTP**: Envia uma requisição `GET` para o Google Sheets com os dados.
+4. **Feedback**: Exibe uma mensagem no `Serial` indicando se a requisição foi bem-sucedida ou se ocorreu um erro.
+
+```cpp
+void GoogleSheets::enviarDados(String tipoAcesso, String id) {
+    if (WiFi.status() == WL_CONNECTED) {
+        HTTPClient http;
+        String url = scriptURL + "?acesso=" + tipoAcesso + "&id=" + id;
+        
+        http.begin(url.c_str());
+        int httpResponseCode = http.GET();
+        if (httpResponseCode > 0) {
+            Serial.println("Dados enviados ao Google Sheets!");
+        } else {
+            Serial.println("Erro ao enviar dados.");
+        }
+        http.end();
+    } else {
+        Serial.println("WiFi não está conectado.");
+    }
+}
+```
+- **Wi-Fi Conectado**: Se o Wi-Fi estiver conectado, o código cria uma instância de `HTTPClient` para fazer a requisição.
+- **Formatação da URL**: A URL do script é montada com os parâmetros `tipoAcesso` e `id`, formatados como uma string de consulta.
+- **Resposta HTTP**: O código verifica o código de resposta HTTP (`httpResponseCode`) para confirmar o sucesso ou falha da requisição.
+- **Mensagens de Status**: Exibe "Dados enviados ao Google Sheets!" se o envio foi bem-sucedido ou "Erro ao enviar dados." se houver falha. Caso o Wi-Fi não esteja conectado, exibe "WiFi não está conectado."
+
+
+#### **Biblioteca: LCD**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <LiquidCrystal_I2C.h>
+```
+- **LiquidCrystal_I2C**: Necessária para controlar o display LCD usando a interface I2C, que economiza pinos GPIO ao usar comunicação serial (SDA e SCL).
+
+2. **Configuração do Display LCD**
+```cpp
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+```
+O display é configurado para operar com o endereço I2C `0x27` e possui 16 colunas e 2 linhas. Isso permite a exibição de mensagens de até 16 caracteres em cada uma das duas linhas disponíveis.
+
+3. **Método `LCDBegin`**
+```cpp
+void LCD::LCDBegin();
+```
+Este método inicializa o LCD e liga o backlight. Ele chama a função `mensagemInicial` para exibir uma mensagem padrão ao iniciar.
+
+4. **Método `mensagemInicial`**
+```cpp
+void LCD::mensagemInicial();
+```
+Este método exibe a mensagem inicial no display. Limpa o display, define o cursor para a primeira linha, e imprime "Utilize sua forma de acesso." na segunda linha.
+
+5. **Método `atualizarDisplaySenha`**
+```cpp
+void LCD::atualizarDisplaySenha(const String &senhaDigitada);
+```
+Este método exibe a interface de entrada de senha no LCD, ocultando a senha digitada com asteriscos para privacidade. Limpa o display e solicita que o usuário digite a senha.
+
+6. **Método `atualizarDisplayTipoAcesso`**
+```cpp
+void LCD::atualizarDisplayTipoAcesso(int i);
+```
+Este método exibe mensagens específicas para diferentes tipos de acesso (colaborador, aluno, acesso liberado, ou digital não reconhecida) com base no índice `i`. As mensagens são selecionadas a partir de uma matriz e exibidas no LCD.
+
+7. **Método `atualizarDisplay`**
+```cpp
+void LCD::atualizarDisplay();
+```
+Este método é responsável por apagar o display após um período de inatividade (5 segundos). Ele armazena o tempo da última interação e, ao exceder o tempo limite, exibe a mensagem inicial novamente.
+
+
+#### **Biblioteca: ControlLEDs**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include "Arduino.h"
+```
+- **Arduino.h**: Biblioteca base do Arduino que fornece funções essenciais para manipulação de hardware, como `digitalWrite` e `pinMode`.
+
+2. **Configuração do LED**
+```cpp
+int ledPin;
+int ledState;
+unsigned long ledOnTime;
+unsigned long screenTimeout;
+```
+- **ledPin**: Pino ao qual o LED está conectado.
+- **ledState**: Estado atual do LED (HIGH para aceso, LOW para apagado).
+- **ledOnTime**: Marca o horário em que o LED foi aceso para controle de temporização.
+- **screenTimeout**: Define o tempo limite que o LED ficará aceso antes de desligar automaticamente.
+
+3. **Construtor**
+```cpp
+ControlLEDs::ControlLEDs(int pin)
+```
+O construtor inicializa o objeto `ControlLEDs`, definindo o pino do LED e configurando-o como saída. O LED começa no estado apagado (`LOW`) e o temporizador é configurado para o valor padrão de `screenTimeout`.
+
+4. **Métodos**
+
+4.1. **Inicialização do LED**
+   ```cpp
+   void ControlLEDs::begin()
+   ```
+   Configura o LED para o estado inicial apagado e define o tempo de espera (`screenTimeout`) padrão. A função `begin` configura o pino do LED como saída e garante que ele comece apagado.
+
+4.2. **Ligar o LED**
+   ```cpp
+   void ControlLEDs::ligarLED()
+   ```
+   Este método liga o LED (definindo `ledState` como HIGH), armazena o tempo atual (`ledOnTime`), e utiliza `digitalWrite` para atualizar o estado do LED no pino especificado.
+
+4.3. **Desligar o LED**
+   ```cpp
+   void ControlLEDs::desligarLED()
+   ```
+   Define o estado do LED como apagado (`LOW`), atualizando o pino correspondente. Este método é chamado para garantir que o LED seja desligado após o período definido.
+
+4.4. **Atualizar o Estado do LED**
+   ```cpp
+   void ControlLEDs::atualizarLED()
+   ```
+   Verifica se o tempo em que o LED está aceso ultrapassou o `screenTimeout`. Se o tempo decorrido for maior que `screenTimeout`, o método chama `desligarLED` para apagar o LED.
+
+4.5. **Alternar o Estado do LED**
+   ```cpp
+   void ControlLEDs::alternarLED()
+   ```
+   Este método inverte o estado atual do LED (de aceso para apagado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
+
+
+#### **Biblioteca: Rele**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+#include "lcd.h"
+```
+- **Arduino.h**: Necessária para as definições básicas do Arduino, como controle de pinos e manipulação de variáveis específicas da plataforma.
+- **lcd.h**: Interface para o display LCD, permitindo o uso de mensagens visuais para indicar o status do relé, como "Porta destrancada" ou "Porta trancada".
+
+2. **Configuração do Relé e do Display LCD**
+```cpp
+int pinoRele;
+LCD* lcd;
+unsigned long tempoDestrancado;
+const unsigned long DURACAO_DESTRANCADO = 5000;
+```
+- **pinoRele**: Define o pino de controle do relé, permitindo ligar e desligar o relé.
+- **lcd**: Instância do display LCD para exibir mensagens de feedback ao usuário.
+- **tempoDestrancado**: Variável que armazena o momento em que o relé foi destrancado, utilizada para definir o tempo limite em que a porta permanecerá destrancada.
+- **DURACAO_DESTRANCADO**: Constante que define o tempo (em milissegundos) em que a porta deve permanecer destrancada antes de ser automaticamente trancada novamente.
+
+3. **Construtor**
+```cpp
+Rele::Rele(int pino, LCD* lcdDisplay)
+    : pinoRele(pino), lcd(lcdDisplay) {
+    pinMode(pinoRele, OUTPUT);
+    digitalWrite(pinoRele, HIGH);
+    tempoDestrancado = 0;
+}
+```
+O construtor inicializa o pino do relé como uma saída e define seu estado inicial como `HIGH` (desligado). Ele também recebe um ponteiro para o display LCD para permitir o uso de mensagens visuais.
+
+4. **Destrancamento do Relé**
+```cpp
+void Rele::destrancar() {
+    lcd->clear();
+    lcd->print("Porta destrancada!");
+    digitalWrite(pinoRele, LOW);  // Liga o relé para destrancar a porta
+    tempoDestrancado = millis();  // Armazena o tempo atual para controle de tempo
+}
+```
+Este método destranca a porta, ligando o relé e exibindo a mensagem "Porta destrancada!" no display LCD. Ele também registra o momento do destrancamento para calcular o tempo de abertura.
+
+5. **Trancamento do Relé**
+```cpp
+void Rele::trancar() {
+    digitalWrite(pinoRele, HIGH);  // Desliga o relé para trancar a porta
+    lcd->clear();
+    lcd->print("Porta trancada");
+    tempoDestrancado = 0;  // Reseta o tempo de destrancamento
+}
+```
+Este método tranca a porta, desligando o relé e exibindo a mensagem "Porta trancada" no display LCD. O tempo de destrancamento é redefinido para zero, indicando que a porta foi trancada.
+
+6. **Atualização do Relé**
+```cpp
+void Rele::atualizar() {
+    if (tempoDestrancado != 0 && (millis() - tempoDestrancado >= DURACAO_DESTRANCADO)) {
+        trancar();  // Tranca a porta automaticamente após o tempo limite
+    }
+}
+```
+Este método verifica se o tempo de destrancamento já passou. Caso sim, ele chama o método `trancar()` para garantir que a porta seja fechada automaticamente após o tempo especificado.
+
+#### **Biblioteca: RFID**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <MFRC522.h>
+#include <LiquidCrystal_I2C.h>
+#include <EEPROM.h>
+#include "rele.h"
+#include <Arduino.h>
+```
+- **MFRC522**: Utilizada para operar o módulo RFID, facilitando a leitura e manipulação de UIDs de cartões RFID.
+- **LiquidCrystal_I2C**: Gerencia a exibição de mensagens em um display LCD.
+- **EEPROM**: Utilizada para armazenar permanentemente o UID dos cartões RFID na memória do ESP32, permitindo o armazenamento entre reinicializações.
+- **rele.h**: Interface para controlar o relé, permitindo destrancar a porta em caso de acesso autorizado.
+- **Arduino.h**: Necessária para manipular tipos e funções como `String` e `Serial`.
+
+2. **Configuração do Módulo RFID**
+```cpp
+MFRC522 mfrc522;
+```
+O objeto `mfrc522` é responsável pela interação com o módulo RFID. Ele gerencia a leitura e autenticação dos cartões RFID, possibilitando a verificação de acesso.
+
+3. **Configuração do Relé**
+```cpp
+Rele* rele;
+```
+A classe `Rele` é utilizada para destrancar a porta em caso de acesso autorizado. O relé é ativado quando um cartão RFID válido é detectado.
+
+4. **Construtor**
+```cpp
+RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
+    : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
+```
+O construtor inicializa os pinos de controle `SS_PIN` e `RST_PIN` para o módulo RFID e define o pino do botão. Ele também recebe um ponteiro `rele` para gerenciar a trava da porta.
+
+5. **Inicialização do RFID**
+```cpp
+void RFID::RFIDBegin() {
+    SPI.begin();
+    mfrc522.PCD_Init();
+    Serial.println("RFID inicializado.");
+}
+```
+Este método configura o SPI para comunicação e inicializa o módulo RFID. Uma mensagem é exibida para confirmar que o módulo RFID foi configurado corretamente.
+
+6. **Inicialização da EEPROM**
+```cpp
+void RFID::initEEPROM(int size);
+```
+Define o tamanho da EEPROM, que será usada para armazenar o UID do cartão RFID. Essa configuração permite armazenar permanentemente dados de autenticação entre reinicializações.
+
+7. **Função de Cadastro de Cartão**
+```cpp
+bool RFID::cadastrarCartao(String uid);
+```
+A função `cadastrarCartao` salva o UID do cartão na EEPROM:
+1. **Verificação de Duplicidade**: Confere se o UID já está registrado na memória.
+2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM e um commit é realizado para persistir os dados.
+3. **Feedback**: Mensagens no `Serial` indicam se o processo foi bem-sucedido ou se o UID já estava registrado.
+
+8. **Verificação de Cartão**
+```cpp
+bool RFID::verificarCartao();
+```
+Este método verifica a validade de um cartão RFID:
+1. **Leitura do UID**: Captura o UID do cartão presente.
+2. **Comparação**: Compara o UID lido com o armazenado na EEPROM.
+3. **Destrancamento do Relé**: Caso o UID corresponda, o relé é ativado e a porta é destrancada, concedendo acesso. Em caso de UID não reconhecido, uma mensagem é exibida.
+
+9. **Leitura do UID Registrado**
+```cpp
+String RFID::lerCartaoCadastrado();
+```
+Esta função lê o UID do cartão armazenado na EEPROM e retorna o valor:
+1. **Iteração pela EEPROM**: Lê cada byte da EEPROM até o limite de 16 caracteres.
+2. **Retorno**: Retorna o UID como uma `String`, ou uma string vazia se o UID não estiver registrado.
+
+10. **Leitura do UID Atual**
+```cpp
+String RFID::lerUID();
+```
+Lê o UID do cartão presente:
+1. **Detecção do Cartão**: Verifica se há um novo cartão e se seu UID pode ser lido.
+2. **UID**: Concatena os bytes do UID e retorna uma `String` com o valor do UID lido. Exibe o UID lido no `Serial` para verificação.
+
+11. **Atualização do Cartão**
+```cpp
+bool RFID::atualizarCartao(String uid);
+```
+Esta função atualiza o UID de um cartão:
+1. **Deleção do UID Antigo**: Remove o UID antigo da EEPROM.
+2. **Cadastro do Novo UID**: Cadastra o novo UID no lugar do anterior.
+3. **Feedback**: Exibe uma mensagem de confirmação ou erro conforme o resultado.
+
+12. **Remoção de Cartão**
+```cpp
+bool RFID::deletarCartao();
+```
+Remove o UID do cartão da EEPROM:
+1. **Limpeza da EEPROM**: Define cada byte da área de armazenamento do UID como `\0`, apagando o UID.
+2. **Confirmação**: Exibe uma mensagem no `Serial` para indicar que o cartão foi deletado.
+
+
+#### **Biblioteca: Teclado**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+#include <Keypad.h>
+```
+- **Arduino.h**: Inclui as funcionalidades principais para programação com Arduino, como uso de `String` e funções básicas de entrada e saída.
+- **Keypad**: Controla a matriz do teclado, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+
+2. **Configuração do Teclado Matricial**
+```cpp
+Keypad* teclado;
+String senhaDigitada;
+```
+- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `Keypad`. Esse objeto facilita a leitura das teclas.
+- `senhaDigitada` armazena as teclas digitadas como uma `String`, que representa a entrada do usuário no teclado.
+
+3. **Construtor**
+```cpp
+Teclado::Teclado(byte* linhas, byte* colunas, char keys[4][4])
+```
+- O construtor inicializa o objeto `Keypad` usando a matriz de teclas (`keys`) e os pinos das linhas e colunas fornecidos como argumentos.
+- Este método permite a configuração de um teclado matricial de 4x4, comum em sistemas de segurança e acesso.
+
+4. **Métodos para Operação do Teclado**
+
+4.1. **Método para Obter a Tecla Pressionada**
+   ```cpp
+   char Teclado::obterTecla()
+   ```
+   - Retorna o caractere da tecla atualmente pressionada, usando o método `getKey()` da biblioteca `Keypad`.
+   - Facilita o processamento da entrada do usuário ao capturar diretamente a tecla pressionada.
+
+4.2. **Método para Adicionar Tecla à Senha**
+   ```cpp
+   void Teclado::adicionarTecla(char tecla)
+   ```
+   - Adiciona a tecla pressionada à `senhaDigitada`.
+   - Esse método é usado para construir a senha com base nas entradas do teclado, acumulando os caracteres digitados.
+
+4.3. **Método para Apagar a Última Tecla da Senha**
+   ```cpp
+   void Teclado::apagarUltimaTecla()
+   ```
+   - Remove o último caractere de `senhaDigitada`, permitindo correções de digitação.
+   - A função verifica se há caracteres na `senhaDigitada` antes de apagar, evitando erros.
+
+4.4. **Método para Obter a Senha Digitada**
+   ```cpp
+   String Teclado::getSenhaDigitada()
+   ```
+   - Retorna a `senhaDigitada` completa.
+   - Esse método permite a verificação da senha digitada em outras partes do código, como na validação de acesso.
+
+4.5. **Método para Limpar a Senha Digitada**
+   ```cpp
+   void Teclado::limparSenha()
+   ```
+   - Limpa a `senhaDigitada`, apagando todo o conteúdo acumulado.
+   - Utilizado após a verificação ou envio da senha, permitindo reiniciar a captura de uma nova senha.
+
+Esses métodos simplificam a interação com o teclado e ajudam na gestão da senha, oferecendo controle total sobre o processo de captura de teclas. A biblioteca facilita o desenvolvimento de sistemas de autenticação onde a entrada via teclado é necessária.
+
+**Código Principal do Sistema de Controle de Acesso**
+
+**Bibliotecas Utilizadas**
+```cpp
+#include <WiFi.h>
+#include "GoogleSheets.h"
+#include "rfid.h"
+#include "biometria.h"
+#include "teclado.h"
+#include "lcd.h"
+#include "ControlLEDs.h"
+#include "rele.h"
+#include <SPI.h>
+```
+- **WiFi.h**: Configura a conexão Wi-Fi para enviar dados ao Google Sheets.
+- **GoogleSheets.h**: Envia dados de autenticação para uma planilha do Google Sheets.
+- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs e relé.
+- **SPI.h**: Controla a comunicação SPI para o módulo RFID.
+
+
+**Configuração do Wi-Fi e URL do Google Sheets**
+```cpp
+const char* ssid = "Galaxy A03 0857";
+const char* password = "jpgt7356";
+GoogleSheets googleSheets("https://script.google.com/macros/s/...");
+```
+- Conecta ao Wi-Fi e define a URL do Google Sheets para envio dos dados.
+
+
+**Definições de Pinos e Configuração do Teclado**
+```cpp
+const int PINO_RELE = 2;
+const int SS_PIN = 5;
+const int RST_PIN = 4;
+const int BOTAO_PIN = 15;
+const int PINO_RX_BIOMETRIA = 16;
+const int PINO_TX_BIOMETRIA = 17;
+
+byte pinosLinhas[4] = {12, 13, 14, 27};
+byte pinosColunas[4] = {25, 26, 32, 33};
+char teclas[4][4] = {
+    {'1', '2', '3', 'A'},
+    {'4', '5', '6', 'B'},
+    {'7', '8', '9', 'C'},
+    {'*', '0', '#', 'D'}
+};
+```
+- Define pinos para relé, RFID, botões, e comunicação com o sensor biométrico.
+- Configura o teclado matricial com pinos de linha e coluna, além de um layout de 4x4.
+
+
+**Instâncias dos Componentes**
+```cpp
+LCD lcd;
+Rele rele(PINO_RELE, &lcd);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+Biometria biometria(Serial2, PINO_RELE, &lcd);
+Teclado teclado(pinosLinhas, pinosColunas, teclas);
+```
+- Instancia cada componente, associando-os aos pinos corretos.
+
+
+**Função de Conexão ao Wi-Fi**
+```cpp
+void conectarWiFi() {
+    Serial.begin(115200);
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+    Serial.println("\nWi-Fi Conectado!");
+}
+```
+- Estabelece a conexão com o Wi-Fi e exibe uma mensagem quando conectada.
+
+
+**Menu de Seleção de Acesso**
+```cpp
+void exibirMenu();
+void escolherFormaDeAcesso();
+```
+- `exibirMenu()`: Exibe as opções de acesso no display LCD.
+- `escolherFormaDeAcesso()`: Permite ao usuário escolher entre digital, RFID e senha. O modo de acesso escolhido é salvo em `modoAcesso`.
+
+
+**Cadastro de ID**
+```cpp
+int obterIdDoTeclado();
+void iniciarCadastro();
+```
+- `obterIdDoTeclado()`: Solicita um ID do usuário usando o teclado matricial.
+- `iniciarCadastro()`: Realiza o cadastro de um novo usuário, dependendo do modo de acesso escolhido (`modoAcesso` = "A" para biometria ou "B" para RFID). Caso bem-sucedido, exibe uma mensagem de confirmação no LCD.
+
+**Validação de Acesso**
+```cpp
+void validarAcessoDigital();
+void validarAcessoRFID();
+void validarAcessoSenha();
+```
+1. **`validarAcessoDigital()`**:
+   - Verifica o ID biométrico. Caso válido, envia os dados ao Google Sheets e destranca o relé.
+   
+2. **`validarAcessoRFID()`**:
+   - Verifica o UID do cartão RFID. Se válido, envia os dados ao Google Sheets e destranca o relé.
+
+3. **`validarAcessoSenha()`**:
+   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao Google Sheets e destranca o relé.
+
+
+**Funções Setup e Loop**
+```cpp
+void setup();
+void loop();
+```
+1. **`setup()`**:
+   - Inicializa a comunicação serial, Wi-Fi, LCD, e configura o menu inicial de acesso.
+
+2. **`loop()`**:
+   - Executa o menu e monitora as entradas do usuário no teclado.
+   - Gerencia o cadastro e as tentativas de autenticação conforme o modo selecionado (`modoAcesso`).
+
+
+Esse código integra os módulos para fornecer um sistema de autenticação multifatorial robusto, enviando informações de acesso a uma planilha no Google Sheets para registro e auditoria.
+
+### 3.4.2.3. Casos de Teste
+
+Os testes detalhados neste documento demonstram a capacidade de resposta do sistema de controle de acesso, que integra múltiplas formas de autenticação (biometria, RFID e senha) com o armazenamento seguro de registros em nuvem, os casos de teste abrangem desde autenticações bem-sucedidas até falhas de autenticação e problemas de conectividade, proporcionando uma visão abrangente dos pontos de resiliência e das áreas críticas para garantir uma experiência de usuário confiável e eficiente, conforme apresentado na tabela abaixo.
+
+| **Caso de Teste** | **Objetivo** | **Pré-condição** | **Procedimento** | **Pós-condição** | **Resultado Esperado** |
+|-------------------|--------------|-------------------|------------------|------------------|-------------------------|
+| **Caso de Teste 1: Autenticação bem-sucedida com Sensor Biométrico** | Verificar se o sistema registra corretamente a presença de um usuário autenticado via impressão digital. | O sistema está ligado, o sensor biométrico está funcional, e a impressão digital do usuário está cadastrada no sistema. | 1. O usuário coloca o dedo no sensor biométrico. <br> 2. O sistema tenta reconhecer a impressão digital. | O sistema valida a impressão digital. | O sistema exibe "Acesso concedido!". A presença do usuário é registrada no Google Sheets e o relé destrava a porta. |
+| **Caso de Teste 2: Falha de Autenticação com Sensor Biométrico** | Testar a resposta do sistema para uma tentativa de autenticação com uma impressão digital desconhecida. | O sistema está ligado, e a impressão digital do usuário **não** está cadastrada no sistema. | 1. O usuário coloca o dedo no sensor biométrico. <br> 2. O sistema tenta reconhecer a impressão digital. | O sistema não reconhece a impressão digital. | O sistema exibe "Digital não reconhecida" no display LCD. Nenhum registro é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 3: Autenticação bem-sucedida com Cartão RFID** | Verificar se o sistema registra corretamente a presença de um usuário autenticado via cartão RFID. | O sistema está ligado, o leitor RFID está funcionando, e o cartão RFID do usuário está registrado no sistema. | 1. O usuário aproxima o cartão RFID do leitor. <br> 2. O sistema lê o ID do cartão e tenta validar. | O sistema autentica o usuário. | O sistema exibe "Acesso concedido!" no display LCD, registra a presença do usuário no Google Sheets e o relé destrava a porta. |
+| **Caso de Teste 4: Falha de Autenticação com Cartão RFID** | Testar a resposta do sistema para uma tentativa de autenticação com um cartão RFID não cadastrado. | O sistema está ligado, o leitor RFID está funcional, e o cartão RFID **não** está registrado no sistema. | 1. O usuário aproxima o cartão RFID do leitor. <br> 2. O sistema lê o ID do cartão e tenta validar. | O sistema não autentica o cartão. | O sistema exibe "Cartão não cadastrado" no display LCD. Nenhum registro de presença é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 5: Autenticação bem-sucedida por Senha** | Testar se o sistema registra corretamente a presença de um usuário autenticado via senha digitada no teclado. | O sistema está ligado, o teclado está funcionando, e a senha correta ("1234") está cadastrada no sistema. | 1. O usuário digita a senha correta no teclado. <br> 2. O sistema valida a senha. | O sistema autentica o usuário. | O sistema exibe "Acesso concedido!" no display LCD, registra a presença no Google Sheets, e o relé destrava a porta. |
+| **Caso de Teste 6: Falha de Autenticação por Senha** | Verificar a resposta do sistema para uma tentativa de autenticação com uma senha incorreta. | O sistema está ligado e o teclado funcional. O usuário digita uma senha incorreta. | 1. O usuário digita uma senha incorreta no teclado. <br> 2. O sistema tenta validar a senha. | O sistema não autentica o usuário. | O sistema exibe "Senha incorreta" no display LCD. Nenhum registro de presença é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 7: Falha na Conexão Wi-Fi** | Testar como o sistema responde a falhas na conexão Wi-Fi durante uma tentativa de registro no Google Sheets. | O sistema está ligado, mas a conexão Wi-Fi está indisponível. | 1. O usuário realiza uma autenticação válida (biometria, RFID ou senha). <br> 2. O sistema tenta enviar os dados ao Google Sheets. | O sistema falha ao enviar os dados. | O sistema exibe "Wi-Fi não está conectado" no console serial. A presença é autenticada localmente, mas nenhum registro é enviado ao Google Sheets. |
+| **Caso de Teste 8: Cadastro de Nova Impressão Digital** | Verificar se o sistema realiza corretamente o cadastro de uma nova impressão digital. | O sistema está ligado e a função de cadastro de digitais está habilitada. | 1. O usuário escolhe o modo de acesso "Digital" e inicia o processo de cadastro. <br> 2. O usuário posiciona a digital no sensor duas vezes para confirmar. | A impressão digital é registrada com sucesso. | O sistema exibe "Digital cadastrada com sucesso!" no display LCD e serial. A digital é salva no dispositivo para futuras autenticações. |
+| **Caso de Teste 9: Cadastro de Novo Cartão RFID** | Testar se o sistema realiza corretamente o cadastro de um novo cartão RFID. | O sistema está ligado e a função de cadastro RFID está habilitada. | 1. O usuário escolhe o modo de acesso "RFID" e inicia o processo de cadastro. <br> 2. O usuário aproxima o cartão do leitor. | O cartão é registrado com sucesso. | O sistema exibe "RFID cadastrado" no display LCD e confirma o cadastro no console serial. O ID do cartão é salvo na memória para futuras autenticações. |
+| **Caso de Teste 10: Cadastro de Nova Senha** | Verificar o processo de atualização da senha. | O sistema está ligado, e o usuário com permissão para atualização está autenticado. | 1. O usuário inicia o processo de atualização e insere a nova senha. <br> 2. O sistema confirma a alteração. | A nova senha é registrada no sistema. | O sistema exibe "Senha atualizada com sucesso" no display LCD. A senha anterior é substituída pela nova para futuras autenticações. |
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 

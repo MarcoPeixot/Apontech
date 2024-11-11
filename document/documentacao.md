@@ -744,6 +744,87 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Jornada do Usuário é o caminho completo que o usuário final irá percorrrer quando ele entra em contato com um determinado produto, ou até mesmo a jornada do usuário antes de conhecer o produto. Nesse sentido, a jornada representa todas as etapas, experiências e sentimentos vividos pelos os usuários durante todo o processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitas são as maneiras de desenvolver um produto, mas a formulação da jornada é essencial para entender as experiências e os sentimentos dos usuários em cada etapa, permitindo que sejam encontradas oportunidades de melhorar a eficácia de seus produtos, serviços e suportes oferecidos por alguma empresa, assim como sejam delimitadas as responsabilidades da equipe sobre cada uma das etapas do processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Neste contexto, a seguir é apresentada as jornadas dos usuários das personas desenvolvidas:
+
+
+**1. Jornada do Ezequiel antes da solução**
+
+<div align="center">
+
+  <sub>Jornada Usuário antes da solução - Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaPassadaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada de Ezequiel Oliveira antes da solução proposta começa com sua chegada no primeiro andar do prédio do Instituto Apontar. Cansado do percurso e das atividades escolares, ele possui como expectativa ter um dia produtivo. Ao chegar, Ezequiel toca a campainha e espera ser autorizado para entrar, sentindo um pouco de incômodo sobre o tempo que levará para obter o acesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Depois que uma colaborador ir até a porta para destrancar a fechadura, Ezequiel entra no Instituto, ainda se sentindo levemente incomodado pela espera. Durante as aulas, ele se envolve ativamente com o conteúdo, participando das discussões e respondendo às perguntas do professor.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Ao final do dia, Ezequiel está cansado, mas realizado com o que aprendeu. Ele pode sair do Instituto sem necessidade de autorização, o que facilita sua saída. Com a sensação de dever cumprido e de um dia produtivo, ele se sente animado para voltar para casa, encerrando a jornada com um sentimento positivo e gratificante.
+
+
+**2. Jornada do Ezequiel depois da solução**
+
+<div align="center">
+
+  <sub>Jornada Usuário depois da solução- Ezequiel Oliveira </sub>
+                                                                
+<img src="../assets/jornadaFuturaEzequiel.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A jornada do usuário Ezequiel Oliveira após a implementação da solução na instituição começa com sua chegada ao Instituto Apontar, ele se sente cansado do trajeto, mas com expectativa para as aulas. Ele se dirige para o primeiro andar e se aproxima da porta que possui leitura biométrica. Ao colocar o dedo no sensor, sente uma leve ansiedade, mas com confiança de que o sistema irá facilitar seu acesso. Após o leitor biométrico confirmar sua entrada, a porta é destravada automaticamente, permitindo que ele a empurre e entre no Instituto. Nessa etapa, ele se sente satisfeito com a rapidez e simplicidade do processo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Durante as aulas, Ezequiel participa das atividades, interage com o conteúdo e responde à chamada do professor. Ele demonstra empolgação com os novos conhecimentos adquiridos e fica tranquilo ao saber que sua presença foi registrada e confirmada. O Instituto oferece uma experiência de aprendizado produtiva e satisfatória, reforçando a importância de um ambiente que reconheça e registre a presença dos alunos de maneira eficiente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ao término das atividades, Ezequiel realiza o mesmo processo de leitura biométrica para registrar sua saída, mas agora, acessando o leitor presente no lado de dentro do instituto. Ele se sente satisfeito ao saber que o sistema é eficiente tanto para entrada quanto para saída. Após o destravamento da porta, ele vai para casa, concluindo sua jornada. Embora ainda esteja cansado, Ezequiel se sente realizado com o seu dia, com uma experiência positiva e ágil nas  interações com o sistema.
+
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Cadastro da digital de aluno </sub>
+
+<img src="../assets/jornadaAnaCadastro.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com a solução já implementada, a jornada do cadastro inicia-se com Ana Carolina, coordenadora do instituto, conecta o dispositivo com sensor biométrico em seu computador. Ana sente um pouco de receio sobre a possibilidade do dispositivo não ser reconhecido pelo computador, ou até mesmo não funcionar, felizmente nenhuma desses problemas acontecem. Ana acessa a aplicação no computador e realiza seu login, clica no botão de cadastro e então chama por Ezequiel, o aluno a ser cadastrado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; São exibidas na tela do computador instruções para o cadastro da biometria, solicitando então que o dedo a ser registrado seja colocado no sensor (As instruções devem ser claras e fáceis de acompanhar). O aluno então coloca o seu dedo por breves segundos até a mensagem de confirmação aparecer no computador, trocando para uma tela com simples formulário, pedindo por algumas informações de identificação do aluno que, após inseridas, sinaliza que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Finalmente, Ezequiel se dirige para a porta para validar o seu cadastro, e após colocar o seu dedo no sensor biométrico na parede, a porta se destranca com sucesso, e esse acesso é notificado dentro da aplicação no computador da Ana. Espera-se que a coordenadora fique impressionada com a rapidez e eficiência do processo, pois em poucos minutos o acesso ao instituto do aluno e o registro de presença do mesmo tornou-se completamente automatizado.
+
+<div align="center">
+
+  <sub>Jornada do Usuário- Ana Carolina - Acesso às informações de presença </sub>
+
+<img src="../assets/jornadaAnaPresenca.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O ponto do projeto é facilitar e automatizar o máximo possível do registro de presença de pessoas no instituto. Nesse escopo, o acesso às informações deve ser algo extremamente rápido, com essa jornada focando exatamente nisso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A coordenadora Ana Carolina deseja acessar as informações de presença de um aluno específico, Ezequiel, na instituição. Uma vez que, com a solução implementada, todo o sistema de registro de presença torna-se automatizado, e a checagem desses dados requer que Ana apenas acesse o documento em que essas informações são armazenadas, algo que pode ser realizado tanto por dentro da aplicação quanto no próprio Google Workspace, dando Ana o acesso ao documento em uma planilha Google. O acesso a esses dados deve requerir o mínimo de trabalho possível da coordenadora enquanto ainda mantêm a segurança deles de acordo com a LGPD.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compreender a jornada do usuário permite realização de melhorias para a experiência do usuário, atendendo melhor às suas necessidades, expectativas e sentimentos. No caso do Ezequiel, cada etapa da jornada mostra como ele interage com a aplicação biométrica e quais são os seus sentimentos durante o processo. No caso  da Ana Carolina, sua jornada mostra sua interação com o sistema web e realizar a checagem das informações relacionados a presença de cada aluno.  Ao focar nas responsabilidades e nas oportunidades identificadas, o instituto pode não apenas aumentar a qualidade do seu produto, mas também reforçar a confiança e a satisfação do usuário ao longo de toda a jornada.
+
+### Storyboard
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e  objetivando facilitar o entendimento da solução desenvolvida para controlar o  acesso e presença do Instituto Apontar, foram criados dois Storyboards de forma a também atender as personas definidas pelo grupo. Dessa forma, o primeiro tem como personagem principal o Ezequiel, um estudante do Instituto Apontar, enquanto o segundo storyboard tem a Ana Carolina (coordenadora da Instituição) como personagem principal.

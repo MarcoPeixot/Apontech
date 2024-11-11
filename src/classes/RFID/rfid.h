@@ -1,0 +1,30 @@
+#ifndef RFID_H
+#define RFID_H
+
+#include <MFRC522.h>
+#include <LiquidCrystal_I2C.h>
+#include "rele.h"
+#include <Arduino.h> // Certifique-se de incluir Arduino.h para usar String
+
+class RFID {
+public:
+    RFID(int ssPin, int rstPin, int btnPin, Rele* rel);
+
+    void RFIDBegin();
+    void initEEPROM(int size);          // Adicionado para inicializar a EEPROM
+    bool cadastrarCartao(String uid);
+    bool verificarCartao();
+    bool atualizarCartao(String uid);
+    bool deletarCartao();               // Corrigido para não aceitar parâmetros
+    String lerUID();
+    String lerCartaoCadastrado();       // Adicionado para ler UID da EEPROM
+
+private:
+    int SS_PIN;
+    int RST_PIN;
+    int BTN_PIN;
+    MFRC522 mfrc522;
+    Rele* rele;
+};
+
+#endif

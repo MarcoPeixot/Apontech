@@ -1843,14 +1843,910 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 &nbsp;&nbsp;&nbsp;&nbsp;Diante do exposto, o uso do simulador Wokwi provou ser uma ferramenta eficiente para testar o protótipo do sistema, permitindo simular sensores e atuadores. Dessa forma, a implementação de botões e LEDs para representar a coleta de biometria e o destravamento de portas validou a lógica do sistema, garantindo que as funcionalidades principais estejam adequadas. Além disso, foram pensados casos de teste, os quais buscam garantir que o sistema funcione como esperado em diferentes cenários. Esses testes também ajudam a validar o comportamento correto das funcionalidades, identificar possíveis erros e falhas, e assegurar que o sistema responda de forma confiável em situações normais e excepcionais.
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)	
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, apresenta-se o protótipo físico do sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar. O sistema utiliza três métodos de autenticação para garantir flexibilidade: leitura biométrica, RFID e entrada de senha via teclado matricial. A montagem foi realizada com diversos componentes eletrônicos, como o ESP-32 para processamento e o display LCD para fornecer feedback visual aos usuários. A seguir (Quadro X e Figuras X a X), detalha-se esses componentes e sua montagem.
 
-**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+</div>
+<div align="center">
+<sub>Quadro X - Componentes do Protótipo</sub>
+</div>
+
+|#| Componente         | Quantidade | Descrição                                                      |
+|---|--------------------|------------|----------------------------------------------------------------|
+|01| ESP-32             | 1          | É um microcontrolador com Wi-Fi e Bluetooth integrados, com capacidade para realizar processamento de dados. Atua como o "cérebro" do sistema, gerenciando a lógica de autenticação e processamento das informações recebidas dos sensores (biometria, RFID, teclado). Ele também envia os comandos para a abertura e fechamento da fechadura.|
+|02| Protoboard         | 1          | Um suporte para montar circuitos temporários sem necessidade de solda, facilitando a criação e testes de protótipos. Assim, permite a conexão rápida e fácil dos componentes entre si e com o ESP-32, formando o circuito completo do sistema. |
+|03| Jumpers            | Diversos     | Fios de conexão utilizados para fazer ligações entre os componentes na protoboard ou diretamente entre si.|
+|04| Display LCD        | 1          | Módulo de tela que exibe caracteres e números em duas linhas e com uma capacidade de até 16 caracteres por linha. Exibe mensagens para o usuário, como “Acesso Permitido” ou “Senha Incorreta”, proporcionando feedback visual sobre o status do acesso e o funcionamento do sistema. |
+|05| Teclado Matricial  | 1          | Teclado composto por uma matriz de botões 4x4, que permite entrada de números e caracteres. Serve para a inserção de senhas numéricas.|
+|06| Sensor Biométrico  | 1          | Sensor de impressão digital capaz de capturar e verificar digitais de usuários. Fornece autenticação biométrica ao verificar a impressão digital do usuário, retornando se a pessoa está cadastrada no sistema.|
+|07| Leitor RFID        | 1          | Dispositivo que lê informações de etiquetas ou cartões RFID (Radio-Frequency Identification). Permite que o usuário utilize um cartão RFID como método alternativo de autenticação.|
+|08| Botão              | 1          | Componente que permite ao usuário alternar entre o modo de leitura de cartões RFID e o modo de cadastro, tornando o sistema flexível para atualizações e inclusão de novos usuários.|
+|09| Resistor           | 1          | Componente eletrônico que limita o fluxo de corrente em um circuito, protegendo outros componentes sensíveis a correntes mais altas.|
+|10| Circuito Integrado (CI) | 1      | Chip que atua como intermediário entre o ESP-32 e outros dispositivos, como o relé. Facilita a comunicação e o controle entre o ESP-32 e o relé, especialmente para os sinais de controle de corrente necessários para a operação da fechadura elétrica.|
+|11| Relé               | 1          | Interruptor eletromecânico que permite o controle de correntes mais altas com uma corrente mais baixa. Ativa e desativa a fechadura elétrica. O ESP-32 envia um sinal para o relé, que então controla a corrente necessária para abrir ou fechar a fechadura elétrica.|
+|12| Fechadura Elétrica | 1          | Responsável por travar e destravar a porta conforme as informações passadas ao relé.     |
+|13| Fonte 12 V         | 1          | Alimenta a fechadura elétrica. |
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra dispostos todos os componentes que foram utilizados para a montagem antes deles serem conectados, incluindo ESP-32, protoboard, jumpers, display LCD, e sensores de autenticação.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 1)</sub>
+
+<img src="../assets/montagem-prototipo01.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X exibe o microcontrolador ESP-32 conectado à protoboard, com as conexões de GND, 5V e 3.3V devidamente distribuídas nas trilhas de energia da protoboard. Essas conexões permitirão a alimentação dos demais componentes do circuito através das linhas de energia e de aterramento da protoboard, facilitando a organização e a distribuição de corrente para todos os dispositivos conectados ao sistema.
+
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 2)</sub>
+
+<img src="../assets/montagem-prototipo03.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra o sensor biométrico conectado ao ESP-32, com suas saídas ligadas nas portas 16 e 17 do microcontrolador. Além disso, o sensor está conectado às trilhas de energia e terra da protoboard, permitindo que seja alimentado corretamente.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 3)</sub>
+
+<img src="../assets/montagem-prototipo08.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do teclado matricial com a protoboard, onde os pinos do teclado estão conectados aos pinos do microcontrolador por meio dos jumpers. As linhas do teclado matricial estão conectadas aos pinos 13, 12, 14 e 27 do microcontrolador, enquanto as colunas, aos pinos 26, 25, 33 e 32. Essas conexões permitem que o microcontrolador identifique quais teclas foram pressionadas ao ler a combinação de linhas e colunas.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 4)</sub>
+
+<img src="../assets/montagem-prototipo05.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra a ligação entre o relé, o circuito integrado (CI) e a fechadura elétrica. Esse conjunto é acionado pelo ESP-32, que controla a liberação física do acesso após autenticação. Nessa montagem, o relé está conectado à fechadura elétrica e ao CI, que por sua vez está ligado ao pino 15 do ESP-32. Essa configuração permite que o microcontrolador acione a fechadura elétrica indiretamente, utilizando o CI para intermediar os sinais de controle necessários para a operação do relé. Quando o ESP-32 envia um sinal ao CI através do pino 15, o CI controla o relé, que então ativa ou desativa a fechadura elétrica.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 5)</sub>
+
+<img src="../assets/montagem-prototipo09.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do display LCD. Nessa montagem, o display está conectado ao ESP-32, com a porta SDA do LCD conectada ao pino 21 do ESP-32 e a porta SCL conectada ao pino 22 do ESP-32. Essas conexões permitem que o microcontrolador envie dados ao display LCD, possibilitando a exibição de mensagens informativas aos usuários. O display é utilizado para fornecer feedback visual, indicando, por exemplo, se a autenticação foi bem-sucedida ou se houve falha na leitura da biometria ou na inserção da senha.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 6)</sub>
+
+<img src="../assets/montagem-prototipo11.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do leitor RFID e do botão com o ESP-32. Nessa montagem, o leitor RFID está conectado ao ESP-32 por meio das conexões necessárias para a comunicação serial, enquanto o botão de alternância de modos está conectado ao pino digital 34. Quando pressionado, o botão envia um sinal ao microcontrolador, que então muda o estado do sistema.
+
+<div align="center">
+
+<sub>Figura X - Montagem do Protótipo Físico (Parte 7)</sub>
+
+<img src="../assets/montagem-prototipo12.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a Figura X ilustra a montagem total do protótipo na Sprint 2, com todos os componentes utilizados até o momento. Para uma demonstração de seu funcionamento, estão disponíveis vídeos nos seguintes links:
+
+- Vídeo 1: [Autenticação por Impressão Digital](/document/outros/video_prototipo03.mp4)
+- Vídeo 2: [Cadastramento por RFID](/document/outros/video_prototipo01.mp4)
+- Vídeo 3: [Autenticação por RFID](/document/outros/video_prototipo02.mp4)
+
+### 3.4.2.1. Explicação Técnica
+
+Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
+
+**Componentes e Conexões Físicas**
+
+- **ESP32-WROOM-32U**: Microcontrolador responsável pelo processamento de dados do sistema e pela comunicação Wi-Fi para integração com o Google Sheets.
+- **Display LCD 16x2**: Fornece feedback visual sobre o status do acesso.
+- **LEDs**: Indicadores de status (biometria, acesso permitido/negado).
+- **Botões**: Simulam entradas de biometria, RFID e senha.
+- **Relé e Fechadura**: Controlam a abertura da porta após a autenticação bem-sucedida.
+
+**Conexões dos Componentes**
+
+1. **ESP32-WROOM-32U**: Atuando como o núcleo do sistema, o ESP32 está conectado a diversos componentes para autenticação e controle. Cada pino do ESP32 é configurado para uma função específica, como controle de sensores, LEDs, relé e comunicação com a nuvem via Wi-Fi.
+
+2. **Display LCD 16x2 (I2C)**: 
+   - O display LCD está conectado ao ESP32 via interface I2C, o que economiza pinos GPIO ao utilizar apenas dois para comunicação.
+   - **Pinos**:
+     - SDA: Conectado ao pino 21 do ESP32.
+     - SCL: Conectado ao pino 22 do ESP32.
+
+3. **Sensor Biométrico (Adafruit Fingerprint)**:
+   - O sensor biométrico é conectado a duas portas seriais do ESP32 para receber e processar dados de impressão digital.
+   - **Pinos**:
+     - RX do Sensor: Conectado ao pino 17 (TX) do ESP32.
+     - TX do Sensor: Conectado ao pino 16 (RX) do ESP32.
+   - A comunicação serial é inicializada em 57600 bps, garantindo uma transferência de dados rápida e eficiente entre o sensor e o ESP32.
+
+4. **Leitor RFID (MFRC522)**:
+   - O leitor RFID utiliza a comunicação SPI para interagir com o ESP32. Os pinos SPI são conectados de acordo com as especificações do ESP32 e do leitor RFID.
+   - **Pinos**:
+     - SS (Slave Select): Conectado ao pino 5 do ESP32.
+     - RST (Reset): Conectado ao pino 4 do ESP32.
+     - MOSI, MISO, SCK: Conectados aos pinos padrão do ESP32 para SPI.
+   - O leitor é inicializado e configurado para detectar e autenticar cartões RFID.
+
+5. **Teclado Matricial 4x4**:
+   - O teclado matricial possui 4 linhas e 4 colunas, conectando-se a 8 pinos digitais do ESP32 para entrada de senha.
+   - **Pinos**:
+     - Linhas do teclado: Conectadas aos pinos 12, 13, 14 e 27 do ESP32.
+     - Colunas do teclado: Conectadas aos pinos 25, 26, 32 e 33 do ESP32.
+   - A leitura do teclado é feita mapeando cada linha e coluna para identificar a tecla pressionada.
+
+6. **Relé**:
+   - O relé é usado para abrir ou fechar a fechadura elétrica ao controlar a corrente para travar ou destravar a porta.
+   - **Pino**:
+     - IN do Relé: Conectado ao pino 2 do ESP32.
+   - O relé permite que o ESP32 acione a fechadura com segurança, protegendo o circuito com controle de corrente.
+
+7. **Botão de Alternância**:
+   - Um botão adicional foi incluído para alternar entre os modos de autenticação e iniciar o cadastro.
+   - **Pino**:
+     - Conectado ao pino 15 do ESP32.
+   - Este botão permite ao usuário definir o modo de autenticação desejado ou iniciar o cadastro de um novo usuário.
+
+
+### 3.4.2.2. Detalhamento do Código
+
+Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
+
+1. **Clareza e Manutenibilidade**: Cada funcionalidade é  definida em um módulo específico, facilitando o entendimento e a atualização de funcionalidades.
+2. **Modularidade**: Cada módulo pode ser reutilizado ou adaptado para projetos futuros que necessitem das mesmas funções, como controle de relé, autenticação por biometria ou integração com Google Sheets.
+3. **Facilidade na Depuração**: Dividir o código em módulos ajuda a localizar e corrigir problemas com maior rapidez, pois cada biblioteca é testada individualmente.
+
+Dessa forma, as bibliotecas desenvolvidas foram:
+
+1. **[biometria.h](../src/classes/biometria/biometria.h) e [biometria.cpp](../src/classes/biometria/biometria.cpp)**:
+   - Função: Gerencia a leitura, cadastro, verificação e exclusão de impressões digitais.
+   - Descrição: Essa biblioteca encapsula a comunicação com o sensor de impressões digitais e implementa as funções de cadastro e verificação. Ao detectar uma digital, verifica sua validade e ativa o relé para destrancar a porta caso o acesso seja permitido.
+
+2. **[button.h](../src/classes/button/controllButton.h) e [button.cpp](../src/classes/button/controllButton.cpp)**:
+   - Função: Gerencia o botão de alternância de modo, permitindo o cadastro de novas digitais ou cartões RFID.
+   - Descrição: Utiliza um sistema de debounce para garantir que as leituras sejam precisas e evita múltiplas detecções com um único clique. O botão serve para alternar entre o modo de autenticação e o modo de cadastro.
+
+3. **[GoogleSheets.h](../src/classes/GoogleSheets/GoogleSheets.h) e [GoogleSheets.cpp](../src/classes/GoogleSheets/GoogleSheets.cpp)**:
+   - Função: Integra o sistema com o Google Sheets para registro de acessos.
+   - Descrição: Essa biblioteca conecta o ESP-32 à internet e envia dados sobre o tipo de acesso (biometria, RFID ou senha) ao Google Sheets para armazenamento e monitoramento dos acessos em tempo real.
+
+4. **[LCD.h](../src/classes/LCD/lcd.h) e [LCD.cpp](../src/classes/LCD/lcd.cpp)**:
+   - Função: Controla o display LCD que exibe mensagens de feedback para o usuário.
+   - Descrição: Exibe mensagens como “Acesso Permitido”, “Senha Incorreta” ou “Modo de Cadastro”. A biblioteca organiza a exibição das mensagens e mantém uma interface de feedback visual amigável e intuitiva.
+
+5. **[ControlLEDs.h](../src/classes/LED/ControlLEDs.h) e [ControlLEDs.cpp](../src/classes/LED/ControlLEDs.cpp)**:
+   - Função: Gerencia LEDs de indicação que representam diferentes estados do sistema.
+   - Descrição: Cada LED indica um status específico, como sucesso ou falha na autenticação. Os LEDs fornecem uma forma de feedback visual adicional, essencial para indicar ao usuário se o acesso foi permitido ou negado.
+
+6. **[rele.h](../src/classes/rele/rele.h) e [rele.cpp](../src/classes/rele/rele.cpp)**:
+   - Função: Controla o relé responsável por destrancar e trancar a fechadura da porta.
+   - Descrição: A biblioteca ativa o relé por um tempo determinado para destrancar a porta quando uma autenticação bem-sucedida é realizada. Depois, tranca automaticamente a porta para segurança.
+
+7. **[rfid.h](../src/classes/RFID/rfid.h) e [rfid.cpp](../src/classes/RFID/rfid.cpp)**:
+   - Função: Gerencia a leitura e cadastro de cartões RFID.
+   - Descrição: A biblioteca permite que o sistema leia um cartão RFID e verifique seu ID contra os cartões registrados. Em caso de sucesso, o acesso é permitido, e a porta é destrancada.
+
+8. **[teclado.h](../src/classes/teclado/teclado.h) e [teclado.cpp](../src/classes/teclado/teclado.cpp)**:
+   - Função: Gerencia a entrada de senha pelo teclado matricial.
+   - Descrição: Lê e processa os caracteres inseridos pelo usuário, possibilitando a verificação de senha para autenticação. O teclado matricial permite uma alternativa à biometria e RFID.
+
+Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
+
+#### **Biblioteca: Biometria**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Adafruit_Fingerprint.h>
+#include <HardwareSerial.h>
+#include "rele.h"
+#include "lcd.h"
+```
+- **Adafruit_Fingerprint**: Necessária para controlar o sensor de impressão digital, proporcionando funcionalidades para captura e processamento de digitais.
+- **HardwareSerial**: Permite comunicação serial com o sensor de digital, facilitando a transferência de dados de autenticação.
+- **rele.h** e **lcd.h**: Interfaces para controlar o relé (destrancar/trancar) e o display LCD (exibir mensagens de feedback).
+
+2. **Configuração do Sensor de Impressão Digital**
+```cpp
+Adafruit_Fingerprint* sensorDigital;
+sensorDigital = new Adafruit_Fingerprint(&serial);
+sensorDigital->begin(57600);
+```
+O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps. Ele gerencia a captura e verificação das digitais, permitindo interação direta com o hardware.
+
+3. **Configuração do Relé e do Display LCD**
+```cpp
+Rele rele;
+LCD* lcd;
+```
+A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+
+4. **Construtor**
+```cpp
+Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
+    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {
+    sensorDigital = new Adafruit_Fingerprint(&serial);
+    sensorDigital->begin(57600);
+}
+```
+O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+
+5. **Método de Inicialização**
+```cpp
+bool Biometria::inicializar() {
+    if (sensorDigital->verifyPassword()) {
+        Serial.println("Sensor de impressão digital encontrado!");
+        return true;
+    } else {
+        Serial.println("Sensor de impressão digital não encontrado :(");
+        return false;
+    }
+}
+```
+Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+
+6. **Cadastro de Digitais**
+```cpp
+bool Biometria::cadastrarDigital(int id);
+```
+O método `cadastrarDigital` inicia o processo de captura e armazenamento de uma nova digital:
+1. **Validação de ID**: Verifica se o ID está no intervalo de 1 a 240.
+2. **Captura da Digital**: A digital é capturada em duas etapas para garantir a precisão.
+3. **Armazenamento**: A digital é armazenada no sensor com o ID fornecido.
+4. **Feedback**: Mensagens são exibidas no `Serial` e no LCD para indicar o sucesso ou falha do processo.
+
+7. **Verificação de Digitais**
+```cpp
+int Biometria::verificarDigital();
+```
+Este método verifica se a digital capturada está cadastrada:
+1. **Captura**: Captura a imagem da digital.
+2. **Processamento**: Converte a imagem capturada em dados para verificação.
+3. **Comparação**: Compara a digital capturada com as armazenadas.
+4. **Acesso**: Se a digital for válida, destranca o relé e exibe “Porta destrancada!” no LCD. Retorna o ID da digital. Caso contrário, exibe “Digital não reconhecida.”
+
+8. **Atualização de Digitais**
+```cpp
+bool Biometria::atualizarDigital(int id);
+```
+Este método atualiza uma digital existente:
+1. **Deleção do ID**: Remove a digital associada ao ID atual.
+2. **Cadastro**: Re-cadastra a digital para o mesmo ID.
+3. **Feedback**: Mensagens de confirmação ou erro são exibidas no `Serial`.
+
+9. **Exclusão de Digitais**
+```cpp
+bool Biometria::deletarDigital(int id);
+```
+Esse método remove uma digital específica, identificada pelo ID fornecido:
+1. **Deleção**: O sensor exclui a digital armazenada.
+2. **Feedback**: Exibe uma mensagem de sucesso ou erro conforme o resultado.
+
+10. **Funções Auxiliares**
+```cpp
+void destrancarRele() { rele.destrancar(); }
+void trancarRele() { rele.trancar(); }
+void atualizarRele() { rele.atualizar(); }
+```
+Essas funções simplificam o controle do relé:
+- `destrancarRele`: Destranca a porta.
+- `trancarRele`: Tranca a porta.
+- `atualizarRele`: Atualiza o estado do relé com base no tempo de destrancamento.
+
+#### **Biblioteca: ControllButton**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+```
+- **Arduino.h**: Esta biblioteca é usada para a execução de códigos em microcontroladores Arduino, fornecendo as funções básicas para manipulação de pinos, controle de tempo e leitura de estados de entradas digitais, como `digitalRead` e `millis`.
+
+2. **Configuração do Botão**
+```cpp
+int buttonPin;
+int buttonState;
+int lastButtonState;
+unsigned long lastDebounceTime;
+unsigned long debounceDelay = 50;
+void (*funcPtr)();
+```
+- **buttonPin**: Define o pino ao qual o botão está conectado.
+- **buttonState** e **lastButtonState**: Variáveis que armazenam o estado atual e o estado anterior do botão, utilizadas para detectar mudanças de estado.
+- **lastDebounceTime**: Armazena o tempo da última leitura do botão, usada para implementar o debounce.
+- **debounceDelay**: Define o intervalo mínimo (em milissegundos) entre leituras para garantir estabilidade na leitura do botão, evitando detecções falsas.
+- **funcPtr**: Ponteiro para uma função callback que será executada quando o botão é pressionado e passa pelo filtro de debounce.
+
+3. **Construtor**
+```cpp
+ControllButton::ControllButton(int pin, void (*callback)())
+```
+O construtor inicializa a instância `ControllButton`:
+1. Define o pino do botão (`buttonPin`) e a função callback (`funcPtr`).
+2. Inicializa variáveis de controle, como `buttonState`, `lastButtonState`, e `lastDebounceTime`.
+
+4. **Método de Inicialização**
+```cpp
+void ControllButton::beginButton()
+```
+Este método configura o `buttonPin` como uma entrada digital, preparando-o para leitura de estado. Deve ser chamado no `setup()` do programa principal.
+
+5. **Leitura e Verificação do Botão**
+```cpp
+void ControllButton::checkButton()
+```
+O método `checkButton` monitora continuamente o estado do botão e executa a função callback quando detecta uma pressão estável (após passar pelo filtro de debounce).
+1. **Leitura do Estado**: Lê o estado atual do botão (`HIGH` ou `LOW`).
+2. **Debounce**: Se o estado do botão mudou desde a última leitura, atualiza `lastDebounceTime`.
+3. **Verificação de Delay**: Após o debounce delay, verifica se o botão foi pressionado.
+4. **Execução do Callback**: Se o botão está em estado pressionado e passou pelo debounce, executa a função callback associada (`funcPtr()`).
+
+
+#### **Biblioteca: GoogleSheets**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <WiFi.h>
+#include <HTTPClient.h>
+```
+- **WiFi**: Fornece a funcionalidade de conexão Wi-Fi, necessária para que o dispositivo se conecte à internet e envie dados para o Google Sheets.
+- **HTTPClient**: Usada para fazer requisições HTTP ao Google Sheets por meio do script URL, permitindo enviar dados remotamente.
+
+2. **Configuração do Google Sheets**
+```cpp
+GoogleSheets::GoogleSheets(const char* url) : scriptURL(url) {}
+```
+O objeto `GoogleSheets` é inicializado com a URL do script do Google Apps, que permite a comunicação com uma planilha do Google Sheets. Essa URL é armazenada na variável `scriptURL` para ser utilizada nas requisições HTTP.
+
+3. **Construtor**
+```cpp
+GoogleSheets::GoogleSheets(const char* url) : scriptURL(url) {}
+```
+O construtor da classe `GoogleSheets` recebe a URL do script do Google Apps como parâmetro e a armazena em `scriptURL`. Isso permite que o objeto seja configurado para enviar dados para uma planilha específica no Google Sheets.
+
+4. **Método para Envio de Dados**
+```cpp
+void GoogleSheets::enviarDados(String tipoAcesso, String id);
+```
+O método `enviarDados` permite enviar informações ao Google Sheets, como o tipo de acesso e um identificador. Ele realiza a comunicação via HTTP e segue os seguintes passos:
+1. **Conexão Wi-Fi**: Verifica se o dispositivo está conectado ao Wi-Fi.
+2. **Construção da URL**: Gera uma URL personalizada para a requisição, incluindo parâmetros de consulta como `tipoAcesso` e `id`.
+3. **Requisição HTTP**: Envia uma requisição `GET` para o Google Sheets com os dados.
+4. **Feedback**: Exibe uma mensagem no `Serial` indicando se a requisição foi bem-sucedida ou se ocorreu um erro.
+
+```cpp
+void GoogleSheets::enviarDados(String tipoAcesso, String id) {
+    if (WiFi.status() == WL_CONNECTED) {
+        HTTPClient http;
+        String url = scriptURL + "?acesso=" + tipoAcesso + "&id=" + id;
+        
+        http.begin(url.c_str());
+        int httpResponseCode = http.GET();
+        if (httpResponseCode > 0) {
+            Serial.println("Dados enviados ao Google Sheets!");
+        } else {
+            Serial.println("Erro ao enviar dados.");
+        }
+        http.end();
+    } else {
+        Serial.println("WiFi não está conectado.");
+    }
+}
+```
+- **Wi-Fi Conectado**: Se o Wi-Fi estiver conectado, o código cria uma instância de `HTTPClient` para fazer a requisição.
+- **Formatação da URL**: A URL do script é montada com os parâmetros `tipoAcesso` e `id`, formatados como uma string de consulta.
+- **Resposta HTTP**: O código verifica o código de resposta HTTP (`httpResponseCode`) para confirmar o sucesso ou falha da requisição.
+- **Mensagens de Status**: Exibe "Dados enviados ao Google Sheets!" se o envio foi bem-sucedido ou "Erro ao enviar dados." se houver falha. Caso o Wi-Fi não esteja conectado, exibe "WiFi não está conectado."
+
+
+#### **Biblioteca: LCD**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <LiquidCrystal_I2C.h>
+```
+- **LiquidCrystal_I2C**: Necessária para controlar o display LCD usando a interface I2C, que economiza pinos GPIO ao usar comunicação serial (SDA e SCL).
+
+2. **Configuração do Display LCD**
+```cpp
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+```
+O display é configurado para operar com o endereço I2C `0x27` e possui 16 colunas e 2 linhas. Isso permite a exibição de mensagens de até 16 caracteres em cada uma das duas linhas disponíveis.
+
+3. **Método `LCDBegin`**
+```cpp
+void LCD::LCDBegin();
+```
+Este método inicializa o LCD e liga o backlight. Ele chama a função `mensagemInicial` para exibir uma mensagem padrão ao iniciar.
+
+4. **Método `mensagemInicial`**
+```cpp
+void LCD::mensagemInicial();
+```
+Este método exibe a mensagem inicial no display. Limpa o display, define o cursor para a primeira linha, e imprime "Utilize sua forma de acesso." na segunda linha.
+
+5. **Método `atualizarDisplaySenha`**
+```cpp
+void LCD::atualizarDisplaySenha(const String &senhaDigitada);
+```
+Este método exibe a interface de entrada de senha no LCD, ocultando a senha digitada com asteriscos para privacidade. Limpa o display e solicita que o usuário digite a senha.
+
+6. **Método `atualizarDisplayTipoAcesso`**
+```cpp
+void LCD::atualizarDisplayTipoAcesso(int i);
+```
+Este método exibe mensagens específicas para diferentes tipos de acesso (colaborador, aluno, acesso liberado, ou digital não reconhecida) com base no índice `i`. As mensagens são selecionadas a partir de uma matriz e exibidas no LCD.
+
+7. **Método `atualizarDisplay`**
+```cpp
+void LCD::atualizarDisplay();
+```
+Este método é responsável por apagar o display após um período de inatividade (5 segundos). Ele armazena o tempo da última interação e, ao exceder o tempo limite, exibe a mensagem inicial novamente.
+
+
+#### **Biblioteca: ControlLEDs**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include "Arduino.h"
+```
+- **Arduino.h**: Biblioteca base do Arduino que fornece funções essenciais para manipulação de hardware, como `digitalWrite` e `pinMode`.
+
+2. **Configuração do LED**
+```cpp
+int ledPin;
+int ledState;
+unsigned long ledOnTime;
+unsigned long screenTimeout;
+```
+- **ledPin**: Pino ao qual o LED está conectado.
+- **ledState**: Estado atual do LED (HIGH para aceso, LOW para apagado).
+- **ledOnTime**: Marca o horário em que o LED foi aceso para controle de temporização.
+- **screenTimeout**: Define o tempo limite que o LED ficará aceso antes de desligar automaticamente.
+
+3. **Construtor**
+```cpp
+ControlLEDs::ControlLEDs(int pin)
+```
+O construtor inicializa o objeto `ControlLEDs`, definindo o pino do LED e configurando-o como saída. O LED começa no estado apagado (`LOW`) e o temporizador é configurado para o valor padrão de `screenTimeout`.
+
+4. **Métodos**
+
+4.1. **Inicialização do LED**
+   ```cpp
+   void ControlLEDs::begin()
+   ```
+   Configura o LED para o estado inicial apagado e define o tempo de espera (`screenTimeout`) padrão. A função `begin` configura o pino do LED como saída e garante que ele comece apagado.
+
+4.2. **Ligar o LED**
+   ```cpp
+   void ControlLEDs::ligarLED()
+   ```
+   Este método liga o LED (definindo `ledState` como HIGH), armazena o tempo atual (`ledOnTime`), e utiliza `digitalWrite` para atualizar o estado do LED no pino especificado.
+
+4.3. **Desligar o LED**
+   ```cpp
+   void ControlLEDs::desligarLED()
+   ```
+   Define o estado do LED como apagado (`LOW`), atualizando o pino correspondente. Este método é chamado para garantir que o LED seja desligado após o período definido.
+
+4.4. **Atualizar o Estado do LED**
+   ```cpp
+   void ControlLEDs::atualizarLED()
+   ```
+   Verifica se o tempo em que o LED está aceso ultrapassou o `screenTimeout`. Se o tempo decorrido for maior que `screenTimeout`, o método chama `desligarLED` para apagar o LED.
+
+4.5. **Alternar o Estado do LED**
+   ```cpp
+   void ControlLEDs::alternarLED()
+   ```
+   Este método inverte o estado atual do LED (de aceso para apagado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
+
+
+#### **Biblioteca: Rele**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+#include "lcd.h"
+```
+- **Arduino.h**: Necessária para as definições básicas do Arduino, como controle de pinos e manipulação de variáveis específicas da plataforma.
+- **lcd.h**: Interface para o display LCD, permitindo o uso de mensagens visuais para indicar o status do relé, como "Porta destrancada" ou "Porta trancada".
+
+2. **Configuração do Relé e do Display LCD**
+```cpp
+int pinoRele;
+LCD* lcd;
+unsigned long tempoDestrancado;
+const unsigned long DURACAO_DESTRANCADO = 5000;
+```
+- **pinoRele**: Define o pino de controle do relé, permitindo ligar e desligar o relé.
+- **lcd**: Instância do display LCD para exibir mensagens de feedback ao usuário.
+- **tempoDestrancado**: Variável que armazena o momento em que o relé foi destrancado, utilizada para definir o tempo limite em que a porta permanecerá destrancada.
+- **DURACAO_DESTRANCADO**: Constante que define o tempo (em milissegundos) em que a porta deve permanecer destrancada antes de ser automaticamente trancada novamente.
+
+3. **Construtor**
+```cpp
+Rele::Rele(int pino, LCD* lcdDisplay)
+    : pinoRele(pino), lcd(lcdDisplay) {
+    pinMode(pinoRele, OUTPUT);
+    digitalWrite(pinoRele, HIGH);
+    tempoDestrancado = 0;
+}
+```
+O construtor inicializa o pino do relé como uma saída e define seu estado inicial como `HIGH` (desligado). Ele também recebe um ponteiro para o display LCD para permitir o uso de mensagens visuais.
+
+4. **Destrancamento do Relé**
+```cpp
+void Rele::destrancar() {
+    lcd->clear();
+    lcd->print("Porta destrancada!");
+    digitalWrite(pinoRele, LOW);  // Liga o relé para destrancar a porta
+    tempoDestrancado = millis();  // Armazena o tempo atual para controle de tempo
+}
+```
+Este método destranca a porta, ligando o relé e exibindo a mensagem "Porta destrancada!" no display LCD. Ele também registra o momento do destrancamento para calcular o tempo de abertura.
+
+5. **Trancamento do Relé**
+```cpp
+void Rele::trancar() {
+    digitalWrite(pinoRele, HIGH);  // Desliga o relé para trancar a porta
+    lcd->clear();
+    lcd->print("Porta trancada");
+    tempoDestrancado = 0;  // Reseta o tempo de destrancamento
+}
+```
+Este método tranca a porta, desligando o relé e exibindo a mensagem "Porta trancada" no display LCD. O tempo de destrancamento é redefinido para zero, indicando que a porta foi trancada.
+
+6. **Atualização do Relé**
+```cpp
+void Rele::atualizar() {
+    if (tempoDestrancado != 0 && (millis() - tempoDestrancado >= DURACAO_DESTRANCADO)) {
+        trancar();  // Tranca a porta automaticamente após o tempo limite
+    }
+}
+```
+Este método verifica se o tempo de destrancamento já passou. Caso sim, ele chama o método `trancar()` para garantir que a porta seja fechada automaticamente após o tempo especificado.
+
+#### **Biblioteca: RFID**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <MFRC522.h>
+#include <LiquidCrystal_I2C.h>
+#include <EEPROM.h>
+#include "rele.h"
+#include <Arduino.h>
+```
+- **MFRC522**: Utilizada para operar o módulo RFID, facilitando a leitura e manipulação de UIDs de cartões RFID.
+- **LiquidCrystal_I2C**: Gerencia a exibição de mensagens em um display LCD.
+- **EEPROM**: Utilizada para armazenar permanentemente o UID dos cartões RFID na memória do ESP32, permitindo o armazenamento entre reinicializações.
+- **rele.h**: Interface para controlar o relé, permitindo destrancar a porta em caso de acesso autorizado.
+- **Arduino.h**: Necessária para manipular tipos e funções como `String` e `Serial`.
+
+2. **Configuração do Módulo RFID**
+```cpp
+MFRC522 mfrc522;
+```
+O objeto `mfrc522` é responsável pela interação com o módulo RFID. Ele gerencia a leitura e autenticação dos cartões RFID, possibilitando a verificação de acesso.
+
+3. **Configuração do Relé**
+```cpp
+Rele* rele;
+```
+A classe `Rele` é utilizada para destrancar a porta em caso de acesso autorizado. O relé é ativado quando um cartão RFID válido é detectado.
+
+4. **Construtor**
+```cpp
+RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
+    : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
+```
+O construtor inicializa os pinos de controle `SS_PIN` e `RST_PIN` para o módulo RFID e define o pino do botão. Ele também recebe um ponteiro `rele` para gerenciar a trava da porta.
+
+5. **Inicialização do RFID**
+```cpp
+void RFID::RFIDBegin() {
+    SPI.begin();
+    mfrc522.PCD_Init();
+    Serial.println("RFID inicializado.");
+}
+```
+Este método configura o SPI para comunicação e inicializa o módulo RFID. Uma mensagem é exibida para confirmar que o módulo RFID foi configurado corretamente.
+
+6. **Inicialização da EEPROM**
+```cpp
+void RFID::initEEPROM(int size);
+```
+Define o tamanho da EEPROM, que será usada para armazenar o UID do cartão RFID. Essa configuração permite armazenar permanentemente dados de autenticação entre reinicializações.
+
+7. **Função de Cadastro de Cartão**
+```cpp
+bool RFID::cadastrarCartao(String uid);
+```
+A função `cadastrarCartao` salva o UID do cartão na EEPROM:
+1. **Verificação de Duplicidade**: Confere se o UID já está registrado na memória.
+2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM e um commit é realizado para persistir os dados.
+3. **Feedback**: Mensagens no `Serial` indicam se o processo foi bem-sucedido ou se o UID já estava registrado.
+
+8. **Verificação de Cartão**
+```cpp
+bool RFID::verificarCartao();
+```
+Este método verifica a validade de um cartão RFID:
+1. **Leitura do UID**: Captura o UID do cartão presente.
+2. **Comparação**: Compara o UID lido com o armazenado na EEPROM.
+3. **Destrancamento do Relé**: Caso o UID corresponda, o relé é ativado e a porta é destrancada, concedendo acesso. Em caso de UID não reconhecido, uma mensagem é exibida.
+
+9. **Leitura do UID Registrado**
+```cpp
+String RFID::lerCartaoCadastrado();
+```
+Esta função lê o UID do cartão armazenado na EEPROM e retorna o valor:
+1. **Iteração pela EEPROM**: Lê cada byte da EEPROM até o limite de 16 caracteres.
+2. **Retorno**: Retorna o UID como uma `String`, ou uma string vazia se o UID não estiver registrado.
+
+10. **Leitura do UID Atual**
+```cpp
+String RFID::lerUID();
+```
+Lê o UID do cartão presente:
+1. **Detecção do Cartão**: Verifica se há um novo cartão e se seu UID pode ser lido.
+2. **UID**: Concatena os bytes do UID e retorna uma `String` com o valor do UID lido. Exibe o UID lido no `Serial` para verificação.
+
+11. **Atualização do Cartão**
+```cpp
+bool RFID::atualizarCartao(String uid);
+```
+Esta função atualiza o UID de um cartão:
+1. **Deleção do UID Antigo**: Remove o UID antigo da EEPROM.
+2. **Cadastro do Novo UID**: Cadastra o novo UID no lugar do anterior.
+3. **Feedback**: Exibe uma mensagem de confirmação ou erro conforme o resultado.
+
+12. **Remoção de Cartão**
+```cpp
+bool RFID::deletarCartao();
+```
+Remove o UID do cartão da EEPROM:
+1. **Limpeza da EEPROM**: Define cada byte da área de armazenamento do UID como `\0`, apagando o UID.
+2. **Confirmação**: Exibe uma mensagem no `Serial` para indicar que o cartão foi deletado.
+
+
+#### **Biblioteca: Teclado**
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include <Arduino.h>
+#include <Keypad.h>
+```
+- **Arduino.h**: Inclui as funcionalidades principais para programação com Arduino, como uso de `String` e funções básicas de entrada e saída.
+- **Keypad**: Controla a matriz do teclado, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+
+2. **Configuração do Teclado Matricial**
+```cpp
+Keypad* teclado;
+String senhaDigitada;
+```
+- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `Keypad`. Esse objeto facilita a leitura das teclas.
+- `senhaDigitada` armazena as teclas digitadas como uma `String`, que representa a entrada do usuário no teclado.
+
+3. **Construtor**
+```cpp
+Teclado::Teclado(byte* linhas, byte* colunas, char keys[4][4])
+```
+- O construtor inicializa o objeto `Keypad` usando a matriz de teclas (`keys`) e os pinos das linhas e colunas fornecidos como argumentos.
+- Este método permite a configuração de um teclado matricial de 4x4, comum em sistemas de segurança e acesso.
+
+4. **Métodos para Operação do Teclado**
+
+4.1. **Método para Obter a Tecla Pressionada**
+   ```cpp
+   char Teclado::obterTecla()
+   ```
+   - Retorna o caractere da tecla atualmente pressionada, usando o método `getKey()` da biblioteca `Keypad`.
+   - Facilita o processamento da entrada do usuário ao capturar diretamente a tecla pressionada.
+
+4.2. **Método para Adicionar Tecla à Senha**
+   ```cpp
+   void Teclado::adicionarTecla(char tecla)
+   ```
+   - Adiciona a tecla pressionada à `senhaDigitada`.
+   - Esse método é usado para construir a senha com base nas entradas do teclado, acumulando os caracteres digitados.
+
+4.3. **Método para Apagar a Última Tecla da Senha**
+   ```cpp
+   void Teclado::apagarUltimaTecla()
+   ```
+   - Remove o último caractere de `senhaDigitada`, permitindo correções de digitação.
+   - A função verifica se há caracteres na `senhaDigitada` antes de apagar, evitando erros.
+
+4.4. **Método para Obter a Senha Digitada**
+   ```cpp
+   String Teclado::getSenhaDigitada()
+   ```
+   - Retorna a `senhaDigitada` completa.
+   - Esse método permite a verificação da senha digitada em outras partes do código, como na validação de acesso.
+
+4.5. **Método para Limpar a Senha Digitada**
+   ```cpp
+   void Teclado::limparSenha()
+   ```
+   - Limpa a `senhaDigitada`, apagando todo o conteúdo acumulado.
+   - Utilizado após a verificação ou envio da senha, permitindo reiniciar a captura de uma nova senha.
+
+Esses métodos simplificam a interação com o teclado e ajudam na gestão da senha, oferecendo controle total sobre o processo de captura de teclas. A biblioteca facilita o desenvolvimento de sistemas de autenticação onde a entrada via teclado é necessária.
+
+**Código Principal do Sistema de Controle de Acesso**
+
+**Bibliotecas Utilizadas**
+```cpp
+#include <WiFi.h>
+#include "GoogleSheets.h"
+#include "rfid.h"
+#include "biometria.h"
+#include "teclado.h"
+#include "lcd.h"
+#include "ControlLEDs.h"
+#include "rele.h"
+#include <SPI.h>
+```
+- **WiFi.h**: Configura a conexão Wi-Fi para enviar dados ao Google Sheets.
+- **GoogleSheets.h**: Envia dados de autenticação para uma planilha do Google Sheets.
+- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs e relé.
+- **SPI.h**: Controla a comunicação SPI para o módulo RFID.
+
+
+**Configuração do Wi-Fi e URL do Google Sheets**
+```cpp
+const char* ssid = "Galaxy A03 0857";
+const char* password = "jpgt7356";
+GoogleSheets googleSheets("https://script.google.com/macros/s/...");
+```
+- Conecta ao Wi-Fi e define a URL do Google Sheets para envio dos dados.
+
+
+**Definições de Pinos e Configuração do Teclado**
+```cpp
+const int PINO_RELE = 2;
+const int SS_PIN = 5;
+const int RST_PIN = 4;
+const int BOTAO_PIN = 15;
+const int PINO_RX_BIOMETRIA = 16;
+const int PINO_TX_BIOMETRIA = 17;
+
+byte pinosLinhas[4] = {12, 13, 14, 27};
+byte pinosColunas[4] = {25, 26, 32, 33};
+char teclas[4][4] = {
+    {'1', '2', '3', 'A'},
+    {'4', '5', '6', 'B'},
+    {'7', '8', '9', 'C'},
+    {'*', '0', '#', 'D'}
+};
+```
+- Define pinos para relé, RFID, botões, e comunicação com o sensor biométrico.
+- Configura o teclado matricial com pinos de linha e coluna, além de um layout de 4x4.
+
+
+**Instâncias dos Componentes**
+```cpp
+LCD lcd;
+Rele rele(PINO_RELE, &lcd);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+Biometria biometria(Serial2, PINO_RELE, &lcd);
+Teclado teclado(pinosLinhas, pinosColunas, teclas);
+```
+- Instancia cada componente, associando-os aos pinos corretos.
+
+
+**Função de Conexão ao Wi-Fi**
+```cpp
+void conectarWiFi() {
+    Serial.begin(115200);
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+    Serial.println("\nWi-Fi Conectado!");
+}
+```
+- Estabelece a conexão com o Wi-Fi e exibe uma mensagem quando conectada.
+
+
+**Menu de Seleção de Acesso**
+```cpp
+void exibirMenu();
+void escolherFormaDeAcesso();
+```
+- `exibirMenu()`: Exibe as opções de acesso no display LCD.
+- `escolherFormaDeAcesso()`: Permite ao usuário escolher entre digital, RFID e senha. O modo de acesso escolhido é salvo em `modoAcesso`.
+
+
+**Cadastro de ID**
+```cpp
+int obterIdDoTeclado();
+void iniciarCadastro();
+```
+- `obterIdDoTeclado()`: Solicita um ID do usuário usando o teclado matricial.
+- `iniciarCadastro()`: Realiza o cadastro de um novo usuário, dependendo do modo de acesso escolhido (`modoAcesso` = "A" para biometria ou "B" para RFID). Caso bem-sucedido, exibe uma mensagem de confirmação no LCD.
+
+**Validação de Acesso**
+```cpp
+void validarAcessoDigital();
+void validarAcessoRFID();
+void validarAcessoSenha();
+```
+1. **`validarAcessoDigital()`**:
+   - Verifica o ID biométrico. Caso válido, envia os dados ao Google Sheets e destranca o relé.
+   
+2. **`validarAcessoRFID()`**:
+   - Verifica o UID do cartão RFID. Se válido, envia os dados ao Google Sheets e destranca o relé.
+
+3. **`validarAcessoSenha()`**:
+   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao Google Sheets e destranca o relé.
+
+
+**Funções Setup e Loop**
+```cpp
+void setup();
+void loop();
+```
+1. **`setup()`**:
+   - Inicializa a comunicação serial, Wi-Fi, LCD, e configura o menu inicial de acesso.
+
+2. **`loop()`**:
+   - Executa o menu e monitora as entradas do usuário no teclado.
+   - Gerencia o cadastro e as tentativas de autenticação conforme o modo selecionado (`modoAcesso`).
+
+
+Esse código integra os módulos para fornecer um sistema de autenticação multifatorial robusto, enviando informações de acesso a uma planilha no Google Sheets para registro e auditoria.
+
+### 3.4.2.3. Casos de Teste
+
+Os testes detalhados neste documento demonstram a capacidade de resposta do sistema de controle de acesso, que integra múltiplas formas de autenticação (biometria, RFID e senha) com o armazenamento seguro de registros em nuvem, os casos de teste abrangem desde autenticações bem-sucedidas até falhas de autenticação e problemas de conectividade, proporcionando uma visão abrangente dos pontos de resiliência e das áreas críticas para garantir uma experiência de usuário confiável e eficiente, conforme apresentado na tabela abaixo.
+
+| **Caso de Teste** | **Objetivo** | **Pré-condição** | **Procedimento** | **Pós-condição** | **Resultado Esperado** |
+|-------------------|--------------|-------------------|------------------|------------------|-------------------------|
+| **Caso de Teste 1: Autenticação bem-sucedida com Sensor Biométrico** | Verificar se o sistema registra corretamente a presença de um usuário autenticado via impressão digital. | O sistema está ligado, o sensor biométrico está funcional, e a impressão digital do usuário está cadastrada no sistema. | 1. O usuário coloca o dedo no sensor biométrico. <br> 2. O sistema tenta reconhecer a impressão digital. | O sistema valida a impressão digital. | O sistema exibe "Acesso concedido!". A presença do usuário é registrada no Google Sheets e o relé destrava a porta. |
+| **Caso de Teste 2: Falha de Autenticação com Sensor Biométrico** | Testar a resposta do sistema para uma tentativa de autenticação com uma impressão digital desconhecida. | O sistema está ligado, e a impressão digital do usuário **não** está cadastrada no sistema. | 1. O usuário coloca o dedo no sensor biométrico. <br> 2. O sistema tenta reconhecer a impressão digital. | O sistema não reconhece a impressão digital. | O sistema exibe "Digital não reconhecida" no display LCD. Nenhum registro é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 3: Autenticação bem-sucedida com Cartão RFID** | Verificar se o sistema registra corretamente a presença de um usuário autenticado via cartão RFID. | O sistema está ligado, o leitor RFID está funcionando, e o cartão RFID do usuário está registrado no sistema. | 1. O usuário aproxima o cartão RFID do leitor. <br> 2. O sistema lê o ID do cartão e tenta validar. | O sistema autentica o usuário. | O sistema exibe "Acesso concedido!" no display LCD, registra a presença do usuário no Google Sheets e o relé destrava a porta. |
+| **Caso de Teste 4: Falha de Autenticação com Cartão RFID** | Testar a resposta do sistema para uma tentativa de autenticação com um cartão RFID não cadastrado. | O sistema está ligado, o leitor RFID está funcional, e o cartão RFID **não** está registrado no sistema. | 1. O usuário aproxima o cartão RFID do leitor. <br> 2. O sistema lê o ID do cartão e tenta validar. | O sistema não autentica o cartão. | O sistema exibe "Cartão não cadastrado" no display LCD. Nenhum registro de presença é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 5: Autenticação bem-sucedida por Senha** | Testar se o sistema registra corretamente a presença de um usuário autenticado via senha digitada no teclado. | O sistema está ligado, o teclado está funcionando, e a senha correta ("1234") está cadastrada no sistema. | 1. O usuário digita a senha correta no teclado. <br> 2. O sistema valida a senha. | O sistema autentica o usuário. | O sistema exibe "Acesso concedido!" no display LCD, registra a presença no Google Sheets, e o relé destrava a porta. |
+| **Caso de Teste 6: Falha de Autenticação por Senha** | Verificar a resposta do sistema para uma tentativa de autenticação com uma senha incorreta. | O sistema está ligado e o teclado funcional. O usuário digita uma senha incorreta. | 1. O usuário digita uma senha incorreta no teclado. <br> 2. O sistema tenta validar a senha. | O sistema não autentica o usuário. | O sistema exibe "Senha incorreta" no display LCD. Nenhum registro de presença é feito no Google Sheets, e a porta permanece trancada. |
+| **Caso de Teste 7: Falha na Conexão Wi-Fi** | Testar como o sistema responde a falhas na conexão Wi-Fi durante uma tentativa de registro no Google Sheets. | O sistema está ligado, mas a conexão Wi-Fi está indisponível. | 1. O usuário realiza uma autenticação válida (biometria, RFID ou senha). <br> 2. O sistema tenta enviar os dados ao Google Sheets. | O sistema falha ao enviar os dados. | O sistema exibe "Wi-Fi não está conectado" no console serial. A presença é autenticada localmente, mas nenhum registro é enviado ao Google Sheets. |
+| **Caso de Teste 8: Cadastro de Nova Impressão Digital** | Verificar se o sistema realiza corretamente o cadastro de uma nova impressão digital. | O sistema está ligado e a função de cadastro de digitais está habilitada. | 1. O usuário escolhe o modo de acesso "Digital" e inicia o processo de cadastro. <br> 2. O usuário posiciona a digital no sensor duas vezes para confirmar. | A impressão digital é registrada com sucesso. | O sistema exibe "Digital cadastrada com sucesso!" no display LCD e serial. A digital é salva no dispositivo para futuras autenticações. |
+| **Caso de Teste 9: Cadastro de Novo Cartão RFID** | Testar se o sistema realiza corretamente o cadastro de um novo cartão RFID. | O sistema está ligado e a função de cadastro RFID está habilitada. | 1. O usuário escolhe o modo de acesso "RFID" e inicia o processo de cadastro. <br> 2. O usuário aproxima o cartão do leitor. | O cartão é registrado com sucesso. | O sistema exibe "RFID cadastrado" no display LCD e confirma o cadastro no console serial. O ID do cartão é salvo na memória para futuras autenticações. |
+| **Caso de Teste 10: Cadastro de Nova Senha** | Verificar o processo de atualização da senha. | O sistema está ligado, e o usuário com permissão para atualização está autenticado. | 1. O usuário inicia o processo de atualização e insere a nova senha. <br> 2. O sistema confirma a alteração. | A nova senha é registrada no sistema. | O sistema exibe "Senha atualizada com sucesso" no display LCD. A senha anterior é substituída pela nova para futuras autenticações. |
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 

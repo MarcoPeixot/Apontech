@@ -3,37 +3,27 @@
 
 #include <Adafruit_Fingerprint.h>
 #include <HardwareSerial.h>
-#include "rele.h"  // Inclua o cabeçalho de Rele aqui
-
+#include "rele.h"
+#include "lcd.h"  // Altere para incluir o arquivo da classe LCD
 
 class Biometria {
   private:
     Adafruit_Fingerprint* sensorDigital;
-
     Rele rele;
+    LCD* lcd;  // Altere para usar o tipo LCD
 
   public:
-
-    // Construtor que inicializa o sensor de impressão digital
-    Biometria(HardwareSerial &serial, int pinoRele, LiquidCrystal_I2C* lcdDisplay);
-
-    // Create: Cadastra uma nova digital
+    Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay);  // Altere o tipo do parâmetro para LCD*
     bool cadastrarDigital(int id); 
-
-    // Read: Verifica a digital e retorna o ID
     int verificarDigital();      
-
-    // Update: Atualiza uma digital existente
     bool atualizarDigital(int id);
-
-    // Delete: Remove uma digital existente
     bool deletarDigital(int id);         
-  
-    bool inicializar(); // Declaração do método para inicializar o sensor
-
-
-    // Retorna o ID da última digital verificada com sucesso
+    bool inicializar();
     int getUltimoID();
+
+    void destrancarRele() { rele.destrancar(); }
+    void trancarRele() { rele.trancar(); }
+    void atualizarRele() { rele.atualizar(); }
 };
 
 #endif

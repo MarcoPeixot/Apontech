@@ -1,8 +1,8 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-## Nome do Grupo
+## Apontech
 
-#### Nomes dos integrantes do grupo
+#### Daniel Gonçalves, Giovanna Britto, Gustavo Colombini, Isadora Gatto, Karine Paixão, Lucas Ramenzoni, Sophia Senne
 
 <img src="../assets/inteli.png">
 
@@ -657,17 +657,18 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 ### 3.2.1. Personas 
     
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
+&nbsp;&nbsp;&nbsp;&nbsp;Como poderíamos pensar na solução de um problema sem nos colocarmos no lugar de quem vai realmente usar essa solução? Por exemplo, se uma equipe fosse desenvolver uma plataforma de receitas voltada para mães, não seria suficiente considerar apenas observações gerais. Seria essencial entender a fundo as dores, necessidades e rotinas desse público específico, exigindo pesquisa e a criação de uma persona que representasse esse usuário ideal. Assim, essa persona serviria de base para o desenvolvimento de uma solução que atendesse de fato às expectativas e realidades dessas mães.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
+&nbsp;&nbsp;&nbsp;&nbsp;Da mesma forma, as personas são representações fictícias de usuários ideais, criadas a partir de pesquisas, e são fundamentais para guiar estratégias no desenvolvimento de qualquer produto. Elas permitem que empresas e equipes compreendam as necessidades, comportamentos e objetivos de seus clientes, facilitando a criação de experiências mais personalizadas e eficazes. Ao alinhar produtos e serviços às personas, as organizações conseguem projetar soluções mais adequadas, garantindo expectativas do público e, assim, aproximando-se de um mercado cada vez mais orientado pelo consumidor.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Para isso, criamos duas personas: Ana Carolina, uma coordenadora e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
+&nbsp;&nbsp;&nbsp;&nbsp;No contexto do nosso projeto no Instituto Apontar, estamos desenvolvendo uma solução para otimizar a gestão escolar através do uso de biometria. Neste momento, optamos por construir personas baseadas nas informações preliminares sobre o Instituto, sem entrevistas diretas. No entanto, planejamos aprofundar nossa compreensão durante o workshop com o parceiro, onde fizemos perguntas específicas para entender melhor o dia a dia no Instituto e o perfil dos alunos e colaboradores.
 
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, foram criadas duas personas principais: Ana Carolina, uma coordenadora, e Ezequiel Oliveira, um aluno do Instituto. A compreensão das necessidades e dores dessas personas nos ajuda a criar uma solução que atenda diretamente às expectativas de nossos usuários e torne o processo mais eficiente e seguro. A seguir, cada persona será detalhada.
 
 <div align="center">
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
-<img src="../assets/certo1.png" alt="canvas">
+<img src="../assets/ana1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -677,7 +678,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
 
-<img src="../assets/certo2.png" alt="canvas">
+<img src="../assets/ana2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -688,7 +689,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
 
-<img src="../assets/aluno.png" alt="canvas">
+<img src="../assets/e1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -700,7 +701,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
   <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
 
-<img src="../assets/aluno2.png" alt="canvas">
+<img src="../assets/e2.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
 
@@ -708,27 +709,99 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 
    <br></br>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Como vimos no template, cada persona apresenta uma dor, uma necessidade e um desejo específicos que direcionam suas expectativas em relação ao projeto. Por isso, aprofundamos e hierarquizamos essas características para facilitar o entendimento dos problemas e motivações de cada persona. Assim, podemos observar com clareza as áreas de maior impacto e como nossa solução pode atender melhor a cada uma delas. Abaixo, segue um resumo detalhado das necessidades, dores e desejos identificados para cada persona.<br></br>
+  ### Ana Carolina:
+  - **Necessidades:**
+1. Economizar tempo nas tarefas administrativas, como o registro de presença dos alunos, para focar mais no desenvolvimento pedagógico.
+2. Acesso rápido e preciso aos dados de frequência dos alunos para facilitar o acompanhamento e gerar relatórios mais organizados.
+3. Integração de tecnologia no ambiente escolar, permitindo uma gestão mais prática e eficiente.
+- **Dores:**
+1. Sobrecarga de tarefas manuais, como o preenchimento de planilhas de frequência, que a impede de se dedicar plenamente ao acompanhamento pedagógico dos alunos.
+2. Falta de precisão e confiabilidade dos dados manuais, o que dificulta a visualização clara da frequência dos alunos e gera retrabalho.
+- **Desejos:**
+1. Manter o Instituto atualizado com novas tecnologias que promovam um ambiente educacional mais eficiente e acolhedor.
+2. Dedicar mais tempo ao desenvolvimento das crianças, sentindo que contribui diretamente para o crescimento acadêmico e emocional delas.
+
+### Ezequiel Oliveira
+- **Necessidades:**
+1. Ambiente seguro e acolhedor, onde professores acompanhem seu progresso e ofereçam apoio emocional para fortalecer sua confiança.
+2. Evitar interrupções nos estudos para responder à chamada, permitindo mais concentração nas atividades escolares.
+3. Proteção de seus dados pessoais, uma vez que está começando a entender a importância da segurança nas tecnologias.
+- **Dores:**
+1. Interrupções constantes nas aulas para chamada manual, que afetam sua concentração e tiram seu foco dos estudos.
+2. Desconforto com a ideia de compartilhar informações pessoais, já que ele ainda não entende totalmente o processo de segurança dos dados biométricos.
+- **Desejos:**
+1. Aprender mais sobre tecnologia e programação, explorando linguagens como Java e desenvolvendo suas habilidades técnicas.
+2. Explorar sua criatividade em um ambiente seguro, sem preocupações com insegurança ao redor.
+
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A partir das personas desenvolvidas, podemos prever as necessidades e expectativas dos usuários em relação ao nosso projeto. Com isso, nossa solução visa atender diretamente às dores e motivações identificadas:
 
-**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace, vai ajudar  Ana Carolina a economizar tempo, fazendo com que ela não precise anotar manualmente as presenças dos alunos e colaboradores. Além disso, ela terá acesso rápido e preciso aos dados, permitindo uma visão mais clara e organizada do comportamento e frequência de cada aluno.
+**Ana Carolina:** Nossa solução de controle biométrico integrada ao Google Workspace irá ajudar Ana Carolina a economizar tempo, eliminando a necessidade de registros manuais de presença dos alunos e colaboradores. Com acesso rápido e preciso aos dados de frequência, o sistema proporcionará uma visão mais clara e organizada do comportamento e frequência de cada aluno, facilitando o acompanhamento e permitindo que Ana se concentre mais nas questões pedagógicas.
 
 **Ezequiel Oliveira:** Nossa solução visa atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
 
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
 
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e  objetivando facilitar o entendimento da solução desenvolvida para controlar o  acesso e presença do Instituto Apontar, foram criados dois Storyboards de forma a também atender as personas definidas pelo grupo. Dessa forma, o primeiro tem como personagem principal o Ezequiel, um estudante do Instituto Apontar, enquanto o segundo storyboard tem a Ana Carolina (coordenadora da Instituição) como personagem principal.
 
+
+**Storyboard 1: Dia a Dia do Ezequiel** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 1 - Ezequiel Oliveira  </sub>
+
+<img src="../assets/storyboard1.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ezequiel é um estudante do Instituto Apontar, e hoje é um dia como qualquer outro. (1) Ele chega cedo, mochila nas costas, pronto para mais uma aula. Diante da porta de entrada, ele encontra o sensor biométrico. (2) Com um gesto simples, ele coloca o dedo no sensor e em segundos, (3) um LED confirma seu acesso, (4) e a porta se destranca automaticamente, permitindo que ele entre com segurança.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (5) Uma vez dentro, Ezequiel segue até sua sala de aula. Lá, o(a) professor(a) utiliza o sistema de presença digital para confirmar os alunos presentes. (6) Quando o nome de Ezequiel aparece, ele levanta a mão, garantindo que sua presença seja registrada no sistema de forma rápida e precisa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (7) No final do dia, a aula chega ao fim, (8) e Ezequiel se prepara para sair do Instituto. (9) No caminho para a saída, ele utiliza o sensor biométrico mais uma vez para registrar sua saída. Com um simples toque, a porta se destranca, (10) e ele deixa o Instituto com um sorriso tranquilo, sabendo que ele está mais seguro do que nunca na instituição.
+
+**Storyboard 2: Ana recebendo um doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 2 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard2.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ana Carolina, coordenadora do Instituto Apontar, está pronta para receber João Carlos, um doador do Instituto, para apresentar o novo sistema de segurança e monitoramento. Com tudo preparado, ela espera para compartilhar detalhes sobre as novas tecnologias implementadas. (1) João Carlos chega ao Instituto segurando um cartão de acesso RFID. (2) Ele passa o cartão no leitor ao lado da porta, que destrava automaticamente após um LED confirmar seu acesso. (3) João entra no Instituto e segue até a sala de Ana. Quando ele chega à sala, (4) Ana o recebe com um sorriso acolhedor e começa a explicar o funcionamento do sistema de controle e segurança dos alunos. 
+
+
+**Storyboard 3: Entrada de um possível doador** 
+
+<div align="center">
+
+  <sub>Figura X- Storyboard 3 - Ana Carolina  </sub>
+
+<img src="../assets/storyboard3.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letícia é uma possível parceira do Instituto Apontar. Ela conheceu o Instituto através de notícias no Instagram e ficou encantada com sua missão: transformar a vida de jovens de baixa renda com altas habilidades/superdotação, oferecendo apoio por meio da assistência social. Inspirada por essa ideia, Letícia decidiu visitar o local pessoalmente para avaliar se seus interesses estavam alinhados e se seria possível estabelecer uma parceria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Em um determinado dia, Letícia vai até o Instituto. Ao chegar, ela vê a campainha ao lado da porta e a aciona para informar sua chegada. (1) Assim que toca a campainha, Ana recebe uma notificação informando que há alguém na entrada. (2) Por meio de uma camera de segurança, Ana pode visualizar quem está na porta, (3) e a Letícia tenta se comunicar por ela também. (4) Com um simples clicar do mouse, Letícia é autorizada remotamente. (5) Ao entrar, (6) ela é recebida por Ana, coordenadora do Instituto, que a apresenta pessoalmente à organização e compartilha seus objetivos.
+
+
+**Conclusão**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Para concluir, o desenvolvimento desses storyboards nos ajudou a ilustrar o fluxo de interação e a experiência dos usuários com o novo sistema de controle de acesso e presença do Instituto Apontar. Com isso, foi possível validar e alinhar a proposta da solução com as necessidades das personas definidas, assegurando que tanto estudantes como potenciais doadores possam vivenciar uma experiência segura, ágil e acolhedora.
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais
@@ -991,15 +1064,15 @@ _Coloque aqui seu Storyboard:_
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
-<div align="center">
-  
-  <sup>Figura X - Matriz de Eisenhower<sup>
-  
-  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
-  
-  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+  <div align="center">
+    
+    <sup>Figura X - Matriz de Eisenhower<sup>
+    
+    <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+    
+    <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
-</div>
+  </div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado anteriormente, a definição de requisitos funcionais é importante para o desenvolvimento de um sistema porque determina as funções e comportamentos que o produto deve atender para alcançar os objetivos estabelecidos pelo negócio. Dessa forma, para aplicar esse conceito ao contexto do projeto (sistema de controle de presença desenvolvido para o Instituto Apontar) foram definidos 10 requisitos funcionais (RF), levando em consideração as necessidades operacionais e as exigências específicas do projeto.
 
@@ -1010,13 +1083,344 @@ _Coloque aqui seu Storyboard:_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conforme apresentado na seção 3.3.1 sobre Requisitos Funcionais, esses requisitos descrevem o que o sistema deve realizar para cumprir seu propósito, ou seja, suas funcionalidades essenciais. Em contrapartida, os Requisitos Não Funcionais (RNFs) não definem funcionalidades diretamente, mas indicam como o sistema deve operar para alcançar o nível desejado de qualidade e desempenho. Os RNFs são, portanto, características que garantem que o software atenderá às expectativas do projeto em termos de eficiência, usabilidade, segurança e outros aspectos de qualidade.
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, considere um sistema de vendas online. Um requisito funcional seria a capacidade do usuário de visualizar produtos e adicioná-los ao carrinho. Já um requisito não funcional poderia ser a exigência de que as páginas carreguem em no máximo 2 segundos. Esse RNF não define uma função específica, mas sim um atributo de desempenho que impacta diretamente a experiência do usuário, garantindo que o sistema seja ágil e responda de forma adequada.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A definição de um Requisito Não Funcional (RNF) envolve a consideração de aspectos de qualidade especificados pela norma **ISO/IEC 25010**. Essa norma estabelece um modelo para avaliar a qualidade de produtos de software, fornecendo uma estrutura detalhada para garantir que os sistemas atendam a critérios de desempenho, segurança, usabilidade e outros atributos essenciais. A seguir, uma breve explicação sobre cada aspecto de qualidade descrito na ISO/IEC 25010:
+- **Adequação Funcional:** Verifica se o software atende com precisão os requisitos definidos.
+- **Eficiência de Performance:** Mede a rapidez e o uso eficaz de recursos pelo sistema.
+- **Compatibilidade:** Avalia a capacidade de operar em diversos ambientes e integrar com outros sistemas.
+- **Usabilidade:** Examina a facilidade de uso, clareza e eficiência na interação do usuário.
+- **Confiabilidade:** Garante a operação sem falhas e disponibilidade em momentos críticos.
+- **Segurança:** Protege dados e previne acessos não autorizados.
+- **Manutenibilidade:** Avalia a facilidade de modificar e corrigir o sistema.
+- **Portabilidade:** Verifica a adaptação do software a diferentes ambientes e plataformas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos não funcionais. Para isso, foi seguida a seguinte estrutura:
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | Número de Identificação |
+| Categoria |  Aspecto de qualidade do RNF
+| Nome | Nome curto do RNF | 
+| Módulo | Módulo ao qual o RF pertence | 
+| Data de Criação | Data da criação do RF |
+| Autor | Nome do Autor |
+| Data da Última Alteração | Data da Última Alteração |
+| Autor da Última Alteração | Nome do Autor da última alteração |
+| Versão | Número da Versão |
+| Prioridade | Define o nível de prioridade |
+| Descrição do RNF | Descreve do RNF |
+| Descrição da Categoria | Descreve a categoria do RNF |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por conseguinte, foram desenvolvidos os seguintes Requisitos Não Funcionais:
+
+
+ 
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF01|
+| Categoria | Adequação funcional (precisão)
+| Nome | Taxa de precisão mínima de 93% na identificação das digitais.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 07/11/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 1 |
+| Descrição do RNF | Sistema deve ser capaz de reconhecer corretamente as digitais cadastradas, mantendo uma margem de erro baixa. Esse nível de precisão reduz a ocorrência de falsos positivos (autorização indevida de um usuário não autorizado) e falsos negativos (rejeição de um usuário autorizado), assegurando confiabilidade e segurança no controle de acesso. A alta precisão contribui para uma experiência do usuário mais segura e eficiente, mantendo os padrões de qualidade exigidos para sistemas de identificação biométrica.
+| Descrição da Categoria |Indica a necessidade de acurácia ao identificar corretamente as digitais. Esse aspecto de acurácia é essencial para garantir que a função biométrica funcione com precisão esperada, minimizando erros, assim evitando que não autorizados não entre no Instituto.
+
+ 
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF02|
+| Categoria |  	Eficiência de Desempenho
+| Nome | Alterar a luz vermelha em menos de 2 segundos após a verificação da digital.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 29/10/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 4 |
+| Descrição do RNF | Quando o sistema não identificar a digital, o usuário deverá ser notificado com uma luz vermelha. Caso o usuário coloque novamente sua digital e o sistema a reconheça, a luz deve mudar de vermelha para verde em menos de 2 segundos.
+| Descrição da Categoria |O aspecto de qualidade é a Eficiência de Performance, mais especificamente o subatributo de Comportamento do Tempo, que abrange o tempo de resposta e processamento. Nesse caso, o requisito define um limite de tempo para que a ação de mudança de luz ocorra após a verificação da digital. A luz deve mudar de vermelha para verde em menos de 2 segundos, estabelecendo um tempo de resposta claro para a transição visual no sistema de biometria. 
+
+
+ 
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF03|
+| Categoria |  Confiabilidade
+| Nome |Registro confiavel de informações de presença.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 28/10/2024 |
+| Autor | Isadora Gatto |
+| Data da Última Alteração | 29/10/2024 |
+| Autor da Última Alteração | Karine Paixão |
+| Versão | 0.1 |
+| Prioridade | 2 |
+| Descrição do RNF | O sistema deve realizar salvamentos automáticos frequentemente das presença, de modo que, em caso de queda de internet, os dados registrados até o momento não sejam perdidos. Além disso, ao reiniciar, o sistema deve ser capaz de recuperar as informações de presença registradas antes da interrupção. Esse recurso de recuperabilidade assegura que o Instituto não perca informações sobre a presença dos alunos e colaboradores, mesmo em eventos imprevistos, como falhas de internet ou quando houver reinicializações o sistema.
+| Descrição da Categoria |O aspecto de qualidade é Confiabilidade, mais especificamente a subcaracterística de Recuperabilidade. O sistema é projetado para ser para ser confiável porque, ao salvar automaticamente as informações de presença e recuperá-las em caso de interrupção, ele garante que o funcionamento do sistema e a integridade dos dados não sejam comprometidos, mesmo após uma falha. Essa capacidade de salvar e restaurar dados com rapidez após uma falha demonstra que o sistema pode continuar de onde parou, sem perda de informações.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF04|
+| Categoria | Usabilidade
+| Nome | Feedback visual para orientar visitantes enquanto aguardam liberação.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 6 |
+| Descrição do RNF |  O sistema deve exibir uma mensagem, como "Aguarde", para informar ao usuário que ele deve esperar até que um colaborador libere a entrada. A mensagem deve ser clara e legível, permitindo que visitantes, como pais de alunos, compreendam facilmente a orientação de espera. Além disso, deve estar em local visível e com fácil leitura, garantindo que os visitantes saibam que sua presença foi registrada e que um colaborador será notificado para abrir a porta.
+| Descrição da Categoria |O requisito RNF04 está relacionado à Usabilidade pois foca em como a informação é apresentada e compreendida pelos visitantes durante a interação com o sistema de biometria. Garantir que a mensagem "Aguarde" seja exibida de forma clara e visível promove uma comunicação visual acessível, ajudando o usuário a entender rapidamente que deve aguardar a autorização de um colaborador. Esse aspecto melhora a experiência do usuário, especialmente para aqueles que não estão familiarizados com o sistema, pois facilita a interação, evita frustrações e reduz a necessidade de assistência adicional.
+
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF05|
+| Categoria | Segurança
+| Nome | Garantir a privacidade dos dados biométricos.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 3 |
+| Descrição do RNF | Os dados biométricos capturados, as impressões digitais, devem ser protegidos imediatamente após a captura e armazenados em um banco de dados seguro. Essa medida garante que informações sensíveis dos usuários não sejam acessadas ou comprometidas, em conformidade com regulamentações de proteção de dados.
+| Descrição da Categoria |O aspecto de qualidade é a Segurança, mais precisamente Confidencialidade. A criptografia dos dados biométricos impede que informações pessoais dos usuários sejam expostas ou manipuladas, assegurando a privacidade e a proteção de dados em conformidade com leis de segurança de informações, como a LGPD.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF06|
+| Categoria | Usabilidade e Manutenibilidade
+| Nome | Registrar e exibir erros técnicos de forma clara, com instruções básicas de resolução.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 7 |
+| Descrição do RNF |  Em caso de erro, como uma digital não reconhecida, o sistema deve exibir uma mensagem clara, como "Digital não reconhecida" e fornecer instruções básicas, como "Tente novamente ou registre sua digital". Essa comunicação ajuda os usuários a entender a natureza do problema e como resolvê-lo rapidamente.
+| Descrição da Categoria |Este requisito foca na Usabilidade e Manutenibilidade, ajudando usuários e administradores a identificar e resolver problemas de forma eficiente.
+
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+
+|Requisito Não Funcional| |
+|---| --- | 
+| Identificador | RNF07|
+| Categoria | Portabilidade
+| Nome |  	Integração com pelo menos dois sistemas externos.| 
+| Módulo | Não se aplica| 
+| Data de Criação | 29/10/2024 |
+| Autor | Karine Paixão |
+| Data da Última Alteração | 30/10/2024 |
+| Autor da Última Alteração | Isadora Gatto |
+| Versão | 0.1 |
+| Prioridade | 5 |
+| Descrição do RNF |  O sistema deve ser projetado para integrar-se facilmente com Google Workspace para gerenciar e compartilhar dados, como informações de presença e relatórios, além de um sistema de gerenciamento de visitantes para otimizar o fluxo e controle de entradas.
+| Descrição da Categoria |Este requisito foca na Portabilidade, permitindo uma maior flexibilidade na operação do sistema e melhorando a experiência do usuário ao permitir a troca de informações entre diferentes plataformas.
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
+<div align="center">
+  
+  <sup>Figura X - Matriz de Eisenhower<sup>
+  
+  <img src="../assets/matrizRNFF.png" alt="Matriz de Eisenhower">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+  ## Casos de Teste para Requisitos Não Funcionais:
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Casos de teste para Requisistos Não Funcionais desempenham um papel de verificação da qualidade do sistema, pois garantem que ele atenda a aspectos críticos como desempenho, segurança, confiabilidade e interoperabilidade. Testar os RNFs é essencial para confirmar que o sistema é robusto o suficiente para funcionar de forma eficaz em cenários do mundo real. Esses testes abrangem desde a capacidade de identificar digitais de maneira precisa até a integração com sistemas externos e a proteção dos dados biométricos dos usuários. Dessa forma, os testes de RNFs garantem que o sistema não apenas funcione tecnicamente, mas também ofereça confiabilidade, privacidade e uma experiência fluida.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cada caso de teste foi documentado de maneira detalhada, seguindo uma estrutura que inclui objetivos claros, pré-condições, passos específicos, critérios de sucesso resultados esperados e prioridade de cada teste. Essa organização permite à equipe de desenvolvimento e QA *(Quality Assurance)*  avaliar cada requisito de forma precisa, permitindo um processo de testes mais objetivo e eficiente.
+
+  ### RNF01 - Taxa de precisão mínima de 93% na identificação das digitais
+
+  - **Objetivo**: Validar que o sistema atinge uma precisão mínima de 93% na identificação correta das digitais cadastradas.
+  - **Prioridade:** 1
+  - **Pré-condições**:
+    - O sistema deve ter digitais cadastradas e estar configurado para capturar e identificar digitais.
+  - **Passos**:
+    1. Realizar 100 tentativas de verificação utilizando digitais cadastradas e não cadastradas.
+    2. Registrar o número de identificações corretas, falsos positivos e falsos negativos.
+  - **Critério de Sucesso**: O sistema deve identificar corretamente ao menos 93% das tentativas, evitando falsos positivos (identificação de não autorizados) e falsos negativos (rejeição de autorizados).
+  - **Resultados Esperados**: 
+    - Precisão >= 93% nas identificações corretas.
+    - Erros mantidos dentro da margem de 7%.
+
+
+
+  ### RNF02 - Alterar a luz vermelha em menos de 2 segundos após a verificação da digital
+
+  - **Objetivo**: Garantir que a transição da luz vermelha para verde ocorra em menos de 2 segundos após a digital ser verificada positivamente.
+  - **Prioridade:** 4
+  - **Pré-condições**:
+    - O sistema deve estar configurado para alterar a luz com base na verificação de digital.
+  - **Passos**:
+    1. Colocar uma digital cadastrada no sensor.
+    2. Medir o tempo desde a verificação positiva da digital até a transição da luz de vermelha para verde.
+    3. Repetir o teste pelo menos 10 vezes para consistência.
+  - **Critério de Sucesso**: A luz deve mudar de vermelha para verde em menos de 2 segundos em todas as tentativas.
+  - **Resultados Esperados**:
+    - Tempo de resposta <= 2 segundos em pelo menos 90% dos casos de tentativa.
+
+
+
+  ### RNF03 - Registro confiável de informações de presença
+
+  - **Objetivo**: Assegurar que o sistema salve automaticamente as informações de presença e recupere esses dados em caso de falhas.
+  - **Prioridade:** 2
+  - **Pré-condições**:
+    - O sistema deve estar configurado para salvar e recuperar dados automaticamente.
+  - **Passos**:
+    1. Registrar várias presenças no sistema.
+    2. Simular uma queda de energia abrupta.
+    3. Reiniciar o sistema.
+    4. Verificar se as informações de presença registradas antes da queda de energia estão disponíveis.
+  - **Critério de Sucesso**: Todos os dados de presença registrados antes da queda devem estar intactos e recuperados após o reinício.
+  - **Resultados Esperados**:
+    - Integridade dos dados de presença preservada após interrupções em pelo menos 95% dos casos.
+
+
+
+  ### RNF04 - Feedback visual para orientar visitantes enquanto aguardam liberação.
+
+  - **Objetivo**: Verificar se o sistema exibe uma mensagem de espera clara e visível para visitantes aguardando liberação.
+  - **Prioridade:** 6
+  - **Pré-condições**:
+    - O sistema deve estar configurado para exibir mensagens de status.
+  - **Passos**:
+    1. Simular uma tentativa de entrada sem liberação imediata.
+    2. Verificar se a mensagem "Aguarde" é exibida em local visível e com legibilidade adequada.
+    3. Realizar o teste em condições de iluminação variadas para garantir visibilidade.
+  - **Critério de Sucesso**: A mensagem "Aguarde" deve ser clara, legível e visível em todas as condições testadas.
+  - **Resultados Esperados**:
+    - Mensagem "Aguarde" exibida corretamente e visível em todas as tentativas.
+
+
+
+  ### RNF05 - Garantir a privacidade dos dados biométricos
+
+  - **Objetivo**: Verificar se os dados biométricos estão protegidos e criptografados conforme as normas de segurança.
+  - **Prioridade:** 3
+  - **Pré-condições**:
+    - Dados biométricos devem ser armazenados no sistema e criptografados.
+  - **Passos**:
+    1. Realizar cadastro de uma digital no sistema.
+    2. Tentar acessar os dados biométricos diretamente no banco de dados sem a devida autenticação.
+    3. Validar a presença de criptografia e a impossibilidade de visualizar dados sem autenticação.
+  - **Critério de Sucesso**: Os dados biométricos devem estar criptografados e inacessíveis sem as credenciais apropriadas.
+  - **Resultados Esperados**:
+    - Criptografia aplicada aos dados.
+    - Proteção contra acesso não autorizado confirmada.
+
+
+
+  ### RNF06 - Registrar e exibir erros técnicos de forma clara, com instruções básicas de resolução
+
+  - **Objetivo**: Assegurar que mensagens de erro sejam claras e contenham instruções para resolução.
+  - **Prioridade:** 7
+  - **Pré-condições**:
+    - O sistema deve estar configurado para exibir mensagens de erro.
+  - **Passos**:
+    1. Colocar uma digital não cadastrada no sensor.
+    2. Observar a mensagem de erro exibida pelo sistema.
+    3. Verificar se a mensagem contém instruções claras, como "Tente novamente ou registre sua digital".
+  - **Critério de Sucesso**: A mensagem "Digital não reconhecida" deve ser exibida com instruções apropriadas para resolução do erro.
+  - **Resultados Esperados**:
+    - Mensagem de erro clara, com instruções para próxima ação.
+
+
+
+  ### RNF07 - Integração com pelo menos dois sistemas externos
+
+  - **Objetivo**: Verificar a capacidade de integração do sistema com Google Workspace e sistema de gerenciamento de visitantes.
+  - **Prioridade:** 5
+  - **Pré-condições**:
+    - O sistema deve estar preparado para integração com sistemas externos.
+  - **Passos**:
+    1. Configurar a integração com Google Workspace e um sistema de gerenciamento de visitantes.
+    2. Enviar informações de presença para ambos os sistemas.
+    3. Verificar o recebimento e armazenamento corretos das informações nos sistemas integrados.
+  - **Critério de Sucesso**: As informações de presença devem ser compartilhadas e armazenadas corretamente em ambos os sistemas externos.
+  - **Resultados Esperados**:
+    - Dados de presença transmitidos com sucesso e integrados aos sistemas externos.
+
+
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A definição e implementação dos requisitos não funcionais proporcionaram a equipe valiosos aprendizados, sobretudo no que se refere aos aspectos de qualidade da norma **ISO 25010**. Ao estabelecer critérios de adequação funcional, usabilidade, confiabilidade, segurança e portabilidade, evidenciou-se que os RNFs não são apenas requisitos técnicos, mas também são necessários para garantir uma experiência de uso segura, consistente e de qualidade.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Esse processo permitiu à equipe um entendimento mais aprofundado sobre os elementos, como a adequação funcional (RNF01) na biometria, que exige uma precisão mínima de 93%, assegurando confiabilidade ao minimizar erros de autorização. Adicionalmente, foi reforçada a importância da eficiência de performance (RNF02), com o tempo de resposta definido para que a luz de verificação mude de cor em menos de 2 segundos, oferecendo agilidade e fluidez ao usuário. No aspecto de confiabilidade, o requisito de recuperabilidade de dados (RNF03) garante robustez ao sistema, prevenindo a perda de informações em caso de falhas. Além disso, a portabilidade (RNF07), por meio da integração com sistemas externos, facilitou a interoperabilidade e otimização de processos, expandindo as possibilidades de uso do sistema.
+
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O cuidado e a atenção aos requisitos não funcionais elevam a sustentabilidade e adaptabilidade do sistema, resultando em um produto final eficiente e preparado para responder a necessidades e demandas futuras. Com isso, a equipe garante que o sistema esteja alinhado aos melhores padrões de qualidade, capaz de se adaptar e evoluir com segurança e eficiência.
+
 
 ### 3.3.4. Arquitetura da Solução (sprint 3)
 
@@ -1051,7 +1455,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
 | **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
+|-------|----------|----------|
 |E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
 |E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 
@@ -1067,10 +1471,10 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 ## 3.4. Resultados	
 
 ### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi
-&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [skatch.ino](../src/wowki_sprint01/sketch.ino).
+&nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [sketch.ino](../src/wokwi_sprint01/sketch.ino).
 
 <div align="center">
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no wokwi</sub>
 
 <img src="../assets/simulacao.png" width="100%">
 
@@ -1081,7 +1485,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 <div align="center">
 
-<sub>Figura X - Simulação no Wowki</sub>
+<sub>Figura X - Simulação no Wokwi</sub>
 
 <img src="../assets/simulacao_descricao.png" width="100%">
 
@@ -1148,7 +1552,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 3. **Biometria Não Cadastrada**: Quando o botão 3 é pressionado, o sistema simula uma biometria não cadastrada. A mensagem "Digital não reconhecida" aparece no display e o LED vermelho acende por 2 segundos, indicando que o acesso foi negado.
 
 #### 3.4.1.2. Detalhamento do Código
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wowki_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o [código](../src/wokwi_sprint01/sketch.ino) desenvolvido para a simulação descrita anteriormente. Sendo assim, o código foi feito para representar diferentes interações, como a identificação de biometria de colaboradores, alunos e usuários não cadastrados, bem como a simulação do destravamento de uma porta, conforme consta abaixo:
 
 1. **Bibliotecas Utilizadas**
 

@@ -1,79 +1,269 @@
-#include <Wire.h>
-#include <LiquidCrystal_I2C.h>
-#include "rele.h"    // Inclui o arquivo da classe Rele
-#include "teclado.h" // Inclui o arquivo da classe Teclado
+#include <WiFi.h>
+#include "GoogleSheets.h"
+#include "rfid.h"
+#include "biometria.h"
+#include "teclado.h"
+#include "lcd.h"
+#include "ControlLEDs.h"
+#include "rele.h"
+#include <SPI.h>
 
-#define PINO_RELE 14
+// Configurações de Wi-Fi e URL do Google Sheets
+const char* ssid = "Galaxy A03 0857";
+const char* password = "jpgt7356";
+GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
-LiquidCrystal_I2C lcd(0x27, 16, 2);  // Endereço I2C do LCD, 16 colunas e 2 linhas
-Rele rele(PINO_RELE, &lcd);          // Instância do relé com LCD
+// Definições de pinos
+const int PINO_RELE = 2;
+const int SS_PIN = 5;   // Pino SS do RFID
+const int RST_PIN = 4;  // Pino RST do RFID
+const int BOTAO_PIN = 15;
+const int PINO_RX_BIOMETRIA = 16;
+const int PINO_TX_BIOMETRIA = 17;
 
-const byte LINHAS = 4;
-const byte COLUNAS = 4;
-char teclas[LINHAS][COLUNAS] = {
-  {'1', '2', '3', 'A'},
-  {'4', '5', '6', 'B'},
-  {'7', '8', '9', 'C'},
-  {'*', '0', '#', 'D'}
+// Configuração do teclado matricial
+byte pinosLinhas[4] = {12, 13, 14, 27};
+byte pinosColunas[4] = {25, 26, 32, 33};
+char teclas[4][4] = {
+    {'1', '2', '3', 'A'},
+    {'4', '5', '6', 'B'},
+    {'7', '8', '9', 'C'},
+    {'*', '0', '#', 'D'}
 };
 
-// Defina os pinos do ESP32 que serão conectados ao teclado
-byte pinosLinhas[LINHAS] = {18, 5, 17, 16};
-byte pinosColunas[COLUNAS] = {4, 0, 2, 15};
-
-// Instância da classe Teclado
+// Instâncias de componentes usando as bibliotecas
+LCD lcd;
+Rele rele(PINO_RELE, &lcd);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+Biometria biometria(Serial2, PINO_RELE, &lcd);
 Teclado teclado(pinosLinhas, pinosColunas, teclas);
+String modoAcesso;
+String senhaAtual = "";
+bool cadastroEmAndamento = false;
 
-// Configurações de senha
-String senhaCorreta = "1235";
-
-// Função para exibir a senha enquanto é digitada
-void atualizarDisplay() {
-  lcd.clear();
-  lcd.print("Digite a senha:");
-  lcd.setCursor(0, 1);
-  for (int i = 0; i < teclado.getSenhaDigitada().length(); i++) {
-    lcd.print('*');  // Exibe '*' para cada caractere digitado
-  }
-}
-
-// Função para verificar a senha
-void verificarSenha() {
-  if (teclado.getSenhaDigitada() == senhaCorreta) {
-    rele.destrancar();
-  } else {
-    lcd.clear();
-    lcd.print("Senha incorreta");
-    delay(2000);
-    lcd.clear();
-  }
-  teclado.limparSenha();  // Reinicia a senha após tentativa
-}
-
-void verificarTecla(){
-  char tecla = teclado.obterTecla();  // Verifica a tecla pressionada
-  if (tecla) {
-    if (tecla == '#') {  // '#' como tecla de confirmação
-      verificarSenha();
-    } else if (tecla == '*') {  // '*' para apagar a última entrada
-      teclado.apagarUltimaTecla();
-      atualizarDisplay();
-    } else {
-      teclado.adicionarTecla(tecla);  // Adiciona a tecla à senha
-      atualizarDisplay();
+void conectarWiFi() {
+    Serial.begin(115200);
+    Serial.println("Conectando ao Wi-Fi...");
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
     }
-  }
+    Serial.println("\nWi-Fi Conectado!");
+}
+
+// Função para exibir o menu principal
+void exibirMenu() {
+    lcd.clear();
+    lcd.print("Escolha modo:");
+    lcd.setCursor(0, 1);
+    lcd.print("A=Digital B=RFID");
+    lcd.setCursor(0, 2);
+    lcd.print("C=Senha D=Voltar");
+    modoAcesso = ""; // Reseta o modo de acesso ao exibir o menu
+}
+
+void escolherFormaDeAcesso() {
+    exibirMenu();
+    bool escolhaFeita = false;
+    while (!escolhaFeita) {
+        char escolha = teclado.obterTecla();
+        if (escolha == 'A' || escolha == 'B' || escolha == 'C') {
+            modoAcesso = String(escolha);
+            Serial.print("Modo de acesso escolhido: ");
+            Serial.println(modoAcesso);
+            lcd.clear();
+            lcd.print("Modo: ");
+            lcd.print(modoAcesso);
+            escolhaFeita = true;
+
+            if (modoAcesso == "A" || modoAcesso == "B") {
+                lcd.setCursor(0, 1);
+                lcd.print("Press C p/ cadastro");
+            }
+        } else if (escolha == 'D') {
+            Serial.println("Operação cancelada. Retornando ao menu...");
+            escolherFormaDeAcesso();
+            return; // Volta ao menu principal
+        }
+    }
+}
+
+int obterIdDoTeclado() {
+    String idStr = "";
+    lcd.clear();
+    lcd.print("Digite o ID:");
+
+    while (true) {
+        char tecla = teclado.obterTecla();
+        if (tecla) {
+            if (tecla == '#') {
+                int id = idStr.toInt();
+                if (id > 0 && id <= 240) {
+                    return id;
+                } else {
+                    lcd.clear();
+                    lcd.print("ID invalido!");
+                    delay(2000);
+                    lcd.clear();
+                    lcd.print("Digite o ID:");
+                    idStr = "";
+                }
+            } else if (tecla == '*') {
+                if (idStr.length() > 0) {
+                    idStr.remove(idStr.length() - 1);
+                    lcd.clear();
+                    lcd.print("ID: ");
+                    lcd.print(idStr);
+                }
+            } else if (tecla == 'D') {
+                lcd.clear();
+                Serial.println("Cadastro cancelado. Retornando ao menu...");
+                escolherFormaDeAcesso();
+                return -1;
+            } else if (isDigit(tecla)) {
+                idStr += tecla;
+                lcd.clear();
+                lcd.print("ID: ");
+                lcd.print(idStr);
+            }
+        }
+    }
+}
+
+void iniciarCadastro() {
+    int id = obterIdDoTeclado();
+    if (id == -1) return;
+
+    if (modoAcesso == "A") {
+        lcd.clear();
+        lcd.print("Cadastro Digital:");
+        if (biometria.cadastrarDigital(id)) {
+            Serial.println("Digital cadastrada com sucesso.");
+            lcd.clear();
+            lcd.print("Digital cadastrada");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro da digital.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    } else if (modoAcesso == "B") {
+        lcd.clear();
+        lcd.print("Cadastro RFID:");
+        String uid = rfid.lerUID(); // Tente ler o UID do cartão
+        if (uid != "" && rfid.cadastrarCartao(uid)) {
+            Serial.println("Cartão RFID cadastrado com sucesso.");
+            lcd.clear();
+            lcd.print("RFID cadastrado");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro do cartão.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    }
+    cadastroEmAndamento = false;
+}
+
+void validarAcessoDigital() {
+    int idBiometria = biometria.verificarDigital();
+    if (idBiometria != -1) {
+        googleSheets.enviarDados("Biometria", String(idBiometria));
+        rele.destrancar();
+        Serial.println("Acesso concedido por digital.");
+        lcd.clear();
+        lcd.print("Acesso concedido!");
+        delay(2000);
+        rele.trancar();
+        escolherFormaDeAcesso(); // Retorna ao menu após o acesso
+    }
+}
+
+void validarAcessoRFID() {
+    if (rfid.verificarCartao()) {
+        String uid = rfid.lerUID();
+        googleSheets.enviarDados("RFID", uid);
+        rele.destrancar();
+        Serial.println("Acesso concedido por RFID.");
+        lcd.clear();
+        lcd.print("Acesso concedido!");
+        delay(2000);
+        rele.trancar();
+        escolherFormaDeAcesso(); // Retorna ao menu após o acesso
+    }
+}
+
+void validarAcessoSenha() {
+    char tecla = teclado.obterTecla();
+    if (tecla) {
+        if (tecla == '#') {
+            if (senhaAtual == "1234") {
+                googleSheets.enviarDados("Senha", "1234");
+                rele.destrancar();
+                Serial.println("Acesso concedido por senha.");
+                lcd.clear();
+                lcd.print("Acesso concedido!");
+                delay(2000);
+                rele.trancar();
+                senhaAtual = "";
+                escolherFormaDeAcesso(); // Retorna ao menu após o acesso
+            } else {
+                Serial.println("Senha incorreta.");
+                lcd.clear();
+                lcd.print("Senha incorreta");
+                delay(2000);
+                senhaAtual = "";
+            }
+        } else if (tecla == '*') {
+            if (senhaAtual.length() > 0) {
+                senhaAtual.remove(senhaAtual.length() - 1);
+                lcd.clear();
+                lcd.print("Senha: ");
+                lcd.print(String(senhaAtual.length(), '*'));
+            }
+        } else if (tecla == 'D') {
+            Serial.println("Operação cancelada. Retornando ao menu...");
+            escolherFormaDeAcesso();
+            senhaAtual = "";
+            return;
+        } else {
+            senhaAtual += tecla;
+            lcd.clear();
+            lcd.print("Senha: ");
+            lcd.print(String(senhaAtual.length(), '*'));
+        }
+    }
 }
 
 void setup() {
-  // Configuração inicial
-  lcd.init();
-  lcd.backlight();
-  lcd.print("Tranca Eletronica");
-  delay(2000);
-  rele.trancar();  // Tranca a porta ao iniciar o sistema
+    Serial.begin(115200);
+    Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
+    SPI.begin();
+    rfid.RFIDBegin();
+
+    // Inicializar o Wi-Fi e a LCD
+    conectarWiFi();
+    lcd.LCDBegin();
+    lcd.clear();
+    escolherFormaDeAcesso();
+
 }
 
 void loop() {
-  verificarTecla();
+    char tecla = teclado.obterTecla();
+    if (tecla == 'C' && !cadastroEmAndamento && (modoAcesso == "A" || modoAcesso == "B")) {
+        cadastroEmAndamento = true;
+        iniciarCadastro();
+    } else if (modoAcesso == "A") {
+        validarAcessoDigital();
+    } else if (modoAcesso == "B") {
+        validarAcessoRFID();
+    } else if (modoAcesso == "C") {
+        validarAcessoSenha();
+    } else if (tecla == 'D') {
+        escolherFormaDeAcesso(); // Volta ao menu se a tecla 'D' for pressionada em qualquer momento
+    }
 }

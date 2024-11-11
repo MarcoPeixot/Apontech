@@ -823,6 +823,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compreender a jornada do usuário permite realização de melhorias para a experiência do usuário, atendendo melhor às suas necessidades, expectativas e sentimentos. No caso do Ezequiel, cada etapa da jornada mostra como ele interage com a aplicação biométrica e quais são os seus sentimentos durante o processo. No caso  da Ana Carolina, sua jornada mostra sua interação com o sistema web e realizar a checagem das informações relacionados a presença de cada aluno.  Ao focar nas responsabilidades e nas oportunidades identificadas, o instituto pode não apenas aumentar a qualidade do seu produto, mas também reforçar a confiança e a satisfação do usuário ao longo de toda a jornada.
 
+### Storyboard
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; O Storyboard é uma técnica que utiliza desenhos e ilustrações em sequência para representar diferentes estados de uma interface durante a interação com o cliente. Sendo assim, ela serve como uma forma de facilitar a visualização de uma ideia a ser realizada.  No contexto da prototipação, essa ferramenta é utilizada no estágio inicial do projeto e atua como uma prototipação não funcional, permitindo a verificação e validação dos esboços realizados. 
 

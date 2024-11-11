@@ -1,31 +1,29 @@
 #include "lcd.h"
 
-void LCD::LCDBegin(){
-    lcd.init();
-    lcd.backlight();
-    //mensagemInicial();
+void LCD::LCDBegin() {
+    init();
+    backlight();
+    mensagemInicial();
 }
 
-void LCD::mensagemInicial(){
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Utilize sua forma");
-    lcd.setCursor(0, 1);
-    lcd.print("de acesso.");
+void LCD::mensagemInicial() {
+    clear();
+    setCursor(0, 0);
+    print("Utilize sua forma");
+    setCursor(0, 1);
+    print("de acesso.");
 }
 
 void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
-    lcd.clear();
-    lcd.print("Digite a senha:");
-    lcd.setCursor(0, 1);
+    clear();
+    print("Digite a senha:");
+    setCursor(0, 1);
     for (size_t i = 0; i < senhaDigitada.length(); i++) {
-        lcd.print('*');  // Exibe '*' para cada caractere digitado
+        print('*');
     }
-    lcdLigado = true;
-    lastInteractionTime = millis();
 }
 
-void LCD::atualizarDisplayTipoAcesso(int i){
+void LCD::atualizarDisplayTipoAcesso(int i) {
     const char* messages[4][2] = {
         {"Colaborador ", "Bem-vindo!"},
         {"Aluno ", "Aguarde!"},
@@ -33,30 +31,18 @@ void LCD::atualizarDisplayTipoAcesso(int i){
         {"Aluno", "Acesso liberado"}
     };
 
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print(messages[i][0]);
-    lcd.setCursor(0, 1);
-    lcd.print(messages[i][1]);
-    Serial.print("Botão ");
-    Serial.print(i + 1);
-    Serial.println(" pressionado, Mensagem exibida");
-    lcdLigado = true;
-    lastInteractionTime = millis();
+    clear();
+    setCursor(0, 0);
+    print(messages[i][0]);
+    setCursor(0, 1);
+    print(messages[i][1]);
 }
 
-// void LCD::atualizarDisplayRFID() {
-//     lcd.clear();
-//     lcd.setCursor(0, 0);
-//     lcd.print("Aproxime seu RFID");
-//     lcdLigado = true;
-//     lastInteractionTime = millis();
-// }
-
 void LCD::atualizarDisplay() {
-    unsigned long currentTime = millis();
-    if (lcdLigado && currentTime - lastInteractionTime > screenTimeout) {
+    static unsigned long lastInteractionTime = millis();
+    const unsigned long screenTimeout = 5000;  // Tempo limite de 5 segundos para o display
+
+    if (millis() - lastInteractionTime > screenTimeout) {
         mensagemInicial();
-        lcdLigado = false;
     }
 }

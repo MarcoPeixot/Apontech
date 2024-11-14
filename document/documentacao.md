@@ -70,21 +70,21 @@
 
 # <a name="c2"></a>2. Metodologia
 
-&nbsp;&nbsp;&nbsp;&nbsp; O ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [K].
+&nbsp;&nbsp;&nbsp;&nbsp; O ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [[K]](#k-panigassi-rogério--método-para-especificação-e-modelagem-de-processos-de-fábrica-de-software-usando-rm-odp-e-bpm-2007-httpswwwtesesuspbrtesesdisponiveis33141tde-19072007-151910publicopanigassirdissert2007pdf).
 
-&nbsp;&nbsp;&nbsp;&nbsp; Um dos principais componentes do ODP é o RM-ODP (Reference Model for Open Distributed Processing), que define um modelo de referência para sistemas distribuídos. Esse modelo de referência descreve diretrizes e padrões para projetar sistemas de forma que eles sejam abertos (utilizam padrões abertos que promovem portabilidade e interoperabilidade), integrados (permite a fácil incorporação com outros sistemas), flexíveis (fáceis de serem evoluídos por meio da incorporação de novas tecnologias ou configurações dinâmicas), seguros (utiliza recursos e dados do sistema com segurança), entre outros [J].
+&nbsp;&nbsp;&nbsp;&nbsp; Um dos principais componentes do ODP é o RM-ODP (Reference Model for Open Distributed Processing), que define um modelo de referência para sistemas distribuídos. Esse modelo de referência descreve diretrizes e padrões para projetar sistemas de forma que eles sejam abertos (utilizam padrões abertos que promovem portabilidade e interoperabilidade), integrados (permite a fácil incorporação com outros sistemas), flexíveis (fáceis de serem evoluídos por meio da incorporação de novas tecnologias ou configurações dinâmicas), seguros (utiliza recursos e dados do sistema com segurança), entre outros [[J]](#j-becerra-jorge-lr-et-al-arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissão-de-energia-elétrica-paulista-jan-2016-wwwcgtiorgbrpublicacoeswp-contentuploads201601arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissacc83o-de-energia-elecc81trica-paulistapdf).
 
-&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, obter todos esses atributos é uma tarefa complexa, e exige diversas atividades de modelagem, especificação, padronização de conceitos, arquitetura e níveis de conformidade. Para isso, o RM-ODP organiza a modelagem em cinco visões arquiteturais, de forma a endereçar todas as preocupações [I]. Essas visões compreendem:
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, obter todos esses atributos é uma tarefa complexa, e exige diversas atividades de modelagem, especificação, padronização de conceitos, arquitetura e níveis de conformidade. Para isso, o RM-ODP organiza a modelagem em cinco visões arquiteturais, de forma a endereçar todas as preocupações [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024). Essas visões compreendem:
 
-1. **Empresa**: define a visão do contexto em que o sistema vai ser projetado e implantado, tendo como foco os objetivos, regras de negócios e políticas que irão receber o suporte do sistema a ser desenvolvido. Sendo assim, a ênfase está nas unidades de negócio e nas unidades sociais, como pessoas que irão especificar o sistema, organizações comerciais, ou entidades governamentais [L].
+1. **Empresa**: define a visão do contexto em que o sistema vai ser projetado e implantado, tendo como foco os objetivos, regras de negócios e políticas que irão receber o suporte do sistema a ser desenvolvido. Sendo assim, a ênfase está nas unidades de negócio e nas unidades sociais, como pessoas que irão especificar o sistema, organizações comerciais, ou entidades governamentais [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
 
-2. **Informação**: está relacionado com informação que é armazenada e processada pelo sistema, e fornece um modelo comum que pode ser referenciado por todas as partes da organização. Sendo assim, esse ponto de vista, pode evitar a ocorrência de divergências no uso das informações, como ocorre em sistemas integrados [L].  
+2. **Informação**: está relacionado com informação que é armazenada e processada pelo sistema, e fornece um modelo comum que pode ser referenciado por todas as partes da organização. Sendo assim, esse ponto de vista, pode evitar a ocorrência de divergências no uso das informações, como ocorre em sistemas integrados [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).  
 
-3. **Computação**: esse ponto de vista visa definir as funcionalidades do sistema e a arquitetura que realiza essas funcionalidades, sendo assim, elas são definidas por meio dos serviços e como esses servços são realizados internamente. Dessa forma, essa visão fornece a disposição de um sistema em objetos que interagem em interfaces, permitindo uma futura divisão para distribuição [L].
+3. **Computação**: esse ponto de vista visa definir as funcionalidades do sistema e a arquitetura que realiza essas funcionalidades, sendo assim, elas são definidas por meio dos serviços e como esses servços são realizados internamente. Dessa forma, essa visão fornece a disposição de um sistema em objetos que interagem em interfaces, permitindo uma futura divisão para distribuição [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
 
-4. **Engenharia**: enquanto a computação habilita implicitamente a distribuição, o ponto de vista da engenharia evidencia explicitamente essa distribuição. Sendo assim, essa visão tem como foco a definição da infraestrutura necessária para fornecer suporte à distribuição, fornecendo um conjunto de serviços de comunicação e outros serviços de suporte para a aplicação, com isso, é possível evitar que o sistema fique dependente de plataformas ou mecanismos de infraestrutura [L].
+4. **Engenharia**: enquanto a computação habilita implicitamente a distribuição, o ponto de vista da engenharia evidencia explicitamente essa distribuição. Sendo assim, essa visão tem como foco a definição da infraestrutura necessária para fornecer suporte à distribuição, fornecendo um conjunto de serviços de comunicação e outros serviços de suporte para a aplicação, com isso, é possível evitar que o sistema fique dependente de plataformas ou mecanismos de infraestrutura[[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
 
-5. **Tecnologia**: tem como foco a construção do sistema, detalhando as tecnologias específicas, como hardware e software, que serão utilizadas para implementar um sistema. Dessa forma, esse ponto de vista representa os componentes de hardware e software do sistema, e a tecnologia de comunicação que permite a ligação entre os componentes [I].
+5. **Tecnologia**: tem como foco a construção do sistema, detalhando as tecnologias específicas, como hardware e software, que serão utilizadas para implementar um sistema. Dessa forma, esse ponto de vista representa os componentes de hardware e software do sistema, e a tecnologia de comunicação que permite a ligação entre os componentes [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024).
 
 &nbsp;&nbsp;&nbsp;&nbsp; Esses pontos de vista podem se relacionar de duas maneiras, sendo essas representadas pelas imagens abaixo.
 
@@ -2836,26 +2836,29 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
-Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
-Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
-Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
-[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
-[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+#### <a name="A">[A]</a> NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
 
-[H] Ianjoyner. “Open Distributed Processing: Unplugged! — 1 Introduction.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-bd3bde85f764. Accessed 13 Nov. 2024.
+#### <a name="B">[A]</a> ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
 
-[I] Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-687d4ca6159f. Accessed 13 Nov. 2024.
+#### <a name="C">[C]</a> RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+
+#### <a name="D">[D]</a> NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020.Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. 
+
+#### <a name="E">[E]</a> INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 
+
+#### <a name="F">[F]</a> PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+
+#### <a name="G">[G]</a> VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+#### <a name="H">[H]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 1 Introduction.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-bd3bde85f764. Accessed 13 Nov. 2024.
+
+#### <a name="I">[I]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-687d4ca6159f. Accessed 13 Nov. 2024.
 ‌
-[J] Becerra, Jorge L.R, et al. Arquitetura de Um Middleware Corporativo Na Companhia de Transmissão de Energia Elétrica Paulista. Jan. 2016, www.cgti.org.br/publicacoes/wp-content/uploads/2016/01/Arquitetura-de-um-Middleware-Corporativo-na-Companhia-de-Transmissa%CC%83o-de-Energia-Ele%CC%81trica-Paulista.pdf.
+#### <a name="J">[J]</a> Becerra, Jorge L.R, et al. Arquitetura de Um Middleware Corporativo Na Companhia de Transmissão de Energia Elétrica Paulista. Jan. 2016, www.cgti.org.br/publicacoes/wp-content/uploads/2016/01/Arquitetura-de-um-Middleware-Corporativo-na-Companhia-de-Transmissa%CC%83o-de-Energia-Ele%CC%81trica-Paulista.pdf.
 
-[K] PANIGASSI, ROGÉRIO . MÉTODO PARA ESPECIFICAÇÃO E MODELAGEM de PROCESSOS de FÁBRICA de SOFTWARE USANDO RM-ODP E BPM. 2007. https://www.teses.usp.br/teses/disponiveis/3/3141/tde-19072007-151910/publico/PanigassiRDissert2007.pdf.
+#### <a name="K">[K]</a> PANIGASSI, ROGÉRIO . MÉTODO PARA ESPECIFICAÇÃO E MODELAGEM de PROCESSOS de FÁBRICA de SOFTWARE USANDO RM-ODP E BPM. 2007. https://www.teses.usp.br/teses/disponiveis/3/3141/tde-19072007-151910/publico/PanigassiRDissert2007.pdf.
 
-[L] Reference Model of Open Distributed Processing -(RM-ODP). 2023. https://edisciplinas.usp.br/pluginfile.php/7621933/mod_resource/content/1/8%20RM-ODP%2022-03-2023.pdf.
+#### <a name="L">[L]</a> Reference Model of Open Distributed Processing -(RM-ODP). 2023. https://edisciplinas.usp.br/pluginfile.php/7621933/mod_resource/content/1/8%20RM-ODP%2022-03-2023.pdf.
 
 ‌
-[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+#### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

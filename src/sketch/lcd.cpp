@@ -38,9 +38,8 @@ void LCD::atualizarDisplayTipoAcesso(int i) {
     print(messages[i][1]);
 }
 
-void LCD::atualizarDisplay() {
-    static unsigned long lastInteractionTime = millis();
-    const unsigned long screenTimeout = 5000;  // Tempo limite de 5 segundos para o display
+void LCD::atualizarDisplay(unsigned long lastInteractionTime) {
+    const unsigned long screenTimeout = 3000;  // Tempo limite de 5 segundos para o display
 
     if (millis() - lastInteractionTime > screenTimeout) {
         mensagemInicial();

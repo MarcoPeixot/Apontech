@@ -68,9 +68,70 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;Por fim, ao oferecer um sistema que pode ser expandido no futuro para outras tecnologias biométricas, como reconhecimento facial, a solução se mostra flexível e adaptável às necessidades futuras do Instituto. O diferencial dessa solução está em sua capacidade de integração com ferramentas já conhecidas pela equipe do Instituto, como o Google Workspace, e em sua potencial escalabilidade para incorporar novos recursos conforme o projeto evolui.
 
-# <a name="c2"></a>2. Metodologia (sprint 3)
+# <a name="c2"></a>2. Metodologia
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&nbsp;&nbsp;&nbsp;&nbsp; O ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [[K]](#k-panigassi-rogério--método-para-especificação-e-modelagem-de-processos-de-fábrica-de-software-usando-rm-odp-e-bpm-2007-httpswwwtesesuspbrtesesdisponiveis33141tde-19072007-151910publicopanigassirdissert2007pdf).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Um dos principais componentes do ODP é o RM-ODP (Reference Model for Open Distributed Processing), que define um modelo de referência para sistemas distribuídos. Esse modelo de referência descreve diretrizes e padrões para projetar sistemas de forma que eles sejam abertos (utilizam padrões abertos que promovem portabilidade e interoperabilidade), integrados (permite a fácil incorporação com outros sistemas), flexíveis (fáceis de serem evoluídos por meio da incorporação de novas tecnologias ou configurações dinâmicas), seguros (utiliza recursos e dados do sistema com segurança), entre outros [[J]](#j-becerra-jorge-lr-et-al-arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissão-de-energia-elétrica-paulista-jan-2016-wwwcgtiorgbrpublicacoeswp-contentuploads201601arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissacc83o-de-energia-elecc81trica-paulistapdf).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, obter todos esses atributos é uma tarefa complexa, e exige diversas atividades de modelagem, especificação, padronização de conceitos, arquitetura e níveis de conformidade. Para isso, o RM-ODP organiza a modelagem em cinco visões arquiteturais, de forma a endereçar todas as preocupações [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024). Essas visões compreendem:
+
+1. **Empresa**: define a visão do contexto em que o sistema vai ser projetado e implantado, tendo como foco os objetivos, regras de negócios e políticas que irão receber o suporte do sistema a ser desenvolvido. Sendo assim, a ênfase está nas unidades de negócio e nas unidades sociais, como pessoas que irão especificar o sistema, organizações comerciais, ou entidades governamentais [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+2. **Informação**: está relacionado com informação que é armazenada e processada pelo sistema, e fornece um modelo comum que pode ser referenciado por todas as partes da organização. Sendo assim, esse ponto de vista, pode evitar a ocorrência de divergências no uso das informações, como ocorre em sistemas integrados [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).  
+
+3. **Computação**: esse ponto de vista visa definir as funcionalidades do sistema e a arquitetura que realiza essas funcionalidades, sendo assim, elas são definidas por meio dos serviços e como esses servços são realizados internamente. Dessa forma, essa visão fornece a disposição de um sistema em objetos que interagem em interfaces, permitindo uma futura divisão para distribuição [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+4. **Engenharia**: enquanto a computação habilita implicitamente a distribuição, o ponto de vista da engenharia evidencia explicitamente essa distribuição. Sendo assim, essa visão tem como foco a definição da infraestrutura necessária para fornecer suporte à distribuição, fornecendo um conjunto de serviços de comunicação e outros serviços de suporte para a aplicação, com isso, é possível evitar que o sistema fique dependente de plataformas ou mecanismos de infraestrutura[[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+5. **Tecnologia**: tem como foco a construção do sistema, detalhando as tecnologias específicas, como hardware e software, que serão utilizadas para implementar um sistema. Dessa forma, esse ponto de vista representa os componentes de hardware e software do sistema, e a tecnologia de comunicação que permite a ligação entre os componentes [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Esses pontos de vista podem se relacionar de duas maneiras, sendo essas representadas pelas imagens abaixo.
+
+
+<div align="center">
+
+<sub>Figura X - Primeira Representação da Metodologia RM-ODP</sub>
+
+<img src="../assets/metodologiaRM2.png" width="100%">
+
+<sup>Fonte: Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” (2024)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X - Segunda Representação da Metodologia RM-ODP</sub>
+
+<img src="../assets/metodologiaRM.png" width="100%">
+
+<sup>Fonte: Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme exposto, as duas imagens ilustram o modelo de referência RM-ODP e a relação entre suas cinco visões arquiteturais com as etapas de desenvolvimento de sistemas distribuídos.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Na primeira imagem, cada camada representa uma etapa do desenvolvimento de um sistema, desde a análise de requisitos até a implementação:
+
+1. Requirements Analysis (Análise de Requisitos): No topo, há a visão Enterprise (Empresarial), que estabelece as políticas e objetivos gerais do sistema, onde são definidos os requisitos do sistema no contexto organizacional e de negócio, visando entender o propósito do sistema.
+
+2. Functional Specification (Especificação Funcional): nessa seção entram as visões Information (Informação) e Computational (Computacional). Na qual, a visão de Informação define a estrutura e o gerenciamento dos dados, além de como as informações são organizadas. Enquanto a visão Computacional descreve como os diferentes componentes do sistema interagem entre si, tratando das funções que o sistema deve realizar.
+
+3. Design (Projeto): A visão de Engenharia é usada para projetar a infraestrutura que permitirá a distribuição e a conectividade dos componentes do sistema. Nessa etapa, são considerados aspectos como comunicação, sincronização e o meio físico de distribuição.
+
+4. Implementation (Implementação): Por fim, a visão Tecnológica define as tecnologias e padrões específicos a serem utilizados para a construção do sistema, considerando as ferramentas, linguagens e frameworks necessários.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Diferentemente da primeira, a segunda imagem apresenta um fluxo mais detalhado entre as visões, destacando a seguinte transição entre as fases do desenvolvimento de sistemas distribuídos:
+
+1. User Requirements (Requisitos do Usuário): É o ponto de partida, onde as necessidades dos usuários são capturadas e compreendidas.
+
+2. Purpose and Modelling (Propósito e Modelagem): As visões Enterprise (empresa) e Information(informação) são aplicadas para definir o propósito do sistema e criar uma modelagem inicial.
+
+3. Design and Programming (Projeto e Programação): As visões Computational e Engineering (engenharia) trabalham em conjunto para detalhar o design e a lógica do sistema, sendo que a visão Computacional organiza a arquitetura funcional, especificando componentes e interfaces, e a visão de Engenharia aborda a infraestrutura necessária para a implementação dos componentes distribuídos.
+
+4. Implementation and Generation (Implementação e Geração): A visão Tecnológica é o último estágio, onde se escolhem as tecnologias e ferramentas específicas para transformar o design em um sistema funcional.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação. Essa abordagem permite uma modelagem mais estruturada e detalhada, garantindo que o sistema atenda aos requisitos dos usuários, mantenha a interoperabilidade, seja flexível para adaptações futuras e respeite padrões de segurança.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -2775,17 +2836,29 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
-Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
-Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
-Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
-[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
-[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+#### <a name="A">[A]</a> NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
 
+#### <a name="B">[A]</a> ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
+
+#### <a name="C">[C]</a> RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+
+#### <a name="D">[D]</a> NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020.Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. 
+
+#### <a name="E">[E]</a> INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 
+
+#### <a name="F">[F]</a> PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+
+#### <a name="G">[G]</a> VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+#### <a name="H">[H]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 1 Introduction.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-bd3bde85f764. Accessed 13 Nov. 2024.
+
+#### <a name="I">[I]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-687d4ca6159f. Accessed 13 Nov. 2024.
+‌
+#### <a name="J">[J]</a> Becerra, Jorge L.R, et al. Arquitetura de Um Middleware Corporativo Na Companhia de Transmissão de Energia Elétrica Paulista. Jan. 2016, www.cgti.org.br/publicacoes/wp-content/uploads/2016/01/Arquitetura-de-um-Middleware-Corporativo-na-Companhia-de-Transmissa%CC%83o-de-Energia-Ele%CC%81trica-Paulista.pdf.
+
+#### <a name="K">[K]</a> PANIGASSI, ROGÉRIO . MÉTODO PARA ESPECIFICAÇÃO E MODELAGEM de PROCESSOS de FÁBRICA de SOFTWARE USANDO RM-ODP E BPM. 2007. https://www.teses.usp.br/teses/disponiveis/3/3141/tde-19072007-151910/publico/PanigassiRDissert2007.pdf.
+
+#### <a name="L">[L]</a> Reference Model of Open Distributed Processing -(RM-ODP). 2023. https://edisciplinas.usp.br/pluginfile.php/7621933/mod_resource/content/1/8%20RM-ODP%2022-03-2023.pdf.
 
 ‌
-[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+#### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

@@ -276,7 +276,7 @@ void setup() {
     SPI.begin();
     rfid.RFIDBegin();
     rfid.initEEPROM(512);
-    //biometria.inicializar();
+    biometria.inicializar();
 
     // Inicializar o Wi-Fi e a LCD
     conectarWiFi();

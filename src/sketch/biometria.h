@@ -20,10 +20,6 @@ class Biometria {
     bool deletarDigital(int id);         
     bool inicializar();
     int getUltimoID();
-
-    void destrancarRele() { rele.destrancar(); }
-    void trancarRele() { rele.trancar(); }
-    void atualizarRele() { rele.atualizar(); }
 };
 
 #endif

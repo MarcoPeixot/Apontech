@@ -42,6 +42,7 @@ String senhaAtual = "";
 bool cadastroEmAndamento = false;
 
 static unsigned long lastInteractionTime;
+static unsigned long tempoDestrancado;
 
 void conectarWiFi() {
     Serial.begin(115200);
@@ -195,6 +196,7 @@ void validarAcessoDigital() {
     if (idBiometria != -1) {
         googleSheets.enviarDados("Biometria", String(idBiometria));
         rele.destrancar();
+        tempoDestrancado = millis();
         Serial.println("Acesso concedido por digital.");
         lcd.clear();
         lcd.print("Acesso concedido!");
@@ -212,6 +214,7 @@ void validarAcessoRFID() {
             Serial.println("Cartão reconhecido com UID: " + uid);
             googleSheets.enviarDados("RFID", uid);
             rele.destrancar();
+            tempoDestrancado = millis();
             Serial.println("Acesso concedido por RFID.");
             lcd.clear();
             lcd.print("Acesso concedido!");
@@ -235,11 +238,10 @@ void validarAcessoSenha() {
             if (senhaAtual == "1234") {
                 googleSheets.enviarDados("Senha", "1234");
                 rele.destrancar();
+                tempoDestrancado = millis();
                 Serial.println("Acesso concedido por senha.");
                 lcd.clear();
                 lcd.print("Acesso concedido!");
-                delay(2000);
-                rele.trancar();
                 senhaAtual = "";
                 //escolherFormaDeAcesso(); // Retorna ao menu após o acesso
             } else {
@@ -296,6 +298,7 @@ void loop() {
     } else {
         // Caso nenhuma tecla seja pressionada, exibe a mensagem de acesso e verifica outros modos
         lcd.atualizarDisplay(lastInteractionTime);
+        rele.atualizar(tempoDestrancado);
         validarAcessoDigital();
         validarAcessoRFID();
     }

@@ -16,7 +16,7 @@ class Rele {
     Rele(int pino, LCD* lcdDisplay);  // Altere para aceitar LCD*
     void destrancar();
     void trancar();
-    void atualizar();
+    void atualizar(unsigned long tempoDestrancado);
 };
 
 #endif

@@ -118,9 +118,6 @@
           Serial.print("Digital reconhecida! ID: ");
           Serial.println(sensorDigital->fingerID);
 
-          // Destranca a porta quando a digital é reconhecida
-          rele.destrancar();
-          Serial.println("Porta Destrancada!");
 
           return sensorDigital->fingerID;
         } else {

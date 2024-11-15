@@ -239,45 +239,51 @@ void validarAcessoRFID() {
 }
 
 
-// void validarAcessoSenha() {
-
-//     lcd.print("Senha");
-//     if (tecla) {
-//         if (tecla == '#') {
-//             if (senhaAtual == "1234") {
-//                 googleSheets.enviarDados("Senha", "1234");
-//                 rele.destrancar();
-//                 tempoDestrancado = millis();
-//                 Serial.println("Acesso concedido por senha.");
-//                 lcd.clear();
-//                 lcd.print("Acesso concedido!");
-//                 senhaAtual = "";
-//             } else {
-//                 Serial.println("Senha incorreta.");
-//                 lcd.clear();
-//                 lcd.print("Senha incorreta");
-//                 delay(2000);
-//                 senhaAtual = "";
-//             }
-//         } else if (tecla == '*') {
-//             if (senhaAtual.length() > 0) {
-//                 senhaAtual.remove(senhaAtual.length() - 1);
-//                 lcd.clear();
-//                 lcd.print("Senha: ");
-//                 lcd.print(String(senhaAtual.length(), '*'));
-//             }
-//         } else if (tecla == 'D') {
-//             Serial.println("Operação cancelada. Retornando ao menu...");
-//             senhaAtual = "";
-//             return;
-//         } else {
-//             senhaAtual += tecla;
-//             lcd.clear();
-//             lcd.print("Senha: ");
-//             lcd.print(String(senhaAtual.length(), '*'));
-//         }
-//     }
-// }
+void validarAcessoSenha() {
+    char tecla = teclado.obterTecla();
+    if (tecla) {
+        lcd.print("Senha");
+        if (tecla == '#') {
+            if (senhaAtual == "1234") {
+                googleSheets.enviarDados("Senha", "1234");
+                rele.destrancar();
+                tempoDestrancado = millis();
+                Serial.println("Acesso concedido por senha.");
+                lcd.clear();
+                lcd.print("Acesso concedido!");
+                senhaAtual = "";
+                lastInteractionTime = millis();
+            } else {
+                Serial.println("Senha incorreta.");
+                lcd.clear();
+                lcd.print("Senha incorreta");
+                delay(2000);
+                senhaAtual = "";
+                lastInteractionTime = millis();
+            }
+        } else if (tecla == '*') {
+            if (senhaAtual.length() > 0) {
+                senhaAtual.remove(senhaAtual.length() - 1);
+                lcd.clear();
+                lcd.print("Senha: ");
+                lcd.print(String(senhaAtual.length(), '*'));
+            }
+        } else if (tecla == 'D') {
+            Serial.println("Operação cancelada. Retornando ao menu...");
+            senhaAtual = "";
+            lastInteractionTime = millis();
+            return;
+        } else {
+            senhaAtual += tecla;
+            lcd.clear();
+            lcd.setCursor(0, 0);
+            lcd.print("Senha: ");
+            lcd.setCursor(0, 1);
+            lcd.print(String(senhaAtual.length(), '*'));
+        }
+        lastInteractionTime = millis();
+    }
+}
 
 void setup() {
     Serial.begin(115200);
@@ -300,5 +306,6 @@ void loop() {
     rele.atualizar(tempoDestrancado);
     validarAcessoDigital();
     validarAcessoRFID();
+    validarAcessoSenha();
 
 }

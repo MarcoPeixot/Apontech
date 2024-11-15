@@ -112,13 +112,19 @@
     int p = sensorDigital->getImage();
     if (p == FINGERPRINT_NOFINGER) {
       return -1; // Nenhuma digital detectada
-    } else if (p == FINGERPRINT_OK) {
+    } else {
+      return 1;
+    }
+  }
+    
+    
+  int Biometria::verificarDigitalCadastrada(){
+    int p = sensorDigital->getImage();
+    if (p == FINGERPRINT_OK) {
       if (sensorDigital->image2Tz() == FINGERPRINT_OK) {
         if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
           Serial.print("Digital reconhecida! ID: ");
           Serial.println(sensorDigital->fingerID);
-
-
           return sensorDigital->fingerID;
         } else {
           Serial.println("Digital não reconhecida.");

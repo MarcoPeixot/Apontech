@@ -192,15 +192,22 @@ void cadastrarRFID(){
 }
 
 void validarAcessoDigital() {
-    int idBiometria = biometria.verificarDigital();
-    if (idBiometria != -1) {
-        googleSheets.enviarDados("Biometria", String(idBiometria));
-        rele.destrancar();
-        tempoDestrancado = millis();
-        Serial.println("Acesso concedido por digital.");
-        lcd.clear();
-        lcd.print("Acesso concedido!");
-        lastInteractionTime = millis();
+    int digitalLida = biometria.verificarDigital();
+    if (digitalLida != -1){
+      int idBiometria = biometria.verificarDigital();
+      if (idBiometria != -1) {
+          googleSheets.enviarDados("Biometria", String(idBiometria));
+          rele.destrancar();
+          tempoDestrancado = millis();
+          Serial.println("Acesso concedido por digital.");
+          lcd.clear();
+          lcd.print("Acesso concedido!");
+          lastInteractionTime = millis();
+      } else {
+          lcd.clear();
+          lcd.print("Digital nao reconhecida.");
+          lastInteractionTime = millis();
+      }
     }
 }
 
@@ -231,46 +238,46 @@ void validarAcessoRFID() {
 
 }
 
-void validarAcessoSenha() {
-    char tecla = teclado.obterTecla();
-    if (tecla) {
-        if (tecla == '#') {
-            if (senhaAtual == "1234") {
-                googleSheets.enviarDados("Senha", "1234");
-                rele.destrancar();
-                tempoDestrancado = millis();
-                Serial.println("Acesso concedido por senha.");
-                lcd.clear();
-                lcd.print("Acesso concedido!");
-                senhaAtual = "";
-                //escolherFormaDeAcesso(); // Retorna ao menu após o acesso
-            } else {
-                Serial.println("Senha incorreta.");
-                lcd.clear();
-                lcd.print("Senha incorreta");
-                delay(2000);
-                senhaAtual = "";
-            }
-        } else if (tecla == '*') {
-            if (senhaAtual.length() > 0) {
-                senhaAtual.remove(senhaAtual.length() - 1);
-                lcd.clear();
-                lcd.print("Senha: ");
-                lcd.print(String(senhaAtual.length(), '*'));
-            }
-        } else if (tecla == 'D') {
-            Serial.println("Operação cancelada. Retornando ao menu...");
-            //escolherFormaDeAcesso();
-            senhaAtual = "";
-            return;
-        } else {
-            senhaAtual += tecla;
-            lcd.clear();
-            lcd.print("Senha: ");
-            lcd.print(String(senhaAtual.length(), '*'));
-        }
-    }
-}
+
+// void validarAcessoSenha() {
+
+//     lcd.print("Senha");
+//     if (tecla) {
+//         if (tecla == '#') {
+//             if (senhaAtual == "1234") {
+//                 googleSheets.enviarDados("Senha", "1234");
+//                 rele.destrancar();
+//                 tempoDestrancado = millis();
+//                 Serial.println("Acesso concedido por senha.");
+//                 lcd.clear();
+//                 lcd.print("Acesso concedido!");
+//                 senhaAtual = "";
+//             } else {
+//                 Serial.println("Senha incorreta.");
+//                 lcd.clear();
+//                 lcd.print("Senha incorreta");
+//                 delay(2000);
+//                 senhaAtual = "";
+//             }
+//         } else if (tecla == '*') {
+//             if (senhaAtual.length() > 0) {
+//                 senhaAtual.remove(senhaAtual.length() - 1);
+//                 lcd.clear();
+//                 lcd.print("Senha: ");
+//                 lcd.print(String(senhaAtual.length(), '*'));
+//             }
+//         } else if (tecla == 'D') {
+//             Serial.println("Operação cancelada. Retornando ao menu...");
+//             senhaAtual = "";
+//             return;
+//         } else {
+//             senhaAtual += tecla;
+//             lcd.clear();
+//             lcd.print("Senha: ");
+//             lcd.print(String(senhaAtual.length(), '*'));
+//         }
+//     }
+// }
 
 void setup() {
     Serial.begin(115200);
@@ -285,21 +292,13 @@ void setup() {
     lcd.LCDBegin();
     lcd.clear();
     lcd.mensagemInicial();
-    //escolherFormaDeAcesso();
 
 }
 
 void loop() {
-    char tecla = teclado.obterTecla(); // Verifica se uma tecla foi pressionada
+    lcd.atualizarDisplay(lastInteractionTime);
+    rele.atualizar(tempoDestrancado);
+    validarAcessoDigital();
+    validarAcessoRFID();
 
-    if (tecla) {
-        // Se alguma tecla for pressionada, direciona para validar acesso por senha
-        validarAcessoSenha();
-    } else {
-        // Caso nenhuma tecla seja pressionada, exibe a mensagem de acesso e verifica outros modos
-        lcd.atualizarDisplay(lastInteractionTime);
-        rele.atualizar(tempoDestrancado);
-        validarAcessoDigital();
-        validarAcessoRFID();
-    }
 }

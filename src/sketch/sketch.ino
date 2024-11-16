@@ -43,6 +43,7 @@ bool cadastroEmAndamento = false;
 
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
+char tecla;
 
 void conectarWiFi() {
     Serial.begin(115200);
@@ -78,11 +79,9 @@ void escolherFormaDeAcesso() {
             lcd.print("Modo: ");
             lcd.print(modoAcesso);
             escolhaFeita = true;
-
-            if (modoAcesso == "A" || modoAcesso == "B") {
-                lcd.setCursor(0, 1);
-                lcd.print("Press C p/ cadastro");
-            }
+            delay(2000);
+            iniciarCadastro();
+            
         } else if (escolha == 'D') {
             Serial.println("Operação cancelada. Retornando ao menu...");
             //escolherFormaDeAcesso();
@@ -97,7 +96,7 @@ int obterIdDoTeclado() {
     lcd.print("Digite o ID:");
 
     while (true) {
-        char tecla = teclado.obterTecla();
+        tecla = teclado.obterTecla();
         if (tecla) {
             if (tecla == '#') {
                 int id = idStr.toInt();
@@ -240,8 +239,8 @@ void validarAcessoRFID() {
 
 
 void validarAcessoSenha() {
-    char tecla = teclado.obterTecla();
-    if (tecla) {
+    tecla = teclado.obterTecla();
+    if (tecla && tecla != 'C') {
         lcd.print("Senha");
         if (tecla == '#') {
             if (senhaAtual == "1234") {
@@ -285,6 +284,12 @@ void validarAcessoSenha() {
     }
 }
 
+void cadastrar(){
+    if (tecla == 'C'){
+        escolherFormaDeAcesso();
+    }
+}
+
 void setup() {
     Serial.begin(115200);
     Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
@@ -302,10 +307,11 @@ void setup() {
 }
 
 void loop() {
+    tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);
     validarAcessoDigital();
     validarAcessoRFID();
     validarAcessoSenha();
-
+    cadastrar();
 }

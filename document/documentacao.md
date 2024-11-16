@@ -1580,6 +1580,219 @@ O diagrama de arquitetura deve:_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
+A arquitetura de solução é uma estrutura que envolve o planejamento, a definição e a implementação de sistemas de informação que atendam aos requisitos específicos de uma organização. Para isso, ela estabelece a estrutura de software e hardware necessária, seleciona as tecnologias apropriadas e integra sistemas existentes para criar uma solução, dessa forma o objetivo principal é alinhar as necessidades de negócios com as capacidades tecnológicas, garantindo que os sistemas de informação sejam eficientes, seguros e escaláveis. 
+
+Sendo assim, para desenvolver uma arquitetura da solução é preciso levar em consideração os seguintes aspectos:
+1. **Análise de Requisitos**: Identificar e compreender as necessidades e objetivos do negócio para que a solução proposta atenda às expectativas dos stakeholders.
+
+2. **Seleção de Tecnologias**: Escolher as ferramentas, plataformas e linguagens de programação que melhor se adequem aos requisitos do projeto e às diretrizes da organização.
+
+3. **Integração de Sistemas**: Garantir que a nova solução se integre com os sistemas, promovendo a interoperabilidade e evitando redundâncias.
+
+4. **Escalabilidade e Manutenção**: Projetar a solução de forma que possa crescer e se adaptar às futuras demandas do negócio, facilitando também a manutenção e a atualização dos sistemas.
+
+Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criado a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
+
+<div align="center">
+  
+  <sup>Figura X - Camadas da Arquitetura<sup>
+  
+  <img src="../assets/infograficoArquitetura.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+As camadas apresentadas nesse infográfico se dividem em:
+
+**1. Dispositivo Físico**: Essa camada é composta pelos componentes físicos responsáveis pelo reconhecimento e autenticação de usuários. Estes dispositivos realizam a coleta de informações, processam localmente os dados para validação e enviam os resultados às camadas superiores.
+
+**2. Comunicação e Rede**: Essa camada gerencia a troca de informações entre o dispositivo físico e os sistemas de monitoramento e gestão, garantindo a comunicação em tempo real com eficiência e confiabilidade.
+
+**3. Aplicação Web**: Esta camada proporciona a interface gráfica para que os administradores gerenciem o sistema. A aplicação web centraliza o controle e o monitoramento dos acessos, promovendo uma experiência de uso simplificada e eficiente.
+
+Com base nessa divisão foi possível estabelecer a seguinte arquitetura (imagem X), na qual detalha cada um dos componentes e qual a sua função para a solução. 
+
+<div align="center">
+  
+  <sup>Figura X - Esquema da Solução<sup>
+  
+  <img src="../assets/Esquema da Solução.png" alt="Esquema da Solução">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+De forma a facilitar o entendimento e a leitura dos componentes dessa arquitetura ela foi dividida nas três camadas, seguidas da explicação dos componentes presentes em cada seção, conforme consta abaixo.
+
+<div align="center">
+  
+  <sup>Figura X - Camada do Dispositivo Físico<sup>
+  
+  <img src="../assets/Dispositivo Físico.png" alt="Camada do Dispositivo Físico">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+**1. Microcontroladores**
+
+- **ESP32**: Processa as autenticações dos usuários utilizando os dados do sensor biométricos, RFID e teclado matricial. Aciona os atuadores, como o relé e a fechadura, após validar os dados. E apresenta as seguintes especificações:
+    - Clock de até 240 MHz, ideal para processar múltiplas autenticações simultaneamente.
+    - Memória RAM de 520 KB, com suporte a sistemas embarcados complexos.
+    - Pinos GPIO configuráveis para entrada/saída, usados para conectar sensores e atuadores.
+
+Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
+
+**2. Sensores**
+- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, O usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
+  - Resolução de 508 DPI para captura de detalhes.
+  - Tempo médio de resposta de 300 ms.
+  - Capacidade de armazenar até 200 identificadores locais, permitindo operação offline. 
+
+- **Leitor RFID**: Realiza autenticação via cartões RFID, identificando usuários previamente cadastrados. Sendo assim, o leitor verifica o UID do cartão e o envia ao ESP32 para autenticação no banco de dados, além disso, esse leitor segue as seguintes especificações:
+  - Frequência de operação de 13,56 MHz.
+  - Distância de leitura de até 5 cm.
+  - Capacidade de ler tags compatíveis com o padrão ISO/IEC 14443.
+
+- **Teclado Matricial**: Permite a inserção de senhas e a seleção de opções no menu inicial. Seguindo as seguintes especificações:
+  - Teclado 4x4 com contatos mecânicos resistentes.
+  - Possui debounce interno para evitar múltiplas leituras da mesma tecla.
+
+
+**3. Atuadores**
+- **Relé**:  O ESP32 envia um pulso elétrico para o relé, que ativa a fechadura por um período configurável quando a autenticação é validada. Apresentando as seguintes especificações:
+  - Tensão de operação de 5V, controlada por um pino GPIO do ESP32.
+  - Corrente suportada: até 10A, suficiente para a maioria das fechaduras elétricas.
+- **Fechadura Solenoide**: tem como função desbloquear o acesso físico ao local, no qual quando ativada pelo relé, a fechadura destrava a porta e permanece aberta até o término do pulso elétrico.
+  - Alimentação de 12V.
+  - Mecanismo anti-travamento para evitar falhas mecânicas.
+
+**4. Display e Feedback**
+- **Display LCD**: Exibe mensagens de status como "Acesso Concedido", "Senha Incorreta" ou "Erro de Leitura".
+  - Tipo: LCD I2C 16x2.
+  - Suporta até 32 caracteres simultâneos.
+
+- **Buzzer**: Fornece feedback sonoro para sinalizar estados de operação ou erros.
+  - Tom configurável (ex.: 500 Hz para erros, 1.000 Hz para confirmações).
+  - Duração ajustável para diferentes tipos de feedback.
+
+- **LEDs**: Indicadores visuais de conectividade e status do sistema.
+
+Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador ESP32, com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  
+  <img src="../assets/comunicação e rede.png" alt="Camada de Comunicação e Rede">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+**Conexão via Wi-Fi**: A conexão sem fio utiliza a tecnologia Wi-Fi para transmitir dados entre o ESP32 e o Broker MQTT. Essa comunicação é usada para garantir a transmissão de informações do dispositivo físico para a aplicação web de maneira rápida e sem a necessidade de fios, oferecendo:
+  - Flexibilidade: Permite que o dispositivo seja instalado em locais de difícil acesso, sem a necessidade de cabeamento físico.
+  - Escalabilidade: Facilita a adição de novos dispositivos à rede sem grandes alterações na infraestrutura.
+  - Eficiência: Minimiza latências na transmissão de dados para o sistema.
+
+**Broker MQTT (HiveMQ)**: Atua como intermediário na comunicação entre o ESP32 e o servidor da aplicação web, gerenciando a troca de mensagens entre os dispositivos e os sistemas de monitoramento e controle. No qual, 
+  - Utiliza o protocolo MQTT, projetado para comunicação de dispositivos IoT.
+  - Oferece suporte a múltiplos tópicos para organizar e segmentar mensagens.
+  - Implementa níveis de qualidade de serviço (QoS) para garantir a entrega de mensagens críticas.
+  - Suporte à encriptação (SSL/TLS) para garantir a segurança dos dados transmitidos.
+
+Por fim, a última camada é a Aplicação Web que é o ponto de interação do usuário com o sistema, para isso essa aplicação é composta por três componentes principais: o Front-End, o Back-End (API) e o Banco de Dados, que trabalham em conjunto para fornecer acesso a informações, gerenciar usuários e monitorar atividades do sistema de controle de acesso.
+
+<div align="center">
+  
+  <sup>Figura X - Camada da Aplicação Web<sup>
+  
+  <img src="../assets/Aplicacao Web.png" alt="Camada da Aplicação Web">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+**1. Front-End**: O front-end é desenvolvido utilizando React e Tailwind CSS, tecnologias que proporcionam uma interface moderna, responsiva e fácil de usar. E apresenta como funcionalidades: 
+  - Exibir registros de acesso e logs de autenticação em tempo real.
+  - Permitir que administradores cadastrem novos usuários e gerenciem permissões.
+  - Apresentar gráficos e relatórios detalhados para análises de padrões de comportamento e frequência.
+
+
+**2. API (Back-End)**: A API é o núcleo de comunicação entre o front-end e o banco de dados, sendo desenvolvida em JavaScript, sua função é garantir que todas as operações sejam realizadas de forma segura e eficiente. E possui as seguintes funcionalidade:
+  - Receber requisições do front-end para operações de cadastro, consulta e atualização de dados.
+  - Gerenciar autenticação e permissões dos usuários do sistema.
+  - Conectar-se ao Broker MQTT para obter dados de dispositivos físicos, integrando essas informações à interface web.
+
+**3. Banco de Dados**: O banco de dados é responsável por armazenar todas as informações de autenticação, atividades dos usuários e logs do sistema. E possui como funcionalidades:
+  - Registrar eventos de acesso, incluindo data, hora e método utilizado (biometria, RFID ou senha).
+  - Armazenar informações de usuários cadastrados, como dados pessoais e permissões.
+  - Permitir consultas rápidas para geração de relatórios e auditorias.
+
+Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador ESP32. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
+
+<div align="center">
+  
+  <sup>Figura X - Diagrama da Arquitetura da Solução<sup>
+  
+  <img src="../assets/diagramaArquitetura.png" alt="Diagrama da Arquitetura da Solução">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+Nesse diagrama foi descrito, de forma mais detalhada, como está estabelecida as conexões entre os componentes dessa arquitetura, sendo assim, os componentes presentes na arquitetura podem ser vistos na tabela Y, enquanto as conexões são descritas na tabela Y.
+
+<div align="center">
+<sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
+
+| **Item**                         | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| **Sensor Biométrico**  | Captura impressões digitais dos usuários com alta precisão e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.                                                                                                                        | Componente - Entrada                 |
+| **Leitor RFID**       | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial**  | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+| **Display LCD**        | Exibe mensagens informativas como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**            | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer**             | Emite sinais sonoros para alertar o usuário sobre eventos como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé**              | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide** | Dispositivo de segurança que libera ou bloqueia o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **ESP32** | Microcontrolador responsável por coordenar a comunicação entre todos os componentes do sistema, realizar o processamento local de dados de autenticação, interagir com a rede Wi-Fi e enviar/receber mensagens ao Broker MQTT.                                                        | Componente - Central                 |
+| **Roteador**           | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**       | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Conexão - Sem fio                    |
+| **Front-End**         | Interface web desenvolvida com React e Tailwind, permite que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                     | Componente - Interface (Conexão sem fio) |
+| **API**               | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end (Conexão sem fio) |
+| **Banco de Dados**    | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento (Conexão com fio) |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
+
+
+| **Conexão**                      | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                                                                                                              | Conexão com fio                      |
+| **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                                                                                                     | Conexão com fio                      |
+| **PTCL-CF**                      | Comunicação via fio entre o ESP32 e o Teclado Matricial, permitindo a entrada de senhas ou comandos pelo usuário.                                                                                                                                                                         | Conexão com fio                      |
+| **PLCD-CF**                      | Comunicação via fio entre o ESP32 e o Display LCD, garantindo a exibição de mensagens como "Acesso Concedido" ou "Erro no Sistema".                                                                                                                                                      | Conexão com fio                      |
+| **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                                                                                                          | Conexão com fio                      |
+| **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos como erros ou autenticações bem-sucedidas.                                                                                                                                        | Conexão com fio                      |
+| **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                                                                                                 | Conexão com fio                      |
+| **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação.                                                                                                                                                                  | Conexão com fio                      |
+| **PRWF-SF**                      | Conexão sem fio entre o ESP32 e o Roteador, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                                                                                                                     | Conexão sem fio                      |
+| **RBR-SF**                       | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.                                                                                                                                            | Conexão sem fio                      |
+| **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                                                                                                       | Conexão sem fio                      |
+| **APIFE-SF**                     | Comunicação sem fio entre o Front-End e a API, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                                                                                                               | Conexão sem fio                      |
+| **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                                                                                                               | Conexão sem fio                      |
+| **FEDP-SF**                     | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem a plataforma e consigam interagir com o sistema     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
 
 ### 3.3.5. Arquitetura do Protótipo(sprint 4)	
 

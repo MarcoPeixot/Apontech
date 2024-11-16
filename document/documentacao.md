@@ -1568,21 +1568,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de solução é uma estrutura que envolve o planejamento, a definição e a implementação de sistemas de informação que atendam aos requisitos específicos de uma organização. Para isso, ela estabelece a estrutura de software e hardware necessária, seleciona as tecnologias apropriadas e integra sistemas existentes para criar uma solução, dessa forma o objetivo principal é alinhar as necessidades de negócios com as capacidades tecnológicas, garantindo que os sistemas de informação sejam eficientes, seguros e escaláveis. 
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
-
-O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
-
-A arquitetura de solução é uma estrutura que envolve o planejamento, a definição e a implementação de sistemas de informação que atendam aos requisitos específicos de uma organização. Para isso, ela estabelece a estrutura de software e hardware necessária, seleciona as tecnologias apropriadas e integra sistemas existentes para criar uma solução, dessa forma o objetivo principal é alinhar as necessidades de negócios com as capacidades tecnológicas, garantindo que os sistemas de informação sejam eficientes, seguros e escaláveis. 
-
-Sendo assim, para desenvolver uma arquitetura da solução é preciso levar em consideração os seguintes aspectos:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, para desenvolver uma arquitetura da solução é preciso levar em consideração os seguintes aspectos:
 1. **Análise de Requisitos**: Identificar e compreender as necessidades e objetivos do negócio para que a solução proposta atenda às expectativas dos stakeholders.
 
 2. **Seleção de Tecnologias**: Escolher as ferramentas, plataformas e linguagens de programação que melhor se adequem aos requisitos do projeto e às diretrizes da organização.
@@ -1591,7 +1579,7 @@ Sendo assim, para desenvolver uma arquitetura da solução é preciso levar em c
 
 4. **Escalabilidade e Manutenção**: Projetar a solução de forma que possa crescer e se adaptar às futuras demandas do negócio, facilitando também a manutenção e a atualização dos sistemas.
 
-Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criado a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criado a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
 
 <div align="center">
   
@@ -1603,7 +1591,7 @@ Considerando esses fatores e visando criar um sistema de acesso e frequência pa
 
 </div>
 
-As camadas apresentadas nesse infográfico se dividem em:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; As camadas apresentadas nesse infográfico se dividem em:
 
 **1. Dispositivo Físico**: Essa camada é composta pelos componentes físicos responsáveis pelo reconhecimento e autenticação de usuários. Estes dispositivos realizam a coleta de informações, processam localmente os dados para validação e enviam os resultados às camadas superiores.
 
@@ -1611,7 +1599,7 @@ As camadas apresentadas nesse infográfico se dividem em:
 
 **3. Aplicação Web**: Esta camada proporciona a interface gráfica para que os administradores gerenciem o sistema. A aplicação web centraliza o controle e o monitoramento dos acessos, promovendo uma experiência de uso simplificada e eficiente.
 
-Com base nessa divisão foi possível estabelecer a seguinte arquitetura (imagem X), na qual detalha cada um dos componentes e qual a sua função para a solução. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessa divisão foi possível estabelecer a seguinte arquitetura (imagem X), na qual detalha cada um dos componentes e qual a sua função para a solução. 
 
 <div align="center">
   
@@ -1623,7 +1611,7 @@ Com base nessa divisão foi possível estabelecer a seguinte arquitetura (imagem
 
 </div>
 
-De forma a facilitar o entendimento e a leitura dos componentes dessa arquitetura ela foi dividida nas três camadas, seguidas da explicação dos componentes presentes em cada seção, conforme consta abaixo.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; De forma a facilitar o entendimento e a leitura dos componentes dessa arquitetura ela foi dividida nas três camadas, seguidas da explicação dos componentes presentes em cada seção, conforme consta abaixo.
 
 <div align="center">
   
@@ -1643,7 +1631,7 @@ De forma a facilitar o entendimento e a leitura dos componentes dessa arquitetur
     - Memória RAM de 520 KB, com suporte a sistemas embarcados complexos.
     - Pinos GPIO configuráveis para entrada/saída, usados para conectar sensores e atuadores.
 
-Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
 
 **2. Sensores**
 - **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, O usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
@@ -1680,7 +1668,7 @@ Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados
 
 - **LEDs**: Indicadores visuais de conectividade e status do sistema.
 
-Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador ESP32, com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador ESP32, com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
 
 <div align="center">
   
@@ -1703,7 +1691,7 @@ Além disso, há a camada de Comunicação e Rede que é responsável por interl
   - Implementa níveis de qualidade de serviço (QoS) para garantir a entrega de mensagens críticas.
   - Suporte à encriptação (SSL/TLS) para garantir a segurança dos dados transmitidos.
 
-Por fim, a última camada é a Aplicação Web que é o ponto de interação do usuário com o sistema, para isso essa aplicação é composta por três componentes principais: o Front-End, o Back-End (API) e o Banco de Dados, que trabalham em conjunto para fornecer acesso a informações, gerenciar usuários e monitorar atividades do sistema de controle de acesso.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada é a Aplicação Web que é o ponto de interação do usuário com o sistema, para isso essa aplicação é composta por três componentes principais: o Front-End, o Back-End (API) e o Banco de Dados, que trabalham em conjunto para fornecer acesso a informações, gerenciar usuários e monitorar atividades do sistema de controle de acesso.
 
 <div align="center">
   
@@ -1731,7 +1719,7 @@ Por fim, a última camada é a Aplicação Web que é o ponto de interação do 
   - Armazenar informações de usuários cadastrados, como dados pessoais e permissões.
   - Permitir consultas rápidas para geração de relatórios e auditorias.
 
-Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador ESP32. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador ESP32. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
 
 <div align="center">
   
@@ -1743,7 +1731,7 @@ Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura
 
 </div>
 
-Nesse diagrama foi descrito, de forma mais detalhada, como está estabelecida as conexões entre os componentes dessa arquitetura, sendo assim, os componentes presentes na arquitetura podem ser vistos na tabela Y, enquanto as conexões são descritas na tabela Y.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nesse diagrama foi descrito, de forma mais detalhada, como está estabelecida as conexões entre os componentes dessa arquitetura, sendo assim, os componentes presentes na arquitetura podem ser vistos na tabela Y, enquanto as conexões são descritas na tabela Y.
 
 <div align="center">
 <sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
@@ -1792,7 +1780,67 @@ Nesse diagrama foi descrito, de forma mais detalhada, como está estabelecida as
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Feita a definição da arquitetura da solução, é preciso justificar como os requisitos funcionais e não funcionais estabelecidos são atendidos com a arquitetura proposta. Sendo assim, a seguir são apresentadas duas tabelas uma relacionando a arquitetura com os requisitos funcionais e a segunda relacionando com os requisitos não funcionais.
 
+<div align="center">
+<sub>Tabela Y - Tabela relacionando os Requisitos Funcionais com a Arquitetura da Solução </sub>
+
+| **Requisito Funcional** | **Como a arquitetura atende** |
+|--------------------------|-------------------------------|
+| **RF01 - Coleta de dados** | O **Sensor biométrico** coleta as digitais e envia ao **ESP32** via conexão **PBIO-CF**. O **ESP32** processa os dados e verifica a validade no banco de dados por meio da **API**, conectada ao sistema via **Broker MQTT**. Isso assegura que apenas digitais cadastradas sejam reconhecidas. |
+| **RF02 - Registro de horário de entrada e saída** | Após validação da digital, o **ESP32** registra automaticamente o horário de entrada ou saída no banco de dados, utilizando a **API** via **Broker MQTT** e exibindo as informações no **Dashboard** em tempo real. |
+| **RF03 - Envio dos dados para a planilha** | O **ESP32**, ao registrar os dados no banco de dados, ativa a **API** para integração com o Google Sheets, garantindo envio em tempo real e armazenamento seguro. |
+| **RF04 - Controle de Registro e Saída** | A leitura obrigatória no **Sensor biométrico** para saída é processada pelo **ESP32**, que valida os horários no banco de dados via **API**. O sistema também notifica possíveis inconsistências ao administrador pelo **Dashboard**. |
+| **RF05 - Consulta de registros via dashboard** | A **Aplicação Web** fornece um **Dashboard** que se comunica com o banco de dados através da **API**, permitindo consultas em tempo real pelos administradores, atendendo a regras de permissão. |
+| **RF06 - Alerta de falta de registro de saída** | O **ESP32**, conectado ao banco de dados via **API**, analisa os registros de saída. Caso encontre inconsistências (ex.: ausência de registro), o sistema aciona alertas configurados no **Dashboard**. |
+| **RF07 - Alerta de ausência de registro de entrada por dias** | O **Banco de Dados**, acessado pela **API**, armazena e verifica padrões de entrada. Caso detecte ausência de registros, o **Dashboard** notifica automaticamente o administrador. |
+| **RF08 - Destravar porta para colaboradores** | A digital reconhecida pelo **Sensor biométrico** é validada no banco de dados. O **ESP32** aciona o **Relé** (via **PRELE-CF**) que, por sua vez, libera a **Fechadura solenoide**. Os horários permitidos de acesso são verificados pela **API**. |
+| **RF09 - Validação pelo professor de presenças em sala** | O **Dashboard** da aplicação permite que professores validem presenças manualmente, substituindo a leitura biométrica com base nos dados registrados pelo **ESP32** no banco de dados. |
+| **RF10 - Notificação para liberação remota** | Ao identificar uma digital, o **ESP32** registra o evento e notifica o professor via **Dashboard**. A abertura remota da porta ocorre por comando do professor no **Front-End**, que aciona a **API** conectada ao **ESP32**. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Tabela relacionando os Requisitos não Funcionais com a Arquitetura da Solução </sub>
+
+| **Requisito Não Funcional** | **Como a arquitetura atende** |
+|-----------------------------|-------------------------------|
+| **RNF01 - Taxa de precisão mínima de 93% na identificação das digitais** | O uso do **Sensor biométrico** conectado ao **ESP32** e ao banco de dados via **API** permite validação de digitais com alta precisão, minimizando falsos positivos/negativos. O processamento eficiente assegura confiabilidade. |
+| **RNF02 - Alteração rápida do LED** | Após a verificação de uma digital, o **ESP32** aciona os LEDs (via **PLED-CF**) em menos de 2 segundos, utilizando processamento em tempo real e conexões diretas. |
+| **RNF03 - Registro confiável de dados** | O **ESP32** utiliza salvamento automático no banco de dados via **API**, garantindo recuperação dos dados em caso de falhas, mantendo a integridade das informações de presença. |
+| **RNF04 - Feedback visual para visitantes** | O **Display LCD**, conectado ao **ESP32** (via **PLCD-CF**), exibe mensagens como "Aguarde", garantindo que o usuário compreenda o status do sistema enquanto aguarda liberação. |
+| **RNF05 - Privacidade dos dados biométricos** | Dados biométricos coletados pelo **Sensor biométrico** são transmitidos ao banco de dados via **API** com suporte a criptografia. As informações sensíveis permanecem protegidas, em conformidade com a LGPD. |
+| **RNF06 - Mensagens de erro claras** | Quando uma digital não é reconhecida, o **ESP32** exibe mensagens no **Display LCD** (via **PLCD-CF**) com instruções claras para o usuário. Isso melhora a experiência e reduz dúvidas operacionais. |
+| **RNF07 - Integração com sistemas externos** | A comunicação do **ESP32** com o Google Sheets e o sistema de gerenciamento de visitantes ocorre via **API**, possibilitada pela integração direta com a arquitetura modular da aplicação web. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso, é possível concluir que a arquitetura apresentada atende os requisitos funcionais e não funcionais desenvolvidos. Sendo que, as conexões definidas, como **PBIO-CF** e **PRELE-CF**, garantem comunicação entre os componentes. A modularidade do sistema, baseada no uso de **API** e **Broker MQTT**, possibilita escalabilidade, integração com sistemas externos, enquanto recursos visuais (LEDs e LCD) asseguram usabilidade aprimorada para os usuários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Para finalizar, objetivando complementar a arquitetura definida, abaixo são descritos como esse sistema garante a segurança dos dados e como ele promove a acessibilidade e usabilidade para os usuários.
+
+**Segurança:**
+
+A segurança do sistema é garantida por meio dos seguintes aspectos:
+
+- **Criptografia de Dados**: Todos os dados biométricos e informações sensíveis são criptografados antes de serem armazenados no banco de dados. Isso garante que, mesmo em caso de acesso não autorizado ao banco de dados, os dados estarão protegidos.
+- **Autenticação de Usuários**: O sistema utiliza autenticação baseada em biometria, RFID, ou senhas, garantindo que apenas usuários autorizados possam acessar o ambiente.
+- **Controle de Acesso**: Somente usuários com privilégios administrativos podem visualizar ou alterar informações armazenadas no dashboard ou banco de dados.
+- **Conformidade com LGPD**: A captura, processamento e armazenamento dos dados pessoais estão em conformidade com as diretrizes da Lei Geral de Proteção de Dados (LGPD), assegurando a proteção da privacidade dos usuários.
+- **Logs e Auditoria**: O sistema registra todas as tentativas de acesso, bem-sucedidas ou não, permitindo auditorias regulares para identificar potenciais ameaças ou atividades suspeitas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; E quanto à **Acessibilidade e Usabilidade** o sistema foi projetado para incluir os usuários, considerando diferentes perfis e necessidades. Sendo que os principais aspectos de acessibilidade e usabilidade incluem:
+
+- **Usuários com Necessidades Especiais**: 
+  - O sistema suporta feedback sonoro e visual para auxiliar pessoas com deficiência visual ou auditiva. 
+  - Interfaces amigáveis e botões táteis garantem que usuários com mobilidade reduzida possam interagir com o sistema sem dificuldade.
+
+- **Feedback Sonoro e Visual**:
+  - **Sonoro**: Alertas audíveis indicam o sucesso ou falha de uma ação, como a validação de uma digital ou tentativa de acesso não autorizada.
+  - **Visual**: O display LCD exibe mensagens em tempo real, como "Acesso Concedido" ou "Digital Não Reconhecida", além de mudanças no LED (verde para sucesso, vermelho para erro).
+  - **Mensagens de Erro**: Instruções claras, como "Tente Novamente" ou "Registre sua Digital", são fornecidas para guiar o usuário em caso de falhas.
 
 ### 3.3.5. Arquitetura do Protótipo(sprint 4)	
 

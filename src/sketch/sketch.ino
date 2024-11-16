@@ -43,6 +43,7 @@ bool cadastroEmAndamento = false;
 
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
+static unsigned long tempoAtual;
 char tecla;
 
 void conectarWiFi() {
@@ -53,6 +54,14 @@ void conectarWiFi() {
         Serial.print("Wifi não conectado.");
     }
     Serial.println("\nWi-Fi Conectado!");
+}
+
+void wait (int tempoDelay){
+    lastInteractionTime = millis();
+    tempoAtual = millis();
+    while (tempoAtual - lastInteractionTime < tempoDelay){
+        tempoAtual = millis();
+    }
 }
 
 // Função para exibir o menu principal
@@ -79,12 +88,11 @@ void escolherFormaDeAcesso() {
             lcd.print("Modo: ");
             lcd.print(modoAcesso);
             escolhaFeita = true;
-            delay(2000);
+            wait(2000);
             iniciarCadastro();
             
         } else if (escolha == 'D') {
             Serial.println("Operação cancelada. Retornando ao menu...");
-            //escolherFormaDeAcesso();
             return; // Volta ao menu principal
         }
     }
@@ -105,7 +113,7 @@ int obterIdDoTeclado() {
                 } else {
                     lcd.clear();
                     lcd.print("ID invalido!");
-                    delay(2000);
+                    wait(2000);
                     lcd.clear();
                     lcd.print("Digite o ID:");
                     idStr = "";
@@ -143,12 +151,12 @@ void iniciarCadastro() {
             Serial.println("Digital cadastrada com sucesso.");
             lcd.clear();
             lcd.print("Digital cadastrada");
-            delay(2000);
+            wait(2000);
         } else {
             Serial.println("Falha no cadastro da digital.");
             lcd.clear();
             lcd.print("Erro no cadastro!");
-            delay(2000);
+            wait(2000);
         }
     } else if (modoAcesso == "B") {
         lcd.clear();
@@ -159,12 +167,12 @@ void iniciarCadastro() {
             Serial.println("Cartão RFID cadastrado com sucesso.");
             lcd.clear();
             lcd.print("RFID cadastrado");
-            delay(2000);
+            wait(2000);
         } else {
             Serial.println("Falha no cadastro do cartão.");
             lcd.clear();
             lcd.print("Erro no cadastro!");
-            delay(2000);
+            wait(2000);
         }
     }
     cadastroEmAndamento = false;
@@ -180,12 +188,12 @@ void cadastrarRFID(){
         Serial.println("Cartão RFID cadastrado com sucesso.");
         lcd.clear();
         lcd.print("RFID cadastrado");
-        delay(2000);
+        wait(2000);
     } else {
         Serial.println("Falha no cadastro do cartão.");
         lcd.clear();
         lcd.print("Erro no cadastro!");
-        delay(2000);
+        wait(2000);
     }
     cadastroEmAndamento = false;
 }
@@ -256,7 +264,6 @@ void validarAcessoSenha() {
                 Serial.println("Senha incorreta.");
                 lcd.clear();
                 lcd.print("Senha incorreta");
-                delay(2000);
                 senhaAtual = "";
                 lastInteractionTime = millis();
             }

@@ -1,3 +1,6 @@
+#include <ArduinoJson.h>
+#include <ArduinoJson.hpp>
+#include <Arduino_JSON.h>
 #include <WiFi.h>
 #include "GoogleSheets.h"
 #include "rfid.h"
@@ -7,11 +10,19 @@
 #include "ControlLEDs.h"
 #include "rele.h"
 #include <SPI.h>
+#include <PubSubClient.h>
 
 // Configurações de Wi-Fi e URL do Google Sheets
 const char* ssid = "Sophia's Galaxy";
 const char* password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
+
+// MQTT Broker
+const char *mqtt_broker = "test.mosquitto.org";
+const char *topic = "apontech/entradas";
+const int mqtt_port = 1883;
+WiFiClient espClient;
+PubSubClient client(espClient);
 
 // Definições de pinos
 const int PINO_RELE = 2;
@@ -260,6 +271,7 @@ void validarAcessoSenha() {
                 lcd.print("Acesso concedido!");
                 senhaAtual = "";
                 lastInteractionTime = millis();
+                enviarDadosMQTT(senhaAtual, "Senha");
             } else {
                 Serial.println("Senha incorreta.");
                 lcd.clear();
@@ -297,7 +309,28 @@ void cadastrar(){
     }
 }
 
+void enviarDadosMQTT (String id, String tipoDeAcesso){
+    // Create a JSON document 
+    StaticJsonDocument<200> doc;
+    
+    // Create a nested object
+    JsonObject data = doc.createNestedObject("data");
+    data["id"] = id;
+    data["Tipo de Acesso"] = tipoDeAcesso;
+    
+    // Serialize JSON to a string
+    String jsonString;
+    serializeJson(doc, jsonString);
+    
+    // Print the JSON string
+    Serial.println(jsonString);
+
+    // Convert String to const char* and publish the JSON string on the MQTT topic
+    client.publish(topic, jsonString.c_str());
+}
+
 void setup() {
+    // inicialização do monitor serial
     Serial.begin(115200);
     Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
     SPI.begin();
@@ -305,8 +338,28 @@ void setup() {
     rfid.initEEPROM(512);
     biometria.inicializar();
 
-    // Inicializar o Wi-Fi e a LCD
+    // Inicializar o Wi-Fi
     conectarWiFi();
+
+    // Conectar com MQTT
+    client.setServer(mqtt_broker, mqtt_port);
+    while (!client.connected()) {
+        String client_id = "esp32-client-";
+        client_id += String(WiFi.macAddress());
+        Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
+
+        if (client.connect(client_id.c_str())) {
+            Serial.println("Conectado ao Public EMQX MQTT broker");
+            client.publish(topic, "ESP32 conectado");
+            client.subscribe(topic);
+        } else {
+            Serial.print("Falha: ");
+            Serial.print(client.state());
+            wait(5000);
+        }
+    }
+
+    // inicializar o LCD
     lcd.LCDBegin();
     lcd.clear();
     lcd.mensagemInicial();

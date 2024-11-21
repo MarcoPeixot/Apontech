@@ -960,9 +960,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
     **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
 
-3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+3. **Restrições:** são limitações ou condições específicas que afetam a forma como os requisitos (funcionais e não funcionais) e as regras de negócio podem ser implementados ou atendidos em um sistema. Elas não são requisitos propriamente ditos, mas influenciam o desenvolvimento, a operação ou a implementação do sistema, determinando os limites dentro dos quais ele deve funcionar [G].  
 
-    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+    **Exemplo**: Uma restrição em uma loja online poderia ser “A loja online deve seguir as leis de proteção ao consumidor e LGPD para tratamento de dados pessoais.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
 
@@ -975,7 +975,6 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |---| --- | 
 | Identificador | Número de Identificação |
 | Nome | Nome curto do RF | 
-| Módulo | Módulo ao qual o RF pertence | 
 | Data de Criação | Data da criação do RF |
 | Autor | Nome do Autor |
 | Data da Última Alteração | Data da Última Alteração |
@@ -1009,16 +1008,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 01| |
 |---| --- | 
 | Identificador | RF01 |
-| Nome | Coleta de dados | 
-| Módulo | Não se Aplica | 
+| Nome | Coleta de dados biométricos para autenticação | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+| Descrição | O sistema deve permitir a leitura de digitais por meio de um sensor biométrico, validando se a digital corresponde a um cadastro existente no banco de dados. |
+| Regra de Negócio | Apenas usuários cadastrados no sistema poderão ser identificados e autenticados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1029,16 +1027,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 02| |
 |---| --- | 
 | Identificador | RF02 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Registro de horário de entrada e saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+| Descrição | O sistema deve registrar automaticamente os horários exatos de entrada e saída de colaboradores e alunos no momento da leitura da digital|
+| Regra de Negócio | A presença será confirmada apenas se o registro for efetuado no banco de dados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1049,16 +1046,16 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 03| |
 |---| --- | 
 | Identificador | RF03 |
-| Nome | Envio dos dados para a planilha | 
-| Módulo | Não se Aplica | 
+| Nome | Envio dos dados para a planilha |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 4 |
-| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
-| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+| Descrição | O sistema deve enviar os dados de entrada e saída registrados para um armazenamento remoto, garantindo sua persistência para consultas futuras |
+| Regra de Negócio | Controle de entrada/saída dos 
+colaboradores e alunos |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1069,16 +1066,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 04| |
 |---| --- | 
 | Identificador | RF04 |
-| Nome | Controle de Registro e Saída | 
-| Módulo | Não se Aplica | 
+| Nome | Tratamento de ausência de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 3 |
-| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
-| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+| Descrição |O sistema deve identificar e alertar sobre ausência de registro de saída, permitindo que o administrador ou o usuário finalize manualmente o registro |
+| Regra de Negócio | O sistema deverá gerar relatórios de inconsistência para controle |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1089,16 +1085,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 05  |  |
 |---| --- | 
 | Identificador | RF05 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Consulta de registros em tempo real |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 6 |
-| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
-| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+| Descrição | O sistema deve permitir que administradores consultem em tempo real os registros de entrada e saída por meio de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão realizar consultas no dashboard |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1109,16 +1104,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 06 | |
 |---| --- | 
 | Identificador | RF06 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de falta de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 5 |
-| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
-| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não registre a saída após um horário limite |
+| Regra de Negócio | Alerta será enviado automaticamente se o horário limite for excedido |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1129,13 +1123,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 07| |
 |---| --- | 
 | Identificador | RF07 |
-| Nome | Alerta de ausência de registro de entrada por muito tempo | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de ausência de registro de entrada por muito tempo |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 7 |
 | Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
 | Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
@@ -1149,13 +1142,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 08| |
 |---| --- | 
 | Identificador | RF08 |
-| Nome | Destravar porta de entrada do instituto para os colaboradores | 
-| Módulo | Não se Aplica | 
+| Nome | Destravar porta de entrada do instituto para os colaboradores |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 2 |
 | Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
 | Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
@@ -1169,16 +1161,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 09| |
 |---| --- | 
 | Identificador | RF09 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Validação de presença por professor | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 8 |
-| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
-| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+| Descrição | O sistema deve permitir que professores validem manualmente a presença de alunos que não registraram entrada via digital |
+| Regra de Negócio | Apenas alunos dentro da sala poderão ter presença validada |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1189,16 +1180,53 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 10| |
 |---| --- | 
 | Identificador | RF10 |
-| Nome | Notificação e abertura de porta por maçaneta digital | 
-| Módulo | Não se Aplica | 
+| Nome | Notificação e abertura emergencial de portas | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 9 |
-| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
-| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve permitir que, em situações de emergência, professores ou administradores possam liberar portas remotamente por meio de autenticação digital |
+| Regra de Negócio | Apenas professores ou administradores com autenticação registrada poderão realizar esta ação|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 11 (RF11)</sub>
+
+| Requisito Funcional 11 |  |
+|---| --- | 
+| Identificador | RF11 |
+| Nome | Cadastro de usuários no sistema | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 1 |
+| Descrição | O sistema deve permitir o cadastro de colaboradores e alunos, incluindo informações pessoais (nome, matrícula/ID, e-mail) e a digital biométrica por meio do sensor. |
+| Regra de Negócio | Apenas administradores autorizados podem cadastrar novos usuários. O cadastro só será concluído após a validação bem-sucedida da digital biométrica e o armazenamento seguro das informações no banco de dados. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 12 (RF12)</sub>
+
+| Requisito Funcional 12 |  |
+|---| --- | 
+| Identificador | RF12 |
+| Nome | Alteração e exclusão de cadastros | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 2 |
+| Descrição | O sistema deve permitir a alteração de dados cadastrais (como nome e matrícula) e a remoção de cadastros, mediante autorização administrativa. |
+| Regra de Negócio | Apenas administradores com privilégios podem realizar alterações ou exclusões, e todas as ações devem ser registradas no sistema para auditoria. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1206,13 +1234,13 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
-  <div align="center">
+<div align="center">
     
-    <sup>Figura X - Matriz de Eisenhower<sup>
+   <sup>Figura X - Matriz de Eisenhower<sup>
     
-    <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
-    
-    <sup>Fonte: Material produzido pelos autores (2024)<sup>
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+   
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
   </div>
 

@@ -8,15 +8,15 @@
 
 ## Sumário
 
-[1. Introdução](#c1)
+[1. Introdução](#1-introdução)
 
-[2. Metodologia](#c2)
+[2. Metodologia](#2-metodologia)
 
-[3. Desenvolvimento e Resultados](#c3)
+[3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)
 
-[4. Conclusões e Recomendações](#c4)
+[4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
 
-[5. Referências](#c5)
+[5. Referências](#5-referências)
 
 <br>
 
@@ -2027,7 +2027,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 ### 3.4.2.1. Explicação Técnica
 
-Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
+&nbsp;&nbsp;&nbsp;&nbsp; Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
 
 **Componentes e Conexões Físicas**
 
@@ -2084,13 +2084,13 @@ Para facilitar o entendimento do funcionamento do sistema de controle de acesso 
 
 ### 3.4.2.2. Detalhamento do Código
 
-Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
+&nbsp;&nbsp;&nbsp;&nbsp; Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
 
 1. **Clareza e Manutenibilidade**: Cada funcionalidade é  definida em um módulo específico, facilitando o entendimento e a atualização de funcionalidades.
 2. **Modularidade**: Cada módulo pode ser reutilizado ou adaptado para projetos futuros que necessitem das mesmas funções, como controle de relé, autenticação por biometria ou integração com Google Sheets.
 3. **Facilidade na Depuração**: Dividir o código em módulos ajuda a localizar e corrigir problemas com maior rapidez, pois cada biblioteca é testada individualmente.
 
-Dessa forma, as bibliotecas desenvolvidas foram:
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, as bibliotecas desenvolvidas foram:
 
 1. **[biometria.h](../src/classes/biometria/biometria.h) e [biometria.cpp](../src/classes/biometria/biometria.cpp)**:
    - Função: Gerencia a leitura, cadastro, verificação e exclusão de impressões digitais.
@@ -2124,7 +2124,7 @@ Dessa forma, as bibliotecas desenvolvidas foram:
    - Função: Gerencia a entrada de senha pelo teclado matricial.
    - Descrição: Lê e processa os caracteres inseridos pelo usuário, possibilitando a verificação de senha para autenticação. O teclado matricial permite uma alternativa à biometria e RFID.
 
-Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
+&nbsp;&nbsp;&nbsp;&nbsp; Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
 
 #### **Biblioteca: Biometria**
 
@@ -2152,7 +2152,7 @@ O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps
 Rele rele;
 LCD* lcd;
 ```
-A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
 
 4. **Construtor**
 ```cpp
@@ -2162,7 +2162,7 @@ Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
     sensorDigital->begin(57600);
 }
 ```
-O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
 
 5. **Método de Inicialização**
 ```cpp
@@ -2176,7 +2176,7 @@ bool Biometria::inicializar() {
     }
 }
 ```
-Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
 
 6. **Cadastro de Digitais**
 ```cpp
@@ -2809,14 +2809,51 @@ Os testes detalhados neste documento demonstram a capacidade de resposta do sist
 | **Caso de Teste 9: Cadastro de Novo Cartão RFID** | Testar se o sistema realiza corretamente o cadastro de um novo cartão RFID. | O sistema está ligado e a função de cadastro RFID está habilitada. | 1. O usuário escolhe o modo de acesso "RFID" e inicia o processo de cadastro. <br> 2. O usuário aproxima o cartão do leitor. | O cartão é registrado com sucesso. | O sistema exibe "RFID cadastrado" no display LCD e confirma o cadastro no console serial. O ID do cartão é salvo na memória para futuras autenticações. |
 | **Caso de Teste 10: Cadastro de Nova Senha** | Verificar o processo de atualização da senha. | O sistema está ligado, e o usuário com permissão para atualização está autenticado. | 1. O usuário inicia o processo de atualização e insere a nova senha. <br> 2. O sistema confirma a alteração. | A nova senha é registrada no sistema. | O sistema exibe "Senha atualizada com sucesso" no display LCD. A senha anterior é substituída pela nova para futuras autenticações. |
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
+### 3.4.3. Protótipo do Projeto com MQTT e I2C	
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+&nbsp;&nbsp;&nbsp;&nbsp; Para o desenvolvimento deste projeto, foram utilizados dois protocolos principais que desempenham papéis diferentes, mas complementares no dispositivo: o MQTT (Message Queuing Telemetry Transport) e o I2C (Inter-Integrated Circuit). Ambos são utilizados em sistemas embarcados e Internet das Coisas (IoT), permitindo a comunicação eficiente entre dispositivos e sensores. A seguir, é apresentado cada um desses protocolos.
 
-**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+**Protocolo MQTT**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O MQTT é um protocolo de comunicação leve, projetado para ser simples, eficiente e adequado para dispositivos com recursos limitados e redes com alta latência ou baixa largura de banda. Ele segue um modelo publish/subscribe (publicar/assinar), o que facilita a comunicação assíncrona entre dispositivos conectados [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024). Algumas de suas principais características incluem:
+
+1. **Modelo Publish/Subscribe**: 
+   - Dispositivos publicam mensagens em tópicos específicos.
+   - Outros dispositivos podem se inscrever nesses tópicos para receber as mensagens publicadas[G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+2. **Leve e eficiente**:
+   - O MQTT utiliza um cabeçalho mínimo, tornando-o ideal para sistemas embarcados e IoT.
+   - Requer pouca largura de banda, o que o torna altamente eficiente em redes instáveis[G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+3. **Broker centralizado**:
+   - O Broker MQTT atua como um intermediário que gerencia a publicação e entrega das mensagens entre os dispositivos conectados [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+4. **Segurança**:
+   - Oferece suporte para autenticação de cliente e criptografia (TLS/SSL), garantindo a proteção dos dados transmitidos [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+
+**Protocolo I2C**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O I2C é um protocolo de comunicação serial síncrono que permite a interconexão de múltiplos dispositivos em um barramento compartilhado. Criado pela Philips em 1982, o I2C é amplamente utilizado em sistemas embarcados devido à sua simplicidade e eficiência [H](#h-um10204-i-2-c-bus-specification-and-user-manual-rev-6--4-april-2014-user-manual-document-information-info-content).
+
+1. **Barramento de dois fios**:
+   - **SDA (Serial Data Line)**: para transmissão de dados.
+   - **SCL (Serial Clock Line)**: para sincronização dos dados.
+
+2. **Endereçamento de dispositivos**:
+   - Cada dispositivo conectado ao barramento possui um endereço exclusivo, permitindo a comunicação direta entre o controlador (mestre) e os periféricos (escravos).
+
+3. **Velocidade de comunicação**:
+   - Suporta várias velocidades de operação, incluindo **Standard Mode (100 kHz)**, **Fast Mode (400 kHz)** e **High-Speed Mode (3.4 MHz)**.
+
+4. **Versatilidade**:
+   - Pode ser usado para conectar uma variedade de dispositivos, como sensores, displays e memórias.
+
+5. **Simplicidade**:
+   - Reduz o número de conexões físicas necessárias, utilizando apenas dois fios para comunicação entre múltiplos dispositivos.
+
+Considerando esses fatores, na solução o MQTT é usado para gerenciar a comunicação entre o protótipo e o Broker e a API, garantindo que os dados sejam enviados e recebidos de maneira eficiente e segura. Enquanto o  protocolo I2C é utilizado internamente no protótipo para comunicação entre o ESP32 e o display LCD, permitindo uma interface de usuário clara e intuitiva, conforme detalhado abaixo.
+
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
@@ -2860,5 +2897,8 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 #### <a name="L">[L]</a> Reference Model of Open Distributed Processing -(RM-ODP). 2023. https://edisciplinas.usp.br/pluginfile.php/7621933/mod_resource/content/1/8%20RM-ODP%2022-03-2023.pdf.
 
+#### [G] “OASIS Message Queuing Telemetry Transport (MQTT) TC - OASIS.” Oasis-Open.org, 2016, groups.oasis-open.org/communities/tc-community-home2?CommunityKey=99c86e3a-593c-4448-b7c5-018dc7d3f2f6. Accessed 21 Nov. 2024.
+
+#### [H] UM10204 I 2 C-Bus Specification and User Manual Rev. 6 -4 April 2014 User Manual Document Information Info Content.
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

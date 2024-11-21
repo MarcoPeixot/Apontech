@@ -1564,7 +1564,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O cuidado e a atenção aos requisitos não funcionais elevam a sustentabilidade e adaptabilidade do sistema, resultando em um produto final eficiente e preparado para responder a necessidades e demandas futuras. Com isso, a equipe garante que o sistema esteja alinhado aos melhores padrões de qualidade, capaz de se adaptar e evoluir com segurança e eficiência.
 
 
-### 3.3.4. Arquitetura da Solução (sprint 3)
+### 3.3.4. Arquitetura da Solução
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
@@ -1634,7 +1634,7 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
 
 **2. Sensores**
-- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, O usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
+- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, o usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
   - Resolução de 508 DPI para captura de detalhes.
   - Tempo médio de resposta de 300 ms.
   - Capacidade de armazenar até 200 identificadores locais, permitindo operação offline. 
@@ -1749,9 +1749,9 @@ _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link d
 | **ESP32** | Microcontrolador responsável por coordenar a comunicação entre todos os componentes do sistema, realizar o processamento local de dados de autenticação, interagir com a rede Wi-Fi e enviar/receber mensagens ao Broker MQTT.                                                        | Componente - Central                 |
 | **Roteador**           | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
 | **Broker MQTT**       | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Conexão - Sem fio                    |
-| **Front-End**         | Interface web desenvolvida com React e Tailwind, permite que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                     | Componente - Interface (Conexão sem fio) |
-| **API**               | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end (Conexão sem fio) |
-| **Banco de Dados**    | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento (Conexão com fio) |
+| **Front-End**         | Interface web desenvolvida com React e Tailwind, permite que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                     | Componente - Interface |
+| **API**               | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end |
+| **Banco de Dados**    | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>

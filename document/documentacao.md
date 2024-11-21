@@ -960,9 +960,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
     **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
 
-3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+3. **Restrições:** são limitações ou condições específicas que afetam a forma como os requisitos (funcionais e não funcionais) e as regras de negócio podem ser implementados ou atendidos em um sistema. Elas não são requisitos propriamente ditos, mas influenciam o desenvolvimento, a operação ou a implementação do sistema, determinando os limites dentro dos quais ele deve funcionar [G].  
 
-    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+    **Exemplo**: Uma restrição em uma loja online poderia ser “A loja online deve seguir as leis de proteção ao consumidor e LGPD para tratamento de dados pessoais.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
 
@@ -975,7 +975,6 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |---| --- | 
 | Identificador | Número de Identificação |
 | Nome | Nome curto do RF | 
-| Módulo | Módulo ao qual o RF pertence | 
 | Data de Criação | Data da criação do RF |
 | Autor | Nome do Autor |
 | Data da Última Alteração | Data da Última Alteração |
@@ -1009,16 +1008,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 01| |
 |---| --- | 
 | Identificador | RF01 |
-| Nome | Coleta de dados | 
-| Módulo | Não se Aplica | 
+| Nome | Coleta de dados biométricos para autenticação | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+| Descrição | O sistema deve permitir a leitura de digitais por meio de um sensor biométrico, validando se a digital corresponde a um cadastro existente no banco de dados. |
+| Regra de Negócio | Apenas usuários cadastrados no sistema poderão ser identificados e autenticados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1029,16 +1027,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 02| |
 |---| --- | 
 | Identificador | RF02 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Registro de horário de entrada e saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+| Descrição | O sistema deve registrar automaticamente os horários exatos de entrada e saída de colaboradores e alunos no momento da leitura da digital|
+| Regra de Negócio | A presença será confirmada apenas se o registro for efetuado no banco de dados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1049,16 +1046,16 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 03| |
 |---| --- | 
 | Identificador | RF03 |
-| Nome | Envio dos dados para a planilha | 
-| Módulo | Não se Aplica | 
+| Nome | Envio dos dados para a planilha |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 4 |
-| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
-| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+| Descrição | O sistema deve enviar os dados de entrada e saída registrados para um armazenamento remoto, garantindo sua persistência para consultas futuras |
+| Regra de Negócio | Controle de entrada/saída dos 
+colaboradores e alunos |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1069,16 +1066,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 04| |
 |---| --- | 
 | Identificador | RF04 |
-| Nome | Controle de Registro e Saída | 
-| Módulo | Não se Aplica | 
+| Nome | Tratamento de ausência de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 3 |
-| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
-| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+| Descrição |O sistema deve identificar e alertar sobre ausência de registro de saída, permitindo que o administrador ou o usuário finalize manualmente o registro |
+| Regra de Negócio | O sistema deverá gerar relatórios de inconsistência para controle |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1089,16 +1085,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 05  |  |
 |---| --- | 
 | Identificador | RF05 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Consulta de registros em tempo real |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 6 |
-| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
-| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+| Descrição | O sistema deve permitir que administradores consultem em tempo real os registros de entrada e saída por meio de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão realizar consultas no dashboard |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1109,16 +1104,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 06 | |
 |---| --- | 
 | Identificador | RF06 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de falta de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 5 |
-| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
-| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não registre a saída após um horário limite |
+| Regra de Negócio | Alerta será enviado automaticamente se o horário limite for excedido |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1129,13 +1123,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 07| |
 |---| --- | 
 | Identificador | RF07 |
-| Nome | Alerta de ausência de registro de entrada por muito tempo | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de ausência de registro de entrada por muito tempo |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 7 |
 | Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
 | Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
@@ -1149,13 +1142,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 08| |
 |---| --- | 
 | Identificador | RF08 |
-| Nome | Destravar porta de entrada do instituto para os colaboradores | 
-| Módulo | Não se Aplica | 
+| Nome | Destravar porta de entrada do instituto para os colaboradores |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 2 |
 | Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
 | Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
@@ -1169,16 +1161,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 09| |
 |---| --- | 
 | Identificador | RF09 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Validação de presença por professor | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 8 |
-| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
-| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+| Descrição | O sistema deve permitir que professores validem manualmente a presença de alunos que não registraram entrada via digital |
+| Regra de Negócio | Apenas alunos dentro da sala poderão ter presença validada |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1189,16 +1180,53 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 10| |
 |---| --- | 
 | Identificador | RF10 |
-| Nome | Notificação e abertura de porta por maçaneta digital | 
-| Módulo | Não se Aplica | 
+| Nome | Notificação e abertura emergencial de portas | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 9 |
-| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
-| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve permitir que, em situações de emergência, professores ou administradores possam liberar portas remotamente por meio de autenticação digital |
+| Regra de Negócio | Apenas professores ou administradores com autenticação registrada poderão realizar esta ação|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 11 (RF11)</sub>
+
+| Requisito Funcional 11 |  |
+|---| --- | 
+| Identificador | RF11 |
+| Nome | Cadastro de usuários no sistema | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 1 |
+| Descrição | O sistema deve permitir o cadastro de colaboradores e alunos, incluindo informações pessoais (nome, matrícula/ID, e-mail) e a digital biométrica por meio do sensor. |
+| Regra de Negócio | Apenas administradores autorizados podem cadastrar novos usuários. O cadastro só será concluído após a validação bem-sucedida da digital biométrica e o armazenamento seguro das informações no banco de dados. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 12 (RF12)</sub>
+
+| Requisito Funcional 12 |  |
+|---| --- | 
+| Identificador | RF12 |
+| Nome | Alteração e exclusão de cadastros | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 2 |
+| Descrição | O sistema deve permitir a alteração de dados cadastrais (como nome e matrícula) e a remoção de cadastros, mediante autorização administrativa. |
+| Regra de Negócio | Apenas administradores com privilégios podem realizar alterações ou exclusões, e todas as ações devem ser registradas no sistema para auditoria. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1206,13 +1234,13 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
-  <div align="center">
+<div align="center">
     
-    <sup>Figura X - Matriz de Eisenhower<sup>
+   <sup>Figura X - Matriz de Eisenhower<sup>
     
-    <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
-    
-    <sup>Fonte: Material produzido pelos autores (2024)<sup>
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+   
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
   </div>
 
@@ -1224,7 +1252,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+### 3.3.2. Requisitos Não Funcionais 	
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conforme apresentado na seção 3.3.1 sobre Requisitos Funcionais, esses requisitos descrevem o que o sistema deve realizar para cumprir seu propósito, ou seja, suas funcionalidades essenciais. Em contrapartida, os Requisitos Não Funcionais (RNFs) não definem funcionalidades diretamente, mas indicam como o sistema deve operar para alcançar o nível desejado de qualidade e desempenho. Os RNFs são, portanto, características que garantem que o software atenderá às expectativas do projeto em termos de eficiência, usabilidade, segurança e outros aspectos de qualidade.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, considere um sistema de vendas online. Um requisito funcional seria a capacidade do usuário de visualizar produtos e adicioná-los ao carrinho. Já um requisito não funcional poderia ser a exigência de que as páginas carreguem em no máximo 2 segundos. Esse RNF não define uma função específica, mas sim um atributo de desempenho que impacta diretamente a experiência do usuário, garantindo que o sistema seja ágil e responda de forma adequada.
@@ -1268,9 +1296,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
  
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF01 - Precisão na Identificação Biométrica </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 01| |
 |---| --- | 
 | Identificador | RNF01|
 | Categoria | Adequação funcional (precisão)
@@ -1283,6 +1311,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 1 |
 | Descrição do RNF | Sistema deve ser capaz de reconhecer corretamente as digitais cadastradas, mantendo uma margem de erro baixa. Esse nível de precisão reduz a ocorrência de falsos positivos (autorização indevida de um usuário não autorizado) e falsos negativos (rejeição de um usuário autorizado), assegurando confiabilidade e segurança no controle de acesso. A alta precisão contribui para uma experiência do usuário mais segura e eficiente, mantendo os padrões de qualidade exigidos para sistemas de identificação biométrica.
+| Demandas do Negócio | Garante confiabilidade no controle de acesso, um requisito fundamental para a segurança do Instituto |
 | Descrição da Categoria |Indica a necessidade de acurácia ao identificar corretamente as digitais. Esse aspecto de acurácia é essencial para garantir que a função biométrica funcione com precisão esperada, minimizando erros, assim evitando que não autorizados não entre no Instituto.
 
  
@@ -1291,9 +1320,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF02 - Tempo de Resposta na Identificação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 02| |
 |---| --- | 
 | Identificador | RNF02|
 | Categoria |  	Eficiência de Desempenho
@@ -1306,6 +1335,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 4 |
 | Descrição do RNF | Quando o sistema não identificar a digital, o usuário deverá ser notificado com uma luz vermelha. Caso o usuário coloque novamente sua digital e o sistema a reconheça, a luz deve mudar de vermelha para verde em menos de 2 segundos.
+| Demandas do Negócio |Reduz filas e melhora a experiência dos usuários no controle de acesso |
 | Descrição da Categoria |O aspecto de qualidade é a Eficiência de Performance, mais especificamente o subatributo de Comportamento do Tempo, que abrange o tempo de resposta e processamento. Nesse caso, o requisito define um limite de tempo para que a ação de mudança de luz ocorra após a verificação da digital. A luz deve mudar de vermelha para verde em menos de 2 segundos, estabelecendo um tempo de resposta claro para a transição visual no sistema de biometria. 
 
 
@@ -1315,9 +1345,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF03 - Confiabilidade no Registro de Dados </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 03| |
 |---| --- | 
 | Identificador | RNF03|
 | Categoria |  Confiabilidade
@@ -1329,18 +1359,18 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Autor da Última Alteração | Karine Paixão |
 | Versão | 0.1 |
 | Prioridade | 2 |
-| Descrição do RNF | O sistema deve realizar salvamentos automáticos frequentemente das presença, de modo que, em caso de queda de internet, os dados registrados até o momento não sejam perdidos. Além disso, ao reiniciar, o sistema deve ser capaz de recuperar as informações de presença registradas antes da interrupção. Esse recurso de recuperabilidade assegura que o Instituto não perca informações sobre a presença dos alunos e colaboradores, mesmo em eventos imprevistos, como falhas de internet ou quando houver reinicializações o sistema.
-| Descrição da Categoria |O aspecto de qualidade é Confiabilidade, mais especificamente a subcaracterística de Recuperabilidade. O sistema é projetado para ser para ser confiável porque, ao salvar automaticamente as informações de presença e recuperá-las em caso de interrupção, ele garante que o funcionamento do sistema e a integridade dos dados não sejam comprometidos, mesmo após uma falha. Essa capacidade de salvar e restaurar dados com rapidez após uma falha demonstra que o sistema pode continuar de onde parou, sem perda de informações.
-
+| Descrição do RNF | O sistema deve assegurar que todas as informações de presença sejam registradas de forma confiável e estejam disponíveis em caso de falhas no sistema, como quedas de conexão ou reinicializações |
+| Demandas do Negócio | Garante a integridade e rastreabilidade dos dados, indispensáveis para auditorias e conformidade institucional |
+| Descrição da Categoria | A confiabilidade garante que o sistema mantenha os dados íntegros, mesmo em condições adversas, alinhando-se às demandas de segurança e continuidade operacional |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF04 - Feedback Visual para Orientação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 04 | |
 |---| --- | 
 | Identificador | RNF04|
 | Categoria | Usabilidade
@@ -1353,6 +1383,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 6 |
 | Descrição do RNF |  O sistema deve exibir uma mensagem, como "Aguarde", para informar ao usuário que ele deve esperar até que um colaborador libere a entrada. A mensagem deve ser clara e legível, permitindo que visitantes, como pais de alunos, compreendam facilmente a orientação de espera. Além disso, deve estar em local visível e com fácil leitura, garantindo que os visitantes saibam que sua presença foi registrada e que um colaborador será notificado para abrir a porta.
+| Demandas do Negócio | Promove uma interação fluida e reduz a necessidade de intervenção humana, otimizando o fluxo operacional |
 | Descrição da Categoria |O requisito RNF04 está relacionado à Usabilidade pois foca em como a informação é apresentada e compreendida pelos visitantes durante a interação com o sistema de biometria. Garantir que a mensagem "Aguarde" seja exibida de forma clara e visível promove uma comunicação visual acessível, ajudando o usuário a entender rapidamente que deve aguardar a autorização de um colaborador. Esse aspecto melhora a experiência do usuário, especialmente para aqueles que não estão familiarizados com o sistema, pois facilita a interação, evita frustrações e reduz a necessidade de assistência adicional.
 
 
@@ -1362,9 +1393,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y -RNF05 - Segurança dos Dados Biométricos </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 05 | |
 |---| --- | 
 | Identificador | RNF05|
 | Categoria | Segurança
@@ -1377,6 +1408,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 3 |
 | Descrição do RNF | Os dados biométricos capturados, as impressões digitais, devem ser protegidos imediatamente após a captura e armazenados em um banco de dados seguro. Essa medida garante que informações sensíveis dos usuários não sejam acessadas ou comprometidas, em conformidade com regulamentações de proteção de dados.
+| Demandas do Negócio | Assegura conformidade com leis de proteção de dados e aumenta a confiança dos usuários |
 | Descrição da Categoria |O aspecto de qualidade é a Segurança, mais precisamente Confidencialidade. A criptografia dos dados biométricos impede que informações pessoais dos usuários sejam expostas ou manipuladas, assegurando a privacidade e a proteção de dados em conformidade com leis de segurança de informações, como a LGPD.
 
 
@@ -1384,9 +1416,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF06 - Exibição e Resolução de Erros </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 06 | |
 |---| --- | 
 | Identificador | RNF06|
 | Categoria | Usabilidade e Manutenibilidade
@@ -1399,6 +1431,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 7 |
 | Descrição do RNF |  Em caso de erro, como uma digital não reconhecida, o sistema deve exibir uma mensagem clara, como "Digital não reconhecida" e fornecer instruções básicas, como "Tente novamente ou registre sua digital". Essa comunicação ajuda os usuários a entender a natureza do problema e como resolvê-lo rapidamente.
+| Demandas do Negócio |Melhora a autonomia dos usuários e reduz o suporte técnico necessário |
 | Descrição da Categoria |Este requisito foca na Usabilidade e Manutenibilidade, ajudando usuários e administradores a identificar e resolver problemas de forma eficiente.
 
 
@@ -1408,7 +1441,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 07 | |
 |---| --- | 
 | Identificador | RNF07|
 | Categoria | Portabilidade
@@ -1425,6 +1458,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
+
 
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
 <div align="center">

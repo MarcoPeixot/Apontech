@@ -43,7 +43,6 @@
       } else if (p == FINGERPRINT_OK) {
         Serial.println("Imagem capturada!");
       } else {
-        Serial.println("Erro ao capturar imagem.");
         return false;
       }
     }
@@ -112,9 +111,27 @@
     int p = sensorDigital->getImage();
     if (p == FINGERPRINT_NOFINGER) {
       return -1; // Nenhuma digital detectada
+    } else if (p == FINGERPRINT_OK) {
+      if (sensorDigital->image2Tz() == FINGERPRINT_OK) {
+        if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
+          Serial.print("Digital reconhecida! ID: ");
+          Serial.println(sensorDigital->fingerID);
+
+          // Destranca a porta quando a digital é reconhecida
+          rele.destrancar();
+          Serial.println("Porta Destrancada!");
+
+          return sensorDigital->fingerID;
+        } else {
+          Serial.println("Digital não reconhecida.");
+        }
+      } else {
+        Serial.println("Erro ao processar imagem.");
+      }
     } else {
-      return 1;
+      Serial.println("Erro ao capturar imagem.");
     }
+    return -1;
   }
     
     

@@ -211,23 +211,16 @@ void cadastrarRFID(){
 }
 
 void validarAcessoDigital() {
-    int digitalLida = biometria.verificarDigital();
-    if (digitalLida != -1){
-      int idBiometria = biometria.verificarDigital();
-      if (idBiometria != -1) {
-          googleSheets.enviarDados("Biometria", String(idBiometria));
-          enviarDadosMQTT(String(idBiometria), "Biometria");
-          rele.destrancar();
-          tempoDestrancado = millis();
-          Serial.println("Acesso concedido por digital.");
-          lcd.clear();
-          lcd.print("Acesso concedido!");
-          lastInteractionTime = millis();
-      } else {
-          lcd.clear();
-          lcd.print("Digital nao reconhecida.");
-          lastInteractionTime = millis();
-      }
+    int idBiometria = biometria.verificarDigital();
+    if (idBiometria != -1) {
+        googleSheets.enviarDados("Biometria", String(idBiometria));
+        enviarDadosMQTT(String(idBiometria), "Biometria");
+        rele.destrancar();
+        tempoDestrancado = millis();
+        Serial.println("Acesso concedido por digital.");
+        lcd.clear();
+        lcd.print("Acesso concedido!");
+        lastInteractionTime = millis();
     }
 }
 
@@ -250,11 +243,12 @@ void validarAcessoRFID() {
         } else {
             Serial.println("Cartão não reconhecido.");
             lcd.clear();
-            lcd.print("Cartão não reconhecido.");
+            lcd.setCursor(0, 0);
+            lcd.print("Cartao nao ");
+            lcd.setCursor(0, 1);
+            lcd.print("reconhecido.");
             lastInteractionTime = millis();
         }
-    } else {
-        Serial.println("Nenhum cartão detectado.");
     }
 
 }
@@ -263,7 +257,6 @@ void validarAcessoRFID() {
 void validarAcessoSenha() {
     tecla = teclado.obterTecla();
     if (tecla && tecla != 'C') {
-        lcd.print("Senha");
         if (tecla == '#') {
             if (senhaAtual == "1234") {
                 googleSheets.enviarDados("Senha", "1234");
@@ -300,7 +293,9 @@ void validarAcessoSenha() {
             lcd.setCursor(0, 0);
             lcd.print("Senha: ");
             lcd.setCursor(0, 1);
-            lcd.print(String(senhaAtual.length(), '*'));
+            for (int i = 0; i < senhaAtual.length(); i++){
+              lcd.print("*");
+            }
         }
         lastInteractionTime = millis();
     }
@@ -373,7 +368,7 @@ void loop() {
     tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);
-    validarAcessoDigital();
+    //validarAcessoDigital();
     validarAcessoRFID();
     validarAcessoSenha();
     cadastrar();

@@ -11,6 +11,7 @@
 #include "rele.h"
 #include <SPI.h>
 #include <PubSubClient.h>
+#include <string>
 
 // Configurações de Wi-Fi e URL do Google Sheets
 const char* ssid = "Sophia's Galaxy";
@@ -215,6 +216,7 @@ void validarAcessoDigital() {
       int idBiometria = biometria.verificarDigital();
       if (idBiometria != -1) {
           googleSheets.enviarDados("Biometria", String(idBiometria));
+          enviarDadosMQTT(String(idBiometria), "Biometria");
           rele.destrancar();
           tempoDestrancado = millis();
           Serial.println("Acesso concedido por digital.");
@@ -238,6 +240,7 @@ void validarAcessoRFID() {
         if (uidExistente == uid) {
             Serial.println("Cartão reconhecido com UID: " + uid);
             googleSheets.enviarDados("RFID", uid);
+            enviarDadosMQTT(uid, "RFID");
             rele.destrancar();
             tempoDestrancado = millis();
             Serial.println("Acesso concedido por RFID.");

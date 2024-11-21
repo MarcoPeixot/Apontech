@@ -2811,12 +2811,24 @@ Os testes detalhados neste documento demonstram a capacidade de resposta do sist
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+| **#** | **Configuração do ambiente**                                  | **Ação do usuário**                                              | **Resposta esperada do sistema**                                              |
+|-------|---------------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| 01    | Sensor de leitor digital conectado e integrado ao sistema     | O usuário já anteriormente cadastrado posiciona o dedo no leitor digital | O sistema autentica o usuário, registra o horário de chegada ou saída e abre a porta, se estiver dentro do horário autorizado |
+| 02    | Sensor de leitor digital conectado e integrado corretamente, mas usuário não cadastrado | Um usuário que não está cadastrado no sistema tenta posicionar o dedo no leitor digital | O sistema exibe uma mensagem  informando que o usuário não está cadastrado e não realiza a abertura da porta |
+| 03    | Sensor de leitor digital conectado e integrado ao sistema, com horário de acesso restrito para o usuário cadastrado | O usuário posiciona o dedo no leitor digital fora do horário permitido   | O sistema exibe uma mensagem informando que o acesso está fora do horário autorizado e não realiza a abertura da porta |
+|04 | Sensor RFID conectado e integrado ao sistema corretamente | O usuário cadastrado aproxima o cartão RFID do leitor | O sistema autentica o usuário, registra o horário de entrada ou saída, e abre a porta, se estiver dentro do horário autorizado |
+| 05 | Sensor RFID conectado e integrado corretamente, mas cartão não cadastrado | Um usuário aproxima um cartão RFID que não está cadastrado no sistema | O sistema exibe uma mensagem informando que o cartão não está cadastrado e não realiza a abertura da porta |
+| 06 | Sensor RFID conectado e horário de acesso restrito para o usuário cadastrado | O usuário cadastrado aproxima o cartão RFID fora do horário permitido | O sistema exibe uma mensagem informando que o acesso está fora do horário autorizado e não realiza a abertura da porta |
+| 07     | Sistema configurado com mudança de senha diária ativia e senha correta é inserida  | O usuário insere a senha correta no teclado do sistema  | O sistema valida a senha, registra o horário de acesso e abre a porta.                 |
+| 08     | Sistema configurado com mudança de senha diária e senha incorreta é inserida   | O usuário insere a senha incorreta no teclado do sistema | O sistema exibe uma mensagem de erro, não registra o acesso e mantém a porta fechada.  |
+
+
+
+
+
+
+
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 

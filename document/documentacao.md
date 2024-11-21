@@ -1252,7 +1252,7 @@ colaboradores e alunos |
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+### 3.3.2. Requisitos Não Funcionais 	
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conforme apresentado na seção 3.3.1 sobre Requisitos Funcionais, esses requisitos descrevem o que o sistema deve realizar para cumprir seu propósito, ou seja, suas funcionalidades essenciais. Em contrapartida, os Requisitos Não Funcionais (RNFs) não definem funcionalidades diretamente, mas indicam como o sistema deve operar para alcançar o nível desejado de qualidade e desempenho. Os RNFs são, portanto, características que garantem que o software atenderá às expectativas do projeto em termos de eficiência, usabilidade, segurança e outros aspectos de qualidade.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, considere um sistema de vendas online. Um requisito funcional seria a capacidade do usuário de visualizar produtos e adicioná-los ao carrinho. Já um requisito não funcional poderia ser a exigência de que as páginas carreguem em no máximo 2 segundos. Esse RNF não define uma função específica, mas sim um atributo de desempenho que impacta diretamente a experiência do usuário, garantindo que o sistema seja ágil e responda de forma adequada.
@@ -1296,9 +1296,9 @@ colaboradores e alunos |
  
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF01 - Precisão na Identificação Biométrica </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 01| |
 |---| --- | 
 | Identificador | RNF01|
 | Categoria | Adequação funcional (precisão)
@@ -1311,6 +1311,7 @@ colaboradores e alunos |
 | Versão | 0.1 |
 | Prioridade | 1 |
 | Descrição do RNF | Sistema deve ser capaz de reconhecer corretamente as digitais cadastradas, mantendo uma margem de erro baixa. Esse nível de precisão reduz a ocorrência de falsos positivos (autorização indevida de um usuário não autorizado) e falsos negativos (rejeição de um usuário autorizado), assegurando confiabilidade e segurança no controle de acesso. A alta precisão contribui para uma experiência do usuário mais segura e eficiente, mantendo os padrões de qualidade exigidos para sistemas de identificação biométrica.
+| Demandas do Negócio | Garante confiabilidade no controle de acesso, um requisito fundamental para a segurança do Instituto |
 | Descrição da Categoria |Indica a necessidade de acurácia ao identificar corretamente as digitais. Esse aspecto de acurácia é essencial para garantir que a função biométrica funcione com precisão esperada, minimizando erros, assim evitando que não autorizados não entre no Instituto.
 
  
@@ -1319,9 +1320,9 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF02 - Tempo de Resposta na Identificação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 02| |
 |---| --- | 
 | Identificador | RNF02|
 | Categoria |  	Eficiência de Desempenho
@@ -1334,6 +1335,7 @@ colaboradores e alunos |
 | Versão | 0.1 |
 | Prioridade | 4 |
 | Descrição do RNF | Quando o sistema não identificar a digital, o usuário deverá ser notificado com uma luz vermelha. Caso o usuário coloque novamente sua digital e o sistema a reconheça, a luz deve mudar de vermelha para verde em menos de 2 segundos.
+| Demandas do Negócio |Reduz filas e melhora a experiência dos usuários no controle de acesso |
 | Descrição da Categoria |O aspecto de qualidade é a Eficiência de Performance, mais especificamente o subatributo de Comportamento do Tempo, que abrange o tempo de resposta e processamento. Nesse caso, o requisito define um limite de tempo para que a ação de mudança de luz ocorra após a verificação da digital. A luz deve mudar de vermelha para verde em menos de 2 segundos, estabelecendo um tempo de resposta claro para a transição visual no sistema de biometria. 
 
 
@@ -1343,9 +1345,9 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF03 - Confiabilidade no Registro de Dados </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 03| |
 |---| --- | 
 | Identificador | RNF03|
 | Categoria |  Confiabilidade
@@ -1357,18 +1359,18 @@ colaboradores e alunos |
 | Autor da Última Alteração | Karine Paixão |
 | Versão | 0.1 |
 | Prioridade | 2 |
-| Descrição do RNF | O sistema deve realizar salvamentos automáticos frequentemente das presença, de modo que, em caso de queda de internet, os dados registrados até o momento não sejam perdidos. Além disso, ao reiniciar, o sistema deve ser capaz de recuperar as informações de presença registradas antes da interrupção. Esse recurso de recuperabilidade assegura que o Instituto não perca informações sobre a presença dos alunos e colaboradores, mesmo em eventos imprevistos, como falhas de internet ou quando houver reinicializações o sistema.
-| Descrição da Categoria |O aspecto de qualidade é Confiabilidade, mais especificamente a subcaracterística de Recuperabilidade. O sistema é projetado para ser para ser confiável porque, ao salvar automaticamente as informações de presença e recuperá-las em caso de interrupção, ele garante que o funcionamento do sistema e a integridade dos dados não sejam comprometidos, mesmo após uma falha. Essa capacidade de salvar e restaurar dados com rapidez após uma falha demonstra que o sistema pode continuar de onde parou, sem perda de informações.
-
+| Descrição do RNF | O sistema deve assegurar que todas as informações de presença sejam registradas de forma confiável e estejam disponíveis em caso de falhas no sistema, como quedas de conexão ou reinicializações |
+| Demandas do Negócio | Garante a integridade e rastreabilidade dos dados, indispensáveis para auditorias e conformidade institucional |
+| Descrição da Categoria | A confiabilidade garante que o sistema mantenha os dados íntegros, mesmo em condições adversas, alinhando-se às demandas de segurança e continuidade operacional |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF04 - Feedback Visual para Orientação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 04 | |
 |---| --- | 
 | Identificador | RNF04|
 | Categoria | Usabilidade
@@ -1381,6 +1383,7 @@ colaboradores e alunos |
 | Versão | 0.1 |
 | Prioridade | 6 |
 | Descrição do RNF |  O sistema deve exibir uma mensagem, como "Aguarde", para informar ao usuário que ele deve esperar até que um colaborador libere a entrada. A mensagem deve ser clara e legível, permitindo que visitantes, como pais de alunos, compreendam facilmente a orientação de espera. Além disso, deve estar em local visível e com fácil leitura, garantindo que os visitantes saibam que sua presença foi registrada e que um colaborador será notificado para abrir a porta.
+| Demandas do Negócio | Promove uma interação fluida e reduz a necessidade de intervenção humana, otimizando o fluxo operacional |
 | Descrição da Categoria |O requisito RNF04 está relacionado à Usabilidade pois foca em como a informação é apresentada e compreendida pelos visitantes durante a interação com o sistema de biometria. Garantir que a mensagem "Aguarde" seja exibida de forma clara e visível promove uma comunicação visual acessível, ajudando o usuário a entender rapidamente que deve aguardar a autorização de um colaborador. Esse aspecto melhora a experiência do usuário, especialmente para aqueles que não estão familiarizados com o sistema, pois facilita a interação, evita frustrações e reduz a necessidade de assistência adicional.
 
 
@@ -1390,9 +1393,9 @@ colaboradores e alunos |
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y -RNF05 - Segurança dos Dados Biométricos </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 05 | |
 |---| --- | 
 | Identificador | RNF05|
 | Categoria | Segurança
@@ -1405,6 +1408,7 @@ colaboradores e alunos |
 | Versão | 0.1 |
 | Prioridade | 3 |
 | Descrição do RNF | Os dados biométricos capturados, as impressões digitais, devem ser protegidos imediatamente após a captura e armazenados em um banco de dados seguro. Essa medida garante que informações sensíveis dos usuários não sejam acessadas ou comprometidas, em conformidade com regulamentações de proteção de dados.
+| Demandas do Negócio | Assegura conformidade com leis de proteção de dados e aumenta a confiança dos usuários |
 | Descrição da Categoria |O aspecto de qualidade é a Segurança, mais precisamente Confidencialidade. A criptografia dos dados biométricos impede que informações pessoais dos usuários sejam expostas ou manipuladas, assegurando a privacidade e a proteção de dados em conformidade com leis de segurança de informações, como a LGPD.
 
 
@@ -1412,9 +1416,9 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF06 - Exibição e Resolução de Erros </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 06 | |
 |---| --- | 
 | Identificador | RNF06|
 | Categoria | Usabilidade e Manutenibilidade
@@ -1427,6 +1431,7 @@ colaboradores e alunos |
 | Versão | 0.1 |
 | Prioridade | 7 |
 | Descrição do RNF |  Em caso de erro, como uma digital não reconhecida, o sistema deve exibir uma mensagem clara, como "Digital não reconhecida" e fornecer instruções básicas, como "Tente novamente ou registre sua digital". Essa comunicação ajuda os usuários a entender a natureza do problema e como resolvê-lo rapidamente.
+| Demandas do Negócio |Melhora a autonomia dos usuários e reduz o suporte técnico necessário |
 | Descrição da Categoria |Este requisito foca na Usabilidade e Manutenibilidade, ajudando usuários e administradores a identificar e resolver problemas de forma eficiente.
 
 
@@ -1436,7 +1441,7 @@ colaboradores e alunos |
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 07 | |
 |---| --- | 
 | Identificador | RNF07|
 | Categoria | Portabilidade
@@ -1453,6 +1458,7 @@ colaboradores e alunos |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
+
 
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
 <div align="center">

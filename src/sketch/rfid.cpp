@@ -4,7 +4,7 @@
 RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
     : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
 
-// Função para inicializar a EEPROM e definir o tamanho desejado (ex.: 512 bytes)
+// Função para inicializar a EEPROM e definir o tamanho desejado
 void RFID::initEEPROM(int size) {
     EEPROM.begin(size);
 }

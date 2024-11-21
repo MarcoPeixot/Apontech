@@ -15,15 +15,12 @@ class Biometria {
   public:
     Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay);  // Altere o tipo do parâmetro para LCD*
     bool cadastrarDigital(int id); 
-    int verificarDigital();      
+    int verificarDigital();
+    int verificarDigitalCadastrada();      
     bool atualizarDigital(int id);
     bool deletarDigital(int id);         
     bool inicializar();
     int getUltimoID();
-
-    void destrancarRele() { rele.destrancar(); }
-    void trancarRele() { rele.trancar(); }
-    void atualizarRele() { rele.atualizar(); }
 };
 
 #endif

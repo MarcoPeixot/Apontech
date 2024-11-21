@@ -10,7 +10,7 @@ public:
     void mensagemInicial();
     void atualizarDisplaySenha(const String &senhaDigitada);
     void atualizarDisplayTipoAcesso(int i);
-    void atualizarDisplay();
+    void atualizarDisplay(unsigned long lastInteractionTime);
 };
 
 #endif

@@ -53,6 +53,7 @@ String modoAcesso;
 String senhaAtual = "";
 bool cadastroEmAndamento = false;
 
+// Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
@@ -76,7 +77,7 @@ void wait (int tempoDelay){
     }
 }
 
-// Função para exibir o menu principal
+// Função para exibir o menu
 void exibirMenu() {
     lcd.clear();
     lcd.print("Escolha modo:");
@@ -260,6 +261,7 @@ void validarAcessoSenha() {
         if (tecla == '#') {
             if (senhaAtual == "1234") {
                 googleSheets.enviarDados("Senha", "1234");
+                enviarDadosMQTT(senhaAtual, "Senha");
                 rele.destrancar();
                 tempoDestrancado = millis();
                 Serial.println("Acesso concedido por senha.");
@@ -267,7 +269,6 @@ void validarAcessoSenha() {
                 lcd.print("Acesso concedido!");
                 senhaAtual = "";
                 lastInteractionTime = millis();
-                enviarDadosMQTT(senhaAtual, "Senha");
             } else {
                 Serial.println("Senha incorreta.");
                 lcd.clear();
@@ -308,22 +309,13 @@ void cadastrar(){
 }
 
 void enviarDadosMQTT (String id, String tipoDeAcesso){
-    // Create a JSON document 
     StaticJsonDocument<200> doc;
-    
-    // Create a nested object
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
     data["Tipo de Acesso"] = tipoDeAcesso;
-    
-    // Serialize JSON to a string
     String jsonString;
     serializeJson(doc, jsonString);
-    
-    // Print the JSON string
     Serial.println(jsonString);
-
-    // Convert String to const char* and publish the JSON string on the MQTT topic
     client.publish(topic, jsonString.c_str());
 }
 

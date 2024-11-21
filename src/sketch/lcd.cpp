@@ -9,9 +9,9 @@ void LCD::LCDBegin() {
 void LCD::mensagemInicial() {
     clear();
     setCursor(0, 0);
-    print("Utilize sua forma");
+    print("Utilize sua");
     setCursor(0, 1);
-    print("de acesso.");
+    print("forma de acesso.");
 }
 
 void LCD::atualizarDisplaySenha(const String &senhaDigitada) {

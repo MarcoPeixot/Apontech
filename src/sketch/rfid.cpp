@@ -47,8 +47,6 @@ bool RFID::verificarCartao() {
         }
         
         Serial.println("Cartão não reconhecido.");
-    } else {
-        Serial.println("Nenhum cartão detectado.");
     }
     return false;
 }

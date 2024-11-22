@@ -32,3 +32,7 @@ String Teclado::getSenhaDigitada() {
 void Teclado::limparSenha() {
   senhaDigitada = "";
 }
+
+int Teclado::verificarTeclado(){
+  
+}

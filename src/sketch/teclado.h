@@ -19,6 +19,7 @@ class Teclado {
     void apagarUltimaTecla();
     String getSenhaDigitada();
     void limparSenha();
+    int verificarTeclado();
 };
 
 #endif

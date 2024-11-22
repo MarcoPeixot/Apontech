@@ -23,7 +23,7 @@
 
 # <a name="c1"></a>1. Introdução
 
-&nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
+&nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, localizada no Rio de Janeiro - Lapa é dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
 
 &nbsp;&nbsp;&nbsp;&nbsp;O problema identificado no Instituto está relacionado à gestão manual da presença dos alunos. O processo atual de controle de entrada e saída nas dependências é pouco eficiente e suscetível a falhas. Assim, é necessária uma solução que automatize a metrificação da presença dos alunos e colaboradores de forma ágil e precisa, permitindo um acompanhamento mais eficiente.
 
@@ -194,8 +194,8 @@
 
 - **Ambiente de ensino inovador e transformador:** O Instituto Apontar conta com métodos de ensino alternativos, mais adaptados para jovens superdotados; Tomam vantagem de novas metodologias e tecnologias para aprimorar o ensino, tornando o aprendizado em uma experiência mais estimulante e interativa;
 - **Oportunidades e apoio para alunos e famílias de baixa renda:** A organização tem missão social clara e bem definida, preenchendo lacuna importante no sistema educacional ao fornecer recursos adequados para famílias de baixa renda, inclusive em relação a estudos, permitindo acesso a ensino muito mais vigoroso comparado ao ensino público.
-- **Alto índice de sucesso em competições:** As metodologias implementadas pelo instituto são validadas pelos resultados obtidos pelos seus alunos em competições de conhecimento e vestibulares, expondo em suas redes sociais numerosas medalhas e placares com os nomes de seus estudantes.
-- **Diversidade de parceiros:** Por se tratar de uma ONG, o instituto garante maior estabilidade ao receber fundos de uma grande variedade de parceiros, reduzindo os impactos de cessações de doações repentinas.
+- **Alto índice de sucesso em competições:** As metodologias implementadas pelo instituto são validadas pelos resultados obtidos. Nos últimos anos, os alunos conquistaram mais de 100 medalhas em olimpíadas de conhecimento, incluindo o primeiro lugar em Olimpíadas de Matemática. Além disso, obtiveram aprovação em vestibulares de destaque, como os da UERJ e UFRJ, e se destacaram em competições como a FEBRACE.
+- **Diversidade de parceiros:** Por se tratar de uma ONG, o instituto garante maior estabilidade financeira ao contar com o apoio de mais de 20 parceiros, incluindo grandes nomes como Rede Globo, Visagio e Vinci Partners, entre outros. Essa diversidade de parceiros ajuda a reduzir os impactos de cessações repentinas de doações.
 
 **Fraquezas (_Weakness_):**
 
@@ -308,16 +308,16 @@
 
 #### 2. Dores do Cliente:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos  os desafios, riscos, frustrações e obstáculos que o cliente encontra ao tentar realizar suas tarefas. Identificar as dores nos ajuda e criar soluções para minimizá-las ou eliminá-las.
-- **Processo manual e sujeito a erros:** O controle atual é feito de forma manual, o que consome tempo e pode levar a erros de registro e dificuldade de monitoramento 
+- **Processo manual e sujeito a erros:** O controle atual de presença é realizado manualmente pelos professores, o que gera frustração e cansaço, já que o processo é demorado e pode levar a erros de registro. Esse método manual também dificulta o monitoramento em tempo real,  pois eles não têm uma visão clara e imediata da presença dos alunos e do desempenho durante as aulas.
 - **Falta de relatórios em tempo real:** Os dados de presença e frequência não estão prontamente disponíveis, exigindo uma busca manual e atrasando o acompanhamento.
-- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores.
+- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores. Assim geremos um ambiente onde as pessoas não se sentem seguras.
 
 
 #### 3. Ganhos do Cliente:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes.
-- **Automação e precisão:** O sistema automatizado garantirá que todas as entradas e saídas sejam registradas com precisão, sem necessidade de intervenção manual, melhorando a eficiência.
-- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores
-- **Integração com Google Workspace:** A integração automática com planilhas facilita o acesso e a análise dos dados, permitindo maior flexibilidade no acompanhamento e na geração de relatórios personalizados.
+- **Automação e precisão:** Com a automatização, espera-se uma redução de até 80% no tempo gasto com o registro manual de presença, melhorando a precisão e eficiência.
+- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores. 
+- **Integração com Google Workspace:** AA integração com o Google Workspace permitirá que os dados sejam acessados de forma mais ágil e organizada, com um aumento de 50% na produtividade dos colaboradores responsáveis pela análise de frequência.
 - **Maior Segurança com Verificação Automática:** Com a automatização do controle de acesso por biometria, o processo de identificação será mais ágil e preciso. Isso será bom, pois apenas pessoas autorizadas podem entrar, reduzindo o risco de erros humanos e aumentando a segurança no Instituto.
 
 
@@ -368,7 +368,7 @@
 
 Numeração|Descrição do risco|
 ---|---|
-1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
+1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais. 
 2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
 3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
 4  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
@@ -399,16 +399,17 @@ Numeração|Descrição da oportunidade|
 <sup>Quadro 3 - Tabela de mitigação de ameaças</sup>
 
 
-Ameaça |Ação de mitigação|
----|---|
-1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
-2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
-3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
-4  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
-5  | Realizar verificações periódicas dos componentes físicos.
-6  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
-7  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
-8 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+| **Ameaça** | **Ação de Mitigação** | **Responsáveis da Mitigação** |
+|------------|----------------------|------------------------------|
+| 1          | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios. | Isadora                      |
+| 2          | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso. | Karine                       |
+| 3          | Garantir conformidade com a LGPD para assegurar a proteção de dados. | Daniel                       |
+| 4          | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento. | Lucas                        |
+| 5          | Realizar verificações periódicas dos componentes físicos. | Giovanna                     |
+| 6          | Utilizar ferramentas de segurança digital, como antivírus e firewall. | Sophia                       |
+| 7          | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes. | Daniel                       |
+| 8          | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício. | Sophia                       |
+
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>

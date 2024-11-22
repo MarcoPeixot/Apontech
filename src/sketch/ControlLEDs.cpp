@@ -22,8 +22,8 @@ void ControlLEDs::desligarLED() {
     digitalWrite(ledPin, ledState);
 }
 
-void ControlLEDs::atualizarLED() {
-    if (ledState == HIGH && (millis() - ledOnTime >= screenTimeout)) {
+void ControlLEDs::atualizarLED(unsigned long tempoLigado) {
+    if (ledState == HIGH && (millis() - tempoLigado >= screenTimeout)) {
         desligarLED();
     }
 }

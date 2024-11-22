@@ -128,8 +128,6 @@
       } else {
         Serial.println("Erro ao processar imagem.");
       }
-    } else {
-      Serial.println("Erro ao capturar imagem.");
     }
     return -1;
   }

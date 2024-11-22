@@ -32,6 +32,7 @@ const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 15;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
+const int LED_PIN = 15;
 
 // Configuração do teclado matricial
 byte pinosLinhas[4] = {12, 13, 14, 27};
@@ -47,6 +48,7 @@ char teclas[4][4] = {
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+ControlLEDs led(LED_PIN);
 Biometria biometria(Serial2, PINO_RELE, &lcd);
 Teclado teclado(pinosLinhas, pinosColunas, teclas);
 String modoAcesso;
@@ -217,6 +219,7 @@ void validarAcessoDigital() {
         googleSheets.enviarDados("Biometria", String(idBiometria));
         enviarDadosMQTT(String(idBiometria), "Biometria");
         rele.destrancar();
+        led.ligarLED();
         tempoDestrancado = millis();
         Serial.println("Acesso concedido por digital.");
         lcd.clear();
@@ -236,6 +239,7 @@ void validarAcessoRFID() {
             googleSheets.enviarDados("RFID", uid);
             enviarDadosMQTT(uid, "RFID");
             rele.destrancar();
+            led.ligarLED();
             tempoDestrancado = millis();
             Serial.println("Acesso concedido por RFID.");
             lcd.clear();
@@ -263,6 +267,7 @@ void validarAcessoSenha() {
                 googleSheets.enviarDados("Senha", "1234");
                 enviarDadosMQTT(senhaAtual, "Senha");
                 rele.destrancar();
+                led.ligarLED();
                 tempoDestrancado = millis();
                 Serial.println("Acesso concedido por senha.");
                 lcd.clear();
@@ -326,6 +331,7 @@ void setup() {
     SPI.begin();
     rfid.RFIDBegin();
     rfid.initEEPROM(512);
+    led.begin();
     biometria.inicializar();
 
     // Inicializar o Wi-Fi
@@ -360,6 +366,7 @@ void loop() {
     tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);
+    led.atualizarLED(tempoDestrancado);
     //validarAcessoDigital();
     validarAcessoRFID();
     validarAcessoSenha();

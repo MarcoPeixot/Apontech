@@ -1600,7 +1600,9 @@ colaboradores e alunos |
 
 ### 3.3.4. Arquitetura da Solução
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+_Vídeo de explicação sobre a arquitetura da solução: [Vídeo](https://drive.google.com/drive/folders/1qjc2Q2h90f_GrbRa9lIZUZGgHgkev-ay?usp=sharing)_
+
+_Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAGWZjpy5YM/o5ZsDPRFB1EqnNFNmJ9JXA/edit?utm_content=DAGWZjpy5YM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)_
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de solução é uma estrutura que envolve o planejamento, a definição e a implementação de sistemas de informação que atendam aos requisitos específicos de uma organização. Para isso, ela estabelece a estrutura de software e hardware necessária, seleciona as tecnologias apropriadas e integra sistemas existentes para criar uma solução, dessa forma o objetivo principal é alinhar as necessidades de negócios com as capacidades tecnológicas, garantindo que os sistemas de informação sejam eficientes, seguros e escaláveis. 
 
@@ -3344,7 +3346,7 @@ Sendo assim, para uso do MQTT foi seguidos os seguintes passos e configurações
 
 </div>
 
-Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4).
+Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
 
 #### 3.4.3.1. Casos de Teste
 

@@ -32,6 +32,7 @@ const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 15;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
+const int LED_PIN = 15;
 
 // Configuração do teclado matricial
 byte pinosLinhas[4] = {12, 13, 14, 27};
@@ -47,12 +48,14 @@ char teclas[4][4] = {
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+ControlLEDs led(LED_PIN);
 Biometria biometria(Serial2, PINO_RELE, &lcd);
 Teclado teclado(pinosLinhas, pinosColunas, teclas);
 String modoAcesso;
 String senhaAtual = "";
 bool cadastroEmAndamento = false;
 
+// Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
@@ -69,14 +72,14 @@ void conectarWiFi() {
 }
 
 void wait (int tempoDelay){
-    lastInteractionTime = millis();
+    unsigned long tempoInicial = millis();
     tempoAtual = millis();
-    while (tempoAtual - lastInteractionTime < tempoDelay){
+    while (tempoAtual - tempoInicial < tempoDelay){
         tempoAtual = millis();
     }
 }
 
-// Função para exibir o menu principal
+// Função para exibir o menu
 void exibirMenu() {
     lcd.clear();
     lcd.print("Escolha modo:");
@@ -210,22 +213,30 @@ void cadastrarRFID(){
     cadastroEmAndamento = false;
 }
 
+void liberarAcesso(){
+  rele.destrancar();
+  led.ligarLED();
+  tempoDestrancado = millis();
+  Serial.println("Acesso concedido.");
+  lcd.clear();
+  lcd.print("Acesso concedido!");
+  lastInteractionTime = millis();
+}
+
 void validarAcessoDigital() {
     int digitalLida = biometria.verificarDigital();
     if (digitalLida != -1){
-      int idBiometria = biometria.verificarDigital();
+      int idBiometria = biometria.verificarDigitalCadastrada();
       if (idBiometria != -1) {
           googleSheets.enviarDados("Biometria", String(idBiometria));
           enviarDadosMQTT(String(idBiometria), "Biometria");
-          rele.destrancar();
-          tempoDestrancado = millis();
-          Serial.println("Acesso concedido por digital.");
-          lcd.clear();
-          lcd.print("Acesso concedido!");
-          lastInteractionTime = millis();
+          liberarAcesso();
       } else {
           lcd.clear();
-          lcd.print("Digital nao reconhecida.");
+          lcd.setCursor(0, 0);
+          lcd.print("Digital nao");
+          lcd.setCursor(0, 1);
+          lcd.print("reconhecida.");
           lastInteractionTime = millis();
       }
     }
@@ -241,40 +252,29 @@ void validarAcessoRFID() {
             Serial.println("Cartão reconhecido com UID: " + uid);
             googleSheets.enviarDados("RFID", uid);
             enviarDadosMQTT(uid, "RFID");
-            rele.destrancar();
-            tempoDestrancado = millis();
-            Serial.println("Acesso concedido por RFID.");
-            lcd.clear();
-            lcd.print("Acesso concedido!");
-            lastInteractionTime = millis();
+            liberarAcesso();
         } else {
             Serial.println("Cartão não reconhecido.");
             lcd.clear();
-            lcd.print("Cartão não reconhecido.");
+            lcd.setCursor(0, 0);
+            lcd.print("Cartao nao ");
+            lcd.setCursor(0, 1);
+            lcd.print("reconhecido.");
             lastInteractionTime = millis();
         }
-    } else {
-        Serial.println("Nenhum cartão detectado.");
     }
 
 }
 
-
 void validarAcessoSenha() {
     tecla = teclado.obterTecla();
     if (tecla && tecla != 'C') {
-        lcd.print("Senha");
         if (tecla == '#') {
             if (senhaAtual == "1234") {
                 googleSheets.enviarDados("Senha", "1234");
-                rele.destrancar();
-                tempoDestrancado = millis();
-                Serial.println("Acesso concedido por senha.");
-                lcd.clear();
-                lcd.print("Acesso concedido!");
-                senhaAtual = "";
-                lastInteractionTime = millis();
                 enviarDadosMQTT(senhaAtual, "Senha");
+                liberarAcesso();
+                senhaAtual = "";
             } else {
                 Serial.println("Senha incorreta.");
                 lcd.clear();
@@ -300,7 +300,9 @@ void validarAcessoSenha() {
             lcd.setCursor(0, 0);
             lcd.print("Senha: ");
             lcd.setCursor(0, 1);
-            lcd.print(String(senhaAtual.length(), '*'));
+            for (int i = 0; i < senhaAtual.length(); i++){
+              lcd.print("*");
+            }
         }
         lastInteractionTime = millis();
     }
@@ -313,22 +315,13 @@ void cadastrar(){
 }
 
 void enviarDadosMQTT (String id, String tipoDeAcesso){
-    // Create a JSON document 
     StaticJsonDocument<200> doc;
-    
-    // Create a nested object
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
     data["Tipo de Acesso"] = tipoDeAcesso;
-    
-    // Serialize JSON to a string
     String jsonString;
     serializeJson(doc, jsonString);
-    
-    // Print the JSON string
     Serial.println(jsonString);
-
-    // Convert String to const char* and publish the JSON string on the MQTT topic
     client.publish(topic, jsonString.c_str());
 }
 
@@ -339,6 +332,7 @@ void setup() {
     SPI.begin();
     rfid.RFIDBegin();
     rfid.initEEPROM(512);
+    led.begin();
     biometria.inicializar();
 
     // Inicializar o Wi-Fi
@@ -373,6 +367,7 @@ void loop() {
     tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);
+    led.atualizarLED(tempoDestrancado);
     validarAcessoDigital();
     validarAcessoRFID();
     validarAcessoSenha();

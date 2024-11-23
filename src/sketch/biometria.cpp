@@ -43,7 +43,6 @@
       } else if (p == FINGERPRINT_OK) {
         Serial.println("Imagem capturada!");
       } else {
-        Serial.println("Erro ao capturar imagem.");
         return false;
       }
     }

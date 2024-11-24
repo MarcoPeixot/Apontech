@@ -8,22 +8,75 @@
 
 ## Sumário
 
-[1. Introdução](#c1)
+[1. Introdução](#1-introdução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[1.1. Objetivos](#11-objetivos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[1.2. Proposta da solução](#12-proposta-da-solução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[1.3. Justificativa](#13-justificativa)<br>
 
-[2. Metodologia](#c2)
 
-[3. Desenvolvimento e Resultados](#c3)
+[2. Metodologia](#2-metodologia)
 
-[4. Conclusões e Recomendações](#c4)
+[3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[3.1. Domínio de Fundamentos de Negócio](#31-domínio-de-fundamentos-de-negócio)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.1. Contexto da Indústria](#311-contexto-da-indústria)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.2. Análise SWOT](#312-análise-swot)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3. Descrição da Solução a ser Desenvolvida](#313-descrição-da-solução-a-ser-desenvolvida)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3.1. Qual é o problema a ser resolvido](#3131-qual-é-o-problema-a-ser-resolvido)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3.2. Qual a solução proposta (visão de negócios)](#3132-qual-a-solução-proposta-visão-de-negócios)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3.3. Como a solução proposta deverá ser utilizada](#3133-como-a-solução-proposta-deverá-ser-utilizada)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3.4 Quais os benefícios trazidos pela solução proposta](#3134-quais-os-benefícios-trazidos-pela-solução-proposta)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.3.5. Qual será o critério de sucesso e qual medida será utilizada para o avaliar](#3135-qual-será-o-critério-de-sucesso-e-qual-medida-será-utilizada-para-o-avaliar)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.4. Value Proposition Canvas](#314-value-proposition-canvas)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.5. Matriz de Riscos](#315-matriz-de-riscos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6 Política de Privacidade de acordo com a LGPD](#316-política-de-privacidade-de-acordo-com-a-lgpd)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.1. Informações gerais sobre a empresa/organização](#3161-informações-gerais-sobre-a-empresa--organização)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.2. Informações sobre o tratamento de dados](#3162-informações-sobre-o-tratamento-de-dados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.3. Quais são os dados coletados](#3163-quais-são-os-dados-coletados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.4. Onde os dados são coletados](#3164-onde-os-dados-são-coletados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.5 Para quais finalidades os dados serão utilizados](#3165-para-quais-finalidades-os-dados-serão-utilizados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.6 Onde os dados ficam armazenados](#3166-onde-os-dados-ficam-armazenados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.7 Qual o período de armazenamento dos dados (retenção)](#3167-qual-o-período-de-armazenamento-dos-dados-retenção)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.8 Uso de cookies e/ou tecnologias semelhantes](#3168-uso-de-cookies-eou-tecnologias-semelhantes)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)](#3169-com-quem-esses-dados-são-compartilhados-parceiros-fornecedores-subcontratados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa](#31610-informações-sobre-medidas-de-segurança-adotadas-pela-empresa)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários](#31611-orientações-sobre-como-a-empresaorganização-atende-aos-direitos-dos-usuários)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos](#31612-informações-sobre-como-o-titular-de-dados-pode-solicitar-e-exercer-os-seus-direitos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização](#31613-informações-de-contato-do-data-protection-officer-dpo-ou-encarregado-de-proteção-de-dados-da-organização)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.7. Bill of Material (BOM)](#317-bill-of-material-bom)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[3.2. Domínio de Fundamentos de Experiência de Usuário](#32-domínio-de-fundamentos-de-experiência-de-usuário)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.2.1. Personas](#321-personas)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.2.2. Jornada do Usuário e Storyboard](#322-jornada-do-usuário-e-storyboard)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[3.3. Solução Técnica](#33-solução-técnica)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.1. Requisitos Funcionais](#331-requisitos-funcionais)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.2. Requisitos Não Funcionais](#332-requisitos-não-funcionais)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.4. Arquitetura da Solução](#334-arquitetura-da-solução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.5. Arquitetura do Protótipo](#335-arquitetura-do-protótipo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.6. Arquitetura Refinada da Solução](#336-arquitetura-refinada-da-solução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[3.4. Resultados](#34-resultados)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi](#341protótipo-inicial-do-projeto-usando-o-simulador-wokwi)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1.1. Explicação Técnica](#3411-explicação-técnica)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1.2. Detalhamento do Código](#3412-detalhamento-do-código)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1.3. Casos de Teste](#3413-casos-de-teste)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1.4. Simulação Física](#3414-simulação-física)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.2. Protótipo Físico do Projeto (offline)](#342-protótipo-físico-do-projeto-offline)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.2.1. Explicação Técnica](#3421-explicação-técnica)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.2.2. Detalhamento do Código](#3422-detalhamento-do-código)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.2.3. Casos de Teste](#3423-casos-de-teste)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3. Protótipo do Projeto com MQTT e I2C](#343-protótipo-do-projeto-com-mqtt-e-i2c)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3.1. Casos de Teste](#3431-casos-de-teste)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4. Protótipo Físico do Projeto (online)](#344-protótipo-físico-do-projeto-online)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5. Protótipo Final do Projeto](#345-protótipo-final-do-projeto)<br>
 
-[5. Referências](#c5)
+[4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
+
+[5. Referências](#5-referências)
 
 <br>
 
 
 # <a name="c1"></a>1. Introdução
 
-&nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
+&nbsp;&nbsp;&nbsp;&nbsp;O projeto consiste no desenvolvimento de uma solução de Internet das Coisas (IoT) em parceria com o Instituto Apontar, uma instituição fundada em 1950, localizada no Rio de Janeiro - Lapa é dedicada a apoiar, auxiliar e acompanhar crianças e jovens com altas habilidades/superdotação. O Instituto é uma referência na área educacional e trabalha para promover o desenvolvimento dessas crianças e jovens, contribuindo para o fortalecimento de suas competências e habilidades.
 
 &nbsp;&nbsp;&nbsp;&nbsp;O problema identificado no Instituto está relacionado à gestão manual da presença dos alunos. O processo atual de controle de entrada e saída nas dependências é pouco eficiente e suscetível a falhas. Assim, é necessária uma solução que automatize a metrificação da presença dos alunos e colaboradores de forma ágil e precisa, permitindo um acompanhamento mais eficiente.
 
@@ -68,9 +121,70 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;Por fim, ao oferecer um sistema que pode ser expandido no futuro para outras tecnologias biométricas, como reconhecimento facial, a solução se mostra flexível e adaptável às necessidades futuras do Instituto. O diferencial dessa solução está em sua capacidade de integração com ferramentas já conhecidas pela equipe do Instituto, como o Google Workspace, e em sua potencial escalabilidade para incorporar novos recursos conforme o projeto evolui.
 
-# <a name="c2"></a>2. Metodologia (sprint 3)
+# <a name="c2"></a>2. Metodologia
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&nbsp;&nbsp;&nbsp;&nbsp; O ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [[K]](#k-panigassi-rogério--método-para-especificação-e-modelagem-de-processos-de-fábrica-de-software-usando-rm-odp-e-bpm-2007-httpswwwtesesuspbrtesesdisponiveis33141tde-19072007-151910publicopanigassirdissert2007pdf).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Um dos principais componentes do ODP é o RM-ODP (Reference Model for Open Distributed Processing), que define um modelo de referência para sistemas distribuídos. Esse modelo de referência descreve diretrizes e padrões para projetar sistemas de forma que eles sejam abertos (utilizam padrões abertos que promovem portabilidade e interoperabilidade), integrados (permite a fácil incorporação com outros sistemas), flexíveis (fáceis de serem evoluídos por meio da incorporação de novas tecnologias ou configurações dinâmicas), seguros (utiliza recursos e dados do sistema com segurança), entre outros [[J]](#j-becerra-jorge-lr-et-al-arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissão-de-energia-elétrica-paulista-jan-2016-wwwcgtiorgbrpublicacoeswp-contentuploads201601arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissacc83o-de-energia-elecc81trica-paulistapdf).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Entretanto, obter todos esses atributos é uma tarefa complexa, e exige diversas atividades de modelagem, especificação, padronização de conceitos, arquitetura e níveis de conformidade. Para isso, o RM-ODP organiza a modelagem em cinco visões arquiteturais, de forma a endereçar todas as preocupações [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024). Essas visões compreendem:
+
+1. **Empresa**: define a visão do contexto em que o sistema vai ser projetado e implantado, tendo como foco os objetivos, regras de negócios e políticas que irão receber o suporte do sistema a ser desenvolvido. Sendo assim, a ênfase está nas unidades de negócio e nas unidades sociais, como pessoas que irão especificar o sistema, organizações comerciais, ou entidades governamentais [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+2. **Informação**: está relacionado com informação que é armazenada e processada pelo sistema, e fornece um modelo comum que pode ser referenciado por todas as partes da organização. Sendo assim, esse ponto de vista, pode evitar a ocorrência de divergências no uso das informações, como ocorre em sistemas integrados [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).  
+
+3. **Computação**: esse ponto de vista visa definir as funcionalidades do sistema e a arquitetura que realiza essas funcionalidades, sendo assim, elas são definidas por meio dos serviços e como esses servços são realizados internamente. Dessa forma, essa visão fornece a disposição de um sistema em objetos que interagem em interfaces, permitindo uma futura divisão para distribuição [[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+4. **Engenharia**: enquanto a computação habilita implicitamente a distribuição, o ponto de vista da engenharia evidencia explicitamente essa distribuição. Sendo assim, essa visão tem como foco a definição da infraestrutura necessária para fornecer suporte à distribuição, fornecendo um conjunto de serviços de comunicação e outros serviços de suporte para a aplicação, com isso, é possível evitar que o sistema fique dependente de plataformas ou mecanismos de infraestrutura[[L]](#l-reference-model-of-open-distributed-processing--rm-odp-2023-httpsedisciplinasuspbrpluginfilephp7621933mod_resourcecontent18-rm-odp-22-03-2023pdf).
+
+5. **Tecnologia**: tem como foco a construção do sistema, detalhando as tecnologias específicas, como hardware e software, que serão utilizadas para implementar um sistema. Dessa forma, esse ponto de vista representa os componentes de hardware e software do sistema, e a tecnologia de comunicação que permite a ligação entre os componentes [[I]](#i-ianjoyner-open-distributed-processing-unplugged--4-viewpoints-medium-29-sept-2024-mediumcomianjoyneropen-distributed-processing-unplugged-687d4ca6159f-accessed-13-nov-2024).
+
+&nbsp;&nbsp;&nbsp;&nbsp; Esses pontos de vista podem se relacionar de duas maneiras, sendo essas representadas pelas imagens abaixo.
+
+
+<div align="center">
+
+<sub>Figura X - Primeira Representação da Metodologia RM-ODP</sub>
+
+<img src="../assets/metodologiaRM2.png" width="100%">
+
+<sup>Fonte: Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” (2024)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X - Segunda Representação da Metodologia RM-ODP</sub>
+
+<img src="../assets/metodologiaRM.png" width="100%">
+
+<sup>Fonte: Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme exposto, as duas imagens ilustram o modelo de referência RM-ODP e a relação entre suas cinco visões arquiteturais com as etapas de desenvolvimento de sistemas distribuídos.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Na primeira imagem, cada camada representa uma etapa do desenvolvimento de um sistema, desde a análise de requisitos até a implementação:
+
+1. Requirements Analysis (Análise de Requisitos): No topo, há a visão Enterprise (Empresarial), que estabelece as políticas e objetivos gerais do sistema, onde são definidos os requisitos do sistema no contexto organizacional e de negócio, visando entender o propósito do sistema.
+
+2. Functional Specification (Especificação Funcional): nessa seção entram as visões Information (Informação) e Computational (Computacional). Na qual, a visão de Informação define a estrutura e o gerenciamento dos dados, além de como as informações são organizadas. Enquanto a visão Computacional descreve como os diferentes componentes do sistema interagem entre si, tratando das funções que o sistema deve realizar.
+
+3. Design (Projeto): A visão de Engenharia é usada para projetar a infraestrutura que permitirá a distribuição e a conectividade dos componentes do sistema. Nessa etapa, são considerados aspectos como comunicação, sincronização e o meio físico de distribuição.
+
+4. Implementation (Implementação): Por fim, a visão Tecnológica define as tecnologias e padrões específicos a serem utilizados para a construção do sistema, considerando as ferramentas, linguagens e frameworks necessários.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Diferentemente da primeira, a segunda imagem apresenta um fluxo mais detalhado entre as visões, destacando a seguinte transição entre as fases do desenvolvimento de sistemas distribuídos:
+
+1. User Requirements (Requisitos do Usuário): É o ponto de partida, onde as necessidades dos usuários são capturadas e compreendidas.
+
+2. Purpose and Modelling (Propósito e Modelagem): As visões Enterprise (empresa) e Information(informação) são aplicadas para definir o propósito do sistema e criar uma modelagem inicial.
+
+3. Design and Programming (Projeto e Programação): As visões Computational e Engineering (engenharia) trabalham em conjunto para detalhar o design e a lógica do sistema, sendo que a visão Computacional organiza a arquitetura funcional, especificando componentes e interfaces, e a visão de Engenharia aborda a infraestrutura necessária para a implementação dos componentes distribuídos.
+
+4. Implementation and Generation (Implementação e Geração): A visão Tecnológica é o último estágio, onde se escolhem as tecnologias e ferramentas específicas para transformar o design em um sistema funcional.
+
+&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação. Essa abordagem permite uma modelagem mais estruturada e detalhada, garantindo que o sistema atenda aos requisitos dos usuários, mantenha a interoperabilidade, seja flexível para adaptações futuras e respeite padrões de segurança.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -133,8 +247,8 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 - **Ambiente de ensino inovador e transformador:** O Instituto Apontar conta com métodos de ensino alternativos, mais adaptados para jovens superdotados; Tomam vantagem de novas metodologias e tecnologias para aprimorar o ensino, tornando o aprendizado em uma experiência mais estimulante e interativa;
 - **Oportunidades e apoio para alunos e famílias de baixa renda:** A organização tem missão social clara e bem definida, preenchendo lacuna importante no sistema educacional ao fornecer recursos adequados para famílias de baixa renda, inclusive em relação a estudos, permitindo acesso a ensino muito mais vigoroso comparado ao ensino público.
-- **Alto índice de sucesso em competições:** As metodologias implementadas pelo instituto são validadas pelos resultados obtidos pelos seus alunos em competições de conhecimento e vestibulares, expondo em suas redes sociais numerosas medalhas e placares com os nomes de seus estudantes.
-- **Diversidade de parceiros:** Por se tratar de uma ONG, o instituto garante maior estabilidade ao receber fundos de uma grande variedade de parceiros, reduzindo os impactos de cessações de doações repentinas.
+- **Alto índice de sucesso em competições:** As metodologias implementadas pelo instituto são validadas pelos resultados obtidos. Nos últimos anos, os alunos conquistaram mais de 100 medalhas em olimpíadas de conhecimento, incluindo o primeiro lugar em Olimpíadas de Matemática. Além disso, obtiveram aprovação em vestibulares de destaque, como os da UERJ e UFRJ, e se destacaram em competições como a FEBRACE.
+- **Diversidade de parceiros:** Por se tratar de uma ONG, o instituto garante maior estabilidade financeira ao contar com o apoio de mais de 20 parceiros, incluindo grandes nomes como Rede Globo, Visagio e Vinci Partners, entre outros. Essa diversidade de parceiros ajuda a reduzir os impactos de cessações repentinas de doações.
 
 **Fraquezas (_Weakness_):**
 
@@ -247,16 +361,16 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 #### 2. Dores do Cliente:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos  os desafios, riscos, frustrações e obstáculos que o cliente encontra ao tentar realizar suas tarefas. Identificar as dores nos ajuda e criar soluções para minimizá-las ou eliminá-las.
-- **Processo manual e sujeito a erros:** O controle atual é feito de forma manual, o que consome tempo e pode levar a erros de registro e dificuldade de monitoramento 
+- **Processo manual e sujeito a erros:** O controle atual de presença é realizado manualmente pelos professores, o que gera frustração e cansaço, já que o processo é demorado e pode levar a erros de registro. Esse método manual também dificulta o monitoramento em tempo real,  pois eles não têm uma visão clara e imediata da presença dos alunos e do desempenho durante as aulas.
 - **Falta de relatórios em tempo real:** Os dados de presença e frequência não estão prontamente disponíveis, exigindo uma busca manual e atrasando o acompanhamento.
-- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores.
+- **Riscos de Acesso Não Autorizado:** Em ambientes onde o controle de acesso é manual, há maior risco de pessoas não autorizadas entrarem sem que sejam notadas. Isso pode comprometer a segurança física de alunos e colaboradores. Assim geremos um ambiente onde as pessoas não se sentem seguras.
 
 
 #### 3. Ganhos do Cliente:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui destacamos os benefícios ou ganhos que os clientes desejam alcançar ao resolver seus problemas. Esses ganhos podem ser funcionais, emocionais ou sociais e ajudam a direcionar o desenvolvimento do produto para atender às expectativas dos clientes.
-- **Automação e precisão:** O sistema automatizado garantirá que todas as entradas e saídas sejam registradas com precisão, sem necessidade de intervenção manual, melhorando a eficiência.
-- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores
-- **Integração com Google Workspace:** A integração automática com planilhas facilita o acesso e a análise dos dados, permitindo maior flexibilidade no acompanhamento e na geração de relatórios personalizados.
+- **Automação e precisão:** Com a automatização, espera-se uma redução de até 80% no tempo gasto com o registro manual de presença, melhorando a precisão e eficiência.
+- **Monitoramento em tempo real:** A possibilidade de gerar relatórios e acessar os dados em tempo real melhora o controle sobre os alunos e colaboradores. 
+- **Integração com Google Workspace:** AA integração com o Google Workspace permitirá que os dados sejam acessados de forma mais ágil e organizada, com um aumento de 50% na produtividade dos colaboradores responsáveis pela análise de frequência.
 - **Maior Segurança com Verificação Automática:** Com a automatização do controle de acesso por biometria, o processo de identificação será mais ágil e preciso. Isso será bom, pois apenas pessoas autorizadas podem entrar, reduzindo o risco de erros humanos e aumentando a segurança no Instituto.
 
 
@@ -307,7 +421,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 Numeração|Descrição do risco|
 ---|---|
-1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais.
+1  | **Desvio de escopo:** Ocorre quando o escopo do projeto não está claramente definido, levando a entrega de uma solução que não atende as expectativas iniciais. 
 2  | **Vazamento de dados sensíveis:** Exposição não autorizada de informações confidenciais, resultando em danos à privacidade e possíveis penalidades legais.
 3  | **Uso de dados desconforme à LGPD:** O não cumprimento das diretrizes da Lei Geral de Proteção de Dados pode acarretar em multas e má reputação do projeto.
 4  | **Perda de informações:** Ocorre quando dados importantes são deletados, corrompidos ou não acessados, dificultando a continuidade do projeto.
@@ -338,16 +452,17 @@ Numeração|Descrição da oportunidade|
 <sup>Quadro 3 - Tabela de mitigação de ameaças</sup>
 
 
-Ameaça |Ação de mitigação|
----|---|
-1  | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios.
-2  | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso.
-3  | Garantir conformidade com a LGPD para assegurar a proteção de dados.
-4  | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento.
-5  | Realizar verificações periódicas dos componentes físicos.
-6  | Utilizar ferramentas de segurança digital, como antivírus e firewall.
-7  | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes.
-8 | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício.
+| **Ameaça** | **Ação de Mitigação** | **Responsáveis da Mitigação** |
+|------------|----------------------|------------------------------|
+| 1          | Realizar uma definição clara e objetiva do escopo no início do projeto, com revisões rápidas semanais para evitar desvios. | Isadora                      |
+| 2          | Aplicar soluções de segurança, como criptografia de arquivos e controle de acesso. | Karine                       |
+| 3          | Garantir conformidade com a LGPD para assegurar a proteção de dados. | Daniel                       |
+| 4          | Utilizar sistemas de backup automáticos (como Google Drive ou GitHub) para evitar perda de informações durante o desenvolvimento. | Lucas                        |
+| 5          | Realizar verificações periódicas dos componentes físicos. | Giovanna                     |
+| 6          | Utilizar ferramentas de segurança digital, como antivírus e firewall. | Sophia                       |
+| 7          | Garantir que a instalação elétrica seja realizada com cuidado e que componentes básicos de segurança, como disjuntores e tomadas adequadas, estejam presentes. | Daniel                       |
+| 8          | Buscar tornar a solução a mais econômica possível, sempre tentando substituir os componentes caros por aqueles com melhor custo-benefício. | Sophia                       |
+
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -742,7 +857,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 **Ezequiel Oliveira:** Nossa solução visa atender diretamente as necessidades e dores do Ezequiel, oferecendo a segurança que ele precisa. Com o uso da biometria, a digital dele será transformada em um número criptografado (chamado hash), garantindo que os dados sensíveis, como sua impressão digital, não sejam armazenados diretamente. Esse número será associado ao seu nome, e não à sua digital, o que torna o processo muito mais seguro. Assim, Ezequiel pode se sentir tranquilo, sabendo que seus dados pessoais estão protegidos.
 
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
+### 3.2.2. Jornada do Usuário e Storyboard
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muitos desafios necessitam serem superados quando se trada da criação de uma solução para um usuário. Todavia, existem diversas ferramentas que permitem aos desenvolvedores uma projeção de solução muito mais adequada ao seu respectivo público alvo. Uma das principais ferramentas para um entendimento mais claro das necessidades dos usuários é a Jornada do Usuário.
 
@@ -899,9 +1014,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
     **Exemplo:** Em uma loja online, um requisito não funcional pode ser “a página de checkout deve carregar em menos de 3 segundos” ou “o sistema deve estar disponível 99,9% do tempo”.
 
-3. **Regras de Negócio (RN):**  as regras de negócio são restrições aplicadas à operação comercial de uma empresa, e que precisam ser atendidas para que o negócio funcione como esperado. Essas restrições atuam complementando os requisitos funcionais por meio da definição de como o sistema atenderá às necessidades e exigências definidas. Em resumo, ela pode ser compreendida como "como um Requisito Funcional se realizará" [G].  
+3. **Restrições:** são limitações ou condições específicas que afetam a forma como os requisitos (funcionais e não funcionais) e as regras de negócio podem ser implementados ou atendidos em um sistema. Elas não são requisitos propriamente ditos, mas influenciam o desenvolvimento, a operação ou a implementação do sistema, determinando os limites dentro dos quais ele deve funcionar [G].  
 
-    **Exemplo**: Uma regra de negócio em uma loja online poderia ser “aplicar automaticamente um desconto de 10% em compras acima de 200 reais” ou “não permitir que menores de idade comprem produtos alcoólicos”.
+    **Exemplo**: Uma restrição em uma loja online poderia ser “A loja online deve seguir as leis de proteção ao consumidor e LGPD para tratamento de dados pessoais.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fazer a definição desses três tipos requisitos é fundamental, entretanto definir os requisitos Funcionais é importante porque sem eles não há funcionalidades, e sem elas não há sistema. Por conta disso essas funções precisam ser criadas se baseando em 9 atributos, sendo esses: completo, correto, único, viável, necessário, priorizado, não ambíguo, verificável e conforme [G]. 
 
@@ -914,7 +1029,6 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |---| --- | 
 | Identificador | Número de Identificação |
 | Nome | Nome curto do RF | 
-| Módulo | Módulo ao qual o RF pertence | 
 | Data de Criação | Data da criação do RF |
 | Autor | Nome do Autor |
 | Data da Última Alteração | Data da Última Alteração |
@@ -948,16 +1062,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 01| |
 |---| --- | 
 | Identificador | RF01 |
-| Nome | Coleta de dados | 
-| Módulo | Não se Aplica | 
+| Nome | Coleta de dados biométricos para autenticação | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | Apenas digitais previamente cadastradas deverão ser reconhecidas pelo sistema. |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital |
+| Descrição | O sistema deve permitir a leitura de digitais por meio de um sensor biométrico, validando se a digital corresponde a um cadastro existente no banco de dados. |
+| Regra de Negócio | Apenas usuários cadastrados no sistema poderão ser identificados e autenticados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -968,16 +1081,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 02| |
 |---| --- | 
 | Identificador | RF02 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Registro de horário de entrada e saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 1 |
-| Descrição | O sistema deverá registrar o horário exato de entrada e saída de cada colaborador e aluno ao realizar a leitura da digital |
-| Regra de Negócio | O registro deverá ser automático e ocorrer imediatamente após a leitura da digital. |
+| Descrição | O sistema deve registrar automaticamente os horários exatos de entrada e saída de colaboradores e alunos no momento da leitura da digital|
+| Regra de Negócio | A presença será confirmada apenas se o registro for efetuado no banco de dados |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -988,16 +1100,16 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 03| |
 |---| --- | 
 | Identificador | RF03 |
-| Nome | Envio dos dados para a planilha | 
-| Módulo | Não se Aplica | 
+| Nome | Envio dos dados para a planilha |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 4 |
-| Descrição | O sistema deverá enviar os dados de entrada e saída, incluindo o nome do usuário, para uma planilha do Google em tempo real |
-| Regra de Negócio | A conexão com a internet deverá estar ativa e segura para que os dados sejam enviados corretamente para a planilha|
+| Descrição | O sistema deve enviar os dados de entrada e saída registrados para um armazenamento remoto, garantindo sua persistência para consultas futuras |
+| Regra de Negócio | Controle de entrada/saída dos 
+colaboradores e alunos |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1008,16 +1120,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 04| |
 |---| --- | 
 | Identificador | RF04 |
-| Nome | Controle de Registro e Saída | 
-| Módulo | Não se Aplica | 
+| Nome | Tratamento de ausência de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 3 |
-| Descrição |O sistema deverá garantir que, ao sair, o colaborador ou aluno passe novamente pelo leitor de digital para registrar o horário de saída |
-| Regra de Negócio | Cada usuário deverá ter tanto o horário de entrada quanto o de saída registrado para controle de presença completo |
+| Descrição |O sistema deve identificar e alertar sobre ausência de registro de saída, permitindo que o administrador ou o usuário finalize manualmente o registro |
+| Regra de Negócio | O sistema deverá gerar relatórios de inconsistência para controle |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1028,16 +1139,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 05  |  |
 |---| --- | 
 | Identificador | RF05 |
-| Nome | Registro de horário de entrada e saída | 
-| Módulo | Não se Aplica | 
+| Nome | Consulta de registros em tempo real |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 6 |
-| Descrição | O sistema deverá permitir que administradores consultem as planilhas de registros de entrada e saída em tempo real através de um dashboard |
-| Regra de Negócio | Apenas usuários com privilégios administrativos poderão acessar e modificar as informações na planilha do Google |
+| Descrição | O sistema deve permitir que administradores consultem em tempo real os registros de entrada e saída por meio de um dashboard |
+| Regra de Negócio | Apenas usuários com privilégios administrativos poderão realizar consultas no dashboard |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1048,16 +1158,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 06 | |
 |---| --- | 
 | Identificador | RF06 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de falta de registro de saída |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 5 |
-| Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não tenha registrado a saída após um determinado horário |
-| Regra de Negócio | O alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve alertar os administradores caso algum colaborador ou aluno não registre a saída após um horário limite |
+| Regra de Negócio | Alerta será enviado automaticamente se o horário limite for excedido |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1068,13 +1177,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 07| |
 |---| --- | 
 | Identificador | RF07 |
-| Nome | Alerta de ausência de registro de entrada por muito tempo | 
-| Módulo | Não se Aplica | 
+| Nome | Alerta de ausência de registro de entrada por muito tempo |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 7 |
 | Descrição | O sistema deverá alertar os administradores caso algum colaborador ou aluno não esteja registrando alguma entrada durante um período de dias |
 | Regra de Negócio | O alerta será enviado apenas se não haver o registro de entrada de um aluno ou colaborador durante uma quantidade de dias pré-definidos |
@@ -1088,13 +1196,12 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 08| |
 |---| --- | 
 | Identificador | RF08 |
-| Nome | Destravar porta de entrada do instituto para os colaboradores | 
-| Módulo | Não se Aplica | 
+| Nome | Destravar porta de entrada do instituto para os colaboradores |  
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 2 |
 | Descrição | O sistema deverá destravar a porta de entrada do instituto automaticamente para colaboradores ao reconhecer o usuário |
 | Regra de Negócio | A digital precisará estar previamente cadastrada no sistema, e o destravamento só ocorre em horários permitidos para entrada e saída |
@@ -1108,16 +1215,15 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 09| |
 |---| --- | 
 | Identificador | RF09 |
-| Nome | Alerta de falta de registro de saída | 
-| Módulo | Não se Aplica | 
+| Nome | Validação de presença por professor | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 8 |
-| Descrição | Quando os alunos estiverem na sala, o professor deverá validar novamente a presença, de forma a garantir que alunos que não registraram a digital na entrada possam ter a presença confirmada |
-| Regra de Negócio | A validação feita pelo professor substituirá a leitura de digital, e apenas alunos presentes em sala poderão ser validados |
+| Descrição | O sistema deve permitir que professores validem manualmente a presença de alunos que não registraram entrada via digital |
+| Regra de Negócio | Apenas alunos dentro da sala poderão ter presença validada |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1128,16 +1234,53 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 |Requisito Funcional 10| |
 |---| --- | 
 | Identificador | RF10 |
-| Nome | Notificação e abertura de porta por maçaneta digital | 
-| Módulo | Não se Aplica | 
+| Nome | Notificação e abertura emergencial de portas | 
 | Data de Criação | 22/10/2024 |
 | Autor | Daniel Gonçalves |
-| Data da Última Alteração | 23/10/2024 |
+| Data da Última Alteração | 21/11/2024 |
 | Autor da Última Alteração | Giovanna Vieira |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Prioridade | 9 |
-| Descrição | Ao colocar a digital na entrada do instituto, uma notificação deverá ser enviada ao professor, que poderá verificar as câmeras de segurança e liberar o aluno remotamente através de uma maçaneta digital. Alternativamente, o professor poderá abrir a porta automaticamente ao colocar sua própria digital |
-| Regra de Negócio | A digital do professor deverá estar registrada no sistema para que ele possa abrir a porta remotamente, e apenas professores autorizados terão essa permissão e o alerta será enviado somente se o horário de saída não for registrado até um limite pré-definido |
+| Descrição | O sistema deve permitir que, em situações de emergência, professores ou administradores possam liberar portas remotamente por meio de autenticação digital |
+| Regra de Negócio | Apenas professores ou administradores com autenticação registrada poderão realizar esta ação|
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 11 (RF11)</sub>
+
+| Requisito Funcional 11 |  |
+|---| --- | 
+| Identificador | RF11 |
+| Nome | Cadastro de usuários no sistema | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 1 |
+| Descrição | O sistema deve permitir o cadastro de colaboradores e alunos, incluindo informações pessoais (nome, matrícula/ID, e-mail) e a digital biométrica por meio do sensor. |
+| Regra de Negócio | Apenas administradores autorizados podem cadastrar novos usuários. O cadastro só será concluído após a validação bem-sucedida da digital biométrica e o armazenamento seguro das informações no banco de dados. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Requisito Funcional 12 (RF12)</sub>
+
+| Requisito Funcional 12 |  |
+|---| --- | 
+| Identificador | RF12 |
+| Nome | Alteração e exclusão de cadastros | 
+| Data de Criação | 24/10/2024 |
+| Autor | Daniel Gonçalves |
+| Data da Última Alteração | 21/11/2024 |
+| Autor da Última Alteração | Giovanna Vieira |
+| Versão | 0.2 |
+| Prioridade | 2 |
+| Descrição | O sistema deve permitir a alteração de dados cadastrais (como nome e matrícula) e a remoção de cadastros, mediante autorização administrativa. |
+| Regra de Negócio | Apenas administradores com privilégios podem realizar alterações ou exclusões, e todas as ações devem ser registradas no sistema para auditoria. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -1145,13 +1288,13 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Após essas definições, a Matriz de Eisenhower para avaliação do nível de prioridade de cada RF segue a seguinte determinação:
 
-  <div align="center">
+<div align="center">
     
-    <sup>Figura X - Matriz de Eisenhower<sup>
+   <sup>Figura X - Matriz de Eisenhower<sup>
     
-    <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
-    
-    <sup>Fonte: Material produzido pelos autores (2024)<sup>
+  <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
+   
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
   </div>
 
@@ -1163,7 +1306,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assim, a definição dos requisitos funcionais, acompanhada de sua priorização, pode ajudar a garantir que o projeto seja executado de forma organizada, focando nas funções essenciais e implementando as demais conforme as necessidades evoluam. Por meio disso, o Instituto Apontar poderá verificar se o projeto atendeu às demandas estabelecidas e proporcionou uma solução eficiente para o controle de presença.
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+### 3.3.2. Requisitos Não Funcionais 	
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conforme apresentado na seção 3.3.1 sobre Requisitos Funcionais, esses requisitos descrevem o que o sistema deve realizar para cumprir seu propósito, ou seja, suas funcionalidades essenciais. Em contrapartida, os Requisitos Não Funcionais (RNFs) não definem funcionalidades diretamente, mas indicam como o sistema deve operar para alcançar o nível desejado de qualidade e desempenho. Os RNFs são, portanto, características que garantem que o software atenderá às expectativas do projeto em termos de eficiência, usabilidade, segurança e outros aspectos de qualidade.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Por exemplo, considere um sistema de vendas online. Um requisito funcional seria a capacidade do usuário de visualizar produtos e adicioná-los ao carrinho. Já um requisito não funcional poderia ser a exigência de que as páginas carreguem em no máximo 2 segundos. Esse RNF não define uma função específica, mas sim um atributo de desempenho que impacta diretamente a experiência do usuário, garantindo que o sistema seja ágil e responda de forma adequada.
@@ -1207,9 +1350,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
  
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF01 - Precisão na Identificação Biométrica </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 01| |
 |---| --- | 
 | Identificador | RNF01|
 | Categoria | Adequação funcional (precisão)
@@ -1222,6 +1365,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 1 |
 | Descrição do RNF | Sistema deve ser capaz de reconhecer corretamente as digitais cadastradas, mantendo uma margem de erro baixa. Esse nível de precisão reduz a ocorrência de falsos positivos (autorização indevida de um usuário não autorizado) e falsos negativos (rejeição de um usuário autorizado), assegurando confiabilidade e segurança no controle de acesso. A alta precisão contribui para uma experiência do usuário mais segura e eficiente, mantendo os padrões de qualidade exigidos para sistemas de identificação biométrica.
+| Demandas do Negócio | Garante confiabilidade no controle de acesso, um requisito fundamental para a segurança do Instituto |
 | Descrição da Categoria |Indica a necessidade de acurácia ao identificar corretamente as digitais. Esse aspecto de acurácia é essencial para garantir que a função biométrica funcione com precisão esperada, minimizando erros, assim evitando que não autorizados não entre no Instituto.
 
  
@@ -1230,9 +1374,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF02 - Tempo de Resposta na Identificação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 02| |
 |---| --- | 
 | Identificador | RNF02|
 | Categoria |  	Eficiência de Desempenho
@@ -1245,6 +1389,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 4 |
 | Descrição do RNF | Quando o sistema não identificar a digital, o usuário deverá ser notificado com uma luz vermelha. Caso o usuário coloque novamente sua digital e o sistema a reconheça, a luz deve mudar de vermelha para verde em menos de 2 segundos.
+| Demandas do Negócio |Reduz filas e melhora a experiência dos usuários no controle de acesso |
 | Descrição da Categoria |O aspecto de qualidade é a Eficiência de Performance, mais especificamente o subatributo de Comportamento do Tempo, que abrange o tempo de resposta e processamento. Nesse caso, o requisito define um limite de tempo para que a ação de mudança de luz ocorra após a verificação da digital. A luz deve mudar de vermelha para verde em menos de 2 segundos, estabelecendo um tempo de resposta claro para a transição visual no sistema de biometria. 
 
 
@@ -1254,9 +1399,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF03 - Confiabilidade no Registro de Dados </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 03| |
 |---| --- | 
 | Identificador | RNF03|
 | Categoria |  Confiabilidade
@@ -1268,18 +1413,18 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Autor da Última Alteração | Karine Paixão |
 | Versão | 0.1 |
 | Prioridade | 2 |
-| Descrição do RNF | O sistema deve realizar salvamentos automáticos frequentemente das presença, de modo que, em caso de queda de internet, os dados registrados até o momento não sejam perdidos. Além disso, ao reiniciar, o sistema deve ser capaz de recuperar as informações de presença registradas antes da interrupção. Esse recurso de recuperabilidade assegura que o Instituto não perca informações sobre a presença dos alunos e colaboradores, mesmo em eventos imprevistos, como falhas de internet ou quando houver reinicializações o sistema.
-| Descrição da Categoria |O aspecto de qualidade é Confiabilidade, mais especificamente a subcaracterística de Recuperabilidade. O sistema é projetado para ser para ser confiável porque, ao salvar automaticamente as informações de presença e recuperá-las em caso de interrupção, ele garante que o funcionamento do sistema e a integridade dos dados não sejam comprometidos, mesmo após uma falha. Essa capacidade de salvar e restaurar dados com rapidez após uma falha demonstra que o sistema pode continuar de onde parou, sem perda de informações.
-
+| Descrição do RNF | O sistema deve assegurar que todas as informações de presença sejam registradas de forma confiável e estejam disponíveis em caso de falhas no sistema, como quedas de conexão ou reinicializações |
+| Demandas do Negócio | Garante a integridade e rastreabilidade dos dados, indispensáveis para auditorias e conformidade institucional |
+| Descrição da Categoria | A confiabilidade garante que o sistema mantenha os dados íntegros, mesmo em condições adversas, alinhando-se às demandas de segurança e continuidade operacional |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF04 - Feedback Visual para Orientação </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 04 | |
 |---| --- | 
 | Identificador | RNF04|
 | Categoria | Usabilidade
@@ -1292,6 +1437,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 6 |
 | Descrição do RNF |  O sistema deve exibir uma mensagem, como "Aguarde", para informar ao usuário que ele deve esperar até que um colaborador libere a entrada. A mensagem deve ser clara e legível, permitindo que visitantes, como pais de alunos, compreendam facilmente a orientação de espera. Além disso, deve estar em local visível e com fácil leitura, garantindo que os visitantes saibam que sua presença foi registrada e que um colaborador será notificado para abrir a porta.
+| Demandas do Negócio | Promove uma interação fluida e reduz a necessidade de intervenção humana, otimizando o fluxo operacional |
 | Descrição da Categoria |O requisito RNF04 está relacionado à Usabilidade pois foca em como a informação é apresentada e compreendida pelos visitantes durante a interação com o sistema de biometria. Garantir que a mensagem "Aguarde" seja exibida de forma clara e visível promove uma comunicação visual acessível, ajudando o usuário a entender rapidamente que deve aguardar a autorização de um colaborador. Esse aspecto melhora a experiência do usuário, especialmente para aqueles que não estão familiarizados com o sistema, pois facilita a interação, evita frustrações e reduz a necessidade de assistência adicional.
 
 
@@ -1301,9 +1447,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y -RNF05 - Segurança dos Dados Biométricos </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 05 | |
 |---| --- | 
 | Identificador | RNF05|
 | Categoria | Segurança
@@ -1316,6 +1462,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 3 |
 | Descrição do RNF | Os dados biométricos capturados, as impressões digitais, devem ser protegidos imediatamente após a captura e armazenados em um banco de dados seguro. Essa medida garante que informações sensíveis dos usuários não sejam acessadas ou comprometidas, em conformidade com regulamentações de proteção de dados.
+| Demandas do Negócio | Assegura conformidade com leis de proteção de dados e aumenta a confiança dos usuários |
 | Descrição da Categoria |O aspecto de qualidade é a Segurança, mais precisamente Confidencialidade. A criptografia dos dados biométricos impede que informações pessoais dos usuários sejam expostas ou manipuladas, assegurando a privacidade e a proteção de dados em conformidade com leis de segurança de informações, como a LGPD.
 
 
@@ -1323,9 +1470,9 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela Y - RNF06 - Exibição e Resolução de Erros </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 06 | |
 |---| --- | 
 | Identificador | RNF06|
 | Categoria | Usabilidade e Manutenibilidade
@@ -1338,6 +1485,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 | Versão | 0.1 |
 | Prioridade | 7 |
 | Descrição do RNF |  Em caso de erro, como uma digital não reconhecida, o sistema deve exibir uma mensagem clara, como "Digital não reconhecida" e fornecer instruções básicas, como "Tente novamente ou registre sua digital". Essa comunicação ajuda os usuários a entender a natureza do problema e como resolvê-lo rapidamente.
+| Demandas do Negócio |Melhora a autonomia dos usuários e reduz o suporte técnico necessário |
 | Descrição da Categoria |Este requisito foca na Usabilidade e Manutenibilidade, ajudando usuários e administradores a identificar e resolver problemas de forma eficiente.
 
 
@@ -1347,7 +1495,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 <div align="center">
 <sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
 
-|Requisito Não Funcional| |
+|Requisito Não Funcional 07 | |
 |---| --- | 
 | Identificador | RNF07|
 | Categoria | Portabilidade
@@ -1364,6 +1512,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
+
 
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
 <div align="center">
@@ -1503,24 +1652,289 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O cuidado e a atenção aos requisitos não funcionais elevam a sustentabilidade e adaptabilidade do sistema, resultando em um produto final eficiente e preparado para responder a necessidades e demandas futuras. Com isso, a equipe garante que o sistema esteja alinhado aos melhores padrões de qualidade, capaz de se adaptar e evoluir com segurança e eficiência.
 
 
-### 3.3.4. Arquitetura da Solução (sprint 3)
+### 3.3.4. Arquitetura da Solução
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+_Vídeo de explicação sobre a arquitetura da solução: [Vídeo](https://drive.google.com/drive/folders/1qjc2Q2h90f_GrbRa9lIZUZGgHgkev-ay?usp=sharing)_
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+_Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAGWZjpy5YM/o5ZsDPRFB1EqnNFNmJ9JXA/edit?utm_content=DAGWZjpy5YM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)_
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de solução é uma estrutura que envolve o planejamento, a definição e a implementação de sistemas de informação que atendam aos requisitos específicos de uma organização. Para isso, ela estabelece a estrutura de software e hardware necessária, seleciona as tecnologias apropriadas e integra sistemas existentes para criar uma solução, dessa forma o objetivo principal é alinhar as necessidades de negócios com as capacidades tecnológicas, garantindo que os sistemas de informação sejam eficientes, seguros e escaláveis. 
 
-O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, para desenvolver uma arquitetura da solução é preciso levar em consideração os seguintes aspectos:
+1. **Análise de Requisitos**: Identificar e compreender as necessidades e objetivos do negócio para que a solução proposta atenda às expectativas dos stakeholders.
+
+2. **Seleção de Tecnologias**: Escolher as ferramentas, plataformas e linguagens de programação que melhor se adequem aos requisitos do projeto e às diretrizes da organização.
+
+3. **Integração de Sistemas**: Garantir que a nova solução se integre com os sistemas, promovendo a interoperabilidade e evitando redundâncias.
+
+4. **Escalabilidade e Manutenção**: Projetar a solução de forma que possa crescer e se adaptar às futuras demandas do negócio, facilitando também a manutenção e a atualização dos sistemas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criado a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
+
+<div align="center">
+  
+  <sup>Figura X - Camadas da Arquitetura<sup>
+  
+  <img src="../assets/infograficoArquitetura.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; As camadas apresentadas nesse infográfico se dividem em:
+
+**1. Dispositivo Físico**: Essa camada é composta pelos componentes físicos responsáveis pelo reconhecimento e autenticação de usuários. Estes dispositivos realizam a coleta de informações, processam localmente os dados para validação e enviam os resultados às camadas superiores.
+
+**2. Comunicação e Rede**: Essa camada gerencia a troca de informações entre o dispositivo físico e os sistemas de monitoramento e gestão, garantindo a comunicação em tempo real com eficiência e confiabilidade.
+
+**3. Aplicação Web**: Esta camada proporciona a interface gráfica para que os administradores gerenciem o sistema. A aplicação web centraliza o controle e o monitoramento dos acessos, promovendo uma experiência de uso simplificada e eficiente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessa divisão foi possível estabelecer a seguinte arquitetura (imagem X), na qual detalha cada um dos componentes e qual a sua função para a solução. 
+
+<div align="center">
+  
+  <sup>Figura X - Esquema da Solução<sup>
+  
+  <img src="../assets/Esquema da Solução.png" alt="Esquema da Solução">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; De forma a facilitar o entendimento e a leitura dos componentes dessa arquitetura ela foi dividida nas três camadas, seguidas da explicação dos componentes presentes em cada seção, conforme consta abaixo.
+
+<div align="center">
+  
+  <sup>Figura X - Camada do Dispositivo Físico<sup>
+  
+  <img src="../assets/Dispositivo Físico.png" alt="Camada do Dispositivo Físico">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
 
 
-### 3.3.5. Arquitetura do Protótipo(sprint 4)	
+**1. Microcontroladores**
+
+- **ESP32**: Processa as autenticações dos usuários utilizando os dados do sensor biométricos, RFID e teclado matricial. Aciona os atuadores, como o relé e a fechadura, após validar os dados. E apresenta as seguintes especificações:
+    - Clock de até 240 MHz, ideal para processar múltiplas autenticações simultaneamente.
+    - Memória RAM de 520 KB, com suporte a sistemas embarcados complexos.
+    - Pinos GPIO configuráveis para entrada/saída, usados para conectar sensores e atuadores.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
+
+**2. Sensores**
+- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, o usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
+  - Resolução de 508 DPI para captura de detalhes.
+  - Tempo médio de resposta de 300 ms.
+  - Capacidade de armazenar até 200 identificadores locais, permitindo operação offline. 
+
+- **Leitor RFID**: Realiza autenticação via cartões RFID, identificando usuários previamente cadastrados. Sendo assim, o leitor verifica o UID do cartão e o envia ao ESP32 para autenticação no banco de dados, além disso, esse leitor segue as seguintes especificações:
+  - Frequência de operação de 13,56 MHz.
+  - Distância de leitura de até 5 cm.
+  - Capacidade de ler tags compatíveis com o padrão ISO/IEC 14443.
+
+- **Teclado Matricial**: Permite a inserção de senhas e a seleção de opções no menu inicial. Seguindo as seguintes especificações:
+  - Teclado 4x4 com contatos mecânicos resistentes.
+  - Possui debounce interno para evitar múltiplas leituras da mesma tecla.
+
+
+**3. Atuadores**
+- **Relé**:  O ESP32 envia um pulso elétrico para o relé, que ativa a fechadura por um período configurável quando a autenticação é validada. Apresentando as seguintes especificações:
+  - Tensão de operação de 5V, controlada por um pino GPIO do ESP32.
+  - Corrente suportada: até 10A, suficiente para a maioria das fechaduras elétricas.
+- **Fechadura Solenoide**: tem como função desbloquear o acesso físico ao local, no qual quando ativada pelo relé, a fechadura destrava a porta e permanece aberta até o término do pulso elétrico.
+  - Alimentação de 12V.
+  - Mecanismo anti-travamento para evitar falhas mecânicas.
+
+**4. Display e Feedback**
+- **Display LCD**: Exibe mensagens de status como "Acesso Concedido", "Senha Incorreta" ou "Erro de Leitura".
+  - Tipo: LCD I2C 16x2.
+  - Suporta até 32 caracteres simultâneos.
+
+- **Buzzer**: Fornece feedback sonoro para sinalizar estados de operação ou erros.
+  - Tom configurável (ex.: 500 Hz para erros, 1.000 Hz para confirmações).
+  - Duração ajustável para diferentes tipos de feedback.
+
+- **LEDs**: Indicadores visuais de conectividade e status do sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador ESP32, com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  
+  <img src="../assets/comunicação e rede.png" alt="Camada de Comunicação e Rede">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+**Conexão via Wi-Fi**: A conexão sem fio utiliza a tecnologia Wi-Fi para transmitir dados entre o ESP32 e o Broker MQTT. Essa comunicação é usada para garantir a transmissão de informações do dispositivo físico para a aplicação web de maneira rápida e sem a necessidade de fios, oferecendo:
+  - Flexibilidade: Permite que o dispositivo seja instalado em locais de difícil acesso, sem a necessidade de cabeamento físico.
+  - Escalabilidade: Facilita a adição de novos dispositivos à rede sem grandes alterações na infraestrutura.
+  - Eficiência: Minimiza latências na transmissão de dados para o sistema.
+
+**Broker MQTT (HiveMQ)**: Atua como intermediário na comunicação entre o ESP32 e o servidor da aplicação web, gerenciando a troca de mensagens entre os dispositivos e os sistemas de monitoramento e controle. No qual, 
+  - Utiliza o protocolo MQTT, projetado para comunicação de dispositivos IoT.
+  - Oferece suporte a múltiplos tópicos para organizar e segmentar mensagens.
+  - Implementa níveis de qualidade de serviço (QoS) para garantir a entrega de mensagens críticas.
+  - Suporte à encriptação (SSL/TLS) para garantir a segurança dos dados transmitidos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada é a Aplicação Web que é o ponto de interação do usuário com o sistema, para isso essa aplicação é composta por três componentes principais: o Front-End, o Back-End (API) e o Banco de Dados, que trabalham em conjunto para fornecer acesso a informações, gerenciar usuários e monitorar atividades do sistema de controle de acesso.
+
+<div align="center">
+  
+  <sup>Figura X - Camada da Aplicação Web<sup>
+  
+  <img src="../assets/Aplicacao Web.png" alt="Camada da Aplicação Web">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+**1. Front-End**: O front-end é desenvolvido utilizando React e Tailwind CSS, tecnologias que proporcionam uma interface moderna, responsiva e fácil de usar. E apresenta como funcionalidades: 
+  - Exibir registros de acesso e logs de autenticação em tempo real.
+  - Permitir que administradores cadastrem novos usuários e gerenciem permissões.
+  - Apresentar gráficos e relatórios detalhados para análises de padrões de comportamento e frequência.
+
+
+**2. API (Back-End)**: A API é o núcleo de comunicação entre o front-end e o banco de dados, sendo desenvolvida em JavaScript, sua função é garantir que todas as operações sejam realizadas de forma segura e eficiente. E possui as seguintes funcionalidade:
+  - Receber requisições do front-end para operações de cadastro, consulta e atualização de dados.
+  - Gerenciar autenticação e permissões dos usuários do sistema.
+  - Conectar-se ao Broker MQTT para obter dados de dispositivos físicos, integrando essas informações à interface web.
+
+**3. Banco de Dados**: O banco de dados é responsável por armazenar todas as informações de autenticação, atividades dos usuários e logs do sistema. E possui como funcionalidades:
+  - Registrar eventos de acesso, incluindo data, hora e método utilizado (biometria, RFID ou senha).
+  - Armazenar informações de usuários cadastrados, como dados pessoais e permissões.
+  - Permitir consultas rápidas para geração de relatórios e auditorias.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador ESP32. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
+
+<div align="center">
+  
+  <sup>Figura X - Diagrama da Arquitetura da Solução<sup>
+  
+  <img src="../assets/diagramaArquitetura.png" alt="Diagrama da Arquitetura da Solução">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nesse diagrama foi descrito, de forma mais detalhada, como está estabelecida as conexões entre os componentes dessa arquitetura, sendo assim, os componentes presentes na arquitetura podem ser vistos na tabela Y, enquanto as conexões são descritas na tabela Y.
+
+<div align="center">
+<sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
+
+| **Item**                         | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| **Sensor Biométrico**  | Captura impressões digitais dos usuários com alta precisão e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.                                                                                                                        | Componente - Entrada                 |
+| **Leitor RFID**       | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial**  | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+| **Display LCD**        | Exibe mensagens informativas como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**            | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer**             | Emite sinais sonoros para alertar o usuário sobre eventos como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé**              | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide** | Dispositivo de segurança que libera ou bloqueia o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **ESP32** | Microcontrolador responsável por coordenar a comunicação entre todos os componentes do sistema, realizar o processamento local de dados de autenticação, interagir com a rede Wi-Fi e enviar/receber mensagens ao Broker MQTT.                                                        | Componente - Central                 |
+| **Roteador**           | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**       | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Conexão - Sem fio                    |
+| **Front-End**         | Interface web desenvolvida com React e Tailwind, permite que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                     | Componente - Interface |
+| **API**               | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end |
+| **Banco de Dados**    | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
+
+
+| **Conexão**                      | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                                                                                                              | Conexão com fio                      |
+| **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                                                                                                     | Conexão com fio                      |
+| **PTCL-CF**                      | Comunicação via fio entre o ESP32 e o Teclado Matricial, permitindo a entrada de senhas ou comandos pelo usuário.                                                                                                                                                                         | Conexão com fio                      |
+| **PLCD-CF**                      | Comunicação via fio entre o ESP32 e o Display LCD, garantindo a exibição de mensagens como "Acesso Concedido" ou "Erro no Sistema".                                                                                                                                                      | Conexão com fio                      |
+| **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                                                                                                          | Conexão com fio                      |
+| **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos como erros ou autenticações bem-sucedidas.                                                                                                                                        | Conexão com fio                      |
+| **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                                                                                                 | Conexão com fio                      |
+| **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação.                                                                                                                                                                  | Conexão com fio                      |
+| **PRWF-SF**                      | Conexão sem fio entre o ESP32 e o Roteador, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                                                                                                                     | Conexão sem fio                      |
+| **RBR-SF**                       | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.                                                                                                                                            | Conexão sem fio                      |
+| **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                                                                                                       | Conexão sem fio                      |
+| **APIFE-SF**                     | Comunicação sem fio entre o Front-End e a API, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                                                                                                               | Conexão sem fio                      |
+| **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                                                                                                               | Conexão sem fio                      |
+| **FEDP-SF**                     | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem a plataforma e consigam interagir com o sistema     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Feita a definição da arquitetura da solução, é preciso justificar como os requisitos funcionais e não funcionais estabelecidos são atendidos com a arquitetura proposta. Sendo assim, a seguir são apresentadas duas tabelas uma relacionando a arquitetura com os requisitos funcionais e a segunda relacionando com os requisitos não funcionais.
+
+<div align="center">
+<sub>Tabela Y - Tabela relacionando os Requisitos Funcionais com a Arquitetura da Solução </sub>
+
+| **Requisito Funcional** | **Como a arquitetura atende** |
+|--------------------------|-------------------------------|
+| **RF01 - Coleta de dados biométricos para autenticação** | O **Sensor biométrico** coleta a digital e envia ao **ESP32** via comunicação I2C. O **ESP32** processa os dados e utiliza a **API**, conectada via **Broker MQTT**, para validar a digital no banco de dados. Apenas digitais cadastradas são autenticadas. |
+| **RF02 - Registro de horário de entrada e saída** | Após a validação da digital, o **ESP32** registra automaticamente os horários no banco de dados utilizando a **API** via **Broker MQTT**. As informações são exibidas no **Dashboard** em tempo real para consulta administrativa. |
+| **RF03 - Envio dos dados para a planilha** | Após o registro dos horários no banco de dados, a **API** é utilizada para enviar os dados de entrada e saída para um armazenamento remoto (como planilhas ou outro sistema), garantindo persistência e segurança das informações. |
+| **RF04 - Tratamento de ausência de registro de saída** | O **ESP32**, conectado ao banco de dados via **API**, analisa inconsistências, como a ausência de registro de saída. O sistema alerta os administradores no **Dashboard**, permitindo a correção manual. |
+| **RF05 - Consulta de registros em tempo real** | A **Aplicação Web**, por meio de um **Dashboard**, se comunica com o banco de dados através da **API**, permitindo que administradores consultem os registros de entrada e saída em tempo real. |
+| **RF06 - Alerta de falta de registro de saída** | O **Banco de Dados**, acessado pela **API**, monitora registros de saída. Caso o horário limite seja excedido sem registro, o sistema gera alertas automáticos exibidos no **Dashboard** para os administradores. |
+| **RF07 - Alerta de ausência de registro de entrada por dias** | A **API**, conectada ao banco de dados, verifica padrões de entrada. Se nenhum registro for detectado em um período definido, o sistema notifica o administrador por meio do **Dashboard**. |
+| **RF08 - Destravar porta de entrada para colaboradores** | O **Sensor biométrico** valida a digital do colaborador. O **ESP32** aciona o **Relé** via GPIO, que destrava a porta. A **API** verifica o horário permitido de acesso no banco de dados para autorizar a liberação. |
+| **RF09 - Validação de presença por professor** | O **Dashboard** permite que professores validem manualmente a presença de alunos no sistema, acessando os registros do banco de dados por meio da **API**. Essa funcionalidade é usada para corrigir ausências de registro de entrada. |
+| **RF10 - Notificação e abertura emergencial de portas** | O **ESP32** registra eventos de emergência e notifica o professor ou administrador via **Dashboard**. A abertura remota da porta é autorizada no **Front-End**, que aciona a **API**, conectada ao **ESP32**, para liberar a porta. |
+| **RF11 - Cadastro de usuários no sistema** | O **Sensor biométrico**, conectado ao **ESP32** via I2C, captura a digital durante o processo de cadastro. Os dados pessoais e biométricos são enviados à **API**, que os armazena de forma segura no banco de dados. |
+| **RF12 - Alteração e exclusão de cadastros** | A **Aplicação Web**, por meio do **Dashboard**, permite que administradores realizem alterações ou exclusões de cadastros no banco de dados. A **API** registra essas ações para fins de auditoria. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+<div align="center">
+<sub>Tabela Y - Tabela relacionando os Requisitos não Funcionais com a Arquitetura da Solução </sub>
+
+| **Requisito Não Funcional** | **Como a arquitetura atende** |
+|-----------------------------|-------------------------------|
+| **RNF01 - Taxa de precisão mínima de 93% na identificação das digitais** | O **Sensor biométrico**, conectado ao **ESP32** via I2C, captura as digitais e realiza a validação com alta precisão no banco de dados utilizando a **API** via **Broker MQTT**. O processamento eficiente minimiza erros, assegurando a confiabilidade e a segurança no controle de acesso. |
+| **RNF02 - Alteração rápida do LED** | Após a verificação de uma digital, o **ESP32** controla os LEDs conectados diretamente por GPIO, garantindo a mudança do LED vermelho para verde em menos de 2 segundos. Isso é realizado através de processamento em tempo real, assegurando resposta imediata. |
+| **RNF03 - Registro confiável de dados** | O **ESP32** realiza salvamentos automáticos dos registros no banco de dados através da **API**, mesmo durante falhas no sistema, como quedas de conexão. Esse recurso permite recuperação completa e garante integridade dos dados de presença armazenados. |
+| **RNF04 - Feedback visual para visitantes** | O **Display LCD**, conectado ao **ESP32** via I2C, exibe mensagens claras como "Aguarde" para informar o status do sistema. A mensagem é gerada automaticamente pelo sistema e configurada para fácil leitura, otimizando a interação do usuário com o sistema. |
+| **RNF05 - Privacidade dos dados biométricos** | Os dados biométricos capturados pelo **Sensor biométrico** são transmitidos de forma segura ao banco de dados utilizando a **API**, com suporte a criptografia. Essa implementação atende às normas da LGPD, protegendo informações sensíveis contra acessos não autorizados. |
+| **RNF06 - Mensagens de erro claras** | Em casos de erro, como digitais não reconhecidas, o **ESP32** utiliza o **Display LCD** para exibir mensagens específicas como "Digital não reconhecida" e instruções como "Tente novamente ou registre sua digital". Esse feedback visual simplifica a interação e reduz o suporte técnico necessário. |
+| **RNF07 - Integração com sistemas externos** | O **ESP32**, através da **API**, integra-se ao Google Workspace para registro e compartilhamento de dados em planilhas, além de permitir integração com sistemas de gerenciamento de visitantes, otimizando a operação do controle de acesso. |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso, é possível concluir que a arquitetura apresentada atende os requisitos funcionais e não funcionais desenvolvidos. Sendo que, as conexões definidas, como **PBIO-CF** e **PRELE-CF**, garantem comunicação entre os componentes. A modularidade do sistema, baseada no uso de **API** e **Broker MQTT**, possibilita escalabilidade, integração com sistemas externos, enquanto recursos visuais (LEDs e LCD) asseguram usabilidade aprimorada para os usuários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Para finalizar, objetivando complementar a arquitetura definida, abaixo são descritos como esse sistema garante a segurança dos dados e como ele promove a acessibilidade e usabilidade para os usuários.
+
+**Segurança:**
+
+A segurança do sistema é garantida por meio dos seguintes aspectos:
+
+- **Criptografia de Dados**: Todos os dados biométricos e informações sensíveis são criptografados antes de serem armazenados no banco de dados. Isso garante que, mesmo em caso de acesso não autorizado ao banco de dados, os dados estarão protegidos.
+- **Autenticação de Usuários**: O sistema utiliza autenticação baseada em biometria, RFID, ou senhas, garantindo que apenas usuários autorizados possam acessar o ambiente.
+- **Controle de Acesso**: Somente usuários com privilégios administrativos podem visualizar ou alterar informações armazenadas no dashboard ou banco de dados.
+- **Conformidade com LGPD**: A captura, processamento e armazenamento dos dados pessoais estão em conformidade com as diretrizes da Lei Geral de Proteção de Dados (LGPD), assegurando a proteção da privacidade dos usuários.
+- **Logs e Auditoria**: O sistema registra todas as tentativas de acesso, bem-sucedidas ou não, permitindo auditorias regulares para identificar potenciais ameaças ou atividades suspeitas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; E quanto à **Acessibilidade e Usabilidade** o sistema foi projetado para incluir os usuários, considerando diferentes perfis e necessidades. Sendo que os principais aspectos de acessibilidade e usabilidade incluem:
+
+- **Usuários com Necessidades Especiais**: 
+  - O sistema suporta feedback sonoro e visual para auxiliar pessoas com deficiência visual ou auditiva. 
+  - Interfaces amigáveis e botões táteis garantem que usuários com mobilidade reduzida possam interagir com o sistema sem dificuldade.
+
+- **Feedback Sonoro e Visual**:
+  - **Sonoro**: Alertas audíveis indicam o sucesso ou falha de uma ação, como a validação de uma digital ou tentativa de acesso não autorizada.
+  - **Visual**: O display LCD exibe mensagens em tempo real, como "Acesso Concedido" ou "Digital Não Reconhecida", além de mudanças no LED (verde para sucesso, vermelho para erro).
+  - **Mensagens de Erro**: Instruções claras, como "Tente Novamente" ou "Registre sua Digital", são fornecidas para guiar o usuário em caso de falhas.
+
+### 3.3.5. Arquitetura do Protótipo
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
@@ -1540,7 +1954,7 @@ _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes de
 |E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
 |E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 
-### 3.3.6. Arquitetura Refinada da Solução (sprint 5)	
+### 3.3.6. Arquitetura Refinada da Solução	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
 
@@ -1966,7 +2380,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 ### 3.4.2.1. Explicação Técnica
 
-Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
+&nbsp;&nbsp;&nbsp;&nbsp; Para facilitar o entendimento do funcionamento do sistema de controle de acesso e presença desenvolvido para o Instituto Apontar, o projeto foi dividido em bibliotecas específicas para cada componente ou funcionalidade principal. Este sistema é baseado no ESP32 e utiliza três métodos de autenticação (biometria, RFID e senha), além de um display LCD para feedback visual. Os testes e simulações foram realizados no protótipo físico, em conjunto com o Arduino IDE, e todos os componentes foram configurados e conectados de acordo com suas funções.
 
 **Componentes e Conexões Físicas**
 
@@ -2023,13 +2437,13 @@ Para facilitar o entendimento do funcionamento do sistema de controle de acesso 
 
 ### 3.4.2.2. Detalhamento do Código
 
-Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
+&nbsp;&nbsp;&nbsp;&nbsp; Para a execução do protótipo desenvolvido, foi preciso dividir o código em bibliotecas objetivando organizar, facilitar a manutenção e tornar o projeto mais modular e reutilizável. Sendo asism, cada biblioteca representa um componente ou função diferente do sistema, isolando responsabilidades e permitindo que cada uma seja gerida separadamente. Isso permite que o projeta tenha: 
 
 1. **Clareza e Manutenibilidade**: Cada funcionalidade é  definida em um módulo específico, facilitando o entendimento e a atualização de funcionalidades.
 2. **Modularidade**: Cada módulo pode ser reutilizado ou adaptado para projetos futuros que necessitem das mesmas funções, como controle de relé, autenticação por biometria ou integração com Google Sheets.
 3. **Facilidade na Depuração**: Dividir o código em módulos ajuda a localizar e corrigir problemas com maior rapidez, pois cada biblioteca é testada individualmente.
 
-Dessa forma, as bibliotecas desenvolvidas foram:
+&nbsp;&nbsp;&nbsp;&nbsp; Dessa forma, as bibliotecas desenvolvidas foram:
 
 1. **[biometria.h](../src/classes/biometria/biometria.h) e [biometria.cpp](../src/classes/biometria/biometria.cpp)**:
    - Função: Gerencia a leitura, cadastro, verificação e exclusão de impressões digitais.
@@ -2063,7 +2477,7 @@ Dessa forma, as bibliotecas desenvolvidas foram:
    - Função: Gerencia a entrada de senha pelo teclado matricial.
    - Descrição: Lê e processa os caracteres inseridos pelo usuário, possibilitando a verificação de senha para autenticação. O teclado matricial permite uma alternativa à biometria e RFID.
 
-Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
+&nbsp;&nbsp;&nbsp;&nbsp; Abaixo, é feito o detalhamento de cada uma das bibliotecas desenvolvidas.
 
 #### **Biblioteca: Biometria**
 
@@ -2091,7 +2505,7 @@ O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps
 Rele rele;
 LCD* lcd;
 ```
-A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
 
 4. **Construtor**
 ```cpp
@@ -2101,7 +2515,7 @@ Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
     sensorDigital->begin(57600);
 }
 ```
-O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
 
 5. **Método de Inicialização**
 ```cpp
@@ -2115,7 +2529,7 @@ bool Biometria::inicializar() {
     }
 }
 ```
-Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
 
 6. **Cadastro de Digitais**
 ```cpp
@@ -2748,14 +3162,320 @@ Os testes detalhados neste documento demonstram a capacidade de resposta do sist
 | **Caso de Teste 9: Cadastro de Novo Cartão RFID** | Testar se o sistema realiza corretamente o cadastro de um novo cartão RFID. | O sistema está ligado e a função de cadastro RFID está habilitada. | 1. O usuário escolhe o modo de acesso "RFID" e inicia o processo de cadastro. <br> 2. O usuário aproxima o cartão do leitor. | O cartão é registrado com sucesso. | O sistema exibe "RFID cadastrado" no display LCD e confirma o cadastro no console serial. O ID do cartão é salvo na memória para futuras autenticações. | ![Imagem](../assets/RFID_cadastrado.jpeg) |
 | **Caso de Teste 10: Cadastro de Nova Senha** | Verificar o processo de atualização da senha. | O sistema está ligado, e o usuário com permissão para atualização está autenticado. | 1. O usuário inicia o processo de atualização e insere a nova senha. <br> 2. O sistema confirma a alteração. | A nova senha é registrada no sistema. | O sistema exibe "Senha atualizada com sucesso" no display LCD. A senha anterior é substituída pela nova para futuras autenticações. | ![Imagem](../assets/Senha_atualizada.jpeg) |
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
+### 3.4.3. Protótipo do Projeto com MQTT e I2C	
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+&nbsp;&nbsp;&nbsp;&nbsp; Para o desenvolvimento deste projeto, foram utilizados dois protocolos principais que desempenham papéis diferentes, mas complementares no dispositivo: o MQTT (Message Queuing Telemetry Transport) e o I2C (Inter-Integrated Circuit). Ambos são utilizados em sistemas embarcados e Internet das Coisas (IoT), permitindo a comunicação eficiente entre dispositivos e sensores. A seguir, é apresentado cada um desses protocolos.
 
-**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+**Protocolo MQTT**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O MQTT é um protocolo de comunicação leve, projetado para ser simples, eficiente e adequado para dispositivos com recursos limitados e redes com alta latência ou baixa largura de banda. Ele segue um modelo publish/subscribe (publicar/assinar), o que facilita a comunicação assíncrona entre dispositivos conectados [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024). Algumas de suas principais características incluem:
+
+1. **Modelo Publish/Subscribe**: 
+   - Dispositivos publicam mensagens em tópicos específicos.
+   - Outros dispositivos podem se inscrever nesses tópicos para receber as mensagens publicadas[G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+2. **Leve e eficiente**:
+   - O MQTT utiliza um cabeçalho mínimo, tornando-o ideal para sistemas embarcados e IoT.
+   - Requer pouca largura de banda, o que o torna altamente eficiente em redes instáveis[G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+3. **Broker centralizado**:
+   - O Broker MQTT atua como um intermediário que gerencia a publicação e entrega das mensagens entre os dispositivos conectados [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+4. **Segurança**:
+   - Oferece suporte para autenticação de cliente e criptografia (TLS/SSL), garantindo a proteção dos dados transmitidos [G](#g-oasis-message-queuing-telemetry-transport-mqtt-tc---oasis-oasis-openorg-2016-groupsoasis-openorgcommunitiestc-community-home2communitykey99c86e3a-593c-4448-b7c5-018dc7d3f2f6-accessed-21-nov-2024).
+
+
+**Protocolo I2C**
+
+&nbsp;&nbsp;&nbsp;&nbsp; O I2C é um protocolo de comunicação serial síncrono que permite a interconexão de múltiplos dispositivos em um barramento compartilhado. Criado pela Philips em 1982, o I2C é amplamente utilizado em sistemas embarcados devido à sua simplicidade e eficiência [H](#h-um10204-i-2-c-bus-specification-and-user-manual-rev-6--4-april-2014-user-manual-document-information-info-content).
+
+1. **Barramento de dois fios**:
+   - **SDA (Serial Data Line)**: para transmissão de dados.
+   - **SCL (Serial Clock Line)**: para sincronização dos dados.
+
+2. **Endereçamento de dispositivos**:
+   - Cada dispositivo conectado ao barramento possui um endereço exclusivo, permitindo a comunicação direta entre o controlador (mestre) e os periféricos (escravos).
+
+3. **Velocidade de comunicação**:
+   - Suporta várias velocidades de operação, incluindo **Standard Mode (100 kHz)**, **Fast Mode (400 kHz)** e **High-Speed Mode (3.4 MHz)**.
+
+4. **Versatilidade**:
+   - Pode ser usado para conectar uma variedade de dispositivos, como sensores, displays e memórias.
+
+5. **Simplicidade**:
+   - Reduz o número de conexões físicas necessárias, utilizando apenas dois fios para comunicação entre múltiplos dispositivos.
+
+Considerando esses fatores, na solução o MQTT é usado para gerenciar a comunicação entre o protótipo e o Broker e a API, garantindo que os dados sejam enviados e recebidos de maneira eficiente e segura. Enquanto o  protocolo I2C é utilizado internamente no protótipo para comunicação entre o ESP32 e o display LCD, permitindo uma interface de usuário clara e intuitiva, conforme detalhado abaixo.
+
+**Protótipo Desenvolvido**
+
+Desde a sprint passada não houve grandes alterações no protótipo, a não ser pelo acréscimo de Led's para garantir o feedback visual.
+
+<div align="center">
+
+<sub>Figura X - Protótipo Físico</sub>
+
+<img src="../assets/vistaSuperiorPrototipo.jpeg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+<div align="center">
+
+<sub>Figura X - Protótipo Físico</sub>
+
+<img src="../assets/vistaSuperiorPrototipo2.jpeg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+Conforme consta nas imagens os componentes e suas funcionalidades se desdobram em:
+
+1. **ESP32**:
+   - Microcontrolador principal que gerencia as interações entre sensores, relés, e comunicação em rede.
+   - Utilizado para conectar-se ao servidor MQTT e ao Google Sheets para registro de eventos.
+
+2. **Teclado Matricial**:
+   - Permite a entrada de senhas e IDs para autenticação.
+   - Configurado em uma matriz 4x4 conectada ao ESP32.
+
+3. **Sensor Biométrico**:
+   - Lê impressões digitais para autenticação.
+   - Conectado ao ESP32 via pinos RX e TX.
+
+4. **RFID**:
+   - Leitor para autenticação via cartões RFID.
+   - Conectado ao ESP32 utilizando os pinos SS e RST.
+
+5. **Display LCD**:
+   - Fornece feedback visual para o usuário.
+   - Exibe mensagens como "Acesso concedido" ou "Erro no cadastro".
+
+6. **Relé**:
+   - Controla a abertura de portas.
+   - Ativado após autenticação bem-sucedida.
+
+Sendo assim, esses componentes foram conectados da seguinte forma:
+
+- **Teclado Matricial**:
+  - Pinos de linha: 12, 13, 14, 27.
+  - Pinos de coluna: 25, 26, 32, 33.
+- **Sensor Biométrico**:
+  - Pinos RX: 16, TX: 17.
+- **RFID**:
+  - SS: Pino 5, RST: Pino 4.
+- **Relé**:
+  - Conectado ao pino digital 2.
+- **Display LCD**:
+  - Conectado ao barramento I2C (SDA: 21, SCL: 22).
+
+Com base nessas configurações foi possível aplicar o protocolo I2C no display LCD conectado a ESP32, conforme descrito abaixo.
+
+**Aplicação do Protocolo I2C no Protótipo**
+
+No protótipo apresentado, o protocolo I2C desempenha um papel de simplificar a comunicação entre o ESP32 e o display LCD, permitindo o envio de mensagens dinâmicas de forma eficiente e com um número reduzido de conexões físicas. Sendo assim, essa conexão se estabelece da seguinte maneira:
+
+1. **Configuração do Barramento**:
+   - **SDA (Serial Data)** e **SCL (Serial Clock)** são os dois fios necessários para a comunicação.
+     - **SDA** está conectado ao pino 21 do ESP32.
+     - **SCL** está conectado ao pino 22 do ESP32.
+   - O display LCD é configurado com o endereço I2C padrão **0x27**, garantindo que o ESP32 possa identificar e se comunicar com ele no barramento compartilhado.
+
+2. **Integração com o ESP32**:
+   - A biblioteca padrão `Wire.h` foi utilizada para habilitar o barramento I2C no ESP32.
+   - O protocolo permite que o ESP32 envie comandos e dados para o display LCD, como mensagens para o usuário ou feedback do sistema.
+
+3. **Redução de Conexões**:
+   - O uso do I2C reduz significativamente a quantidade de pinos necessários no ESP32 para controlar o display LCD. No modo paralelo, seriam necessários até 6 pinos para as mesmas funcionalidades. Com o I2C, apenas 2 pinos são usados.
+
+
+Para inicializar e controlar o LCD via protocolo I2C foi utilizada a biblioteca personalizada `lcd.h`, com base na `Wire.h`. Dessa forma:
+
+1. **Inicialização do Barramento I2C**:
+   O barramento I2C é configurado automaticamente pela função `Wire.begin()` no setup do ESP32.
+
+2. **Controle do Display**:
+   O display LCD é operado como escravo I2C, recebendo comandos para exibir mensagens. 
+   ```cpp
+   #include <Wire.h>  // Biblioteca para I2C
+   #include "lcd.h"   // Biblioteca para o controle do LCD
+
+   LCD lcd;
+
+   void setup() {
+       lcd.LCDBegin();  // Configura o barramento I2C e inicializa o LCD
+       lcd.clear();     // Limpa a tela do LCD
+       lcd.mensagemInicial(); // Exibe uma mensagem inicial
+   }
+   ```
+
+3. **Mensagens Dinâmicas**:
+   Durante a operação do sistema, o LCD exibe mensagens dinâmicas para orientar o usuário. Exemplos incluem:
+   - "Escolha modo: A=Digital B=RFID".
+   - "Digite o ID".
+   - "Acesso concedido!" ou "Erro no cadastro".
+
+Finalizado a montagem do protótipo físico, foi feita a conexão do ESP-32 com o Broker MQTT, conforme descrito abaixo.
+
+**Aplicação do Protocolo MQTT no Protótipo**
+
+No protótipo, o MQTT foi utilizado para transmitir dados de autenticação e eventos de controle de acesso entre o ESP32 e um broker MQTT, permitindo a troca de informações em tempo real. Sendo assim, o protocolo MQTT conecta o **ESP32** a um broker público (o Mosquitto), facilitando o envio de eventos de autenticação para um tópico específico e possibilitando o registro remoto de informações. 
+
+1. **Estrutura Publish/Subscribe**:
+   - O **ESP32** atua como um publicador (publisher) de mensagens.
+   - O broker MQTT gerencia o tópico definido no projeto (`apontech/entradas`), permitindo que outros sistemas interessados (subscribers) recebam as mensagens publicadas.
+
+2. **Comunicação em Tempo Real**:
+   - A cada autenticação (via biometria, RFID ou senha), o ESP32 publica uma mensagem JSON no broker, contendo informações sobre o tipo de acesso e a credencial utilizada.
+
+
+Sendo assim, para uso do MQTT foi seguidos os seguintes passos e configurações:
+
+1. **Configuração do Broker MQTT**:
+   - Foi utilizado o broker público **Mosquitto**, com endereço `test.mosquitto.org` e porta **1883**.
+   - O ESP32 conecta-se ao broker durante a inicialização do sistema, utilizando a biblioteca `PubSubClient`.
+
+2. **Conexão ao Broker**:
+   O ESP32 estabelece uma conexão com o broker utilizando o seguinte código:
+
+   ```cpp
+   // Configuração do broker MQTT
+   const char *mqtt_broker = "test.mosquitto.org";
+   const int mqtt_port = 1883;
+   const char *topic = "apontech/entradas";
+   WiFiClient espClient;
+   PubSubClient client(espClient);
+
+   void conectarMQTT() {
+       client.setServer(mqtt_broker, mqtt_port);
+       while (!client.connected()) {
+           String client_id = "esp32-client-";
+           client_id += String(WiFi.macAddress());
+           if (client.connect(client_id.c_str())) {
+               Serial.println("Conectado ao broker MQTT.");
+               client.publish(topic, "ESP32 conectado");
+           } else {
+               Serial.println("Falha ao conectar ao broker MQTT.");
+               delay(2000);
+           }
+       }
+   }
+   ```
+
+3. **Publicação de Mensagens**:
+   A cada evento de autenticação, o ESP32 cria uma mensagem JSON contendo as informações do evento e a publica no tópico definido:
+
+   ```cpp
+   void enviarDadosMQTT(String id, String tipoDeAcesso) {
+       StaticJsonDocument<200> doc;
+       JsonObject data = doc.createNestedObject("data");
+       data["id"] = id;
+       data["Tipo de Acesso"] = tipoDeAcesso;
+       String jsonString;
+       serializeJson(doc, jsonString);
+       client.publish(topic, jsonString.c_str());
+   }
+   ```
+
+4. **Formato da Mensagem**:
+   As mensagens enviadas seguem o formato JSON para facilitar a interpretação por sistemas que consomem os dados, conforme consta na imagem abaixo. Exemplo de mensagem publicada:
+   ```json
+   {
+       "data": {
+           "id": "1234",
+           "Tipo de Acesso": "Biometria"
+       }
+   }
+   ```
+
+<div align="center">
+
+<sub>Figura X - Protocolo MQTT</sub>
+
+<img src="../assets/mqtt.jpeg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
+
+#### 3.4.3.1. Casos de Teste
+
+Os casos de teste têm como objetivo validar as funcionalidades implementadas no protótipo de controle de acesso, garantindo que o sistema se comporte conforme o esperado em diferentes cenários de operação. Para isso, cada caso foi estruturado considerando a configuração do ambiente, a interação do usuário, e a resposta esperada do sistema. O foco é testar os principais métodos de autenticação (biometria, RFID e senha), bem como os cenários de restrição de acesso, segurança e resposta a erros.
+
+Os testes foram projetados para:
+1. **Garantir a segurança do sistema**: Verificando se acessos não autorizados são devidamente bloqueados.
+2. **Validar funcionalidades básicas e avançadas**: Como registro de horários e restrições de acesso por horário.
+3. **Verificar a integração dos sensores e periféricos**: Como o leitor de digitais, o leitor RFID e o teclado matricial.
+4. **Confirmar a consistência das mensagens exibidas**: Garantindo feedback claro ao usuário.
+
+Sendo assim, os casos de teste desenvolvidos consistem em:
+
+
+**1. Casos de Teste com Biometria**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 01    | Leitor biométrico conectado e integrado ao ESP32 corretamente       | Usuário cadastrado posiciona o dedo no leitor biométrico         | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
+| 02    | Leitor biométrico conectado, mas usuário não cadastrado             | Usuário não cadastrado posiciona o dedo no leitor biométrico     | O sistema exibe "Usuário não cadastrado" no LCD e não abre a porta.             |
+| 03    | Leitor biométrico conectado, horário de acesso restrito             | Usuário cadastrado posiciona o dedo fora do horário permitido    | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
+| 04    | Leitor biométrico desconectado ou com falha                         | Usuário cadastrado tenta posicionar o dedo no leitor biométrico  | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+
+
+**2. Casos de Teste com RFID**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 05    | Leitor RFID conectado e integrado ao ESP32 corretamente             | Usuário cadastrado aproxima o cartão RFID                       | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
+| 06    | Leitor RFID conectado, mas cartão não cadastrado                    | Usuário aproxima um cartão não cadastrado                       | O sistema exibe "Cartão não cadastrado" no LCD e não abre a porta.              |
+| 07    | Leitor RFID conectado, horário de acesso restrito                   | Usuário cadastrado aproxima o cartão fora do horário permitido  | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
+| 08    | Leitor RFID desconectado ou com falha                               | Usuário cadastrado tenta aproximar o cartão RFID                | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+
+
+**3. Casos de Teste com Senha**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 09    | Teclado matricial conectado e senha configurada corretamente         | Usuário insere a senha correta                                  | O sistema valida a senha, registra o horário via MQTT e abre a porta.           |
+| 10    | Teclado matricial conectado, mas senha incorreta                    | Usuário insere uma senha incorreta                              | O sistema exibe "Senha incorreta" no LCD e não abre a porta.                    |
+| 11    | Teclado matricial conectado, mas senha vencida (mudança diária)     | Usuário insere a senha correta, mas vencida                     | O sistema exibe "Senha inválida ou expirada" no LCD e não abre a porta.         |
+| 12    | Teclado matricial desconectado ou com falha                         | Usuário tenta inserir a senha                                   | O sistema exibe "Erro: Teclado não conectado" no LCD e não realiza autenticação. |
+
+
+**4. Casos de Teste com Comunicação via MQTT**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 13    | ESP32 conectado ao broker MQTT corretamente                         | Sistema publica um evento de autenticação                       | O evento é publicado no tópico configurado (`apontech/entradas`) e pode ser consumido por serviços externos. |
+| 14    | ESP32 não conectado ao broker MQTT                                  | Sistema tenta publicar um evento de autenticação                | O sistema exibe "Erro: Broker não conectado" no monitor serial e armazena o evento para tentativa futura. |
+| 15    | Evento publicado com sucesso no broker MQTT                         | Sistema registra evento de autenticação                         | O evento é registrado no formato JSON e está acessível no broker MQTT.          |
+| 16    | Broker MQTT indisponível ou com falha                               | Sistema tenta se reconectar ao broker                           | O sistema tenta reconectar periodicamente e exibe "Reconectando ao broker" no monitor serial. |
+
+
+**5. Casos de Teste com Comunicação via I2C**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 17    | Barramento I2C configurado corretamente                             | Sistema envia comandos para o LCD                               | O LCD exibe mensagens dinâmicas, como "Escolha modo: A=Digital B=RFID".         |
+| 18    | Endereço I2C do LCD configurado incorretamente                      | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: LCD não encontrado" no monitor serial e não atualiza o display. |
+| 19    | Barramento I2C desconectado                                         | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: Barramento I2C desconectado" no monitor serial.          |
+
+
+
+**6. Casos de Teste para Feedback Visual e Ações Finais**
+
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| 20    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma autenticação bem-sucedida                   | LED verde acende para indicar acesso autorizado.                                |
+| 21    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma tentativa de acesso não autorizada          | LED vermelho acende para indicar acesso negado.                                 |
+| 22    | Relé conectado e configurado corretamente                           | Sistema valida uma autenticação bem-sucedida                    | Relé é acionado para destrancar a porta.                                        |
+| 23    | Relé desconectado ou com falha                                      | Sistema tenta destrancar a porta após autenticação bem-sucedida | O sistema exibe "Erro: Relé não conectado" no monitor serial e mantém a porta fechada. |
+
+
+Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
@@ -2775,17 +3495,32 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ## <a name="c5"></a>5. Referências
 
 
-[A] NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
-[B] ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. <br>
-Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
-[C] RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
-[D] NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020. <br> 
-Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. <br>
-[E] INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.<br>
-Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 <br>
-[F] PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
-[G] VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+#### <a name="A">[A]</a> NORMAN, D. The Design of Everyday Things. Massachusetts: Mit Press, 2013.
 
+#### <a name="B">[A]</a> ROCK CONTENT. 5 forças de Porter: entenda o que é e como aplicar no seu negócio. 2020. Disponível em: https://rockcontent.com/br/blog/5-forcas-de-porter/. Acesso em: 20 out. 2024. <br>
 
+#### <a name="C">[C]</a> RIES, E. The Lean Startup. London: Portfolio Penguin, 2011.
+
+#### <a name="D">[D]</a> NAPELEÃO, Bianca Minetto. Matriz de riscos: Matriz de probabilidade e impacto. 2020.Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 19 out. 2024. 
+
+#### <a name="E">[E]</a> INSTITUTO APONTAR. Quem somos - Instituto Apontar, c2023.Disponível em: https://institutoapontar.org.br/quem-somos/#. Acesso em 22 out. 2024 
+
+#### <a name="F">[F]</a> PDS - TRT 9a Região. Disponível em: <https://www.trt9.jus.br/pds/index.htm>.
+
+#### <a name="G">[G]</a> VENTURA, P. REQUISITOS DE SOFTWARE. [s.l.] Blog Até o Momento, [s.d.].
+
+#### <a name="H">[H]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 1 Introduction.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-bd3bde85f764. Accessed 13 Nov. 2024.
+
+#### <a name="I">[I]</a> Ianjoyner. “Open Distributed Processing: Unplugged! — 4 Viewpoints.” Medium, 29 Sept. 2024, medium.com/@ianjoyner/open-distributed-processing-unplugged-687d4ca6159f. Accessed 13 Nov. 2024.
 ‌
-[X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+#### <a name="J">[J]</a> Becerra, Jorge L.R, et al. Arquitetura de Um Middleware Corporativo Na Companhia de Transmissão de Energia Elétrica Paulista. Jan. 2016, www.cgti.org.br/publicacoes/wp-content/uploads/2016/01/Arquitetura-de-um-Middleware-Corporativo-na-Companhia-de-Transmissa%CC%83o-de-Energia-Ele%CC%81trica-Paulista.pdf.
+
+#### <a name="K">[K]</a> PANIGASSI, ROGÉRIO . MÉTODO PARA ESPECIFICAÇÃO E MODELAGEM de PROCESSOS de FÁBRICA de SOFTWARE USANDO RM-ODP E BPM. 2007. https://www.teses.usp.br/teses/disponiveis/3/3141/tde-19072007-151910/publico/PanigassiRDissert2007.pdf.
+
+#### <a name="L">[L]</a> Reference Model of Open Distributed Processing -(RM-ODP). 2023. https://edisciplinas.usp.br/pluginfile.php/7621933/mod_resource/content/1/8%20RM-ODP%2022-03-2023.pdf.
+
+#### [G] “OASIS Message Queuing Telemetry Transport (MQTT) TC - OASIS.” Oasis-Open.org, 2016, groups.oasis-open.org/communities/tc-community-home2?CommunityKey=99c86e3a-593c-4448-b7c5-018dc7d3f2f6. Accessed 21 Nov. 2024.
+
+#### [H] UM10204 I 2 C-Bus Specification and User Manual Rev. 6 -4 April 2014 User Manual Document Information Info Content.
+‌
+#### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.

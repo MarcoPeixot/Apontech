@@ -14,7 +14,7 @@ class ControlLEDs {
     void begin();
     void ligarLED();
     void desligarLED();
-    void atualizarLED();
+    void atualizarLED(unsigned long tempoLigado);
     void alternarLED();
 };
 

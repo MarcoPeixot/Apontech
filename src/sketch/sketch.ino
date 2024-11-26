@@ -15,15 +15,16 @@
 #include <string>
 
 // Configurações de Wi-Fi e URL do Google Sheets
-const char* ssid = "Sophia's Galaxy";
-const char* password = "sophia05";
+const char* ssid = "Gustavo Hotspot";
+const char* password = "2532767652";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
 const char *mqtt_broker = "df20b0bfe2984e64aaad6d8fd371b0f8.s1.eu.hivemq.cloud";
 const char *mqtt_username = "GustavoBrabo";
 const char *mqtt_password = "Astalavista123";
-const char *topic = "apontech/saidas";
+const char *topic = "apontech/entradas";
+const char *output_topic = "apontech/saidas";
 const int mqtt_port = 8883;
 // Para conectar, vá no websocket HiveMQ e coloque o host, username, senha, porta 8884, e inscreva-se no tópico
 
@@ -340,12 +341,12 @@ void enviarDadosMQTT (String id, String tipoDeAcesso){
     StaticJsonDocument<200> doc;
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
-    data["Tipo de Acesso"] = tipoDeAcesso;
+    data["tipoDeAcesso"] = tipoDeAcesso;
     String jsonString;
     serializeJson(doc, jsonString);
     Serial.println(jsonString);
     if (client.connected()){
-      client.publish(topic, jsonString.c_str());
+      client.publish(output_topic, jsonString.c_str());
       Serial.println("Mensagem enviada!");
     } else {
       Serial.println("MQTT não conectado, mensagem não enviada.");

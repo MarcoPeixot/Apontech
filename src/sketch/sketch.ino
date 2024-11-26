@@ -2,6 +2,7 @@
 #include <ArduinoJson.hpp>
 #include <Arduino_JSON.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include "GoogleSheets.h"
 #include "rfid.h"
 #include "biometria.h"
@@ -19,10 +20,14 @@ const char* password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "test.mosquitto.org";
-const char *topic = "apontech/entradas";
-const int mqtt_port = 1883;
-WiFiClient espClient;
+const char *mqtt_broker = "df20b0bfe2984e64aaad6d8fd371b0f8.s1.eu.hivemq.cloud";
+const char *mqtt_username = "GustavoBrabo";
+const char *mqtt_password = "Astalavista123";
+const char *topic = "apontech/saidas";
+const int mqtt_port = 8883;
+// Para conectar, vá no websocket HiveMQ e coloque o host, username, senha, porta 8884, e inscreva-se no tópico
+
+WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
@@ -59,16 +64,33 @@ bool cadastroEmAndamento = false;
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
+unsigned long retryMillis = 0; // guarda última tentativa de conexão com WiFi ou MQTT
+const int intervalRetry = 10000; // tempo de intervalo entre tentativas de reconexão 
 char tecla;
 
 void conectarWiFi() {
-    Serial.begin(115200);
     Serial.println("Conectando ao Wi-Fi...");
     WiFi.begin(ssid, password);
     while (WiFi.status() != WL_CONNECTED) {
         Serial.print("Wifi não conectado.");
     }
     Serial.println("\nWi-Fi Conectado!");
+}
+
+void connectMQTT(PubSubClient &client, const char* topic) {
+    if (!client.connected()) {
+        String client_id = "apontech-client-";
+        client_id += String(WiFi.macAddress()); // Cria id único usando endereço MAC
+        Serial.printf("Attempting to connect as %s to the MQTT broker...\n", client_id.c_str());
+        if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
+            Serial.println("Connected to MQTT broker.");
+            client.publish(output_topic, "oi!");
+            client.subscribe(topic);
+            Serial.println("Successfully subscribed to the topic.");
+        } else {
+            Serial.println("Failed to connect to MQTT broker.");
+        }
+    }
 }
 
 void wait (int tempoDelay){
@@ -322,7 +344,12 @@ void enviarDadosMQTT (String id, String tipoDeAcesso){
     String jsonString;
     serializeJson(doc, jsonString);
     Serial.println(jsonString);
-    client.publish(topic, jsonString.c_str());
+    if (client.connected()){
+      client.publish(topic, jsonString.c_str());
+      Serial.println("Mensagem enviada!");
+    } else {
+      Serial.println("MQTT não conectado, mensagem não enviada.");
+      }
 }
 
 void setup() {
@@ -337,24 +364,8 @@ void setup() {
 
     // Inicializar o Wi-Fi
     conectarWiFi();
-
-    // Conectar com MQTT
     client.setServer(mqtt_broker, mqtt_port);
-    while (!client.connected()) {
-        String client_id = "esp32-client-";
-        client_id += String(WiFi.macAddress());
-        Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
-
-        if (client.connect(client_id.c_str())) {
-            Serial.println("Conectado ao Public EMQX MQTT broker");
-            client.publish(topic, "ESP32 conectado");
-            client.subscribe(topic);
-        } else {
-            Serial.print("Falha: ");
-            Serial.print(client.state());
-            wait(5000);
-        }
-    }
+    espClient.setInsecure();
 
     // inicializar o LCD
     lcd.LCDBegin();
@@ -364,6 +375,19 @@ void setup() {
 }
 
 void loop() {
+  if (millis() - retryMillis >= intervalRetry) {
+    if (WiFi.status() != WL_CONNECTED) {
+        retryMillis = millis();
+        Serial.println("Wi-Fi lost. Reconnecting...");
+        conectarWiFi();
+    } else if (!client.connected()) {
+        retryMillis = millis();
+        connectMQTT(client, topic);
+    };
+  };
+    if (client.connected()){
+      client.loop(); // Mantém a conexão MQTT
+    };
     tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);

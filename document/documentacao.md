@@ -14,7 +14,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[1.3. Justificativa](#13-justificativa)<br>
 
 
-[2. Metodologia](#2-metodologia)
+[2. Metodologia](#2-metodologia)<br>
+&nbsp;&nbsp;&nbsp;&nbsp; [2.1. Visão de Tecnologia na Metodologia RM-ODP](#21-visão-de-tecnologia-na-metodologia-rm-odp)
 
 [3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1. Domínio de Fundamentos de Negócio](#31-domínio-de-fundamentos-de-negócio)<br>
@@ -188,7 +189,7 @@
 
 ### 2.1. Visão de Tecnologia na Metodologia RM-ODP
 
-Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspectos práticos da implementação do sistema, detalhando as tecnologias específicas utilizadas, como hardware, software e protocolos de comunicação, que garantem a funcionalidade, conectividade e integração entre os componentes. No desenvolvimento do protótipo de controle de acesso e frequência para o Instituto Apontar, a visão de tecnologia detalha a escolha e integração das tecnologias utilizadas, considerando aspectos como eficiência, segurança e compatibilidade com os requisitos do sistema. Abaixo, os componentes principais do protótipo são apresentados conforme sua função tecnológica:
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspectos práticos da implementação do sistema, detalhando as tecnologias específicas utilizadas, como hardware, software e protocolos de comunicação, que garantem a funcionalidade, conectividade e integração entre os componentes. No desenvolvimento do protótipo de controle de acesso e frequência para o Instituto Apontar, a visão de tecnologia detalha a escolha e integração das tecnologias utilizadas, considerando aspectos como eficiência, segurança e compatibilidade com os requisitos do sistema. Abaixo, os componentes principais do protótipo são apresentados conforme sua função tecnológica:
 
 #### 1. Dispositivos Físicos
 - **ESP32-WROOM-32U**: O microcontrolador principal é responsável por realizar o processamento de dados localmente, se conectar à rede Wi-Fi e gerenciar a comunicação com sensores, atuadores e o Broker MQTT. Suas interfaces UART, I2C e SPI permitem a conexão com os sensores biométricos, RFID e teclado matricial.
@@ -209,7 +210,7 @@ Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspe
 - **Back-End (Node.js e JavaScript)**: Gerencia a lógica de negócios do sistema, atuando como intermediário entre o banco de dados e o Broker MQTT. Permite integração eficiente dos dados coletados pelo ESP32.
 - **Banco de Dados (Supabase)**: Armazena informações críticas, como logs de autenticação, permissões de usuários e configurações do sistema, utilizando a infraestrutura do PostgreSQL.
 
-Sendo assim, a arquitetura do sistema combina tecnologias de hardware e software de forma integrada, utilizando o **ESP32** como unidade de controle central, conectado a dispositivos periféricos (sensores, atuadores e interfaces de entrada/saída). Enquanto, o protocolo MQTT centraliza a troca de informações entre os dispositivos físicos e a aplicação web, garantindo baixa latência e comunicação segura. Por fim, o banco de dados Supabase garante armazenamento confiável e acesso rápido às informações, enquanto o front-end permite monitoramento e gestão do sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;Sendo assim, a arquitetura do sistema combina tecnologias de hardware e software de forma integrada, utilizando o **ESP32** como unidade de controle central, conectado a dispositivos periféricos (sensores, atuadores e interfaces de entrada/saída). Enquanto, o protocolo MQTT centraliza a troca de informações entre os dispositivos físicos e a aplicação web, garantindo baixa latência e comunicação segura. Por fim, o banco de dados Supabase garante armazenamento confiável e acesso rápido às informações, enquanto o front-end permite monitoramento e gestão do sistema.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 

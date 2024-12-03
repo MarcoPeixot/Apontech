@@ -5,6 +5,7 @@
 #include "GoogleSheets.h"
 #include "rfid.h"
 #include "biometria.h"
+#include <Adafruit_Fingerprint.h>
 #include "teclado.h"
 #include "lcd.h"
 #include "ControlLEDs.h"
@@ -163,6 +164,7 @@ void iniciarCadastro() {
         lcd.clear();
         lcd.print("Cadastro Digital:");
         if (biometria.cadastrarDigital(id)) {
+            biometria.cadastrarDigital(id);
             Serial.println("Digital cadastrada com sucesso.");
             lcd.clear();
             lcd.print("Digital cadastrada");
@@ -177,8 +179,8 @@ void iniciarCadastro() {
         lcd.clear();
         lcd.print("Cadastro RFID:");
         String uid = rfid.lerUID(); // Tente ler o UID do cartão
-        rfid.cadastrarCartao(uid);
         if (uid != "" && rfid.cadastrarCartao(uid)) {
+            rfid.cadastrarCartao(uid);
             Serial.println("Cartão RFID cadastrado com sucesso.");
             lcd.clear();
             lcd.print("RFID cadastrado");
@@ -224,22 +226,14 @@ void liberarAcesso(){
 }
 
 void validarAcessoDigital() {
-    int digitalLida = biometria.verificarDigital();
-    if (digitalLida != -1){
-      int idBiometria = biometria.verificarDigitalCadastrada();
-      if (idBiometria != -1) {
-          googleSheets.enviarDados("Biometria", String(idBiometria));
-          enviarDadosMQTT(String(idBiometria), "Biometria");
-          liberarAcesso();
-      } else {
-          lcd.clear();
-          lcd.setCursor(0, 0);
-          lcd.print("Digital nao");
-          lcd.setCursor(0, 1);
-          lcd.print("reconhecida.");
-          lastInteractionTime = millis();
-      }
+    int idBiometria = biometria.verificarDigital();
+    if (idBiometria != -1) {
+        googleSheets.enviarDados("Biometria", String(idBiometria));
+        rele.destrancar();
+        Serial.println("Acesso concedido por digital.");
+        tempoDestrancado = millis();
     }
+    lastInteractionTime = millis();
 }
 
 void validarAcessoRFID() {

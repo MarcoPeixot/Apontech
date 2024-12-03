@@ -3477,13 +3477,37 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+### 3.4.4. Protótipo Físico do Projeto (online)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+#### 3.4.4.1. Montagem Física
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+#### 3.4.4.2. Aplicação Web
+
+#### 3.4.4.3. Código
+
+#### 3.4.4.4. Situações de uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os diagramas de sequência, conforme descrito no artigo “Sequence Diagrams – Unified Modeling Language (UML)” [[X]](#5-referências), são ferramentas poderosas para modelar a interação entre objetos em um sistema ao longo do tempo. Eles demonstram como mensagens ou eventos são trocados entre diferentes partes do sistema, proporcionando uma visualização clara e detalhada dos fluxos de execução. Essa abordagem auxilia na identificação de responsabilidades, gargalos, ineficiências ou erros nos processos do sistema, além de ser valiosa para analisar casos de uso específicos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, ao representar graficamente as interações entre objetos, esses diagramas facilitam a compreensão de processos dinâmicos e fluxos de trabalho. A clareza proporcionada ajuda desenvolvedores e analistas a identificar oportunidades de melhoria e garantir que o sistema atenda aos requisitos definidos. Assim, para construir os diagramas de sequência, são utilizadas notações padronizadas da UML, as quais representam os participantes (internos ou externos) e as mensagens trocadas, organizadas em ordem sequencial de cima para baixo. O Quadro X, abaixo, apresenta as principais notações utilizadas:
+
+| Notação              | Nome                  | Descrição                                                                                       |
+|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+|     | **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+| ![img](img-path)     | **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+| ![img](img-path)     | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+| ![img](img-path)     | **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+| ![img](img-path)     | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+| ![img](img-path)     | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+| ![img](img-path)     | **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+| ![img](img-path)     | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+| ![img](img-path)     | **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+| ![img](img-path)     | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+| ![img](img-path)     | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+
+
+
+### 3.4.5. Protótipo Final do Projeto
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._

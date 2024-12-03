@@ -60,6 +60,7 @@ Teclado teclado(pinosLinhas, pinosColunas, teclas);
 String modoAcesso;
 String senhaAtual = "";
 bool cadastroEmAndamento = false;
+bool offlineMode = 0;
 
 // Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
@@ -67,29 +68,35 @@ static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
 unsigned long retryMillis = 0; // guarda última tentativa de conexão com WiFi ou MQTT
 const int intervalRetry = 10000; // tempo de intervalo entre tentativas de reconexão 
+const int intervalOffline = 10000; // tempo de intervalo entre tentativas de reconexão modo offline
+unsigned long retryCount = 0; // conta tentativas de reconexão
+const int retryMax = 20; // quantidade de tentativas até ativar modo offline
 char tecla;
 
 void conectarWiFi() {
     Serial.println("Conectando ao Wi-Fi...");
     WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) {
-        Serial.print("Wifi não conectado.");
+    WiFi.disconnect();
+    WiFi.reconnect();
+    if(WiFi.status() != WL_CONNECTED){
+      ++retryCount;
     }
-    Serial.println("\nWi-Fi Conectado!");
 }
 
-void connectMQTT(PubSubClient &client, const char* topic) {
+void conectarMQTT(PubSubClient &client, const char* topic) {
     if (!client.connected()) {
         String client_id = "apontech-client-";
         client_id += String(WiFi.macAddress()); // Cria id único usando endereço MAC
         Serial.printf("Attempting to connect as %s to the MQTT broker...\n", client_id.c_str());
         if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
             Serial.println("Connected to MQTT broker.");
-            client.publish(output_topic, "oi!");
+            client.publish(output_topic, "Dispositivo Apontech conectado!");
             client.subscribe(topic);
             Serial.println("Successfully subscribed to the topic.");
+            offlineMode = 0;
         } else {
             Serial.println("Failed to connect to MQTT broker.");
+            ++retryCount;
         }
     }
 }
@@ -376,16 +383,23 @@ void setup() {
 }
 
 void loop() {
-  if (millis() - retryMillis >= intervalRetry) {
+  if ( !offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
     if (WiFi.status() != WL_CONNECTED) {
         retryMillis = millis();
         Serial.println("Wi-Fi lost. Reconnecting...");
         conectarWiFi();
-    } else if (!client.connected()) {
+    };
+    if (!client.connected()) {
         retryMillis = millis();
-        connectMQTT(client, topic);
+        conectarMQTT(client, topic);
+    } else {
+      retryCount = 0;
+      retryMillis = millis();
     };
   };
+  if (retryCount >= retryMax){
+    offlineMode = 1;
+  }
     if (client.connected()){
       client.loop(); // Mantém a conexão MQTT
     };

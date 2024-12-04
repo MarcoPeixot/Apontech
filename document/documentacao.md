@@ -2023,13 +2023,17 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
   - Tensão de operação: 3.3V.
 
 
-**4. Arduino Uno (ATMEGA328P)**
-- **Descrição**: Microcontrolador amplamente utilizado em prototipagem. Simples e eficiente para controlar sensores e atuadores em sistemas embarcados.
-- **Função**: Complementar ao ESP32, utilizado para controle de periféricos como LED e relé.
+**4. Módulo Expansor de Portas I2C (PCF8574)**
+
+- **Descrição**: Módulo expansor de portas que utiliza o protocolo I2C para comunicação, permite aumentar o número de entradas/saídas digitais disponíveis em microcontroladores, como o ESP32, de maneira eficiente. Nesse projeto ele está sendo utilizado para conectar o teclado matricial ao microcontrolador.
+- **Função**: Facilita a conexão do teclado matricial ao ESP32 ao reduzir a quantidade de pinos necessários, convertendo os sinais do teclado para o barramento I2C, economizando recursos no microcontrolador.
 - **Especificações Técnicas**:
-  - Microcontrolador: ATMEGA328P.
-  - Tensão de operação: 5V.
-  - Comunicação: UART, SPI, I2C.
+  - Interface: Comunicação I2C.
+  - Endereço I2C: Configurável (0x20 a 0x27, dependendo do estado dos pinos A0, A1 e A2).
+  - Tensão de operação: 2.5V a 6V.
+  - Quantidade de portas: 8 portas digitais configuráveis como entrada ou saída.
+  - Corrente máxima por porta: 25 mA.
+  - Alta confiabilidade para comunicação de periféricos.
 
 
 **5. Trava Solenoide**
@@ -2088,7 +2092,7 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 | **Leitor RFID (MFRC522)**      | Código único do cartão RFID                                                                                      | Captura e valida o identificador único (UID) de cartões ou tags RFID, usado para autenticar usuários previamente cadastrados.                                        |
 | **Sensor Biométrico DY50**     | Impressão digital                                                                                               | Coleta e processa os dados de impressão digital do usuário, verificando se correspondem às digitais registradas no banco de dados.                                  |
 | **Teclado Matricial 4x4**      | Entrada de senha numérica                                                                                        | Registra a sequência numérica digitada pelo usuário, que será comparada à senha cadastrada no sistema para autenticação.                                            |
-| **Botão (Alternância de Modos)** | Comando de mudança de estado                                                                                     | Detecta o pressionamento para alternar entre os modos de operação, como cadastro de novos usuários ou autenticação.                                                 |
+| **Módulo Expansor de Portas I2C (PCF8574)** | Estado das teclas pressionadas em um teclado matricial | Facilita a conexão de teclados matriciais ao ESP32, convertendo os sinais do teclado para comunicação I2C, economizando pinos no microcontrolador. |
 | **Relé 1 Canal 5V**            | Estado de ativação                                                                                              | Determina se o circuito da fechadura elétrica deve ser ativado ou desativado, coletando o comando enviado pelo ESP32.                                               |
 | **Display LCD 16x2**           | Mensagens de status                                                                                             | Não coleta dados, mas exibe informações como feedback de status ("Acesso Permitido", "Senha Inválida"), orientando o usuário durante o processo de autenticação.    |
 | **Buzzer 12mm 5V Ativo**       | Feedback sonoro                                                                                                 | Não coleta dados, mas emite sinais sonoros que indicam o resultado da autenticação ou erros no sistema.                                                             |
@@ -2167,11 +2171,12 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 <div align="center">
 <sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
 
-| **Item**                         | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
-| **Sensor Biométrico DY50**       | Captura impressões digitais dos usuários e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.                                                                                                                                        | Componente - Entrada                 |
+| **Item**| **Descrição da Função**| **Tipo**|
+|---------|------------------------|---------|
+| **Sensor Biométrico DY50**       | Captura impressões digitais dos usuários e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.  | Componente - Entrada                 |
 | **Leitor RFID (MFRC522)**        | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
 | **Teclado Matricial (4x4)**      | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+|**Módulo Expansor de Portas I2C (PCF8574)** | Facilita a conexão do teclado matricial com o ESP32, por meio de uma conexão I2C, diminuindo a quantidade de portas utilizadas pelo microcontrolador. | Componente - Entrada | 
 | **Display LCD (16x2)**           | Exibe mensagens informativas, como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
 | **LED RGB**                      | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
 | **Buzzer (5V)**                  | Emite sinais sonoros para alertar o usuário sobre eventos, como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
@@ -2195,15 +2200,15 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 |----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
 | **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      |
 | **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                      | Conexão com fio                      |
-| **PTCL-CF**                      | Comunicação via fio entre o ESP32 e o Teclado Matricial, permitindo a entrada de senhas ou comandos pelo usuário.                                                                                         | Conexão com fio                      |
-| **PLCD-CF**                      | Comunicação via fio entre o ESP32 e o Display LCD, garantindo a exibição de mensagens como "Acesso Concedido" ou "Erro no Sistema".                                                                      | Conexão com fio                      |
+| **METM-CF**                      | Comunicação via fio entre o Teclado Matricial e o módulo expansor de portas, utilizando uma comunicação I2C | Conexão com fio    |
+| **PME-CF**  | Comunicação via fio entre o Teclado Matricial e o ESP32, utilizando uma comunicação I2C | Conexão com fio    |
+| **PLCD-CF**| Comunicação via fio entre o ESP32 e o módulo expansor de portas, que está conectado ao teclado matricial, visando diminuir a quantida de fios utilizados  | Conexão com fio  |
 | **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                          | Conexão com fio                      |
 | **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos, como erros ou autenticações bem-sucedidas.                                                      | Conexão com fio                      |
 | **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                 | Conexão com fio                      |
 | **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação bem-sucedida.                                                                    | Conexão com fio                      |
-| **PRWF-SF**                      | Conexão sem fio entre o ESP32 e o Roteador Wi-Fi, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                               | Conexão sem fio                      |
-| **PP-SF**                        | Comunicação sem fio entre dois ESP32, permitindo integração e troca de informações para diferentes módulos gerenciados.                                                                                 | Conexão sem fio                      |
-| **RBR-SF**                       | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.                                                           | Conexão sem fio                      |
+| **PR-SF**                      | Conexão sem fio entre o ESP32 e o Roteador Wi-Fi, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                               | Conexão sem fio                      |
+| **RBR-SF**  | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.    | Conexão sem fio  |
 | **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                      | Conexão sem fio                      |
 | **APIFE-SF**                     | Comunicação sem fio entre a API e o Front-End, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                               | Conexão sem fio                      |
 | **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                              | Conexão sem fio                      |

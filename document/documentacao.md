@@ -3486,6 +3486,7 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 - **Sensor LDR:**
 - **LED vermelho:**
 - **Buzzer:**
+- **Micro SD:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;Além disso, a Protoboard foi substituída por uma ...  Dessa forma, a Figura X e o Quadro X apresentam todos componentes utilizados no protótipo de forma atualizada:
 

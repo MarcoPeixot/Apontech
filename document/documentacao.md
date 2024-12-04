@@ -3481,9 +3481,49 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 #### 3.4.4.1. Montagem Física
 
-#### 3.4.4.2. Aplicação Web
+&nbsp;&nbsp;&nbsp;&nbsp;Durante a quarta Sprint do desenvolvimento do projeto, foram adicionados alguns componentes ao protótipo:
+- **Comunicador I2C:**
+- **Sensor LDR:**
+- **LED vermelho:**
+- **Buzzer:**
 
-#### 3.4.4.3. Código
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, a Protoboard foi substituída por uma ...  Dessa forma, a Figura X e o Quadro X apresentam todos componentes utilizados no protótipo de forma atualizada:
+
+</div>
+<div align="center">
+<sub>Quadro X - Componentes do Protótipo</sub>
+</div>
+
+|#| Componente         | Quantidade |                                              
+|---|--------------------|--|
+|01| ESP-32             | 1          |
+|02| Placa        | 1          |  |
+|03| Jumpers            | Diversos     | 
+|04| Display LCD com comunicação I2C       | 1          | 
+|05| Teclado Matricial  | 1          | 
+|06| Sensor Biométrico  | 1          | 
+|07| Leitor RFID        | 1          | 
+|08| Botão              | 1          | 
+|09| Resistor           | 1          | 
+|10| Circuito Integrado (CI) | 1      | 
+|11| Relé               | 1          | 
+|12| Fechadura Elétrica | 1          | 
+|13| Fonte 12 V         | 1          | 
+|14| Comunicador I2C | 1 |
+|15| LED Verde | 1|
+|16| LED Vermelho | 1|
+|17| Sensor LDR| 1|
+
+</div>
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados dois sensores digitais, um analógico, um atuador (justificar artefato)
+
+#### 3.4.4.2. Código do Dispositivo Físico
+
+#### 3.4.4.3. Aplicação Web
 
 #### 3.4.4.4. Situações de uso
 
@@ -3491,21 +3531,92 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 &nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, ao representar graficamente as interações entre objetos, esses diagramas facilitam a compreensão de processos dinâmicos e fluxos de trabalho. A clareza proporcionada ajuda desenvolvedores e analistas a identificar oportunidades de melhoria e garantir que o sistema atenda aos requisitos definidos. Assim, para construir os diagramas de sequência, são utilizadas notações padronizadas da UML, as quais representam os participantes (internos ou externos) e as mensagens trocadas, organizadas em ordem sequencial de cima para baixo. O Quadro X, abaixo, apresenta as principais notações utilizadas:
 
-| Notação              | Nome                  | Descrição                                                                                       |
-|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
-|     | **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
-| ![img](img-path)     | **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
-| ![img](img-path)     | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
-| ![img](img-path)     | **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
-| ![img](img-path)     | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
-| ![img](img-path)     | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
-| ![img](img-path)     | **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
-| ![img](img-path)     | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
-| ![img](img-path)     | **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
-| ![img](img-path)     | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
-| ![img](img-path)     | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+<div align="center">
+<sub>Quadro X - Principais Notações do Diagrama</sub>
+</div>
 
+<div align="center">
 
+|#| Notação              | Nome                  | Descrição                                                                                       |
+|--|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+|01| ![img](..\assets\ator.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+|02| ![img](..\assets\lifelines.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+|03| ![img](..\assets\msg_sincrona.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+|04| ![img](..\assets\msg_assincrona.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+|05| ![img](..\assets\msg_create.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+|06| ![img](..\assets\msg_exclusao.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+|07| ![img](..\assets\auto_msg.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+|08| ![img](..\assets\msg_resposta.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+|09| ![img](..\assets\msg_encontrada.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+|10| ![img](..\assets\msg_perdida.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+|11| ![img](..\assets\guards.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+
+</div>
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Desse modo, as notações necessárias foram utilizadas para representar situações de uso do sistema de controle de acesso e frequência produzido pelo grupo para o Instituto Apontar. Essas situações de uso foram divididas em quadro grupos: acesso ao instituto, cadastro, acesso de visistantes e casos em que ocorreram falhas.
+
+##### 3.4.4.4.1. Acesso ao Instituto
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja acessar o sistema (aluno ou colaborador).  
+- **Dispositivo Físico:** O dispositivo que possuiu os sensores de leitura biométrica e de leitura de RFID.  
+- **Porta:** A porta que dá acesso ao instituto, a qual possui uma fechadura elétrica, trancada ou destrancada de acordo com os sinais emitidos pelo dispositivo físico.  
+- **Aplicação:** Software que gerencia a autenticação e o envio dos dados e onde é possível visualizar esses dados.  
+- **Banco de Dados:** Local onde os dados de acesso são armazenados.
+
+###### 3.4.4.4.1.1. Acesso de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse caso aborda o uso da biometria para validar a entrada do usuário e registrar seus dados no sistema, tornando possível a visualização desses dados na Aplicação Web.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Leitor Biométrico</sub>
+<img src="../assets/canvas-da-proposta-de-valor.png" width="100%">
+<sup>Fonte: Material produzido pelos autores com [template](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 1.1. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo]() e nas Figuras X a X.
+
+##### 3.4.4.4.1.2. Acesso de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste cenário, o colaborador utiliza o cartão RFID para liberar a entrada e registrá-la no sistema, tornando possível a visualização desses dados na Aplicação Web.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Cartão RFID</sub>
+<img src="../assets/canvas-da-proposta-de-valor.png" width="100%">
+<sup>Fonte: Material produzido pelos autores com [template](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 1.1. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo]() e nas Figuras X a X.
+
+##### 3.4.4.4.2. Cadastro
+
+###### 3.4.4.4.2.1. Cadastro de Usuário com Leitor Biométrico
+
+###### 3.4.4.4.2.2. Cadastro de Usuário com Cartão RFID
+
+##### 3.4.4.4.3. Acesso de visitante
+
+##### 3.4.4.4.4. Casos de falha
+
+###### 3.4.4.4.4.1. Falha no envio dos dados
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, para a próxima Sprint, faz-se necessário criar avisos tanto no dispositivo físico quanto na aplicação que informem a falha no envio dos dados.
+
+###### 3.4.4.4.4.2. Falha no cadastro
+
+##### 3.4.4.4.5. Conclusões das Situações de Uso
+
+#### 3.4.4.5. Conclusão
 
 ### 3.4.5. Protótipo Final do Projeto
 

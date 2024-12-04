@@ -2196,9 +2196,9 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 <div align="center">
 <sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
 
-| **Conexão**                      | **Descrição da Função**                                                                                                                                                                                   | **Tipo**                              |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
-| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      |
+| **Conexão**  | **Descrição da Função**   | **Tipo**   |
+|--------------|---------------------------|------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      | 
 | **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                      | Conexão com fio                      |
 | **METM-CF**                      | Comunicação via fio entre o Teclado Matricial e o módulo expansor de porta | Conexão com fio    |
 | **PME-CF**  | Comunicação via fio entre o ESP32 e o módulo expansor de porta, utilizando uma comunicação I2C | Conexão com fio    |
@@ -2213,6 +2213,49 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 | **APIFE-SF**                     | Comunicação sem fio entre a API e o Front-End, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                               | Conexão sem fio                      |
 | **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                              | Conexão sem fio                      |
 | **FEDP-SF**                      | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem logs e interajam com o sistema remotamente.                                                     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+Além disso, cada um dos componentes descritos anteriormente, se conectam no ESP32 por meio de uma conexão com fio, sendo assim as portas em que cada componente se conecta são:
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição dos Componentes conectados ao ESP32 </sub>
+
+| Componente      | Portas ESP                  |
+|------------------|-----------------------------|
+| **Relé**        | 14 (CI)                     |
+| **RFID**        |                             |
+| - SS            | 5                           |
+| - RST           | 4                           |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19                          |
+| - Alimentação   | 3.3 V                       |
+| **Micro SD**    |                             |
+| - CS            | 15                          |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19 (com resistor de 330 Ω) |
+| - Alimentação   | 5 V                         |
+| **Biometria**   |                             |
+| - RX            | 17                          |
+| - TX            | 16                          |
+| - Alimentação   | 3.3 V                       |
+| **LCD**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 5 V                         |
+| **I2C**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 3.3 V                       |
+| **LED Verde**   | 25                          |
+| **LED Vermelho**| 26                          |
+| **Buzzer**      | 27                          |
+| **LDR**         | 33                          |
+| **Botão 1**     | 35                          |
+| **Botão 2**     | 34                          |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>

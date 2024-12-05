@@ -8,7 +8,7 @@ Rele::Rele(int pino, LCD* lcdDisplay) : pinoRele(pino), lcd(lcdDisplay) {
 
 void Rele::destrancar() {
   lcd->clear();
-  lcd->print("Porta destrancada!");
+  lcd->print("Acesso concedido");
   digitalWrite(pinoRele, LOW);
 }
 

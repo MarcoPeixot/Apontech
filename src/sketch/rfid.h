@@ -11,18 +11,20 @@ public:
     RFID(int ssPin, int rstPin, int btnPin, Rele* rel);
 
     void RFIDBegin();
-    void initEEPROM(int size);          // Adicionado para inicializar a EEPROM
+    void initEEPROM();          // Adicionado para inicializar a EEPROM
     bool cadastrarCartao(String uid);
     bool verificarCartao();
     bool atualizarCartao(String uid);
     bool deletarCartao();               // Corrigido para não aceitar parâmetros
     String lerUID();
     String lerCartaoCadastrado();       // Adicionado para ler UID da EEPROM
+    void listarCadastrados();
 
 private:
     int SS_PIN;
     int RST_PIN;
     int BTN_PIN;
+    int size;
     MFRC522 mfrc522;
     Rele* rele;
 };

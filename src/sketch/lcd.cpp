@@ -7,9 +7,8 @@ void LCD::LCDBegin() {
 }
 
 void LCD::mensagemInicial() {
-    clear();
     setCursor(0, 0);
-    print("Utilize sua");
+    print("Utilize sua     ");
     setCursor(0, 1);
     print("forma de acesso.");
 }

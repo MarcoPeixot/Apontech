@@ -21,7 +21,7 @@ const char *password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "df20b0bfe2984e64aaad6d8fd371b0f8.s1.eu.hivemq.cloud";
+const char *mqtt_broker = "wss://36d9e00a808c47b8b761d63a78047315.s1.eu.hivemq.cloud:8884/mqtt";
 const char *mqtt_username = "GustavoBrabo";
 const char *mqtt_password = "Astalavista123";
 const char *topico = "apontech";
@@ -33,13 +33,16 @@ WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
-const int PINO_RELE = 2;
+const int PINO_RELE = 14;
 const int SS_PIN = 5;   // Pino SS do RFID
 const int RST_PIN = 4;  // Pino RST do RFID
-const int BOTAO_PIN = 15;
+const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-const int LED_PIN = 15;
+const int LED_VERDE = 26;
+const int LED_VERMELHO = 32;
+const int LDR_PIN = 33;
+const int BUZZER_PIN = 27;
 
 // Configuração do teclado matricial
 byte pinosLinhas[4] = { 12, 13, 14, 27 };
@@ -122,21 +125,21 @@ void exibirMenu() {
 }
 
 void cadastrarRFID() {
-  lcd.clear();
-  lcd.print("Cadastro RFID:");
-  String uid = rfid.lerUID();  // Tente ler o UID do cartão
-  rfid.cadastrarCartao(uid);
-  if (uid != "" && rfid.cadastrarCartao(uid)) {
-    Serial.println("Cartão RFID cadastrado com sucesso.");
     lcd.clear();
-    lcd.print("RFID cadastrado");
-    lastInteractionTime = millis();
-  } else {
-    Serial.println("Falha no cadastro do cartão.");
-    lcd.clear();
-    lcd.print("Erro no cadastro!");
-    lastInteractionTime = millis();
-  }
+    lcd.print("Cadastro RFID:");
+    String uid = rfid.lerUID();  // Tente ler o UID do cartão
+    if (uid != "" && rfid.cadastrarCartao(uid)) {
+      rfid.cadastrarCartao(uid);
+      Serial.println("Cartão RFID cadastrado com sucesso.");
+      lcd.clear();
+      lcd.print("RFID cadastrado");
+      lastInteractionTime = millis();
+    } else {
+      Serial.println("Falha no cadastro do cartão.");
+      lcd.clear();
+      lcd.print("Erro no cadastro!");
+      lastInteractionTime = millis();
+    }
 }
 
 void cadastrarDigital(){
@@ -256,21 +259,7 @@ void callback(char *topic, byte *message, unsigned int length) {
   if (messageTemp == "Cadastro Biometria") {
     cadastrarDigital();
   } else if (messageTemp == "Cadastro RFID") {
-    lcd.clear();
-    lcd.print("Cadastro RFID:");
-    String uid = rfid.lerUID();  // Tente ler o UID do cartão
-    if (uid != "" && rfid.cadastrarCartao(uid)) {
-      rfid.cadastrarCartao(uid);
-      Serial.println("Cartão RFID cadastrado com sucesso.");
-      lcd.clear();
-      lcd.print("RFID cadastrado");
-      wait(2000);
-    } else {
-      Serial.println("Falha no cadastro do cartão.");
-      lcd.clear();
-      lcd.print("Erro no cadastro!");
-      wait(2000);
-    }
+    cadastrarRFID();
   }
 }
 
@@ -296,13 +285,16 @@ void setup() {
   Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
   SPI.begin();
   rfid.RFIDBegin();
-  rfid.initEEPROM(512);
+  rfid.initEEPROM();
   led.begin();
   biometria.inicializar();
 
   // Inicializar o Wi-Fi
   conectarWiFi();
   client.setServer(mqtt_broker, mqtt_port);
+  conectarMQTT(client, topico);
+  conectarMQTT(client, topico_cadastro);
+  conectarMQTT(client, topico_acessos);
   espClient.setInsecure();
 
   // inicializar o LCD
@@ -311,6 +303,8 @@ void setup() {
   lcd.mensagemInicial();
 
   client.setCallback(callback);
+
+  rfid.listarCadastrados();
 }
 
 void loop() {
@@ -323,9 +317,9 @@ void loop() {
     };
     if (!client.connected()) {
       retryMillis = millis();
-      conectarMQTT(client, topico);
-      conectarMQTT(client, topico_cadastro);
-      conectarMQTT(client, topico_acessos);
+      // conectarMQTT(client, topico);
+      // conectarMQTT(client, topico_cadastro);
+      // conectarMQTT(client, topico_acessos);
     } else {
       retryCount = 0;
       retryMillis = millis();

@@ -5,7 +5,8 @@ RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
     : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
 
 // Função para inicializar a EEPROM e definir o tamanho desejado
-void RFID::initEEPROM(int size) {
+void RFID::initEEPROM() {
+    size = 512;
     EEPROM.begin(size);
 }
 
@@ -101,4 +102,17 @@ bool RFID::deletarCartao() {
     EEPROM.commit(); // Grava as alterações na EEPROM
     Serial.println("Cartão deletado.");
     return true;
+}
+
+void RFID::listarCadastrados(){
+  Serial.println("Conteúdo da EEPROM:");
+  for (int i = 0; i < size; i++) {
+    byte valor = EEPROM.read(i); // Lê um byte da posição i
+    if (valor != 0xFF) { // Opcional: Ignora valores não utilizados (0xFF é o padrão de EEPROM limpa)
+      Serial.print("Endereço ");
+      Serial.print(i);
+      Serial.print(": ");
+      Serial.println(valor, HEX); // Imprime em hexadecimal (pode ser DEC para decimal)
+    }
+  }
 }

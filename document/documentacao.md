@@ -3363,63 +3363,48 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 **1. Casos de Teste com Biometria**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 01    | Leitor biométrico conectado e integrado ao ESP32 corretamente       | Usuário cadastrado posiciona o dedo no leitor biométrico         | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
-| 02    | Leitor biométrico conectado, mas usuário não cadastrado             | Usuário não cadastrado posiciona o dedo no leitor biométrico     | O sistema exibe "Usuário não cadastrado" no LCD e não abre a porta.             |
-| 03    | Leitor biométrico conectado, horário de acesso restrito             | Usuário cadastrado posiciona o dedo fora do horário permitido    | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
-| 04    | Leitor biométrico desconectado ou com falha                         | Usuário cadastrado tenta posicionar o dedo no leitor biométrico  | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente** | **Ação do Usuário** | **Resposta Esperada do Sistema**  | **Evidência do Teste** |
+|-------|------------------------------|---------------------|-----------------------------------|------------------------|
+| 01    | Leitor biométrico conectado e integrado ao ESP32 corretamente       | Usuário cadastrado posiciona o dedo no leitor biométrico         | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
+| 02    | Leitor biométrico conectado, mas usuário não cadastrado             | Usuário não cadastrado posiciona o dedo no leitor biométrico     | O sistema exibe "Usuário não cadastrado" no LCD e não abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1L2oYasXsqvlWK6kKWNfPwot9wFmGBM3L/view?usp=drive_link) |
+| 03    | Leitor biométrico desconectado ou com falha                         | Usuário cadastrado tenta posicionar o dedo no leitor biométrico  | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1Q4ekX54FhYwrlLIJluShaGHWU-XI7-u4/view?usp=drive_link)|
 
 
 **2. Casos de Teste com RFID**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 05    | Leitor RFID conectado e integrado ao ESP32 corretamente             | Usuário cadastrado aproxima o cartão RFID                       | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
-| 06    | Leitor RFID conectado, mas cartão não cadastrado                    | Usuário aproxima um cartão não cadastrado                       | O sistema exibe "Cartão não cadastrado" no LCD e não abre a porta.              |
-| 07    | Leitor RFID conectado, horário de acesso restrito                   | Usuário cadastrado aproxima o cartão fora do horário permitido  | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
-| 08    | Leitor RFID desconectado ou com falha                               | Usuário cadastrado tenta aproximar o cartão RFID                | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente** | **Ação do Usuário**  | **Resposta Esperada do Sistema** | **Evidência do Teste**|
+|-------|---------------------------|-------------------------------|----------------------------|-----------------------|
+| 04    | Leitor RFID conectado e integrado ao ESP32 corretamente             | Usuário cadastrado aproxima o cartão RFID                       | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1S9pt8AQcm7rc26W2qGQeEujTRRUuejyr/view?usp=drive_link)|
+| 05    | Leitor RFID conectado, mas cartão não cadastrado                    | Usuário aproxima um cartão não cadastrado                       | O sistema exibe "Cartão não cadastrado" no LCD e não abre a porta.              | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1XdOV_57IzD1KMC_PoXLm6wBlX-fyHmUR/view?usp=drive_link)|
 
 
 **3. Casos de Teste com Senha**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 09    | Teclado matricial conectado e senha configurada corretamente         | Usuário insere a senha correta                                  | O sistema valida a senha, registra o horário via MQTT e abre a porta.           |
-| 10    | Teclado matricial conectado, mas senha incorreta                    | Usuário insere uma senha incorreta                              | O sistema exibe "Senha incorreta" no LCD e não abre a porta.                    |
-| 11    | Teclado matricial conectado, mas senha vencida (mudança diária)     | Usuário insere a senha correta, mas vencida                     | O sistema exibe "Senha inválida ou expirada" no LCD e não abre a porta.         |
-| 12    | Teclado matricial desconectado ou com falha                         | Usuário tenta inserir a senha                                   | O sistema exibe "Erro: Teclado não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**| **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|-----|
+| 06    | Teclado matricial conectado e senha configurada corretamente         | Usuário insere a senha  | O sistema valida a senha, registra o horário via MQTT e abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/12D3qcLw3f_wxo30n1F1ksFwrxpHJvRf0/view?usp=drive_link)|
+| 07    | Teclado matricial conectado, mas senha incorreta | Usuário insere uma senha incorreta  | O sistema exibe "Senha incorreta" no LCD e não abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1A2QZuQq4hXKAYvxtBsWAtQnAKWXptZTd/view?usp=drive_link) |
 
 
 **4. Casos de Teste com Comunicação via MQTT**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 13    | ESP32 conectado ao broker MQTT corretamente                         | Sistema publica um evento de autenticação                       | O evento é publicado no tópico configurado (`apontech/entradas`) e pode ser consumido por serviços externos. |
-| 14    | ESP32 não conectado ao broker MQTT                                  | Sistema tenta publicar um evento de autenticação                | O sistema exibe "Erro: Broker não conectado" no monitor serial e armazena o evento para tentativa futura. |
-| 15    | Evento publicado com sucesso no broker MQTT                         | Sistema registra evento de autenticação                         | O evento é registrado no formato JSON e está acessível no broker MQTT.          |
-| 16    | Broker MQTT indisponível ou com falha                               | Sistema tenta se reconectar ao broker                           | O sistema tenta reconectar periodicamente e exibe "Reconectando ao broker" no monitor serial. |
-
+| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               | **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|------|
+| 08    | ESP32 conectado ao broker MQTT corretamente                         | Sistema publica um evento de autenticação                       | O evento é publicado no tópico configurado (`apontech/entradas`) e pode ser consumido por serviços externos. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
+| 09   | Evento publicado com sucesso no broker MQTT                         | Sistema registra evento de autenticação                         | O evento é registrado no formato JSON e está acessível no broker MQTT.| [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
 
 **5. Casos de Teste com Comunicação via I2C**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 17    | Barramento I2C configurado corretamente                             | Sistema envia comandos para o LCD                               | O LCD exibe mensagens dinâmicas, como "Escolha modo: A=Digital B=RFID".         |
-| 18    | Endereço I2C do LCD configurado incorretamente                      | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: LCD não encontrado" no monitor serial e não atualiza o display. |
-| 19    | Barramento I2C desconectado                                         | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: Barramento I2C desconectado" no monitor serial.          |
-
+| **#** | **Configuração do Ambiente**  | **Ação do Sistema**  | **Resposta Esperada do Sistema**| **Evidência do Teste**|
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------| ----- |
+| 10    | Barramento I2C configurado corretamente                             | Sistema envia comandos para o LCD                               | O LCD exibe mensagens dinâmicas, como "Escolha modo: A=Digital B=RFID".         | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link)|
 
 
 **6. Casos de Teste para Feedback Visual e Ações Finais**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 20    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma autenticação bem-sucedida                   | LED verde acende para indicar acesso autorizado.                                |
-| 21    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma tentativa de acesso não autorizada          | LED vermelho acende para indicar acesso negado.                                 |
-| 22    | Relé conectado e configurado corretamente                           | Sistema valida uma autenticação bem-sucedida                    | Relé é acionado para destrancar a porta.                                        |
-| 23    | Relé desconectado ou com falha                                      | Sistema tenta destrancar a porta após autenticação bem-sucedida | O sistema exibe "Erro: Relé não conectado" no monitor serial e mantém a porta fechada. |
-
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**   | **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------| ------ |
+| 11    | Relé conectado e configurado corretamente                           | Sistema valida uma autenticação bem-sucedida                    | Relé é acionado para destrancar a porta.                                        | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 

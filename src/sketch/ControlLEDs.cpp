@@ -6,7 +6,7 @@ ControlLEDs::ControlLEDs(int pin) {
 
 void ControlLEDs::begin() {
     ledState = LOW;
-    screenTimeout = 2000;
+    screenTimeout = 5000;
     pinMode(ledPin, OUTPUT);
     digitalWrite(ledPin, ledState);
 }

@@ -7,9 +7,9 @@ Rele::Rele(int pino, LCD* lcdDisplay) : pinoRele(pino), lcd(lcdDisplay) {
 }
 
 void Rele::destrancar() {
-    lcd->clear();                   // Limpa o display LCD
-    lcd->print("Porta destrancada!"); // Exibe mensagem no display
-    digitalWrite(pinoRele, LOW);    // Ativa o relé (abre a porta)
+  lcd->clear();
+  lcd->print("Acesso concedido");
+  digitalWrite(pinoRele, LOW);
 }
 
 void Rele::trancar() {

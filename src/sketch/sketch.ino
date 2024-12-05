@@ -1,17 +1,18 @@
-#include <ArduinoJson.h>           // Biblioteca para manipulação de objetos JSON
-#include <ArduinoJson.hpp>         // Complemento da biblioteca ArduinoJson
-#include <Arduino_JSON.h>          // Biblioteca alternativa para manipular JSON
-#include <WiFi.h>                  // Biblioteca para conexão Wi-Fi
-#include "GoogleSheets.h"          // Classe para integração com Google Sheets
-#include "rfid.h"                  // Classe para manipulação do módulo RFID
-#include "biometria.h"             // Classe para controle do sensor biométrico
-#include "teclado.h"               // Classe para controle do teclado matricial
-#include "lcd.h"                   // Classe para exibição de mensagens no display LCD
-#include "ControlLEDs.h"           // Classe para controle de LEDs
-#include "rele.h"                  // Classe para controle do relé
-#include <SPI.h>                   // Biblioteca para comunicação SPI
-#include <PubSubClient.h>          // Biblioteca para comunicação via MQTT
-#include <string>                  // Biblioteca padrão para manipulação de strings
+#include <ArduinoJson.h>
+#include <ArduinoJson.hpp>
+#include <Arduino_JSON.h>
+#include <WiFi.h>
+#include "GoogleSheets.h"
+#include "rfid.h"
+#include "biometria.h"
+#include <Adafruit_Fingerprint.h>
+#include "teclado.h"
+#include "lcd.h"
+#include "ControlLEDs.h"
+#include "rele.h"
+#include <SPI.h>
+#include <PubSubClient.h>
+#include <string>
 
 // Configurações de Wi-Fi
 const char* ssid = "Sophia's Galaxy";           // Nome da rede Wi-Fi
@@ -20,12 +21,12 @@ const char* password = "sophia05";              // Senha da rede Wi-Fi
 // Instância da API do Google Sheets
 GoogleSheets googleSheets("<URL Google Sheets>"); // URL do script do Google Sheets
 
-// Configurações do broker MQTT
-const char *mqtt_broker = "test.mosquitto.org";  // Endereço do broker MQTT
-const char *topic = "apontech/entradas";        // Tópico para envio de dados via MQTT
-const int mqtt_port = 1883;                     // Porta padrão do MQTT
-WiFiClient espClient;                           // Cliente Wi-Fi para comunicação com o broker MQTT
-PubSubClient client(espClient);                 // Instância do cliente MQTT
+// MQTT Broker
+const char *mqtt_broker = "test.mosquitto.org";
+const char *topic = "apontech";
+const int mqtt_port = 1883;
+WiFiClient espClient;
+PubSubClient client(espClient);
 
 // Definições de pinos
 const int PINO_RELE = 2;                        // Pino de controle do relé
@@ -45,23 +46,22 @@ char teclas[4][4] = {                           // Mapeamento das teclas do tecl
     {'*', '0', '#', 'D'}
 };
 
-// Instâncias dos componentes do sistema
-LCD lcd;                                        // Instância do display LCD
-Rele rele(PINO_RELE, &lcd);                     // Instância do controle do relé
-RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);   // Instância do módulo RFID
-Biometria biometria(Serial2, PINO_RELE, &lcd);  // Instância do sensor biométrico
-Teclado teclado(pinosLinhas, pinosColunas, teclas); // Instância do teclado matricial
+// Instâncias de componentes usando as bibliotecas
+LCD lcd;
+Rele rele(PINO_RELE, &lcd);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+ControlLEDs led(LED_PIN);
+Biometria biometria(Serial2, PINO_RELE, &lcd);
+Teclado teclado(pinosLinhas, pinosColunas, teclas);
+String modoAcesso;
+String senhaAtual = "";
 
-// Variáveis globais
-String modoAcesso;                              // Modo de acesso atual (digital, RFID, senha)
-String senhaAtual = "";                         // Senha digitada pelo usuário
-bool cadastroEmAndamento = false;               // Indica se um cadastro está em andamento
-static unsigned long lastInteractionTime;       // Armazena o tempo da última interação
-static unsigned long tempoDestrancado;          // Tempo em que a porta foi destrancada
-static unsigned long tempoAtual;                // Tempo atual para cálculos
-char tecla;                                     // Última tecla pressionada no teclado
+// Declaração de varíaveis para controle de componentes
+static unsigned long lastInteractionTime;
+static unsigned long tempoDestrancado;
+static unsigned long tempoAtual;
+char tecla;
 
-// Função para conectar ao Wi-Fi
 void conectarWiFi() {
     Serial.begin(115200);                       // Inicializa a comunicação serial
     Serial.println("Conectando ao Wi-Fi...");
@@ -92,110 +92,7 @@ void exibirMenu() {
     modoAcesso = "";                            // Reseta o modo de acesso ao exibir o menu
 }
 
-// Função para selecionar o modo de acesso
-void escolherFormaDeAcesso() {
-    exibirMenu();                               // Exibe o menu no LCD
-    bool escolhaFeita = false;                  // Indica se o usuário fez uma escolha
-    while (!escolhaFeita) {
-        char escolha = teclado.obterTecla();    // Lê a tecla pressionada
-        if (escolha == 'A' || escolha == 'B' || escolha == 'C') {
-            modoAcesso = String(escolha);       // Define o modo de acesso
-            Serial.print("Modo escolhido: ");
-            Serial.println(modoAcesso);
-            lcd.clear();
-            lcd.print("Modo: ");
-            lcd.print(modoAcesso);
-            escolhaFeita = true;                // Finaliza a escolha
-            wait(2000);                         // Aguarda antes de prosseguir
-            iniciarCadastro();                  // Inicia o cadastro no modo selecionado
-        } else if (escolha == 'D') {            // Caso o usuário escolha voltar
-            Serial.println("Operação cancelada.");
-            return;
-        }
-    }
-}
-
-// Função para capturar o ID digitado pelo teclado
-int obterIdDoTeclado() {
-    String idStr = "";                          // Armazena o ID digitado
-    lcd.clear();
-    lcd.print("Digite o ID:");
-    while (true) {
-        tecla = teclado.obterTecla();
-        if (tecla) {
-            if (tecla == '#') {                 // Confirma o ID com a tecla '#'
-                int id = idStr.toInt();         // Converte a string para número
-                if (id > 0 && id <= 240) {      // Verifica se o ID é válido
-                    return id;
-                } else {
-                    lcd.clear();
-                    lcd.print("ID invalido!");
-                    wait(2000);
-                    lcd.clear();
-                    lcd.print("Digite o ID:");
-                    idStr = "";                 // Reseta o ID em caso de erro
-                }
-            } else if (tecla == '*') {          // Remove o último caractere com '*'
-                if (idStr.length() > 0) {
-                    idStr.remove(idStr.length() - 1);
-                    lcd.clear();
-                    lcd.print("ID: ");
-                    lcd.print(idStr);
-                }
-            } else if (tecla == 'D') {          // Cancela a operação com 'D'
-                lcd.clear();
-                Serial.println("Cadastro cancelado.");
-                return -1;
-            } else if (isDigit(tecla)) {        // Adiciona números ao ID
-                idStr += tecla;
-                lcd.clear();
-                lcd.print("ID: ");
-                lcd.print(idStr);
-            }
-        }
-    }
-}
-void iniciarCadastro() {
-    int id = obterIdDoTeclado(); // Solicita o ID do usuário via teclado
-    if (id == -1) return; // Cancela o cadastro se o ID for inválido ou operação cancelada
-
-    if (modoAcesso == "A") { // Cadastro de digitais
-        lcd.clear();
-        lcd.print("Cadastro Digital:"); // Exibe mensagem de cadastro no LCD
-        if (biometria.cadastrarDigital(id)) { // Tenta cadastrar a digital
-            Serial.println("Digital cadastrada com sucesso."); // Confirmação no monitor serial
-            lcd.clear();
-            lcd.print("Digital cadastrada"); // Confirmação no LCD
-            wait(2000); // Aguarda antes de retornar ao menu
-        } else {
-            Serial.println("Falha no cadastro da digital."); // Erro no monitor serial
-            lcd.clear();
-            lcd.print("Erro no cadastro!"); // Erro no LCD
-            wait(2000);
-        }
-    } else if (modoAcesso == "B") { // Cadastro de RFID
-        lcd.clear();
-        lcd.print("Cadastro RFID:"); // Exibe mensagem de cadastro no LCD
-        String uid = rfid.lerUID(); // Lê o UID do cartão
-        rfid.cadastrarCartao(uid); // Cadastra o UID
-        if (uid != "" && rfid.cadastrarCartao(uid)) { // Confirma se o UID foi cadastrado
-            Serial.println("Cartão RFID cadastrado com sucesso."); // Confirmação no monitor serial
-            lcd.clear();
-            lcd.print("RFID cadastrado"); // Confirmação no LCD
-            wait(2000);
-        } else {
-            Serial.println("Falha no cadastro do cartão."); // Erro no monitor serial
-            lcd.clear();
-            lcd.print("Erro no cadastro!"); // Erro no LCD
-            wait(2000);
-        }
-    }
-    cadastroEmAndamento = false; // Finaliza o estado de cadastro
-}
-
-
-void cadastrarRFID() {
-    cadastroEmAndamento = true; // Indica que o cadastro está em andamento
+void cadastrarRFID(){
     lcd.clear();
     lcd.print("Cadastro RFID:"); // Mensagem de cadastro no LCD
     String uid = rfid.lerUID(); // Lê o UID do cartão
@@ -211,45 +108,42 @@ void cadastrarRFID() {
         lcd.print("Erro no cadastro!"); // Erro no LCD
         wait(2000);
     }
-    cadastroEmAndamento = false; // Finaliza o estado de cadastro
+}
+
+void liberarAcesso(){
+  rele.destrancar();
+  led.ligarLED();
+  tempoDestrancado = millis();
+  Serial.println("Acesso concedido.");
+  lcd.clear();
+  lcd.print("Acesso concedido!");
+  lastInteractionTime = millis();
 }
 
 
 void validarAcessoDigital() {
-    int digitalLida = biometria.verificarDigital(); // Verifica a digital no sensor biométrico
-    if (digitalLida != -1) { // Se uma digital for detectada
-        int idBiometria = biometria.verificarDigital(); // Lê o ID da digital
-        if (idBiometria != -1) { // Verifica se a digital está cadastrada
-            googleSheets.enviarDados("Biometria", String(idBiometria)); // Envia os dados ao Google Sheets
-            enviarDadosMQTT(String(idBiometria), "Biometria"); // Publica os dados via MQTT
-            rele.destrancar(); // Destranca a porta
-            tempoDestrancado = millis(); // Armazena o tempo em que a porta foi destrancada
-            Serial.println("Acesso concedido por digital."); // Mensagem no monitor serial
-            lcd.clear();
-            lcd.print("Acesso concedido!"); // Mensagem no LCD
-            lastInteractionTime = millis(); // Atualiza o tempo de interação
-        } else {
-            lcd.clear();
-            lcd.print("Digital nao reconhecida."); // Mensagem de erro no LCD
-            lastInteractionTime = millis();
-        }
+    int idBiometria = biometria.verificarDigital();
+    if (idBiometria != -1) {
+        googleSheets.enviarDados("Biometria", String(idBiometria));
+        rele.destrancar();
+        Serial.println("Acesso concedido por digital.");
+        tempoDestrancado = millis();
     }
+    lastInteractionTime = millis();
 }
 
 
 void validarAcessoRFID() {
-    String uid = rfid.lerUID(); // Lê o UID do cartão
-    if (uid != "") { // Se um cartão for detectado
-        String uidExistente = rfid.lerCartaoCadastrado(); // Lê o UID armazenado
-        if (uidExistente == uid) { // Verifica se o UID está cadastrado
-            Serial.println("Cartão reconhecido com UID: " + uid); // Mensagem de sucesso no monitor serial
-            googleSheets.enviarDados("RFID", uid); // Envia os dados ao Google Sheets
-            enviarDadosMQTT(uid, "RFID"); // Publica os dados via MQTT
-            rele.destrancar(); // Destranca a porta
-            tempoDestrancado = millis(); // Armazena o tempo em que a porta foi destrancada
-            lcd.clear();
-            lcd.print("Acesso concedido!"); // Mensagem no LCD
-            lastInteractionTime = millis(); // Atualiza o tempo de interação
+    String uid = rfid.lerUID();
+    if (uid != "") {
+        String uidExistente = rfid.lerCartaoCadastrado();
+
+        // Verifica se o UID está cadastrado
+        if (uidExistente == uid) {
+            Serial.println("Cartão reconhecido com UID: " + uid);
+            googleSheets.enviarDados("RFID", uid);
+            enviarAcessoMQTT(uid, "RFID");
+            liberarAcesso();
         } else {
             Serial.println("Cartão não reconhecido."); // Mensagem de erro no monitor serial
             lcd.clear();
@@ -264,20 +158,14 @@ void validarAcessoRFID() {
 
 
 void validarAcessoSenha() {
-    tecla = teclado.obterTecla(); // Lê a tecla pressionada
-    if (tecla && tecla != 'C') { // Se uma tecla válida for pressionada
-        lcd.print("Senha"); // Exibe a senha no LCD
-        if (tecla == '#') { // Confirma a senha com '#'
-            if (senhaAtual == "1234") { // Verifica se a senha está correta
-                googleSheets.enviarDados("Senha", "1234"); // Envia os dados ao Google Sheets
-                rele.destrancar(); // Destranca a porta
-                tempoDestrancado = millis(); // Armazena o tempo em que a porta foi destrancada
-                Serial.println("Acesso concedido por senha."); // Mensagem de sucesso no monitor serial
-                lcd.clear();
-                lcd.print("Acesso concedido!"); // Mensagem de sucesso no LCD
-                senhaAtual = ""; // Reseta a senha digitada
-                lastInteractionTime = millis(); // Atualiza o tempo de interação
-                enviarDadosMQTT(senhaAtual, "Senha"); // Publica os dados via MQTT
+    tecla = teclado.obterTecla();
+    if (tecla && tecla != 'C') {
+        if (tecla == '#') {
+            if (senhaAtual == "1234") {
+                googleSheets.enviarDados("Senha", "1234");
+                enviarAcessoMQTT(senhaAtual, "Senha");
+                liberarAcesso();
+                senhaAtual = "";
             } else {
                 Serial.println("Senha incorreta."); // Mensagem de erro no monitor serial
                 lcd.clear();
@@ -309,14 +197,53 @@ void validarAcessoSenha() {
     }
 }
 
-void cadastrar() {
-    if (tecla == 'C') { // Se a tecla 'C' for pressionada
-        escolherFormaDeAcesso(); // Inicia o processo de seleção do modo de cadastro
+// Callback para quando uma mensagem é recebida
+void callback(char* topic, byte* message, unsigned int length) {
+    Serial.print("Mensagem recebida no tópico: ");
+    Serial.println(topic);
+
+    // Converte a mensagem para String
+    String messageTemp;
+    for (int i = 0; i < length; i++) {
+        messageTemp += (char)message[i];
     }
+    Serial.println("Mensagem: " + messageTemp);
+
+    // Verifica se a mensagem é o comando esperado
+    if (messageTemp == "Cadastro Biometria") {
+        lcd.clear();
+        lcd.print("Cadastro Digital:");
+        if (biometria.cadastrarDigital()) {
+            Serial.println("Digital cadastrada com sucesso.");
+            lcd.clear();
+            lcd.print("Digital cadastrada");
+            wait(2000);
+        } else {
+            Serial.println("Falha no cadastro da digital.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            wait(2000);
+        }
+    } else if (messageTemp == "Cadastro RFID") {
+        lcd.clear();
+        lcd.print("Cadastro RFID:");
+        String uid = rfid.lerUID(); // Tente ler o UID do cartão
+        if (uid != "" && rfid.cadastrarCartao(uid)) {
+            rfid.cadastrarCartao(uid);
+            Serial.println("Cartão RFID cadastrado com sucesso.");
+            lcd.clear();
+            lcd.print("RFID cadastrado");
+            wait(2000);
+        } else {
+            Serial.println("Falha no cadastro do cartão.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            wait(2000);
+        }
+    } 
 }
 
-
-void enviarDadosMQTT (String id, String tipoDeAcesso){
+void enviarAcessoMQTT (String id, String tipoDeAcesso){
     StaticJsonDocument<200> doc;
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
@@ -368,11 +295,14 @@ void setup() {
     // Inicializa o display LCD
     lcd.LCDBegin();
     lcd.clear();
-    lcd.mensagemInicial(); // Exibe uma mensagem inicial no LCD
+    lcd.mensagemInicial();
+
+    client.setCallback(callback);
+
 }
 
 void loop() {
-    // Lê a tecla pressionada no teclado matricial
+    client.loop();
     tecla = teclado.obterTecla();
 
     // Atualiza o display LCD com base na última interação do usuário
@@ -389,7 +319,4 @@ void loop() {
 
     // Valida o acesso por senha
     validarAcessoSenha();
-
-    // Verifica se o botão de cadastro foi pressionado e inicia o processo de cadastro
-    cadastrar();
 }

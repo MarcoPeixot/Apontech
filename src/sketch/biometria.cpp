@@ -1,13 +1,19 @@
 #include "biometria.h"
 #include <Arduino.h>
 
-// Construtor da classe Biometria.
-// Inicializa o sensor de impressão digital, o relé e o display LCD.
-Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay) 
-    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {  // Inicializa o LCD
-    sensorDigital = new Adafruit_Fingerprint(&serial); // Cria instância do sensor de digitais
-    sensorDigital->begin(57600); // Configura a velocidade de comunicação serial
+void esperar (int tempoDelay){
+    unsigned long inicial = millis();
+    unsigned long atual = millis();
+    while (atual - inicial < tempoDelay){
+        atual = millis();
+    }
 }
+
+  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay) 
+      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {  // Inicializa o LCD
+      sensorDigital = new Adafruit_Fingerprint(&serial);
+      sensorDigital->begin(57600);
+  }
 
 // Função para inicializar o sensor de digitais.
 // Verifica se o sensor está funcional através da senha.
@@ -21,36 +27,52 @@ bool Biometria::inicializar() {
   }
 }
 
-// Função para cadastrar uma nova digital no sensor.
-bool Biometria::cadastrarDigital(int id) {
-  // Verifica se o ID está dentro do intervalo válido (1 a 240)
-  if (id < 1 || id > 240) {
-    Serial.println("ID inválido. Use um número entre 1 e 240.");
-    return false;
-  }
-  
-  Serial.print("Cadastrando ID #");
-  Serial.println(id);
-
-  int p = -1;
-  Serial.println("Posicione o dedo no sensor...");
-  unsigned long tempoInicio = millis(); // Marca o tempo inicial
-
-  // Aguarda a leitura da primeira imagem da digital
-  while (p != FINGERPRINT_OK) {
-    p = sensorDigital->getImage(); // Captura a imagem do dedo
-    if (p == FINGERPRINT_NOFINGER) { // Verifica se nenhum dedo foi detectado
-      if (millis() - tempoInicio >= 100) { // Atualiza status a cada 100ms
-        Serial.print(".");
-        tempoInicio = millis(); // Reinicia o tempo
-      }
-    } else if (p == FINGERPRINT_OK) { // Imagem capturada com sucesso
-      Serial.println("Imagem capturada!");
-    } else { // Erro na captura da imagem
-      Serial.println("Erro ao capturar imagem.");
-      return false;
+  int Biometria::proximaIdDisponivel() {
+    for (int id = 1; id <= 240; id++) { // IDs válidas no sensor
+        if (sensorDigital->loadModel(id) != FINGERPRINT_OK) {
+            return id; // Retorna a primeira ID disponível
+        }
     }
+    return -1; // Retorna -1 se todas as IDs estiverem ocupadas
   }
+
+  bool Biometria::cadastrarDigital() {
+
+    int id = proximaIdDisponivel();
+    if (id == -1) {
+        Serial.println("Não há IDs disponíveis para cadastro.");
+        return false;
+    }
+    
+    Serial.print("Cadastrando ID #");
+    Serial.println(id);
+
+    int p = -1;
+    Serial.println("Posicione o dedo no sensor...");
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Posicione o dedo");
+    lcd->setCursor(0, 1);
+    lcd->print("no sensor");
+    unsigned long tempoInicio = millis();
+
+    // Aguarda até que o dedo seja colocado, sem bloquear o programa
+    while (p != FINGERPRINT_OK) {
+      p = sensorDigital->getImage();
+      if (p == FINGERPRINT_NOFINGER) {
+        if (millis() - tempoInicio >= 100) {  // Verifica a cada 100ms
+          Serial.print(".");
+          tempoInicio = millis(); // Reinicia o tempo
+        }
+      } else if (p == FINGERPRINT_OK) {
+        Serial.println("Imagem capturada!");
+        lcd->clear();
+        lcd->setCursor(0, 0);
+        lcd->print("Imagem capturada!");
+      } else {
+        return false;
+      }
+    }
 
   // Converte a imagem para um modelo interno
   p = sensorDigital->image2Tz(1);
@@ -59,8 +81,13 @@ bool Biometria::cadastrarDigital(int id) {
     return false;
   }
 
-  Serial.println("Remova o dedo e coloque novamente para confirmação");
-  tempoInicio = millis();
+    Serial.println("Remova o dedo e coloque novamente para confirmação");
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Remova o dedo e");
+    lcd->setCursor(0, 1);
+    lcd->print("coloque novamente");
+    tempoInicio = millis();
 
   // Aguarda que o dedo seja removido
   while (p != FINGERPRINT_NOFINGER) {
@@ -71,9 +98,14 @@ bool Biometria::cadastrarDigital(int id) {
     }
   }
 
-  Serial.println("Reposicione o dedo...");
-  p = -1;
-  tempoInicio = millis();
+    Serial.println("Reposicione o dedo...");
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Reposicione o");
+    lcd->setCursor(0, 1);
+    lcd->print("dedo");
+    p = -1;
+    tempoInicio = millis();
 
   // Aguarda a leitura da segunda imagem da digital
   while (p != FINGERPRINT_OK) {
@@ -105,61 +137,62 @@ bool Biometria::cadastrarDigital(int id) {
     return false;
   }
 
-  // Armazena o modelo no sensor usando o ID especificado
-  p = sensorDigital->storeModel(id);
-  if (p == FINGERPRINT_OK) {
-    Serial.println("Digital cadastrada com sucesso!");
-    return true;
-  } else {
-    Serial.println("Erro ao armazenar digital.");
-    return false;
+    p = sensorDigital->storeModel(id);
+    if (p == FINGERPRINT_OK) {
+      Serial.println("Digital cadastrada com sucesso!");
+      lcd->clear();
+      lcd->setCursor(0, 0);
+      lcd->print("Digital cadastrada");
+      lcd->setCursor(0, 1);
+      lcd->print("com sucesso!");
+      return true;
+    } else {
+      Serial.println("Erro ao armazenar digital.");
+      return false;
+    }
   }
-}
 
-// Função para verificar se há alguma digital sendo capturada pelo sensor
-int Biometria::verificarDigital() {
-  int p = sensorDigital->getImage();
-  if (p == FINGERPRINT_NOFINGER) {
-    return -1; // Nenhuma digital detectada
-  } else {
-    return 1;
-  }
-}
-
-// Função para verificar se uma digital está cadastrada
-int Biometria::verificarDigitalCadastrada() {
-  int p = sensorDigital->getImage();
-  if (p == FINGERPRINT_OK) {
-    if (sensorDigital->image2Tz() == FINGERPRINT_OK) {
-      if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
-        Serial.print("Digital reconhecida! ID: ");
-        Serial.println(sensorDigital->fingerID);
-        return sensorDigital->fingerID;
+  int Biometria::verificarDigital() {
+    int p = sensorDigital->getImage();
+    if (p == FINGERPRINT_NOFINGER) {
+      return -1; // Nenhuma digital detectada
+    } else if (p == FINGERPRINT_OK) {
+      if (sensorDigital->image2Tz() == FINGERPRINT_OK) {
+        if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
+          Serial.print("Digital reconhecida! ID: ");
+          Serial.println(sensorDigital->fingerID);
+          rele.destrancar();
+          return sensorDigital->fingerID;
+        } else {
+          Serial.println("Digital não reconhecida.");
+          lcd->clear();
+          lcd->setCursor(0, 0);
+          lcd->print("Digital nao");
+          lcd->setCursor(0, 1);
+          lcd->print("reconhecida.");
+          esperar(2000);
+        }
       } else {
-        Serial.println("Digital não reconhecida.");
+        Serial.println("Erro ao processar imagem.");
       }
     } else {
-      Serial.println("Erro ao processar imagem.");
+      Serial.println("Erro ao capturar imagem.");
     }
-  } else {
-    Serial.println("Erro ao capturar imagem.");
+    return -1;
   }
-  return -1;
-}
 
 // Função para atualizar uma digital existente
 bool Biometria::atualizarDigital(int id) {
   Serial.print("Atualizando digital para ID #");
   Serial.println(id);
 
-  // Remove a digital existente e cadastra novamente
-  if (deletarDigital(id)) {
-    return cadastrarDigital(id); // Recadastra o ID
-  } else {
-    Serial.println("Falha ao atualizar digital.");
-    return false;
+    if (deletarDigital(id)) {
+      return cadastrarDigital();  // Recadastra o ID
+    } else {
+      Serial.println("Falha ao atualizar digital.");
+      return false;
+    }
   }
-}
 
 // Função para deletar uma digital usando o ID
 bool Biometria::deletarDigital(int id) {

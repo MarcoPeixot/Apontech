@@ -1,8 +1,8 @@
 #ifndef RELE_H
 #define RELE_H
 
-#include <Arduino.h> // Biblioteca essencial para o uso de funcionalidades do Arduino
-#include "lcd.h"     // Inclui o cabeçalho da classe LCD, necessária para exibir mensagens no display
+#include <Arduino.h>
+#include "lcd.h"
 
 // Definição da classe Rele, responsável pelo controle de um relé e interação com um display LCD
 class Rele {

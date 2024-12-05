@@ -3400,7 +3400,99 @@ Sendo assim, para uso do MQTT foi seguidos os seguintes passos e configurações
 
 </div>
 
-Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
+No protótipo, além de atuar como publisher para transmitir eventos de autenticação, o ESP32 também se subscreve a um tópico MQTT para receber comandos remotos que permitem ações como o cadastro de novos usuários (biometria e RFID). Essa funcionalidade é importante para o gerenciamento do sistema e foi implementada utilizando a biblioteca `PubSubClient`. Abaixo, é descrita como essa subscrição foi configurada e integrada ao sistema.
+
+**1. Subscrição ao Tópico MQTT**
+O ESP32 se conecta ao broker MQTT configurado e subscreve ao tópico definido (`apontech`). Essa subscrição permite que o ESP32 receba mensagens enviadas para o tópico, possibilitando a execução de ações específicas com base no conteúdo dessas mensagens.
+```cpp
+void setup() {
+    ...
+    // Configura o broker MQTT para envio e recebimento de mensagens
+    client.setServer(mqtt_broker, mqtt_port);
+    while (!client.connected()) {
+        String client_id = "esp32-client-";
+        client_id += String(WiFi.macAddress()); // Define um ID único para o cliente MQTT
+        Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
+
+        if (client.connect(client_id.c_str())) {
+            Serial.println("Conectado ao Public EMQX MQTT broker");
+            client.publish(topic, "ESP32 conectado"); // Envia mensagem inicial de conexão
+            client.subscribe(topic); // Subscreve ao tópico MQTT configurado
+        } else {
+            Serial.print("Falha: ");
+            Serial.print(client.state()); // Exibe o estado do cliente MQTT no console
+            delay(5000); // Aguarda antes de tentar reconectar
+        }
+    }
+    ...
+    client.setCallback(callback); // Define o callback para tratar mensagens recebidas
+}
+```
+
+**2. Callback para Processar Mensagens**
+Ao receber uma mensagem no tópico subscrito, a função `callback` é acionada para processar o conteúdo. A mensagem recebida é convertida em uma string e analisada para determinar a ação a ser executada.
+
+```cpp
+void callback(char* topic, byte* message, unsigned int length) {
+    Serial.print("Mensagem recebida no tópico: ");
+    Serial.println(topic);
+
+    // Converte a mensagem para String
+    String messageTemp;
+    for (int i = 0; i < length; i++) {
+        messageTemp += (char)message[i];
+    }
+    Serial.println("Mensagem: " + messageTemp);
+
+    // Verifica se a mensagem é o comando esperado
+    if (messageTemp == "Cadastro Biometria") {
+        lcd.clear();
+        lcd.print("Cadastro Digital:");
+        if (biometria.cadastrarDigital()) {
+            Serial.println("Digital cadastrada com sucesso.");
+            lcd.clear();
+            lcd.print("Digital cadastrada");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro da digital.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    } else if (messageTemp == "Cadastro RFID") {
+        lcd.clear();
+        lcd.print("Cadastro RFID:");
+        String uid = rfid.lerUID(); // Lê o UID do cartão
+        if (uid != "" && rfid.cadastrarCartao(uid)) {
+            Serial.println("Cartão RFID cadastrado com sucesso.");
+            lcd.clear();
+            lcd.print("RFID cadastrado");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro do cartão.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    } 
+}
+```
+
+**3. Funcionalidade do Callback**
+- **Cadastro de Biometria**: Quando o ESP32 recebe a mensagem `"Cadastro Biometria"`, ele inicia o processo de cadastro de uma nova digital. O sensor biométrico é ativado para capturar e armazenar a digital no sistema.
+- **Cadastro de RFID**: Quando a mensagem `"Cadastro RFID"` é recebida, o ESP32 ativa o leitor RFID para capturar o UID de um cartão e armazená-lo no banco de dados local.
+
+**4. Fluxo de Operação**
+1. **Conexão ao Broker**: O ESP32 conecta-se ao broker MQTT (`test.mosquitto.org`) e subscreve ao tópico `apontech`.
+2. **Recepção de Mensagens**: O broker encaminha mensagens publicadas no tópico para o ESP32.
+3. **Execução de Ações**: Com base no conteúdo da mensagem, o ESP32 executa a ação correspondente, como cadastrar novos usuários.
+
+**5. Vantagens da Subscrição**
+- **Flexibilidade**: Permite ajustes dinâmicos no sistema, como adicionar novos usuários remotamente.
+- **Centralização**: Todas as ações podem ser gerenciadas de forma centralizada através do broker MQTT.
+- **Interoperabilidade**: Sistemas externos podem interagir com o ESP32 publicando mensagens no tópico.
+
+Essa implementação assegura que o protótipo seja escalável, permitindo a adição de novas funcionalidades apenas com a publicação de novos comandos no broker MQTT. Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
 
 #### 3.4.3.1. Casos de Teste
 

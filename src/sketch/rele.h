@@ -2,7 +2,7 @@
 #define RELE_H
 
 #include <Arduino.h>
-#include "lcd.h"  // Inclua o cabeçalho da classe LCD
+#include "lcd.h"
 
 class Rele {
   private:

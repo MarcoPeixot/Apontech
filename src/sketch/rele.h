@@ -2,21 +2,24 @@
 #define RELE_H
 
 #include <Arduino.h>
-#include "lcd.h"  // Inclua o cabeçalho da classe LCD
+#include "lcd.h"
 
+// Definição da classe Rele, responsável pelo controle de um relé e interação com um display LCD
 class Rele {
   private:
-    int pinoRele;
-    LCD* lcd;  // Altere para usar o tipo LCD*
-    unsigned long tempoDestrancado;
-    const unsigned long DURACAO_DESTRANCADO = 5000;
+    int pinoRele;                  // Armazena o número do pino conectado ao relé
+    LCD* lcd;                      // Ponteiro para o objeto LCD, usado para exibir mensagens
+    unsigned long tempoDestrancado; // Armazena o tempo em que a porta foi destrancada
+    const unsigned long DURACAO_DESTRANCADO = 5000; // Tempo máximo (em milissegundos) que a porta pode permanecer destrancada
 
   public:
     // Construtor da classe
-    Rele(int pino, LCD* lcdDisplay);  // Altere para aceitar LCD*
-    void destrancar();
-    void trancar();
-    void atualizar(unsigned long tempoDestrancado);
+    Rele(int pino, LCD* lcdDisplay); // Inicializa o relé com o pino e o objeto LCD fornecidos
+
+    // Métodos públicos
+    void destrancar(); // Destranca a porta e exibe mensagem no LCD
+    void trancar();    // Tranca a porta e exibe mensagem no LCD
+    void atualizar(unsigned long tempoDestrancado); // Verifica o tempo destrancado e tranca automaticamente se necessário
 };
 
-#endif
+#endif // Finaliza a inclusão condicional para evitar múltiplas inclusões da definição

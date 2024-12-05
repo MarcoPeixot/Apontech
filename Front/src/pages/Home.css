@@ -1,0 +1,75 @@
+/* Container Principal */
+.home-container {
+  display: flex;
+  height: 100vh; /* Ocupa toda a altura da tela */
+  background-color: #eae9e9; /* Fundo cinza claro */
+}
+
+/* Sidebar (Menu Lateral) */
+.sidebar {
+  background-color: #b22222; /* Cor de fundo vermelha */
+  width: 200px; /* Largura fixa */
+  padding: 20px;
+  color: white; /* Cor padrão do texto */
+}
+
+.sidebar ul {
+  list-style: none; /* Remove os marcadores da lista */
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  display: flex; /* Coloca ícone e texto lado a lado */
+  align-items: center; /* Centraliza verticalmente */
+  margin: 29px 0; /* Espaçamento entre os itens */
+  font-size: 20px; /* Tamanho do texto */
+}
+
+.sidebar li .icon {
+  margin-right: 10px; /* Espaço entre o ícone e o texto */
+  font-size: 20px; /* Tamanho do ícone */
+  color: white; /* Cor dos ícones */
+}
+
+.sidebar li a {
+  text-decoration: none; /* Remove o sublinhado dos links */
+  color: white; /* Cor do texto */
+  font-size: 16px; /* Tamanho do texto */
+}
+
+.sidebar li a:hover {
+  text-decoration: underline; /* Adiciona sublinhado ao passar o mouse */
+  color: #f1f1f1; /* Cor mais clara ao passar o mouse */
+}
+
+/* Conteúdo Principal */
+.main-content {
+  flex: 1; /* Ocupa o espaço restante */
+  padding: 20px; /* Espaçamento interno */
+  border-left: 2px solid #ddd; /* Linha separadora */
+}
+
+/* Boas-vindas */
+.welcome-message {
+  margin-top: 50px; /* Espaçamento acima */
+  text-align: center; /* Centraliza o texto */
+  color: #333; /* Cor do texto */
+}
+
+.welcome-message h1 {
+  font-size: 70px; /* Tamanho do texto */
+  margin-bottom: 20px; /* Espaçamento abaixo */
+  margin-left: -580px;
+  margin-top: 250px;
+}
+
+/* Imagem de boas-vindas */
+.home-image-container img {
+  max-width: 40%; /* Adapta ao tamanho do container */
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra leve */
+  margin-top: -350px;
+  margin-left: 670px;
+}

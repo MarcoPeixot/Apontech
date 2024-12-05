@@ -2,6 +2,7 @@
 #include <ArduinoJson.hpp>
 #include <Arduino_JSON.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include "GoogleSheets.h"
 #include "rfid.h"
 #include "biometria.h"
@@ -15,17 +16,20 @@
 #include <string>
 
 // Configurações de Wi-Fi e URL do Google Sheets
-const char* ssid = "Sophia's Galaxy";
-const char* password = "sophia05";
+const char* ssid = "Gustavo Hotspot";
+const char* password = "2532767652";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "03e5a7941cbd47e1827bb3ad200d40aa.s1.eu.hivemq.cloud";
-const char *topic = "apontech";
-const int mqtt_port = 1883;
+
+const char *mqtt_broker = "df20b0bfe2984e64aaad6d8fd371b0f8.s1.eu.hivemq.cloud";
 const char *mqtt_username = "GustavoBrabo";
 const char *mqtt_password = "Astalavista123";
-WiFiClient espClient;
+const char *topic = "apontech/entradas";
+const char *output_topic = "apontech/saidas";
+const int mqtt_port = 8883;
+
+WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
@@ -56,21 +60,46 @@ Biometria biometria(Serial2, PINO_RELE, &lcd);
 Teclado teclado(pinosLinhas, pinosColunas, teclas);
 String modoAcesso;
 String senhaAtual = "";
+bool offlineMode = 0;
+
 
 // Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
+unsigned long retryMillis = 0; // guarda última tentativa de conexão com WiFi ou MQTT
+const int intervalRetry = 10000; // tempo de intervalo entre tentativas de reconexão 
+const int intervalOffline = 10000; // tempo de intervalo entre tentativas de reconexão modo offline
+unsigned long retryCount = 0; // conta tentativas de reconexão
+const int retryMax = 20; // quantidade de tentativas até ativar modo offline
 char tecla;
 
 void conectarWiFi() {
-    Serial.begin(115200);
     Serial.println("Conectando ao Wi-Fi...");
     WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) {
-        Serial.print("Wifi não conectado.");
+    WiFi.disconnect();
+    WiFi.reconnect();
+    if(WiFi.status() != WL_CONNECTED){
+      ++retryCount;
     }
-    Serial.println("\nWi-Fi Conectado!");
+}
+
+void conectarMQTT(PubSubClient &client, const char* topic) {
+    if (!client.connected()) {
+        String client_id = "apontech-client-";
+        client_id += String(WiFi.macAddress()); // Cria id único usando endereço MAC
+        Serial.printf("Attempting to connect as %s to the MQTT broker...\n", client_id.c_str());
+        if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
+            Serial.println("Connected to MQTT broker.");
+            client.publish(output_topic, "Dispositivo Apontech conectado!");
+            client.subscribe(topic);
+            Serial.println("Successfully subscribed to the topic.");
+            offlineMode = 0;
+        } else {
+            Serial.println("Failed to connect to MQTT broker.");
+            ++retryCount;
+        }
+    }
 }
 
 void wait (int tempoDelay){
@@ -247,11 +276,16 @@ void enviarAcessoMQTT (String id, String tipoDeAcesso){
     StaticJsonDocument<200> doc;
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
-    data["Tipo de Acesso"] = tipoDeAcesso;
+    data["tipoDeAcesso"] = tipoDeAcesso;
     String jsonString;
     serializeJson(doc, jsonString);
     Serial.println(jsonString);
-    client.publish(topic, jsonString.c_str());
+    if (client.connected()){
+      client.publish(output_topic, jsonString.c_str());
+      Serial.println("Mensagem enviada!");
+    } else {
+      Serial.println("MQTT não conectado, mensagem não enviada.");
+      }
 }
 
 void setup() {
@@ -266,24 +300,8 @@ void setup() {
 
     // Inicializar o Wi-Fi
     conectarWiFi();
-
-    // Conectar com MQTT
     client.setServer(mqtt_broker, mqtt_port);
-    while (!client.connected()) {
-        String client_id = "esp32-client-";
-        client_id += String(WiFi.macAddress());
-        Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
-
-        if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
-            Serial.println("Conectado ao Public EMQX MQTT broker");
-            client.publish(topic, "ESP32 conectado");
-            client.subscribe(topic);
-        } else {
-            Serial.print("Falha: ");
-            Serial.print(client.state());
-            wait(5000);
-        }
-    }
+    espClient.setInsecure();
 
     // inicializar o LCD
     lcd.LCDBegin();
@@ -295,7 +313,30 @@ void setup() {
 }
 
 void loop() {
+
+  if ( !offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
+    if (WiFi.status() != WL_CONNECTED) {
+        retryMillis = millis();
+        Serial.println("Wi-Fi lost. Reconnecting...");
+        conectarWiFi();
+    };
+    if (!client.connected()) {
+        retryMillis = millis();
+        conectarMQTT(client, topic);
+    } else {
+      retryCount = 0;
+      retryMillis = millis();
+    };
+  };
+  if (retryCount >= retryMax){
+    offlineMode = 1;
+  }
+    if (client.connected()){
+      client.loop(); // Mantém a conexão MQTT
+    };
+
     client.loop();
+
     tecla = teclado.obterTecla();
     lcd.atualizarDisplay(lastInteractionTime);
     rele.atualizar(tempoDestrancado);

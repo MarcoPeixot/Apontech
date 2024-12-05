@@ -21,7 +21,6 @@ const char *password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-
 const char *mqtt_broker = "df20b0bfe2984e64aaad6d8fd371b0f8.s1.eu.hivemq.cloud";
 const char *mqtt_username = "GustavoBrabo";
 const char *mqtt_password = "Astalavista123";
@@ -140,6 +139,22 @@ void cadastrarRFID() {
   }
 }
 
+void cadastrarDigital(){
+    lcd.clear();
+    lcd.print("Cadastro Digital:");
+    if (biometria.cadastrarDigital()) {
+      Serial.println("Digital cadastrada com sucesso.");
+      lcd.clear();
+      lcd.print("Digital cadastrada");
+      wait(2000);
+    } else {
+      Serial.println("Falha no cadastro da digital.");
+      lcd.clear();
+      lcd.print("Erro no cadastro!");
+      wait(2000);
+    }
+}
+
 void liberarAcesso() {
   rele.destrancar();
   led.ligarLED();
@@ -239,19 +254,7 @@ void callback(char *topic, byte *message, unsigned int length) {
 
   // Verifica se a mensagem é o comando esperado
   if (messageTemp == "Cadastro Biometria") {
-    lcd.clear();
-    lcd.print("Cadastro Digital:");
-    if (biometria.cadastrarDigital()) {
-      Serial.println("Digital cadastrada com sucesso.");
-      lcd.clear();
-      lcd.print("Digital cadastrada");
-      wait(2000);
-    } else {
-      Serial.println("Falha no cadastro da digital.");
-      lcd.clear();
-      lcd.print("Erro no cadastro!");
-      wait(2000);
-    }
+    cadastrarDigital();
   } else if (messageTemp == "Cadastro RFID") {
     lcd.clear();
     lcd.print("Cadastro RFID:");
@@ -310,10 +313,6 @@ void setup() {
   client.setCallback(callback);
 }
 
-void atualizaLCD(){
-  
-}
-
 void loop() {
 
   if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
@@ -340,8 +339,6 @@ void loop() {
   };
 
   tecla = teclado.obterTecla();
-  Serial.print("Tempo desde última interação: ");
-  Serial.print(millis() - lastInteractionTime);
   lcd.atualizarDisplay(lastInteractionTime);
   rele.atualizar(tempoDestrancado);
   led.atualizarLED(tempoDestrancado);

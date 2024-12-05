@@ -14,12 +14,10 @@ void Rele::destrancar() {
 
 void Rele::trancar() {
   digitalWrite(pinoRele, HIGH);
-  lcd->clear();
-  lcd->print("Porta trancada");
 }
 
 void Rele::atualizar(unsigned long tempoDestrancado) {
-  if (tempoDestrancado != 0 && (millis() - tempoDestrancado >= DURACAO_DESTRANCADO)) {
-    digitalWrite(pinoRele, HIGH);
+  if (millis() - tempoDestrancado >= DURACAO_DESTRANCADO) {
+    trancar();
   }
 }

@@ -20,9 +20,11 @@ const char* password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "test.mosquitto.org";
+const char *mqtt_broker = "03e5a7941cbd47e1827bb3ad200d40aa.s1.eu.hivemq.cloud";
 const char *topic = "apontech";
 const int mqtt_port = 1883;
+const char *mqtt_username = "GustavoBrabo";
+const char *mqtt_password = "Astalavista123";
 WiFiClient espClient;
 PubSubClient client(espClient);
 
@@ -272,7 +274,7 @@ void setup() {
         client_id += String(WiFi.macAddress());
         Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
 
-        if (client.connect(client_id.c_str())) {
+        if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
             Serial.println("Conectado ao Public EMQX MQTT broker");
             client.publish(topic, "ESP32 conectado");
             client.subscribe(topic);

@@ -317,22 +317,13 @@ void cadastrar() {
 
 
 void enviarDadosMQTT (String id, String tipoDeAcesso){
-    // Create a JSON document 
     StaticJsonDocument<200> doc;
-    
-    // Create a nested object
     JsonObject data = doc.createNestedObject("data");
     data["id"] = id;
     data["Tipo de Acesso"] = tipoDeAcesso;
-    
-    // Serialize JSON to a string
     String jsonString;
     serializeJson(doc, jsonString);
-    
-    // Print the JSON string
     Serial.println(jsonString);
-
-    // Convert String to const char* and publish the JSON string on the MQTT topic
     client.publish(topic, jsonString.c_str());
 }
 

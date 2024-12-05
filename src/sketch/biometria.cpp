@@ -25,10 +25,21 @@ void esperar (int tempoDelay){
     }
   }
 
-  bool Biometria::cadastrarDigital(int id) {
-    if (id < 1 || id > 240) {
-      Serial.println("ID inválido. Use um número entre 1 e 240.");
-      return false;
+  int Biometria::proximaIdDisponivel() {
+    for (int id = 1; id <= 240; id++) { // IDs válidas no sensor
+        if (sensorDigital->loadModel(id) != FINGERPRINT_OK) {
+            return id; // Retorna a primeira ID disponível
+        }
+    }
+    return -1; // Retorna -1 se todas as IDs estiverem ocupadas
+  }
+
+  bool Biometria::cadastrarDigital() {
+
+    int id = proximaIdDisponivel();
+    if (id == -1) {
+        Serial.println("Não há IDs disponíveis para cadastro.");
+        return false;
     }
     
     Serial.print("Cadastrando ID #");
@@ -170,7 +181,7 @@ void esperar (int tempoDelay){
     Serial.println(id);
 
     if (deletarDigital(id)) {
-      return cadastrarDigital(id);  // Recadastra o ID
+      return cadastrarDigital();  // Recadastra o ID
     } else {
       Serial.println("Falha ao atualizar digital.");
       return false;

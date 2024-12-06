@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { supabase } from "../src/data/services/createClient.js"
+import { supabase } from "../src/data/services/createClient.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
@@ -10,8 +10,6 @@ import Home from "./frontend/pages/Home.jsx";
 import Login from "./frontend/pages/Login.jsx";
 import Professores from "./frontend/pages/Professor.jsx";
 import Professor from "./frontend/pages/Presenca.jsx";
-import { fetchAlunos, createAluno, updateAluno, deleteAluno } from "../src/data/services/alunoServices.js";
-
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -25,13 +23,8 @@ const App = () => {
   });
 
   useEffect(() => {
-    const loadAlunos = async () => {
-      const data = await fetchAlunos();
-      setAlunos(data || []); // Atualiza o estado com os alunos retornados do banco
-    };
-    loadAlunos();
+    fetchPessoas();
   }, []);
-  
 
   async function fetchPessoas() {
     const { data, error } = await supabase.from("pessoa").select("*");

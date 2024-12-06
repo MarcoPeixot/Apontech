@@ -4,6 +4,7 @@ import { supabase } from "./createClient.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
+import Registro from "./frontend/components/MqttClient.jsx"
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -68,6 +69,9 @@ const App = () => {
             <li className="nav-item">
               <Link className="nav-link" to="/cadastro">Cadastro de Alunos</Link>
             </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/registro">Registro de presença</Link>
+            </li>
           </ul>
         </nav>
 
@@ -86,6 +90,13 @@ const App = () => {
             }
           />
           <Route
+            path="/registro"
+            element={
+              <Registro   
+              />
+            }
+          />
+          <Route
             path="/cadastro"
             element={
               <CadastroAlunos
@@ -94,6 +105,7 @@ const App = () => {
                 createPessoa={createPessoa}
               />
             }
+            
           />
         </Routes>
       </div>

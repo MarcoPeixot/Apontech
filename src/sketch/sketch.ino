@@ -14,6 +14,8 @@
 #include <SPI.h>
 #include <PubSubClient.h>
 #include <string>
+#include "controllButton.h"
+#include "buzzer.h"
 
 // Configurações de Wi-Fi e URL do Google Sheets
 const char *ssid = "Sophia's Galaxy";
@@ -33,49 +35,42 @@ WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
-const int PINO_RELE = 14;
+const int PINO_RELE = 12;
 const int SS_PIN = 5;   // Pino SS do RFID
 const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-const int LED_VERDE = 26;
+const int LED_VERDE = 25;
 const int LED_VERMELHO = 32;
 const int LDR_PIN = 33;
 const int BUZZER_PIN = 27;
-
-// Configuração do teclado matricial
-byte pinosLinhas[4] = { 12, 13, 14, 27 };
-byte pinosColunas[4] = { 25, 26, 32, 33 };
-char teclas[4][4] = {
-  { '1', '2', '3', 'A' },
-  { '4', '5', '6', 'B' },
-  { '7', '8', '9', 'C' },
-  { '*', '0', '#', 'D' }
-};
 
 // Instâncias de componentes usando as bibliotecas
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
-ControlLEDs led(LED_PIN);
-Biometria biometria(Serial2, PINO_RELE, &lcd);
-Teclado teclado(pinosLinhas, pinosColunas, teclas);
-String modoAcesso;
-String senhaAtual = "";
-bool offlineMode = 0;
-
+Buzzer buzzer(BUZZER_PIN);
+ControlLEDs ledVerde(LED_VERDE);
+ControlLEDs ledVermelho(LED_VERMELHO);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
+// Teclado teclado(pinosLinhas, pinosColunas, teclas);
 
 // Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
 static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
+static unsigned long tempoLEDVermelho;
+static unsigned long tempoBuzzer;
 unsigned long retryMillis = 0;      // guarda última tentativa de conexão com WiFi ou MQTT
 const int intervalRetry = 10000;    // tempo de intervalo entre tentativas de reconexão
 const int intervalOffline = 10000;  // tempo de intervalo entre tentativas de reconexão modo offline
 unsigned long retryCount = 0;       // conta tentativas de reconexão
 const int retryMax = 20;            // quantidade de tentativas até ativar modo offline
 char tecla;
+String modoAcesso;
+String senhaAtual = "";
+bool offlineMode = 0;
 
 void conectarWiFi() {
   Serial.println("Conectando ao Wi-Fi...");
@@ -119,10 +114,11 @@ void exibirMenu() {
   lcd.print("Escolha modo:");
   lcd.setCursor(0, 1);
   lcd.print("A=Digital B=RFID");
-  lcd.setCursor(0, 2);
-  lcd.print("C=Senha D=Voltar");
   modoAcesso = "";  // Reseta o modo de acesso ao exibir o menu
+  lastInteractionTime = millis();
 }
+// Cria o botão que ativa o menu
+ControllButton button(BOTAO_PIN, exibirMenu);
 
 void cadastrarRFID() {
     lcd.clear();
@@ -160,12 +156,25 @@ void cadastrarDigital(){
 
 void liberarAcesso() {
   rele.destrancar();
-  led.ligarLED();
+  ledVerde.ligarLED();
+  buzzer.ligarBuzzer();
+  tempoBuzzer = millis();
   tempoDestrancado = millis();
   Serial.println("Acesso concedido.");
   lcd.clear();
   lcd.print("Acesso concedido!");
   lastInteractionTime = millis();
+}
+
+void negarAcesso(){
+  ledVermelho.ligarLED();
+  tempoLEDVermelho = millis();
+  buzzer.ligarBuzzer();
+  wait(300);
+  buzzer.desligarBuzzer();
+  wait(300);
+  buzzer.ligarBuzzer();
+  tempoBuzzer = millis();
 }
 
 void validarAcessoDigital() {
@@ -201,47 +210,47 @@ void validarAcessoRFID() {
   }
 }
 
-void validarAcessoSenha() {
-  tecla = teclado.obterTecla();
-  if (tecla && tecla != 'C') {
-    if (tecla == '#') {
-      if (senhaAtual == "1234") {
-        googleSheets.enviarDados("Senha", "1234");
-        enviarAcessoMQTT(senhaAtual, "Senha");
-        liberarAcesso();
-        senhaAtual = "";
-      } else {
-        Serial.println("Senha incorreta.");
-        lcd.clear();
-        lcd.print("Senha incorreta");
-        senhaAtual = "";
-        lastInteractionTime = millis();
-      }
-    } else if (tecla == '*') {
-      if (senhaAtual.length() > 0) {
-        senhaAtual.remove(senhaAtual.length() - 1);
-        lcd.clear();
-        lcd.print("Senha: ");
-        lcd.print(String(senhaAtual.length(), '*'));
-      }
-    } else if (tecla == 'D') {
-      Serial.println("Operação cancelada. Retornando ao menu...");
-      senhaAtual = "";
-      lastInteractionTime = millis();
-      return;
-    } else {
-      senhaAtual += tecla;
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Senha: ");
-      lcd.setCursor(0, 1);
-      for (int i = 0; i < senhaAtual.length(); i++) {
-        lcd.print("*");
-      }
-    }
-    lastInteractionTime = millis();
-  }
-}
+// void validarAcessoSenha() {
+//   tecla = teclado.obterTecla();
+//   if (tecla && tecla != 'C') {
+//     if (tecla == '#') {
+//       if (senhaAtual == "1234") {
+//         googleSheets.enviarDados("Senha", "1234");
+//         enviarAcessoMQTT(senhaAtual, "Senha");
+//         liberarAcesso();
+//         senhaAtual = "";
+//       } else {
+//         Serial.println("Senha incorreta.");
+//         lcd.clear();
+//         lcd.print("Senha incorreta");
+//         senhaAtual = "";
+//         lastInteractionTime = millis();
+//       }
+//     } else if (tecla == '*') {
+//       if (senhaAtual.length() > 0) {
+//         senhaAtual.remove(senhaAtual.length() - 1);
+//         lcd.clear();
+//         lcd.print("Senha: ");
+//         lcd.print(String(senhaAtual.length(), '*'));
+//       }
+//     } else if (tecla == 'D') {
+//       Serial.println("Operação cancelada. Retornando ao menu...");
+//       senhaAtual = "";
+//       lastInteractionTime = millis();
+//       return;
+//     } else {
+//       senhaAtual += tecla;
+//       lcd.clear();
+//       lcd.setCursor(0, 0);
+//       lcd.print("Senha: ");
+//       lcd.setCursor(0, 1);
+//       for (int i = 0; i < senhaAtual.length(); i++) {
+//         lcd.print("*");
+//       }
+//     }
+//     lastInteractionTime = millis();
+//   }
+// }
 
 // Callback para quando uma mensagem é recebida
 void callback(char *topic, byte *message, unsigned int length) {
@@ -279,6 +288,15 @@ void enviarAcessoMQTT(String id, String tipoDeAcesso) {
   }
 }
 
+// checagem do ldr (se estiver ativado)
+bool ldrCheck() {
+    int minimumLight = 1000; // luz mínima
+    if (analogRead(LDR_PIN) < minimumLight){ // se luz atual menor do que luz mínima
+        return true; //indica que a porta está fechada
+    }
+    return false;
+}
+
 void setup() {
   // inicialização do monitor serial
   Serial.begin(115200);
@@ -286,8 +304,10 @@ void setup() {
   SPI.begin();
   rfid.RFIDBegin();
   rfid.initEEPROM();
-  led.begin();
+  ledVerde.begin();
+  ledVermelho.begin();
   biometria.inicializar();
+  button.beginButton();
 
   // Inicializar o Wi-Fi
   conectarWiFi();
@@ -304,7 +324,7 @@ void setup() {
 
   client.setCallback(callback);
 
-  rfid.listarCadastrados();
+  //rfid.listarCadastrados();
 }
 
 void loop() {
@@ -332,11 +352,16 @@ void loop() {
     client.loop();  // Mantém a conexão MQTT
   };
 
-  tecla = teclado.obterTecla();
+  //tecla = teclado.obterTecla();
   lcd.atualizarDisplay(lastInteractionTime);
-  rele.atualizar(tempoDestrancado);
-  led.atualizarLED(tempoDestrancado);
+  if (ldrCheck()){
+    rele.atualizar(tempoDestrancado);
+  }
+  buzzer.atualizarBuzzer(tempoBuzzer);
+  button.checkButton();
+  ledVerde.atualizarLED(tempoDestrancado);
+  ledVermelho.atualizarLED(tempoLEDVermelho);
   validarAcessoDigital();
   validarAcessoRFID();
-  validarAcessoSenha();
+  //validarAcessoSenha();
 }

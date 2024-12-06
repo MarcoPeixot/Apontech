@@ -1,10 +1,10 @@
 import React from "react";
 import { useNavigate } from "react-router-dom"; // Importa o hook useNavigate
-import "./Cadastro.css"; // Importa o arquivo de estilos
+import "../../assets/styles/Cadastro.css"; // Importa o arquivo de estilos
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
-function Cadastro() {
+export default function Cadastro() {
   const navigate = useNavigate(); // Inicializa o hook para redirecionar
 
   const handleSubmit = (e) => {
@@ -53,5 +53,3 @@ function Cadastro() {
     </div>
   );
 }
-
-export default Cadastro;

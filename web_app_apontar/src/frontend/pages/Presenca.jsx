@@ -28,7 +28,7 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import "./Presenca.css";
+import "../../assets/styles/Presenca.css";
 
 const Professores = () => {
   const [professores, setProfessores] = useState([

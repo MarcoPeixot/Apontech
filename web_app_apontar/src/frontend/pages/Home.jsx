@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom"; // Importar o Link para navegação
-import "./Home.css"; // Arquivo de estilos
+import "../../assets/styles/Home.css"; // Arquivo de estilos
 import {
   FaHome,
   FaChartBar,
@@ -12,7 +12,7 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa"; // Ícones
 
-function Home() {
+export default function Home() {
   return (
     <div className="home-container">
       {/* Menu Lateral */}
@@ -59,12 +59,10 @@ function Home() {
           </h1>
 
           <div className="home-image-container">
-            <img src="/Home.png" alt="Equipe Apointech" />
+            <img src="../assets/images/instituto-apontar.png.webp" alt="Equipe Apontech" />
           </div>
         </div>
       </main>
     </div>
   );
 }
-
-export default Home;

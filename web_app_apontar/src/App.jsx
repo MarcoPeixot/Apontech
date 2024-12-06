@@ -1,9 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { supabase } from "./createClient.js";
+import { supabase } from "../src/data/services/createClient.js"
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
+import Alunos from "./frontend/pages/Alunos.jsx";
+import Cadastro from "./frontend/pages/Cadastro.jsx";
+import Home from "./frontend/pages/Home.jsx";
+import Login from "./frontend/pages/Login.jsx";
+import Professores from "./frontend/pages/Professor.jsx";
+import Professor from "./frontend/pages/Presenca.jsx";
+import { fetchAlunos, createAluno, updateAluno, deleteAluno } from "../src/data/services/alunoServices.js";
+
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -17,8 +25,13 @@ const App = () => {
   });
 
   useEffect(() => {
-    fetchPessoas();
+    const loadAlunos = async () => {
+      const data = await fetchAlunos();
+      setAlunos(data || []); // Atualiza o estado com os alunos retornados do banco
+    };
+    loadAlunos();
   }, []);
+  
 
   async function fetchPessoas() {
     const { data, error } = await supabase.from("pessoa").select("*");
@@ -56,48 +69,18 @@ const App = () => {
 
   return (
     <Router>
-      <div className="container">
-        <nav>
-          <ul className="nav nav-pills">
-            <li className="nav-item">
-              <Link className="nav-link" to="/">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/acesso">Acesso</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/cadastro">Cadastro de Alunos</Link>
-            </li>
-          </ul>
-        </nav>
-
-        <Routes>
-          <Route
-            path="/"
-            element={<h1>Bem-vindo ao sistema de gerenciamento de pessoas e registros!</h1>}
-          />
-          <Route
-            path="/acesso"
-            element={
-              <Acesso
-                pessoas={pessoas}
-                deletePessoa={deletePessoa}
-              />
-            }
-          />
-          <Route
-            path="/cadastro"
-            element={
-              <CadastroAlunos
-                pessoa={pessoa}
-                handleChange={handleChange}
-                createPessoa={createPessoa}
-              />
-            }
-          />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<Cadastro />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/alunos" element={<Alunos />} /> 
+        <Route path="/professores" element={<Professores />} />
+        <Route path="/Acesso" element={<Acesso />} />
+        <Route path="/CadastroAlunos" element={<CadastroAlunos />} />
+        <Route path="/Professor" element={<Professor />} />
+        
+      </Routes>
     </Router>
+
   );
 };
 

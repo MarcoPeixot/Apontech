@@ -1,10 +1,10 @@
 import React from "react";
 import { useNavigate } from "react-router-dom"; // Importa o hook useNavigate
-import "./Login.css"; // Importa o arquivo de estilos
+import "../../assets/styles/Login.css"; // Importa o arquivo de estilos
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
-function Login() {
+export default function Login() {
   const navigate = useNavigate(); // Inicializa o hook para redirecionar
 
 
@@ -37,10 +37,10 @@ function Login() {
       </div>
 
       <div className="image-container">
-        <img src="/cadastro.png" alt="Sala" />
+        <img src="../../assets/images/cadastro.png" alt="Sala" />
       </div>
     </div>
   );
 }
 
-export default Cadastro;
+//export default Cadastro;

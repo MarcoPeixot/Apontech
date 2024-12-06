@@ -54,13 +54,13 @@ const int BUZZER_PIN = 27;
 
 // Instâncias de componentes usando as bibliotecas
 LCD lcd;
+Teclado teclado;
 Rele rele(PINO_RELE, &lcd);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
 Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
 Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
-Teclado teclado;
 
 // Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
@@ -246,7 +246,7 @@ void validarAcessoRFID() {
 
 void validarAcessoSenha() {
   char tecla = teclado.obterTecla();
-  if (tecla != '/0') {
+  if (tecla != '/0') { //checagem se nenhuma tecla está sendo pressionada
     if (tecla && tecla != 'C') {
       if (tecla == '#') {
         if (senhaAtual == "1234") {
@@ -346,7 +346,7 @@ void setup() {
   ledVermelho.begin();
   biometria.inicializar();
   button.beginButton();
-  teclado.start();
+  teclado.inicializar();
 
   // Inicializar o Wi-Fi
   conectarWiFi();
@@ -374,7 +374,7 @@ void setup() {
   //espClient.setInsecure();
 
   // inicializar o LCD
-  lcd.LCDBegin();
+  lcd.inicializar();
   lcd.clear();
   lcd.mensagemInicial();
 

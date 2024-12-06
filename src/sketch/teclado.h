@@ -16,13 +16,12 @@ class Teclado {
 
     // Métodos
     char obterTecla();
-    void start();
-    bool foiClicado();
+    void inicializar();
     void adicionarTecla(char tecla);
     void apagarUltimaTecla();
     String getSenhaDigitada();
     void limparSenha();
-    int verificarTeclado();
+    int verificar();
 };
 
 #endif

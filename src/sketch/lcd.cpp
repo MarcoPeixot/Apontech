@@ -1,11 +1,12 @@
 #include "lcd.h"
 
-void LCD::LCDBegin() {
+void LCD::inicializar() {
     init();
     backlight();
     mensagemInicial();
 }
 
+// Mensagem de estado padrão do LCD
 void LCD::mensagemInicial() {
     setCursor(0, 0);
     print("Utilize sua     ");
@@ -13,6 +14,7 @@ void LCD::mensagemInicial() {
     print("forma de acesso.");
 }
 
+// Atualiza display para senha digitada
 void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
     clear();
     print("Digite a senha:");
@@ -22,6 +24,8 @@ void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
     }
 }
 
+// Mensagens padrão para diferentes acessos
+// Exemplo: i = 1; mensagem: Aluno \n aguarde!
 void LCD::atualizarDisplayTipoAcesso(int i) {
     const char* messages[4][2] = {
         {"Colaborador ", "Bem-vindo!"},
@@ -37,6 +41,7 @@ void LCD::atualizarDisplayTipoAcesso(int i) {
     print(messages[i][1]);
 }
 
+// Retorna ao estado padrão após screenTimeout
 void LCD::atualizarDisplay(unsigned long lastInteractionTime) {
     const unsigned long screenTimeout = 5000;  // Tempo limite de 5 segundos para o display
 

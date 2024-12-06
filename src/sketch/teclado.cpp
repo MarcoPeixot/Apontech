@@ -14,22 +14,14 @@ char Teclado::obterTecla() {
   }
 }
 
-void Teclado::start() {
+// Método de inicialização do teclado com I2C (compartilha pinos com LCD)
+void Teclado::inicializar() {
   Wire.begin();
-  Wire.setClock(400000);
-  if (!keyPad.begin()) {
-    Serial.println("\nERROR: cannot communicate to keypad.\nPlease reboot.\n");
-    while (1);
-  };
-  keyPad.loadKeyMap("123A456B789C*0#DNF");
-}
-
-bool Teclado::foiClicado() {
-  if (keyPad.isPressed()) {
-    return 1;
-  } else {
-    return 0;
+  Wire.setClock(400000); // Aumenta frequência do I2C databus
+  if (!verificar()) {
+    while (1); // Interrompe o código se a inicialização falhar (implementar caso de falha)
   }
+  keyPad.loadKeyMap("123A456B789C*0#DNF"); // Define as teclas do teclado matricial 4x4
 }
 
 // Método para adicionar a tecla à senha digitada
@@ -54,10 +46,10 @@ void Teclado::limparSenha() {
   senhaDigitada = "";
 }
 
-int Teclado::verificarTeclado() {
+int Teclado::verificar() {
   if (!keyPad.begin()) {
-    Serial.println("\nERROR: cannot communicate to keypad.\nPlease reboot.\n");
-    return -1; // Indicate an error
+    Serial.println("\nERRO: não foi possível comunicar com o teclado.");
+    return -1; // Indica erro
   }
-  return 0; // Indicate success
+  return 0; // Indica sucesso
 }

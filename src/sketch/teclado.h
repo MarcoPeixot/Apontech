@@ -2,19 +2,22 @@
 #define TECLADO_H
 
 #include <Arduino.h>
-#include <Keypad.h>
+#include <I2CKeyPad.h>
+#include <Wire.h>
 
 class Teclado {
   private:
-    Keypad* teclado;
+    I2CKeyPad keyPad;
     String senhaDigitada;
 
   public:
     // Construtor
-    Teclado(byte* linhas, byte* colunas, char keys[4][4]);
+    Teclado();
 
     // Métodos
     char obterTecla();
+    void start();
+    bool foiClicado();
     void adicionarTecla(char tecla);
     void apagarUltimaTecla();
     String getSenhaDigitada();

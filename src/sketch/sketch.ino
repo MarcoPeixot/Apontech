@@ -23,19 +23,25 @@ const char *password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "wss://36d9e00a808c47b8b761d63a78047315.s1.eu.hivemq.cloud:8884/mqtt";
-const char *mqtt_username = "GustavoBrabo";
-const char *mqtt_password = "Astalavista123";
-const char *topico = "apontech";
-const char *topico_cadastro = "apontech/cadastro";
-const char *topico_acessos = "apontech/dados";
-const int mqtt_port = 8883;
+// const char *mqtt_broker = "wss://36d9e00a808c47b8b761d63a78047315.s1.eu.hivemq.cloud:8884/mqtt";
+// const char *mqtt_username = "GustavoBrabo";
+// const char *mqtt_password = "Astalavista123";
+// const char *topico = "apontech";
+// const char *topico_cadastro = "apontech/cadastro";
+// const char *topico_acessos = "apontech/dados";
+// const int mqtt_port = 8883;
+// WiFiClientSecure espClient;
+// PubSubClient client(espClient);
 
-WiFiClientSecure espClient;
+// MQTT Broker
+const char *mqtt_broker = "test.mosquitto.org";
+const char *topic = "apontech";
+const int mqtt_port = 1883;
+WiFiClient espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
-const int PINO_RELE = 12;
+const int PINO_RELE = 2;
 const int SS_PIN = 5;   // Pino SS do RFID
 const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 35;
@@ -49,12 +55,12 @@ const int BUZZER_PIN = 27;
 // Instâncias de componentes usando as bibliotecas
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
-RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
 Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
 Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
-// Teclado teclado(pinosLinhas, pinosColunas, teclas);
+Teclado teclado;
 
 // Declaração de varíaveis para controle de componentes
 static unsigned long lastInteractionTime;
@@ -82,23 +88,23 @@ void conectarWiFi() {
   }
 }
 
-void conectarMQTT(PubSubClient &client, const char *topic) {
-  if (!client.connected()) {
-    String client_id = "apontech-client-";
-    client_id += String(WiFi.macAddress());  // Cria id único usando endereço MAC
-    Serial.printf("Tentando conectar as %s ao MQTT broker...\n", client_id.c_str());
-    if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
-      Serial.println("Connectado ao MQTT broker.");
-      client.publish(topico, "Dispositivo Apontech conectado!");
-      client.subscribe(topico);
-      Serial.println("Subscrito ao tópico.");
-      offlineMode = 0;
-    } else {
-      Serial.println("Falha ao conectar ao MQTT broker.");
-      ++retryCount;
-    }
-  }
-}
+// void conectarMQTT(PubSubClient &client, const char *topic) {
+//   if (!client.connected()) {
+//     String client_id = "apontech-client-";
+//     client_id += String(WiFi.macAddress());  // Cria id único usando endereço MAC
+//     Serial.printf("Tentando conectar as %s ao MQTT broker...\n", client_id.c_str());
+//     if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
+//       Serial.println("Connectado ao MQTT broker.");
+//       client.publish(topico, "Dispositivo Apontech conectado!");
+//       client.subscribe(topico);
+//       Serial.println("Subscrito ao tópico.");
+//       offlineMode = 0;
+//     } else {
+//       Serial.println("Falha ao conectar ao MQTT broker.");
+//       ++retryCount;
+//     }
+//   }
+// }
 
 void wait(int tempoDelay) {
   unsigned long tempoInicial = millis();
@@ -117,15 +123,43 @@ void exibirMenu() {
   modoAcesso = "";  // Reseta o modo de acesso ao exibir o menu
   lastInteractionTime = millis();
 }
+
+void escolherFormaDeAcesso() {
+    exibirMenu();
+    bool escolhaFeita = false;
+    while (!escolhaFeita) {
+        char escolha = teclado.obterTecla();
+        if (escolha == 'A') {
+            lcd.clear();
+            lcd.print("Modo: ");
+            lcd.print("Digital"); 
+            wait(1000);
+            cadastrarDigital();   
+            escolhaFeita = true;   
+        } else if (escolha == 'B') {
+            lcd.clear();
+            lcd.print("Modo: ");
+            lcd.print("RFID"); 
+            wait(1000);
+            rfid.cadastrarCartao(); 
+            lastInteractionTime = millis();  
+            escolhaFeita = true;   
+        } else if (escolha == 'D') {
+            Serial.println("Operação cancelada. Retornando ao menu...");
+            return; // Volta ao menu principal
+        }
+    }
+}
+
 // Cria o botão que ativa o menu
-ControllButton button(BOTAO_PIN, exibirMenu);
+ControllButton button(BOTAO_PIN, escolherFormaDeAcesso);
 
 void cadastrarRFID() {
     lcd.clear();
     lcd.print("Cadastro RFID:");
     String uid = rfid.lerUID();  // Tente ler o UID do cartão
-    if (uid != "" && rfid.cadastrarCartao(uid)) {
-      rfid.cadastrarCartao(uid);
+    if (uid != "" && rfid.cadastrarCartao()) {
+      rfid.cadastrarCartao();
       Serial.println("Cartão RFID cadastrado com sucesso.");
       lcd.clear();
       lcd.print("RFID cadastrado");
@@ -210,52 +244,56 @@ void validarAcessoRFID() {
   }
 }
 
-// void validarAcessoSenha() {
-//   tecla = teclado.obterTecla();
-//   if (tecla && tecla != 'C') {
-//     if (tecla == '#') {
-//       if (senhaAtual == "1234") {
-//         googleSheets.enviarDados("Senha", "1234");
-//         enviarAcessoMQTT(senhaAtual, "Senha");
-//         liberarAcesso();
-//         senhaAtual = "";
-//       } else {
-//         Serial.println("Senha incorreta.");
-//         lcd.clear();
-//         lcd.print("Senha incorreta");
-//         senhaAtual = "";
-//         lastInteractionTime = millis();
-//       }
-//     } else if (tecla == '*') {
-//       if (senhaAtual.length() > 0) {
-//         senhaAtual.remove(senhaAtual.length() - 1);
-//         lcd.clear();
-//         lcd.print("Senha: ");
-//         lcd.print(String(senhaAtual.length(), '*'));
-//       }
-//     } else if (tecla == 'D') {
-//       Serial.println("Operação cancelada. Retornando ao menu...");
-//       senhaAtual = "";
-//       lastInteractionTime = millis();
-//       return;
-//     } else {
-//       senhaAtual += tecla;
-//       lcd.clear();
-//       lcd.setCursor(0, 0);
-//       lcd.print("Senha: ");
-//       lcd.setCursor(0, 1);
-//       for (int i = 0; i < senhaAtual.length(); i++) {
-//         lcd.print("*");
-//       }
-//     }
-//     lastInteractionTime = millis();
-//   }
-// }
+void validarAcessoSenha() {
+  char tecla = teclado.obterTecla();
+  if (tecla != '/0') {
+    if (tecla && tecla != 'C') {
+      if (tecla == '#') {
+        if (senhaAtual == "1234") {
+          googleSheets.enviarDados("Senha", "1234");
+          enviarAcessoMQTT(senhaAtual, "Senha");
+          liberarAcesso();
+          senhaAtual = "";
+        } else {
+          Serial.println("Senha incorreta.");
+          lcd.clear();
+          lcd.print("Senha incorreta");
+          senhaAtual = "";
+          lastInteractionTime = millis();
+        }
+      } else if (tecla == '*') {
+        if (senhaAtual.length() > 0) {
+          senhaAtual.remove(senhaAtual.length() - 1);
+          lcd.clear();
+          lcd.print("Senha: ");
+          lcd.print(String(senhaAtual.length(), '*'));
+        }
+      } else if (tecla == 'D') {
+        Serial.println("Operação cancelada. Retornando ao menu...");
+        senhaAtual = "";
+        lastInteractionTime = millis();
+        return;
+      } else {
+        senhaAtual += tecla;
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Senha: ");
+        lcd.setCursor(0, 1);
+        for (int i = 0; i < senhaAtual.length(); i++) {
+          lcd.print("*");
+        }
+      }
+      lastInteractionTime = millis();
+      wait(300);
+    }
+  }
+}
+
 
 // Callback para quando uma mensagem é recebida
 void callback(char *topic, byte *message, unsigned int length) {
   Serial.print("Mensagem recebida no tópico: ");
-  Serial.println(topico_cadastro);
+  Serial.println(topic);
 
   // Converte a mensagem para String
   String messageTemp;
@@ -268,7 +306,7 @@ void callback(char *topic, byte *message, unsigned int length) {
   if (messageTemp == "Cadastro Biometria") {
     cadastrarDigital();
   } else if (messageTemp == "Cadastro RFID") {
-    cadastrarRFID();
+    rfid.cadastrarCartao();
   }
 }
 
@@ -281,7 +319,7 @@ void enviarAcessoMQTT(String id, String tipoDeAcesso) {
   serializeJson(doc, jsonString);
   Serial.println(jsonString);
   if (client.connected()) {
-    client.publish(topico_acessos, jsonString.c_str());
+    client.publish(topic, jsonString.c_str());
     Serial.println("Mensagem enviada!");
   } else {
     Serial.println("MQTT não conectado, mensagem não enviada.");
@@ -308,14 +346,32 @@ void setup() {
   ledVermelho.begin();
   biometria.inicializar();
   button.beginButton();
+  teclado.start();
 
   // Inicializar o Wi-Fi
   conectarWiFi();
-  client.setServer(mqtt_broker, mqtt_port);
-  conectarMQTT(client, topico);
-  conectarMQTT(client, topico_cadastro);
-  conectarMQTT(client, topico_acessos);
-  espClient.setInsecure();
+    
+    client.setServer(mqtt_broker, mqtt_port);
+    // while (!client.connected()) {
+    //     String client_id = "esp32-client-";
+    //     client_id += String(WiFi.macAddress()); // Define um ID único para o cliente MQTT
+    //     Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
+
+    //     if (client.connect(client_id.c_str())) {
+    //         Serial.println("Conectado ao Public EMQX MQTT broker");
+    //         client.publish(topic, "ESP32 conectado"); // Envia mensagem inicial de conexão
+    //         client.subscribe(topic); // Subscreve ao tópico MQTT configurado
+    //     } else {
+    //         Serial.print("Falha: ");
+    //         Serial.print(client.state()); // Exibe o estado do cliente MQTT no console
+    //         wait(5000); // Aguarda antes de tentar reconectar
+    //     }
+    // }
+  //client.setServer(mqtt_broker, mqtt_port);
+  //conectarMQTT(client, topic);
+  //conectarMQTT(client, topico_cadastro);
+  //conectarMQTT(client, topico_acessos);
+  //espClient.setInsecure();
 
   // inicializar o LCD
   lcd.LCDBegin();
@@ -324,33 +380,35 @@ void setup() {
 
   client.setCallback(callback);
 
-  //rfid.listarCadastrados();
+  rfid.listarCadastrados();
 }
 
 void loop() {
 
-  if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
-    if (WiFi.status() != WL_CONNECTED) {
-      retryMillis = millis();
-      Serial.println("Wi-Fi lost. Reconnecting...");
-      conectarWiFi();
-    };
-    if (!client.connected()) {
-      retryMillis = millis();
-      // conectarMQTT(client, topico);
-      // conectarMQTT(client, topico_cadastro);
-      // conectarMQTT(client, topico_acessos);
-    } else {
-      retryCount = 0;
-      retryMillis = millis();
-    };
-  };
-  if (retryCount >= retryMax) {
-    offlineMode = 1;
-  }
-  if (client.connected()) {
-    client.loop();  // Mantém a conexão MQTT
-  };
+  client.loop();
+
+  // if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
+  //   if (WiFi.status() != WL_CONNECTED) {
+  //     retryMillis = millis();
+  //     Serial.println("Wi-Fi lost. Reconnecting...");
+  //     conectarWiFi();
+  //   };
+  //   if (!client.connected()) {
+  //     retryMillis = millis();
+  //     // conectarMQTT(client, topico);
+  //     // conectarMQTT(client, topico_cadastro);
+  //     // conectarMQTT(client, topico_acessos);
+  //   } else {
+  //     retryCount = 0;
+  //     retryMillis = millis();
+  //   };
+  // };
+  // if (retryCount >= retryMax) {
+  //   offlineMode = 1;
+  // }
+  // if (client.connected()) {
+  //   client.loop();  // Mantém a conexão MQTT
+  // };
 
   //tecla = teclado.obterTecla();
   lcd.atualizarDisplay(lastInteractionTime);
@@ -363,5 +421,5 @@ void loop() {
   ledVermelho.atualizarLED(tempoLEDVermelho);
   validarAcessoDigital();
   validarAcessoRFID();
-  //validarAcessoSenha();
+  validarAcessoSenha();
 }

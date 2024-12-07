@@ -66,6 +66,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3.1. Casos de Teste](#3431-casos-de-teste)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4. Protótipo Físico do Projeto (online)](#344-protótipo-físico-do-projeto-online)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5. Protótipo Final do Projeto](#345-protótipo-final-do-projeto)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.6. Teste de Usabilidade](#346-testes-de-usabilidade)<br>
 
 [4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
 
@@ -3565,6 +3566,61 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6. Testes de Usabilidade	
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes de usabilidade são uma das etapas mais importantes no processo de criação de projetos de tecnologia, pois representam o momento em que a equipe pode avaliar a qualidade do produto a partir da perspectiva do usuário. Este é o momento  para identificar se a interface está intuitiva, se a navegação é fluida e se o conteúdo está claro para o público-alvo. Realizar esses testes permite que se verifique não apenas a funcionalidade do sistema, mas também a experiência do usuário ao interagir com ele. Para que os resultados sejam verdadeiramente representativos, é recomendado que os testes sejam conduzidos com usuários que possuam características semelhantes às da persona definida para o projeto. Dessa forma, é possível obter *insights* valiosos sobre o comportamento e as necessidades do público que realmente utilizará o produto. Além disso, ao testar com usuários similares à persona, a equipe consegue fazer ajustes mais precisos, maximizando a usabilidade e garantindo que o produto final seja o mais acessível e funcional possível. [I]
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes realizados pela equipe ocorreram na instituição Inteli, tendo como usuários voluntários alunos do primeiro ano de outras turmas. Ou seja, essas pessoas não tinham uma compreensão clara sobre os detalhes específicos do projeto, mas possuíam um conhecimento mais avançado em relação à tecnologia. Embora esses participantes não estivessem perfeitamente alinhados com o perfil da persona, sua experiência em tecnologia ajudou a trazer uma variedade de pontos de vista e *feedbacks* valiosos, que contribuíram para o aprimoramento do projeto. Os testes de usabilidade aconteceram no dia 02/12/2024, e os alunos participantes tinham idades entre 17 e 19 anos, na maioria dos casos. Embora não fossem o público-alvo exato, suas respostas ajudaram a identificar aspectos importantes sobre a interface, navegação e usabilidade do projeto, proporcionando à equipe *feedbacks* que enriqueceram o processo de ajustes e melhorias da experiência do usuário. Abaixo é possível ver alguns dos registros feitos.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes seguiram o roteiro apresentado abaixo, sendo executados na ordem do item 1 ao item 5. Cada uma das etapas do roteiro contou com subetapas específicas, que tiveram como objetivo analisar com mais profundidade o desempenho dos usuários em cada fase do processo. Essas etapas e subetapas servem para identificar quais passos os usuários conseguiram concluir com mais sucesso e em que momentos surgiram dificuldades. Em alguns casos, um usuário pode ter concluído uma etapa com sucesso, mas uma das subetapas dentro dessa etapa pode não ter apresentado o mesmo nível de sucesso. A análise detalhada dessas subetapas é essencial para entender melhor os pontos críticos do processo e possibilitar ajustes que melhorem a experiência do usuário de forma contínua e eficaz.
+
+
+<div align="center">
+
+<sub>Figura X - Roteiro de testes</sub>
+
+<img src="../assets/roteiro de testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+
+<div align="center">
+
+<sub>Figura X - Testes de usabilidade</sub>
+
+<img src="../assets/Testes de usabilidade .png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura X, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+
+<div align="center">
+
+<sub>Figura X - Anotação dos testes </sub>
+
+<img src="../assets/anotações testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.
+
+Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https://docs.google.com/spreadsheets/d/1xiUGXHhC8LqQafwqmD1cNGHNip2L8NVdRDIGrGRijFE/edit?usp=sharing)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao final dos testes, a equipe conseguiu coletar uma série de *feedbacks* construtivos que ajudaram a identificar pontos a serem aprimorados. Alguns dos principais insights mencionados acima incluem a dificuldade dos usuários em entender a necessidade do símbolo "#" para completar certas operações e a hesitação de alguns participantes ao utilizarem a funcionalidade de acesso por digital. Esses *feedbacks* foram essenciais para a equipe perceber onde o projeto ainda não estava atendendo completamente às expectativas dos usuários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além desses pontos específicos, os testes também revelaram que certos objetivos do projeto não foram tão bem construídos ou implementados como esperado. Por exemplo, a interação inicial com o sistema não foi totalmente intuitiva para todos os usuários, o que indicou que algumas funcionalidades precisavam ser mais claras ou autoexplicativas. Com esses resultados, a equipe pode corrigir essas falhas e ajustar o design e a funcionalidade do produto de maneira mais eficaz. A ideia é que, com as melhorias feitas, o produto final proporcione uma experiência de usuário mais fluida, agradável e sem frustrações, atendendo de forma mais eficiente às necessidades e expectativas do público-alvo. Assim, o projeto poderá oferecer uma solução mais funcional e intuitiva, garantindo uma interação mais natural para os usuários.
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
@@ -3601,3 +3657,5 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 #### [H] UM10204 I 2 C-Bus Specification and User Manual Rev. 6 -4 April 2014 User Manual Document Information Info Content.
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+
+#### [I] ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. Rock Content. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 04 dez. 2024.

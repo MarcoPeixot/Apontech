@@ -3479,48 +3479,26 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 ### 3.4.4. Protótipo Físico do Projeto (online)
 
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção visa a demonstrar as alterações realizadas no protótipo durante a quarta Sprint, detalhando as melhorias e justificativas para as escolhas realizadas.
+
 #### 3.4.4.1. Montagem Física
 
-&nbsp;&nbsp;&nbsp;&nbsp;Durante a quarta Sprint do desenvolvimento do projeto, foram adicionados alguns componentes ao protótipo:
-- **Comunicador I2C:**
-- **Sensor LDR:**
-- **LED vermelho:**
-- **Buzzer:**
-- **Micro SD:**
+&nbsp;&nbsp;&nbsp;&nbsp;Durante essa Sprint, foram adicionados e ajustados diversos componentes ao protótipo, de forma a atender aos requisitos e expandir as funcionalidades do sistema:
+- **Comunicador I2C:** Um comunicador I2C (Inter-Integrated Circuit) é uma interface de comunicação serial desenvolvida para permitir a troca de dados entre dispositivos eletrônicos. O I2C utiliza apenas dois fios para comunicação. Decidiu-se utilizar esse comunicador para reduzir a quantidade de pinos ocupados pelo teclado matricial e, assim, adicionar novos componentes.
+- **Sensor LDR:** Um sensor LDR (Light Dependent Resistor) é um tipo de resistor cuja resistência varia de acordo com a intensidade da luz que incide sobre ele. Para o projeto, ele poderá ser utilizado para detectar se a porta está aberta ou fechada, o que impede que a tranca seja travada com a porta aberta, o que impediria o trancamento da porta.
+- **LED vermelho:** O LED vermelho indica acesso negado, complementando a funcionalidade de alerta visual.
+- **Buzzer:** Um buzzer foi configurado para emitir alertas sonoros, fornecendo feedback sonoro em diferentes cenários.
+- **Botão:** Ativa o modo de cadastro.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Além disso, a Protoboard foi substituída por uma ...  Dessa forma, a Figura X e o Quadro X apresentam todos componentes utilizados no protótipo de forma atualizada:
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a montagem física atual do protótipo na placa de prototipação. Mais evidências do funcionamento do protótipo podem ser encontradas na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso).Detalhes adicionais sobre a configuração e integração podem ser encontrados no [manual de instruções]().
 
-</div>
 <div align="center">
-<sub>Quadro X - Componentes do Protótipo</sub>
-</div>
-
-|#| Componente         | Quantidade |                                              
-|---|--------------------|--|
-|01| ESP-32             | 1          |
-|02| Placa        | 1          |  |
-|03| Jumpers            | Diversos     | 
-|04| Display LCD com comunicação I2C       | 1          | 
-|05| Teclado Matricial  | 1          | 
-|06| Sensor Biométrico  | 1          | 
-|07| Leitor RFID        | 1          | 
-|08| Botão              | 1          | 
-|09| Resistor           | 1          | 
-|10| Circuito Integrado (CI) | 1      | 
-|11| Relé               | 1          | 
-|12| Fechadura Elétrica | 1          | 
-|13| Fonte 12 V         | 1          | 
-|14| Comunicador I2C | 1 |
-|15| LED Verde | 1|
-|16| LED Vermelho | 1|
-|17| Sensor LDR| 1|
-
-</div>
-<div align="center">
+<sub>Figura X - Protótipo Sprint 4</sub>
+<img src="" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados dois sensores digitais, um analógico, um atuador (justificar artefato)
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados mais de dois sensores distintos, sendo um analógico (LDR, para detecção de luz e status da porta) e dois digitais (Leitor Biométrico e Leitor RFID). O sistema também conta com dois LEDs (vermelho e verde) como saídas informacionais, fornecendo feedback visual para diferentes estados do acesso, além de um buzzer como atuador, emitindo alertas sonoros. Ademais, foi utilizado um botão como entrada booleana para ativar o modo de cadastro do sistema. Outrossim, o sistema também conta com um teclado matricial, o que, de acordo com o conversado com o professor responsável substitui a implemetação de um segundo botão. Para comunicação serial, foi implementado um display LCD 16x2 utilizando protocolo I2C e um Expansor I2C na conexão do teclado matricial, otimizando o uso dos pinos do microcontrolador. Por fim, a integração do sistema com um broker MQTT permite o envio de dados para um dashboard, documentado na seção [3.4.4.3. Aplicação Web](#3443-aplicação-web), garantindo monitoramento remoto e registro em tempo real. Assim, o protótipo atende plenamente aos requisitos do artefato, com a adição de funcionalidades extras, como o sensor RFID e o teclado matricial.
 
 #### 3.4.4.2. Código do Dispositivo Físico
 
@@ -3540,17 +3518,17 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 |#| Notação              | Nome                  | Descrição                                                                                       |
 |--|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
-|01| ![img](..\assets\ator.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
-|02| ![img](..\assets\lifelines.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
-|03| ![img](..\assets\msg_sincrona.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
-|04| ![img](..\assets\msg_assincrona.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
-|05| ![img](..\assets\msg_create.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
-|06| ![img](..\assets\msg_exclusao.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
-|07| ![img](..\assets\auto_msg.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
-|08| ![img](..\assets\msg_resposta.png)<br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
-|09| ![img](..\assets\msg_encontrada.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
-|10| ![img](..\assets\msg_perdida.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
-|11| ![img](..\assets\guards.png)<br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+|01| <img src="..\assets\ator.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+|02| <img src="..\assets\lifelines.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+|03| <img src="..\assets\msg_sincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+|04| <img src="..\assets\msg_assincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+|05| <img src="..\assets\msg_create.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+|06| <img src="..\assets\msg_exclusao.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+|07| <img src="..\assets\auto_msg.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+|08| <img src="..\assets\msg_resposta.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+|09| <img src="..\assets\msg_encontrada.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+|10| <img src="..\assets\msg_perdida.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+|11| <img src="..\assets\guards.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
 
 </div>
 

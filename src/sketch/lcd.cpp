@@ -16,13 +16,17 @@ void LCD::mensagemInicial() {
 
 // Atualiza display para senha digitada
 void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
-    clear();
-    print("Digite a senha:");
+    setCursor(0, 0);
+    print("Digite a senha: ");
+    setCursor(0, 1);
+    print("                "); // Limpa a linha
     setCursor(0, 1);
     for (size_t i = 0; i < senhaDigitada.length(); i++) {
         print('*');
     }
 }
+
+
 
 // Mensagens padrão para diferentes acessos
 // Exemplo: i = 1; mensagem: Aluno \n aguarde!

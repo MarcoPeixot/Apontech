@@ -29,9 +29,35 @@ int RFID::findFreeEEPROMSpace(int length) {
 }
 
 void RFID::saveUIDtoEEPROM(const String& uid) {
-    int addr = findFreeEEPROMSpace(uid.length() + 1); // +1 para armazenar o terminador nulo
+    // Verifica se o UID já existe antes de salvar
+    String uids = lerTodosCartoesCadastrados();
+    if (uids.indexOf(uid) != -1) {
+        Serial.println("Cartão já cadastrado!");
+        lcd->clear();
+        lcd->setCursor(0, 0);
+        lcd->print("Cartao ja");
+        lcd->setCursor(0, 1);
+        lcd->print("cadastrado!");
+        return;
+    }
 
-    if (addr == -1) {
+    // Encontra o próximo espaço livre
+    int freeAddr = -1;
+    for (int i = 0; i < size - uid.length() - 1; i++) {
+        bool isSpaceFree = true;
+        for (int j = 0; j < uid.length() + 1; j++) {
+            if (EEPROM.read(i + j) != 255) {
+                isSpaceFree = false;
+                break;
+            }
+        }
+        if (isSpaceFree) {
+            freeAddr = i;
+            break;
+        }
+    }
+
+    if (freeAddr == -1) {
         Serial.println("EEPROM cheio!");
         lcd->clear();
         lcd->setCursor(0, 0);
@@ -39,11 +65,13 @@ void RFID::saveUIDtoEEPROM(const String& uid) {
         return;
     }
 
+    // Salva o UID
     for (int i = 0; i < uid.length(); i++) {
-        EEPROM.write(addr + i, uid[i]);
+        EEPROM.write(freeAddr + i, uid[i]);
     }
-    EEPROM.write(addr + uid.length(), '\0'); // Adiciona o terminador nulo
+    EEPROM.write(freeAddr + uid.length(), '\0');
     EEPROM.commit();
+
     Serial.println("UID salvo no EEPROM!");
     lcd->clear();
     lcd->setCursor(0, 0);
@@ -88,14 +116,16 @@ bool RFID::verificarCartao() {
     if (uid != "") {
         String uids = lerTodosCartoesCadastrados();
 
-        // Verifica se o UID lido está na lista de UIDs cadastrados
-        if (uids.indexOf(uid) >= 0) {
+        // Usa ; como separador para verificação precisa
+        String uidComSeparador = uid + ";";
+        if (uids.indexOf(uidComSeparador) >= 0) {
             Serial.println("Cartão reconhecido com UID: " + uid);
             rele->destrancar();
             return true;
         }
 
         Serial.println("Cartão não reconhecido.");
+        Serial.println("UIDs cadastrados: " + uids);
     }
     return false;
 }
@@ -141,11 +171,56 @@ bool RFID::atualizarCartao(String uid) {
 
 // Remove o UID da EEPROM (define como '\0')
 bool RFID::deletarCartao() {
-    for (int i = 0; i < 16; i++) {
-        EEPROM.write(i, '\0'); // Limpa a posição da EEPROM
+    for (int i = 0; i < size; i++) {
+        EEPROM.write(i, 255); // Reseta para valor padrão
     }
+
     EEPROM.commit(); // Grava as alterações na EEPROM
-    Serial.println("Cartão deletado.");
+    Serial.println("Todos os cartões deletados.");
+    lcd->clear();
+    lcd->print("Todos cartoes");
+    lcd->setCursor(0, 1);
+    lcd->print("deletados");
+    return true;
+}
+
+bool RFID::deletarCartao(String uidParaExcluir) {
+    // Lê todos os UIDs cadastrados
+    String uids = lerTodosCartoesCadastrados();
+    
+    // Verifica se o UID existe
+    if (uids.indexOf(uidParaExcluir) == -1) {
+        Serial.println("Cartão não cadastrado.");
+        return false;
+    }
+
+    // Limpa toda a EEPROM
+    for (int i = 0; i < size; i++) {
+        EEPROM.write(i, 255); // Reseta para valor padrão
+    }
+
+    // Reescreve os UIDs, exceto o que foi deletado
+    int currentAddr = 0;
+    String uidAtual = "";
+    
+    for (int i = 0; i < size; i++) {
+        byte data = EEPROM.read(i);
+        if (data == '\0') { 
+            if (uidAtual.length() > 0 && uidAtual != uidParaExcluir) {
+                // Escreve UIDs diferentes do que foi excluído
+                for (int j = 0; j < uidAtual.length(); j++) {
+                    EEPROM.write(currentAddr++, uidAtual[j]);
+                }
+                EEPROM.write(currentAddr++, '\0');
+            }
+            uidAtual = ""; // Reseta para o próximo UID
+        } else {
+            uidAtual += char(data);
+        }
+    }
+
+    EEPROM.commit(); // Grava as alterações na EEPROM
+    Serial.println("Cartão deletado com sucesso.");
     return true;
 }
 
@@ -155,17 +230,23 @@ String RFID::lerTodosCartoesCadastrados() {
     
     for (int i = 0; i < size; i++) {
         byte data = EEPROM.read(i);
-        if (data == '\0') { // Delimitador
+        
+        // Fim de um UID
+        if (data == '\0') {
             if (uidAtual.length() > 0) {
-                uids += uidAtual + ",";
+                uids += uidAtual + ";";  // Usa ; como separador
                 uidAtual = ""; // Reseta para o próximo UID
             }
-        } else {
+        } 
+        // Ignora bytes não utilizados
+        else if (data != 255) {
             uidAtual += char(data);
         }
     }
-    return uids; // Retorna todos os UIDs concatenados
+    
+    return uids;
 }
+
 
 void RFID::listarCadastrados(){
   Serial.println("Conteúdo da EEPROM:");

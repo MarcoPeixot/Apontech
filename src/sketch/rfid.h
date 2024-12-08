@@ -17,6 +17,7 @@ public:
     bool verificarCartao();
     bool atualizarCartao(String uid);
     bool deletarCartao();               // Corrigido para não aceitar parâmetros
+    bool deletarCartao(String uidParaExcluir);
     String lerUID();
     String lerCartaoCadastrado();       // Adicionado para ler UID da EEPROM
     void listarCadastrados();

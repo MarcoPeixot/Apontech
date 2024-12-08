@@ -1,7 +1,7 @@
 #include "teclado.h"
 
 // Construtor da classe Teclado
-Teclado::Teclado() : keyPad(0x20) {  // Initialize keyPad with the correct address
+Teclado::Teclado() : keyPad(0x20) {  
   senhaDigitada = "";
 }
 
@@ -14,14 +14,16 @@ char Teclado::obterTecla() {
   }
 }
 
-// Método de inicialização do teclado com I2C (compartilha pinos com LCD)
-void Teclado::inicializar() {
-  Wire.begin();
-  Wire.setClock(400000); // Aumenta frequência do I2C databus
-  if (!verificar()) {
-    while (1); // Interrompe o código se a inicialização falhar (implementar caso de falha)
+// Método de inicialização do teclado com I2C
+bool Teclado::inicializar() {
+  // Verifica se já não foi inicializado
+  if (!keyPad.begin()) {
+    Serial.println("\nERRO: não foi possível comunicar com o teclado.");
+    return false;
   }
+  
   keyPad.loadKeyMap("123A456B789C*0#DNF"); // Define as teclas do teclado matricial 4x4
+  return true;
 }
 
 // Método para adicionar a tecla à senha digitada
@@ -44,12 +46,4 @@ String Teclado::getSenhaDigitada() {
 // Método para limpar a senha digitada
 void Teclado::limparSenha() {
   senhaDigitada = "";
-}
-
-int Teclado::verificar() {
-  if (!keyPad.begin()) {
-    Serial.println("\nERRO: não foi possível comunicar com o teclado.");
-    return -1; // Indica erro
-  }
-  return 0; // Indica sucesso
 }

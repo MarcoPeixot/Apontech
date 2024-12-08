@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { supabase } from "./createClient.js";
+import { supabase } from "./supabaseClient.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
 import Registro from "./frontend/components/MqttClient.jsx"
+import Dashboard from "./frontend/components/Dashboard.jsx";
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -72,6 +73,9 @@ const App = () => {
             <li className="nav-item">
               <Link className="nav-link" to="/registro">Registro de presença</Link>
             </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/dashboard">Dashboard</Link>
+            </li>
           </ul>
         </nav>
 
@@ -93,6 +97,13 @@ const App = () => {
             path="/registro"
             element={
               <Registro   
+              />
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <Dashboard 
               />
             }
           />

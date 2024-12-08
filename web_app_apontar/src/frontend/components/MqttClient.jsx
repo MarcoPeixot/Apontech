@@ -1,6 +1,6 @@
   import React, { useState, useEffect } from "react";
   import { conectarClienteMQTT, publicarMensagem, inscreverNoTopico } from "../../assets/services/PublicarMensagemTopicos";
-  import { supabase } from "../../createClient";
+  import { supabase } from "../../supabaseClient";
 
   const MqttClient = () => {
     const [client, setClient] = useState(null);

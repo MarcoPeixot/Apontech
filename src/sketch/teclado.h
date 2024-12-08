@@ -5,6 +5,7 @@
 #include <I2CKeyPad.h>
 #include <Wire.h>
 
+// Definição da classe Teclado
 class Teclado {
   private:
     I2CKeyPad keyPad;
@@ -23,4 +24,4 @@ class Teclado {
     void limparSenha();
 };
 
-#endif
+#endif // Finaliza a inclusão condicional para evitar múltiplas definições

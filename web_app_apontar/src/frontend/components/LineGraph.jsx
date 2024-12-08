@@ -20,41 +20,52 @@ export const LineGraph = () => {
   useEffect(() => {
     const fetchLineChartData = async () => {
       try {
-        // Fazer a junção entre access_logs e pessoa, e filtrar somente os alunos
-        const { data, error } = await supabase
-          .from("access_logs")
-          .select("created_at, pessoa(tipo_pessoa)")
-          .eq("pessoa.tipo_pessoa", "Aluno");
+        // Buscar os dados da tabela access_logs
+        const { data, error } = await supabase.from("access_logs").select("created_at, tipo_acesso");
 
         if (error) throw error;
 
-        // Processar os dados para calcular acessos por dia da semana
-        const accessByDay = {
-          Segunda: 0,
-          Terça: 0,
-          Quarta: 0,
-          Quinta: 0,
-          Sexta: 0,
-          Sábado: 0,
+        // Inicializar a estrutura para armazenar os dados processados
+        const accessByTypeAndDay = {
+          "Cartão RFID": { Segunda: 0, Terça: 0, Quarta: 0, Quinta: 0, Sexta: 0, Sábado: 0 },
+          Biometria: { Segunda: 0, Terça: 0, Quarta: 0, Quinta: 0, Sexta: 0, Sábado: 0 },
+          Senha: { Segunda: 0, Terça: 0, Quarta: 0, Quinta: 0, Sexta: 0, Sábado: 0 },
         };
 
-        data.forEach(({ created_at }) => {
-          const day = new Date(created_at).getDay(); // Obtemos o dia da semana (0 = Domingo, 6 = Sábado)
+        // Processar os dados
+        data.forEach(({ created_at, tipo_acesso }) => {
+          const date = new Date(created_at);
+          const day = date.getDay(); // Obtemos o dia da semana (0 = Domingo, 6 = Sábado)
           const daysOfWeek = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-          if (daysOfWeek[day]) {
-            accessByDay[daysOfWeek[day]]++;
+          const dayOfWeek = daysOfWeek[day];
+
+          // Garantir que o tipo_acesso e o dia sejam válidos antes de incrementar
+          if (accessByTypeAndDay[tipo_acesso] && dayOfWeek) {
+            accessByTypeAndDay[tipo_acesso][dayOfWeek]++;
           }
         });
 
         // Configurar os dados para o gráfico
         setChartData({
-          labels: Object.keys(accessByDay).slice(1), // De Segunda a Sábado
+          labels: ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"], // Apenas dias úteis
           datasets: [
             {
-              label: "Acessos de alunos por dia da semana",
-              data: Object.values(accessByDay).slice(1),
+              label: "Cartão RFID",
+              data: Object.values(accessByTypeAndDay["Cartão RFID"]),
               borderColor: "rgb(75, 192, 192)",
               tension: 0.4, // Suaviza a curva da linha
+            },
+            {
+              label: "Biometria",
+              data: Object.values(accessByTypeAndDay.Biometria),
+              borderColor: "rgb(255, 99, 132)",
+              tension: 0.4,
+            },
+            {
+              label: "Senha",
+              data: Object.values(accessByTypeAndDay.Senha),
+              borderColor: "rgb(54, 162, 235)",
+              tension: 0.4,
             },
           ],
         });

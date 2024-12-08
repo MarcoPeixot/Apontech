@@ -49,7 +49,7 @@ export const BarChart = () => {
           labels: Object.keys(entriesByDay).slice(1), // De Segunda a Sábado
           datasets: [
             {
-              label: "Acesso de pessoas por dia da semana",
+              label: "Qtd. de pessoas que entraram no instituto a cada dia da semana",
               data: Object.values(entriesByDay).slice(1),
               backgroundColor: "rgba(255, 99, 132, 0.2)",
               borderColor: "rgba(255, 99, 132, 1)",

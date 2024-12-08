@@ -9,8 +9,8 @@ void esperar (int tempoDelay){
     }
 }
 
-  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay) 
-      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {  // Inicializa o LCD
+  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* led) 
+      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(led) {  // Inicializa o LCD
       sensorDigital = new Adafruit_Fingerprint(&serial);
       sensorDigital->begin(57600);
   }
@@ -161,7 +161,6 @@ bool Biometria::inicializar() {
         if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
           Serial.print("Digital reconhecida! ID: ");
           Serial.println(sensorDigital->fingerID);
-          rele.destrancar();
           return sensorDigital->fingerID;
         } else {
           Serial.println("Digital não reconhecida.");
@@ -170,7 +169,9 @@ bool Biometria::inicializar() {
           lcd->print("Digital nao");
           lcd->setCursor(0, 1);
           lcd->print("reconhecida.");
+          ledVermelho->ligarLED();
           esperar(2000);
+          ledVermelho->desligarLED();
         }
       } else {
         Serial.println("Erro ao processar imagem.");

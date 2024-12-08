@@ -1,5 +1,5 @@
 import {Line} from "react-chartjs-2"; 
-import {lineGraphData} from "../services/dataForGraph"
+import {lineGraphData} from "../../assets/services/dataForGraph"
 import {
     Chart as ChartJS,
     CategoryScale,

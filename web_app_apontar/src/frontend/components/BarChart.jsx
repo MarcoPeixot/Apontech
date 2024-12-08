@@ -1,5 +1,5 @@
 import {Bar} from "react-chartjs-2"; 
-import {barGraphData} from "../services/dataForGraph";
+import {barGraphData} from "../../assets/services/dataForGraph";
 import {
     Chart as ChartJS,
     CategoryScale,

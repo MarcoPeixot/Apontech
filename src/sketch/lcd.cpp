@@ -1,38 +1,35 @@
 #include "lcd.h"
 
-// Método que inicializa o LCD e exibe uma mensagem inicial.
-void LCD::LCDBegin() {
-    init();        // Inicializa o LCD.
-    backlight();   // Liga a luz de fundo do display.
-    mensagemInicial(); // Exibe a mensagem inicial padrão.
+void LCD::inicializar() {
+    init();
+    backlight();
+    mensagemInicial();
 }
 
-// Método para exibir a mensagem inicial no display.
+// Mensagem de estado padrão do LCD
 void LCD::mensagemInicial() {
-    clear();         // Limpa o display.
-    setCursor(0, 0); // Move o cursor para a primeira linha.
-    print("Utilize sua forma"); // Exibe a primeira linha da mensagem.
-    setCursor(0, 1); // Move o cursor para a segunda linha.
-    print("de acesso.");       // Exibe a segunda linha da mensagem.
+    setCursor(0, 0);
+    print("Utilize sua     ");
+    setCursor(0, 1);
+    print("forma de acesso.");
 }
 
-// Método para atualizar o display ao digitar uma senha.
-// Parâmetro:
-// - senhaDigitada: A senha parcial ou completa digitada pelo usuário.
+// Atualiza display para senha digitada
 void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
-    clear();         // Limpa o display.
-    print("Digite a senha:"); // Mensagem para o usuário.
-    setCursor(0, 1); // Move o cursor para a segunda linha.
-
-    // Exibe a senha digitada como asteriscos (*) para ocultar os caracteres.
+    setCursor(0, 0);
+    print("Digite a senha: ");
+    setCursor(0, 1);
+    print("                "); // Limpa a linha
+    setCursor(0, 1);
     for (size_t i = 0; i < senhaDigitada.length(); i++) {
         print('*');
     }
 }
 
-// Método para atualizar o display com base no tipo de acesso.
-// Parâmetro:
-// - i: Índice que define qual mensagem será exibida.
+
+
+// Mensagens padrão para diferentes acessos
+// Exemplo: i = 1; mensagem: Aluno \n aguarde!
 void LCD::atualizarDisplayTipoAcesso(int i) {
     // Array de mensagens para diferentes tipos de acesso.
     const char* messages[4][2] = {
@@ -49,11 +46,9 @@ void LCD::atualizarDisplayTipoAcesso(int i) {
     print(messages[i][1]); // Exibe a segunda parte da mensagem.
 }
 
-// Método para redefinir o display para a mensagem inicial após um tempo ocioso.
-// Parâmetro:
-// - lastInteractionTime: Marca de tempo da última interação.
+// Retorna ao estado padrão após screenTimeout
 void LCD::atualizarDisplay(unsigned long lastInteractionTime) {
-    const unsigned long screenTimeout = 3000; // Tempo de espera em milissegundos.
+    const unsigned long screenTimeout = 5000;  // Tempo limite de 5 segundos para o display
 
     // Verifica se o tempo ocioso ultrapassou o limite.
     if (millis() - lastInteractionTime > screenTimeout) {

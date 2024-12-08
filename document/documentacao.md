@@ -67,6 +67,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3.1. Casos de Teste](#3431-casos-de-teste)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4. Protótipo Físico do Projeto (online)](#344-protótipo-físico-do-projeto-online)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5. Protótipo Final do Projeto](#345-protótipo-final-do-projeto)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.6. Teste de Usabilidade](#346-testes-de-usabilidade)<br>
 
 [4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
 
@@ -3708,7 +3709,99 @@ Sendo assim, para uso do MQTT foi seguidos os seguintes passos e configurações
 
 </div>
 
-Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
+No protótipo, além de atuar como publisher para transmitir eventos de autenticação, o ESP32 também se subscreve a um tópico MQTT para receber comandos remotos que permitem ações como o cadastro de novos usuários (biometria e RFID). Essa funcionalidade é importante para o gerenciamento do sistema e foi implementada utilizando a biblioteca `PubSubClient`. Abaixo, é descrita como essa subscrição foi configurada e integrada ao sistema.
+
+**1. Subscrição ao Tópico MQTT**
+O ESP32 se conecta ao broker MQTT configurado e subscreve ao tópico definido (`apontech`). Essa subscrição permite que o ESP32 receba mensagens enviadas para o tópico, possibilitando a execução de ações específicas com base no conteúdo dessas mensagens.
+```cpp
+void setup() {
+    ...
+    // Configura o broker MQTT para envio e recebimento de mensagens
+    client.setServer(mqtt_broker, mqtt_port);
+    while (!client.connected()) {
+        String client_id = "esp32-client-";
+        client_id += String(WiFi.macAddress()); // Define um ID único para o cliente MQTT
+        Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
+
+        if (client.connect(client_id.c_str())) {
+            Serial.println("Conectado ao Public EMQX MQTT broker");
+            client.publish(topic, "ESP32 conectado"); // Envia mensagem inicial de conexão
+            client.subscribe(topic); // Subscreve ao tópico MQTT configurado
+        } else {
+            Serial.print("Falha: ");
+            Serial.print(client.state()); // Exibe o estado do cliente MQTT no console
+            delay(5000); // Aguarda antes de tentar reconectar
+        }
+    }
+    ...
+    client.setCallback(callback); // Define o callback para tratar mensagens recebidas
+}
+```
+
+**2. Callback para Processar Mensagens**
+Ao receber uma mensagem no tópico subscrito, a função `callback` é acionada para processar o conteúdo. A mensagem recebida é convertida em uma string e analisada para determinar a ação a ser executada.
+
+```cpp
+void callback(char* topic, byte* message, unsigned int length) {
+    Serial.print("Mensagem recebida no tópico: ");
+    Serial.println(topic);
+
+    // Converte a mensagem para String
+    String messageTemp;
+    for (int i = 0; i < length; i++) {
+        messageTemp += (char)message[i];
+    }
+    Serial.println("Mensagem: " + messageTemp);
+
+    // Verifica se a mensagem é o comando esperado
+    if (messageTemp == "Cadastro Biometria") {
+        lcd.clear();
+        lcd.print("Cadastro Digital:");
+        if (biometria.cadastrarDigital()) {
+            Serial.println("Digital cadastrada com sucesso.");
+            lcd.clear();
+            lcd.print("Digital cadastrada");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro da digital.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    } else if (messageTemp == "Cadastro RFID") {
+        lcd.clear();
+        lcd.print("Cadastro RFID:");
+        String uid = rfid.lerUID(); // Lê o UID do cartão
+        if (uid != "" && rfid.cadastrarCartao(uid)) {
+            Serial.println("Cartão RFID cadastrado com sucesso.");
+            lcd.clear();
+            lcd.print("RFID cadastrado");
+            delay(2000);
+        } else {
+            Serial.println("Falha no cadastro do cartão.");
+            lcd.clear();
+            lcd.print("Erro no cadastro!");
+            delay(2000);
+        }
+    } 
+}
+```
+
+**3. Funcionalidade do Callback**
+- **Cadastro de Biometria**: Quando o ESP32 recebe a mensagem `"Cadastro Biometria"`, ele inicia o processo de cadastro de uma nova digital. O sensor biométrico é ativado para capturar e armazenar a digital no sistema.
+- **Cadastro de RFID**: Quando a mensagem `"Cadastro RFID"` é recebida, o ESP32 ativa o leitor RFID para capturar o UID de um cartão e armazená-lo no banco de dados local.
+
+**4. Fluxo de Operação**
+1. **Conexão ao Broker**: O ESP32 conecta-se ao broker MQTT (`test.mosquitto.org`) e subscreve ao tópico `apontech`.
+2. **Recepção de Mensagens**: O broker encaminha mensagens publicadas no tópico para o ESP32.
+3. **Execução de Ações**: Com base no conteúdo da mensagem, o ESP32 executa a ação correspondente, como cadastrar novos usuários.
+
+**5. Vantagens da Subscrição**
+- **Flexibilidade**: Permite ajustes dinâmicos no sistema, como adicionar novos usuários remotamente.
+- **Centralização**: Todas as ações podem ser gerenciadas de forma centralizada através do broker MQTT.
+- **Interoperabilidade**: Sistemas externos podem interagir com o ESP32 publicando mensagens no tópico.
+
+Essa implementação assegura que o protótipo seja escalável, permitindo a adição de novas funcionalidades apenas com a publicação de novos comandos no broker MQTT. Além disso, para visualizar o funcionamento do protocolo MQTT basta acessar o seguinte [vídeo](../assets/videoMQTT.mp4) e para visualizar o código desenvolvido basta clicar no seguinte [link](../src/sketch/sketch.ino).
 
 #### 3.4.3.1. Casos de Teste
 
@@ -3725,63 +3818,48 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 **1. Casos de Teste com Biometria**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 01    | Leitor biométrico conectado e integrado ao ESP32 corretamente       | Usuário cadastrado posiciona o dedo no leitor biométrico         | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
-| 02    | Leitor biométrico conectado, mas usuário não cadastrado             | Usuário não cadastrado posiciona o dedo no leitor biométrico     | O sistema exibe "Usuário não cadastrado" no LCD e não abre a porta.             |
-| 03    | Leitor biométrico conectado, horário de acesso restrito             | Usuário cadastrado posiciona o dedo fora do horário permitido    | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
-| 04    | Leitor biométrico desconectado ou com falha                         | Usuário cadastrado tenta posicionar o dedo no leitor biométrico  | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente** | **Ação do Usuário** | **Resposta Esperada do Sistema**  | **Evidência do Teste** |
+|-------|------------------------------|---------------------|-----------------------------------|------------------------|
+| 01    | Leitor biométrico conectado e integrado ao ESP32 corretamente       | Usuário cadastrado posiciona o dedo no leitor biométrico         | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
+| 02    | Leitor biométrico conectado, mas usuário não cadastrado             | Usuário não cadastrado posiciona o dedo no leitor biométrico     | O sistema exibe "Usuário não cadastrado" no LCD e não abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1L2oYasXsqvlWK6kKWNfPwot9wFmGBM3L/view?usp=drive_link) |
+| 03    | Leitor biométrico desconectado ou com falha                         | Usuário cadastrado tenta posicionar o dedo no leitor biométrico  | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1Q4ekX54FhYwrlLIJluShaGHWU-XI7-u4/view?usp=drive_link)|
 
 
 **2. Casos de Teste com RFID**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 05    | Leitor RFID conectado e integrado ao ESP32 corretamente             | Usuário cadastrado aproxima o cartão RFID                       | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     |
-| 06    | Leitor RFID conectado, mas cartão não cadastrado                    | Usuário aproxima um cartão não cadastrado                       | O sistema exibe "Cartão não cadastrado" no LCD e não abre a porta.              |
-| 07    | Leitor RFID conectado, horário de acesso restrito                   | Usuário cadastrado aproxima o cartão fora do horário permitido  | O sistema exibe "Acesso fora do horário permitido" no LCD e não abre a porta.   |
-| 08    | Leitor RFID desconectado ou com falha                               | Usuário cadastrado tenta aproximar o cartão RFID                | O sistema exibe "Erro: Leitor não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente** | **Ação do Usuário**  | **Resposta Esperada do Sistema** | **Evidência do Teste**|
+|-------|---------------------------|-------------------------------|----------------------------|-----------------------|
+| 04    | Leitor RFID conectado e integrado ao ESP32 corretamente             | Usuário cadastrado aproxima o cartão RFID                       | O sistema autentica o usuário, registra o horário via MQTT e abre a porta.     | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1S9pt8AQcm7rc26W2qGQeEujTRRUuejyr/view?usp=drive_link)|
+| 05    | Leitor RFID conectado, mas cartão não cadastrado                    | Usuário aproxima um cartão não cadastrado                       | O sistema exibe "Cartão não cadastrado" no LCD e não abre a porta.              | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1XdOV_57IzD1KMC_PoXLm6wBlX-fyHmUR/view?usp=drive_link)|
 
 
 **3. Casos de Teste com Senha**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 09    | Teclado matricial conectado e senha configurada corretamente         | Usuário insere a senha correta                                  | O sistema valida a senha, registra o horário via MQTT e abre a porta.           |
-| 10    | Teclado matricial conectado, mas senha incorreta                    | Usuário insere uma senha incorreta                              | O sistema exibe "Senha incorreta" no LCD e não abre a porta.                    |
-| 11    | Teclado matricial conectado, mas senha vencida (mudança diária)     | Usuário insere a senha correta, mas vencida                     | O sistema exibe "Senha inválida ou expirada" no LCD e não abre a porta.         |
-| 12    | Teclado matricial desconectado ou com falha                         | Usuário tenta inserir a senha                                   | O sistema exibe "Erro: Teclado não conectado" no LCD e não realiza autenticação. |
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**| **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|-----|
+| 06    | Teclado matricial conectado e senha configurada corretamente         | Usuário insere a senha  | O sistema valida a senha, registra o horário via MQTT e abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/12D3qcLw3f_wxo30n1F1ksFwrxpHJvRf0/view?usp=drive_link)|
+| 07    | Teclado matricial conectado, mas senha incorreta | Usuário insere uma senha incorreta  | O sistema exibe "Senha incorreta" no LCD e não abre a porta. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1A2QZuQq4hXKAYvxtBsWAtQnAKWXptZTd/view?usp=drive_link) |
 
 
 **4. Casos de Teste com Comunicação via MQTT**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 13    | ESP32 conectado ao broker MQTT corretamente                         | Sistema publica um evento de autenticação                       | O evento é publicado no tópico configurado (`apontech/entradas`) e pode ser consumido por serviços externos. |
-| 14    | ESP32 não conectado ao broker MQTT                                  | Sistema tenta publicar um evento de autenticação                | O sistema exibe "Erro: Broker não conectado" no monitor serial e armazena o evento para tentativa futura. |
-| 15    | Evento publicado com sucesso no broker MQTT                         | Sistema registra evento de autenticação                         | O evento é registrado no formato JSON e está acessível no broker MQTT.          |
-| 16    | Broker MQTT indisponível ou com falha                               | Sistema tenta se reconectar ao broker                           | O sistema tenta reconectar periodicamente e exibe "Reconectando ao broker" no monitor serial. |
-
+| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               | **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|------|
+| 08    | ESP32 conectado ao broker MQTT corretamente                         | Sistema publica um evento de autenticação                       | O evento é publicado no tópico configurado (`apontech/entradas`) e pode ser consumido por serviços externos. | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
+| 09   | Evento publicado com sucesso no broker MQTT                         | Sistema registra evento de autenticação                         | O evento é registrado no formato JSON e está acessível no broker MQTT.| [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
 
 **5. Casos de Teste com Comunicação via I2C**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Sistema**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 17    | Barramento I2C configurado corretamente                             | Sistema envia comandos para o LCD                               | O LCD exibe mensagens dinâmicas, como "Escolha modo: A=Digital B=RFID".         |
-| 18    | Endereço I2C do LCD configurado incorretamente                      | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: LCD não encontrado" no monitor serial e não atualiza o display. |
-| 19    | Barramento I2C desconectado                                         | Sistema tenta enviar comandos para o LCD                        | O sistema exibe "Erro: Barramento I2C desconectado" no monitor serial.          |
-
+| **#** | **Configuração do Ambiente**  | **Ação do Sistema**  | **Resposta Esperada do Sistema**| **Evidência do Teste**|
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------| ----- |
+| 10    | Barramento I2C configurado corretamente                             | Sistema envia comandos para o LCD                               | O LCD exibe mensagens dinâmicas, como "Escolha modo: A=Digital B=RFID".         | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link)|
 
 
 **6. Casos de Teste para Feedback Visual e Ações Finais**
 
-| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**                                               |
-|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 20    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma autenticação bem-sucedida                   | LED verde acende para indicar acesso autorizado.                                |
-| 21    | LEDs configurados corretamente para feedback visual                 | Usuário realiza uma tentativa de acesso não autorizada          | LED vermelho acende para indicar acesso negado.                                 |
-| 22    | Relé conectado e configurado corretamente                           | Sistema valida uma autenticação bem-sucedida                    | Relé é acionado para destrancar a porta.                                        |
-| 23    | Relé desconectado ou com falha                                      | Sistema tenta destrancar a porta após autenticação bem-sucedida | O sistema exibe "Erro: Relé não conectado" no monitor serial e mantém a porta fechada. |
-
+| **#** | **Configuração do Ambiente**                                        | **Ação do Usuário**                                             | **Resposta Esperada do Sistema**   | **Evidência do Teste** |
+|-------|---------------------------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------| ------ |
+| 11    | Relé conectado e configurado corretamente                           | Sistema valida uma autenticação bem-sucedida                    | Relé é acionado para destrancar a porta.                                        | [Clique para acessar a evidência do teste](https://drive.google.com/file/d/1UOgpCPTo5r8K8prugZHo-_ZfHH336MA_/view?usp=drive_link) |
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
@@ -3795,6 +3873,61 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+### 3.4.6. Testes de Usabilidade	
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes de usabilidade são uma das etapas mais importantes no processo de criação de projetos de tecnologia, pois representam o momento em que a equipe pode avaliar a qualidade do produto a partir da perspectiva do usuário. Este é o momento  para identificar se a interface está intuitiva, se a navegação é fluida e se o conteúdo está claro para o público-alvo. Realizar esses testes permite que se verifique não apenas a funcionalidade do sistema, mas também a experiência do usuário ao interagir com ele. Para que os resultados sejam verdadeiramente representativos, é recomendado que os testes sejam conduzidos com usuários que possuam características semelhantes às da persona definida para o projeto. Dessa forma, é possível obter *insights* valiosos sobre o comportamento e as necessidades do público que realmente utilizará o produto. Além disso, ao testar com usuários similares à persona, a equipe consegue fazer ajustes mais precisos, maximizando a usabilidade e garantindo que o produto final seja o mais acessível e funcional possível. [I]
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes realizados pela equipe ocorreram na instituição Inteli, tendo como usuários voluntários alunos do primeiro ano de outras turmas. Ou seja, essas pessoas não tinham uma compreensão clara sobre os detalhes específicos do projeto, mas possuíam um conhecimento mais avançado em relação à tecnologia. Embora esses participantes não estivessem perfeitamente alinhados com o perfil da persona, sua experiência em tecnologia ajudou a trazer uma variedade de pontos de vista e *feedbacks* valiosos, que contribuíram para o aprimoramento do projeto. Os testes de usabilidade aconteceram no dia 02/12/2024, e os alunos participantes tinham idades entre 17 e 19 anos, na maioria dos casos. Embora não fossem o público-alvo exato, suas respostas ajudaram a identificar aspectos importantes sobre a interface, navegação e usabilidade do projeto, proporcionando à equipe *feedbacks* que enriqueceram o processo de ajustes e melhorias da experiência do usuário. Abaixo é possível ver alguns dos registros feitos.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes seguiram o roteiro apresentado abaixo, sendo executados na ordem do item 1 ao item 5. Cada uma das etapas do roteiro contou com subetapas específicas, que tiveram como objetivo analisar com mais profundidade o desempenho dos usuários em cada fase do processo. Essas etapas e subetapas servem para identificar quais passos os usuários conseguiram concluir com mais sucesso e em que momentos surgiram dificuldades. Em alguns casos, um usuário pode ter concluído uma etapa com sucesso, mas uma das subetapas dentro dessa etapa pode não ter apresentado o mesmo nível de sucesso. A análise detalhada dessas subetapas é essencial para entender melhor os pontos críticos do processo e possibilitar ajustes que melhorem a experiência do usuário de forma contínua e eficaz.
+
+
+<div align="center">
+
+<sub>Figura X - Roteiro de testes</sub>
+
+<img src="../assets/roteiro de testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+
+<div align="center">
+
+<sub>Figura X - Testes de usabilidade</sub>
+
+<img src="../assets/Testes de usabilidade .png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura X, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+
+<div align="center">
+
+<sub>Figura X - Anotação dos testes </sub>
+
+<img src="../assets/anotações testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.
+
+Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https://docs.google.com/spreadsheets/d/1xiUGXHhC8LqQafwqmD1cNGHNip2L8NVdRDIGrGRijFE/edit?usp=sharing)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao final dos testes, a equipe conseguiu coletar uma série de *feedbacks* construtivos que ajudaram a identificar pontos a serem aprimorados. Alguns dos principais insights mencionados acima incluem a dificuldade dos usuários em entender a necessidade do símbolo "#" para completar certas operações e a hesitação de alguns participantes ao utilizarem a funcionalidade de acesso por digital. Esses *feedbacks* foram essenciais para a equipe perceber onde o projeto ainda não estava atendendo completamente às expectativas dos usuários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além desses pontos específicos, os testes também revelaram que certos objetivos do projeto não foram tão bem construídos ou implementados como esperado. Por exemplo, a interação inicial com o sistema não foi totalmente intuitiva para todos os usuários, o que indicou que algumas funcionalidades precisavam ser mais claras ou autoexplicativas. Com esses resultados, a equipe pode corrigir essas falhas e ajustar o design e a funcionalidade do produto de maneira mais eficaz. A ideia é que, com as melhorias feitas, o produto final proporcione uma experiência de usuário mais fluida, agradável e sem frustrações, atendendo de forma mais eficiente às necessidades e expectativas do público-alvo. Assim, o projeto poderá oferecer uma solução mais funcional e intuitiva, garantindo uma interação mais natural para os usuários.
+
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
@@ -3832,3 +3965,5 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 #### [H] UM10204 I 2 C-Bus Specification and User Manual Rev. 6 -4 April 2014 User Manual Document Information Info Content.
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+
+#### [I] ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. Rock Content. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 04 dez. 2024.

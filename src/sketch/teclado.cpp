@@ -1,5 +1,7 @@
 #include "teclado.h"
 
+
+
 // Construtor da classe Teclado
 Teclado::Teclado() : keyPad(0x20) {  
   senhaDigitada = "";

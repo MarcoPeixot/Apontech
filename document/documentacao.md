@@ -3504,6 +3504,114 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 #### 3.4.4.3. Dashboard
 
+*Introdução*
+
+Este projeto é um dashboard interativo desenvolvido em React, utilizando a biblioteca Chart.js para visualização de dados. Ele consome dados do Supabase para exibir gráficos interativos em três formatos:
+
+- Gráfico de barras
+- Gráfico de linhas
+- Gráfico de pizza
+
+
+O objetivo do dashboard é fornecer insights sobre os dados armazenados, como:
+
+- Análise de entradas ao longo da semana.
+- Tipos de acessos utilizados.
+- Distribuição de tipos de pessoas registradas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estrutura dos arquivos principais:
+`
+src/
+├── Dashboard.jsx
+├── BarChart.jsx
+├── LineGraph.jsx
+├── PieGraph.jsx
+├── supabaseClient.js
+
+`
+
+*Descrição dos Arquivos*
+1.  Dashboard.jsx: Componente principal que organiza os gráficos no layout.
+2.  BarChart.jsx: Componente que renderiza um gráfico de barras para mostrar entradas ao longo dos dias da semana.
+
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Barras (BarChart):
+
+[foto]
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico apresenta a quantidade de pessoas que entraram no instituto em cada dia útil da semana (Segunda a Sábado). Ele ajuda a entender como as entradas estão distribuídas ao longo da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+- Eixo Y: Quantidade de entradas.
+- Barras: Representam o número de entradas no instituto em cada dia.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a distribuição de acessos (entradas) ao longo da semana.
+Identificar padrões e dias de maior movimento no instituto.
+3.  LineGraph.jsx: Componente que renderiza um gráfico de linhas para exibir os tipos de acesso usados por dia da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Linhas (LineGraph):
+
+<div align="center">
+
+<sub>Figura X - Protocolo MQTT</sub>
+
+<img src="../assets/" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biometria e Senha) ao longo dos dias úteis da semana (Segunda a Sábado).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+
+
+- Eixo Y: Quantidade de acessos.
+
+
+- Linhas:
+
+
+- Cartão RFID: Representada por uma linha verde.
+- Biometria: Representada por uma linha vermelha.
+- Senha: Representada por uma linha azul.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+- Identificar quais métodos de acesso são mais utilizados em cada dia da semana e observar tendências de uso.
+
+4. PieGraph.jsx: Componente que renderiza um gráfico de pizza para exibir a distribuição de tipos de pessoas cadastradas no sistema.
+     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Pizza (PieGraph):
+
+<div align="center">
+
+<sub>Figura X - Protocolo MQTT</sub>
+
+<img src="../assets/" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico mostra a distribuição percentual de tipos de pessoas registradas no sistema, com categorias como Aluno, Visitante, e Professor, além de registros com valores indefinidos (null).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Segmentos:
+- Aluno: Representado em rosa claro.
+- Visitante: Representado em amarelo claro.
+- Professor: Representado em rosa claro (mesmo tom do segmento Aluno).
+- null: Indica registros sem valor definido no campo tipo_pessoa.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a composição de tipos de usuários no sistema.
+Identificar quais categorias possuem maior ou menor representação.
+5. supabaseClient.js: Arquivo de configuração para conectar-se ao Supabase.
+
 #### 3.4.4.4. Situações de uso
 
 &nbsp;&nbsp;&nbsp;&nbsp;Os diagramas de sequência, conforme descrito no artigo “Sequence Diagrams – Unified Modeling Language (UML)” [[X]](#5-referências), são ferramentas poderosas para modelar a interação entre objetos em um sistema ao longo do tempo. Eles demonstram como mensagens ou eventos são trocados entre diferentes partes do sistema, proporcionando uma visualização clara e detalhada dos fluxos de execução. Essa abordagem auxilia na identificação de responsabilidades, gargalos, ineficiências ou erros nos processos do sistema, além de ser valiosa para analisar casos de uso específicos.

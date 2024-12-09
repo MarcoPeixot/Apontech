@@ -14,7 +14,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[1.3. Justificativa](#13-justificativa)<br>
 
 
-[2. Metodologia](#2-metodologia)
+[2. Metodologia](#2-metodologia)<br>
+&nbsp;&nbsp;&nbsp;&nbsp; [2.1. Visão de Tecnologia na Metodologia RM-ODP](#21-visão-de-tecnologia-na-metodologia-rm-odp)
 
 [3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1. Domínio de Fundamentos de Negócio](#31-domínio-de-fundamentos-de-negócio)<br>
@@ -185,7 +186,32 @@
 
 4. Implementation and Generation (Implementação e Geração): A visão Tecnológica é o último estágio, onde se escolhem as tecnologias e ferramentas específicas para transformar o design em um sistema funcional.
 
-&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação. Essa abordagem permite uma modelagem mais estruturada e detalhada, garantindo que o sistema atenda aos requisitos dos usuários, mantenha a interoperabilidade, seja flexível para adaptações futuras e respeite padrões de segurança.
+&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação, conforme descrito na seção abaixo.
+
+### 2.1. Visão de Tecnologia na Metodologia RM-ODP
+
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspectos práticos da implementação do sistema, detalhando as tecnologias específicas utilizadas, como hardware, software e protocolos de comunicação, que garantem a funcionalidade, conectividade e integração entre os componentes. No desenvolvimento do protótipo de controle de acesso e frequência para o Instituto Apontar, a visão de tecnologia detalha a escolha e integração das tecnologias utilizadas, considerando aspectos como eficiência, segurança e compatibilidade com os requisitos do sistema. Abaixo, os componentes principais do protótipo são apresentados conforme sua função tecnológica:
+
+#### 1. Dispositivos Físicos
+- **ESP32-WROOM-32U**: O microcontrolador principal é responsável por realizar o processamento de dados localmente, se conectar à rede Wi-Fi e gerenciar a comunicação com sensores, atuadores e o Broker MQTT. Suas interfaces UART, I2C e SPI permitem a conexão com os sensores biométricos, RFID e teclado matricial.
+- **Sensor Biométrico DY50**: Utiliza comunicação UART para capturar e autenticar impressões digitais com alta precisão, funcionando como um método de autenticação de alta segurança.
+- **Leitor RFID MFRC522**: Emprega comunicação SPI para leitura de tags RFID. Permite autenticação sem contato, operando em 13,56 MHz com distância de leitura de até 5 cm.
+- **Teclado Matricial 4x4**: Interface de entrada configurada em matriz, conectada ao ESP32 por comunicação digital, para coleta de senhas numéricas.
+- **Display LCD 16x2 com Backlight Azul**: Utiliza protocolo I2C para comunicação eficiente com o ESP32, exibindo mensagens informativas ao usuário.
+- **Relé 1 Canal 5V**: Atua como um interruptor eletromecânico controlado pelo ESP32 para liberar a corrente que aciona a fechadura solenoide.
+- **Fechadura Solenoide**: Dispositivo eletromecânico que bloqueia ou libera o acesso físico ao ambiente controlado, operado indiretamente pelo relé.
+- **Buzzer e LED Verde**: Indicadores sonoro e visual para feedback do sistema, controlados diretamente pelo ESP32.
+
+#### 2. Comunicação e Rede
+- **Broker MQTT (HiveMQ)**: Responsável por gerenciar a troca de mensagens entre o ESP32 e a aplicação web. Utiliza o protocolo MQTT, que garante comunicação eficiente e em tempo real, essencial para a operação do sistema distribuído.
+- **Conexão Wi-Fi**: A comunicação sem fio entre o ESP32 e o Broker MQTT é estabelecida via rede local, utilizando o padrão IEEE 802.11 (Wi-Fi), permitindo integração com a aplicação web e banco de dados.
+
+#### 3. Aplicação Web
+- **Front-End (React e Tailwind)**: React é utilizado para desenvolver uma interface de usuário dinâmica e responsiva. Tailwind CSS adiciona estilização consistente, facilitando a interação com os dados do sistema, como logs de acesso e status de dispositivos.
+- **Back-End (Node.js e JavaScript)**: Gerencia a lógica de negócios do sistema, atuando como intermediário entre o banco de dados e o Broker MQTT. Permite integração eficiente dos dados coletados pelo ESP32.
+- **Banco de Dados (Supabase)**: Armazena informações críticas, como logs de autenticação, permissões de usuários e configurações do sistema, utilizando a infraestrutura do PostgreSQL.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Sendo assim, a arquitetura do sistema combina tecnologias de hardware e software de forma integrada, utilizando o **ESP32** como unidade de controle central, conectado a dispositivos periféricos (sensores, atuadores e interfaces de entrada/saída). Enquanto, o protocolo MQTT centraliza a troca de informações entre os dispositivos físicos e a aplicação web, garantindo baixa latência e comunicação segura. Por fim, o banco de dados Supabase garante armazenamento confiável e acesso rápido às informações, enquanto o front-end permite monitoramento e gestão do sistema.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -1937,23 +1963,305 @@ A segurança do sistema é garantida por meio dos seguintes aspectos:
 
 ### 3.3.5. Arquitetura do Protótipo
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.google.com/drive/folders/151T7CNZkSD1MPyL0Fgu4aZv9iv5QVg_f
 
-_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de protótipo refere-se à estrutura de um sistema em desenvolvimento, detalhando seus componentes principais, suas interações e o fluxo de informações entre eles. Essa arquitetura serve como um modelo preliminar que orienta o design e a implementação do sistema, permitindo a visualização e avaliação de suas funcionalidades antes da construção final. No contexto de desenvolvimento de produtos e sistemas, a prototipagem é a etapa que possibilita a validação de conceitos, a identificação de possíveis falhas e a realização de ajustes necessários, garantindo que o produto final atenda às expectativas dos usuários e aos requisitos do projeto. 
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, no desenvolvimento do protótipo para o sistema de controle de acesso e frequência do Instituto Apontar, a arquitetura foi feita para integrar diversos componentes de hardware e software, como microcontroladores, sensores biométricos, leitores RFID, interfaces de usuário e sistemas de comunicação, todos interconectados para fornecer uma solução funcional e eficiente. A elaboração dessa arquitetura envolveu uma seleção de tecnologias compatíveis e a definição das interações entre os componentes, assegurando que o sistema atenda aos requisitos de desempenho, segurança e usabilidade estabelecidos pelo projeto, conforme consta abaixo. 
 
-| **Componente** | **Descrição** | **Tipo** | 
-|-------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+<div align="center">
+  
+  <sup>Figura X - Arquitetura do Protótipo<sup>
+  
+  <img src="../assets/EsquemaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura apresentada no diagrama consiste em uma estrutura que integra componentes físicos, comunicação via rede e uma aplicação web para oferecer um sistema completo de controle de acesso e frequência. A seguir, cada camada da arquitetura é detalhada:
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Componentes Físico<sup>
+  
+  <img src="../assets/DispositivoFisicoPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Na camada do dispositivo físico são apresentados os seguintes componentes:
+
+**1. Leitor RFID (MFRC522)**
+
+- **Descrição**: Módulo de leitura e escrita RFID que opera na frequência de 13,56 MHz. Permite autenticação por meio de cartões ou etiquetas RFID, sendo um método alternativo de validação de usuários.
+- **Função**: Captura informações de identificação de tags RFID, validando o acesso de usuários cadastrados no sistema.
+- **Especificações Técnicas**:
+  - Interface: Comunicação SPI.
+  - Tensão de operação: 3.3V.
+  - Distância de leitura: 0 a 5 cm.
+
+
+**2. Sensor Leitor Biométrico DY50**
+- **Descrição**: Sensor de impressões digitais que permite captura, armazenamento e autenticação biométrica. Utiliza comunicação serial para envio e recebimento de dados.
+- **Função**: Autenticação de usuários por meio da análise e validação de impressões digitais.
+- **Especificações Técnicas**:
+  - Interface: UART (Serial).
+  - Taxa de transmissão: 57600 bps.
+  - Tensão de operação: 3.3V ou 5V.
+  - Tempo de reconhecimento: < 1 segundo.
+
+
+**3. ESP32-WROOM-32U**
+- **Descrição**: Microcontrolador com Wi-Fi e Bluetooth integrados. Possui alta capacidade de processamento e suporte a vários protocolos de comunicação.
+- **Função**: Processamento de dados, comunicação com sensores e atuadores, e integração com o Broker MQTT.
+- **Especificações Técnicas**:
+  - CPU: Dual-core Tensilica LX6, até 240 MHz.
+  - Memória: 520 KB SRAM.
+  - Comunicação: UART, SPI, I2C, Wi-Fi (802.11 b/g/n).
+  - Tensão de operação: 3.3V.
+
+
+**4. Módulo Expansor de Portas I2C (PCF8574)**
+
+- **Descrição**: Módulo expansor de portas que utiliza o protocolo I2C para comunicação, permite aumentar o número de entradas/saídas digitais disponíveis em microcontroladores, como o ESP32, de maneira eficiente. Nesse projeto ele está sendo utilizado para conectar o teclado matricial ao microcontrolador.
+- **Função**: Facilita a conexão do teclado matricial ao ESP32 ao reduzir a quantidade de pinos necessários, convertendo os sinais do teclado para o barramento I2C, economizando recursos no microcontrolador.
+- **Especificações Técnicas**:
+  - Interface: Comunicação I2C.
+  - Endereço I2C: Configurável (0x20 a 0x27, dependendo do estado dos pinos A0, A1 e A2).
+  - Tensão de operação: 2.5V a 6V.
+  - Quantidade de portas: 8 portas digitais configuráveis como entrada ou saída.
+  - Corrente máxima por porta: 25 mA.
+  - Alta confiabilidade para comunicação de periféricos.
+
+
+**5. Trava Solenoide**
+- **Descrição**: Dispositivo eletromecânico que bloqueia ou libera portas ao receber um sinal elétrico.
+- **Função**: Permite ou nega o acesso físico ao espaço controlado.
+- **Especificações Técnicas**:
+  - Tensão de operação: 12V.
+  - Corrente de operação: 300 mA.
+
+
+**6. Relé 1 Canal 5V**
+- **Descrição**: Componente eletromecânico que funciona como um interruptor controlado eletricamente, permitindo o controle de dispositivos de alta corrente por sinais de baixa corrente.
+- **Função**: Aciona a trava solenoide sob o comando do ESP32.
+- **Especificações Técnicas**:
+  - Tensão de acionamento: 5V.
+  - Capacidade de corrente: Até 10A.
+
+
+**7. Buzzer 12mm 5V Ativo Contínuo**
+- **Descrição**: Dispositivo sonoro utilizado para alertas e notificações.
+- **Função**: Emite sons para indicar eventos, como autenticação negada ou erro.
+- **Especificações Técnicas**:
+  - Tensão de operação: 5V.
+  - Frequência: ~3 kHz.
+
+
+**8. LED Verde Difuso 5mm**
+- **Descrição**: LED indicador que exibe estados do sistema, como autenticação bem-sucedida.
+- **Função**: Feedback visual para usuários.
+- **Especificações Técnicas**:
+  - Tensão de operação: 2.1V.
+  - Corrente máxima: 20 mA.
+
+
+**9. Teclado Matricial Membrana 4x4**
+- **Descrição**: Interface de entrada com 16 teclas configuradas em uma matriz de 4 linhas e 4 colunas.
+- **Função**: Permite inserção de senhas numéricas para autenticação.
+- **Especificações Técnicas**:
+  - Tensão de operação: 3.3V a 5V.
+  - Tipo de conexão: 8 pinos para linhas e colunas.
+
+
+**10. Display LCD 16x2 com Backlight Azul**
+- **Descrição**: Tela de 16 colunas e 2 linhas para exibição de mensagens e informações de status.
+- **Função**: Exibe mensagens como "Acesso Permitido" ou "Erro na Autenticação".
+- **Especificações Técnicas**:
+  - Interface: I2C.
+  - Endereço padrão: 0x27.
+  - Tensão de operação: 5V.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Em relação à coleta ou exibição de dados, cada um desses componentes apresentam uma função, conforme apresentado na tabela a seguir.
+
+
+| **Sensor/Dispositivo**         | **Tipo de Informação Coletada/Exibida**                                                                                  | **Descrição**                                                                                                                                                          |
+|--------------------------------|------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Leitor RFID (MFRC522)**      | Código único do cartão RFID                                                                                      | Captura e valida o identificador único (UID) de cartões ou tags RFID, usado para autenticar usuários previamente cadastrados.                                        |
+| **Sensor Biométrico DY50**     | Impressão digital                                                                                               | Coleta e processa os dados de impressão digital do usuário, verificando se correspondem às digitais registradas no banco de dados.                                  |
+| **Teclado Matricial 4x4**      | Entrada de senha numérica                                                                                        | Registra a sequência numérica digitada pelo usuário, que será comparada à senha cadastrada no sistema para autenticação.                                            |
+| **Módulo Expansor de Portas I2C (PCF8574)** | Estado das teclas pressionadas em um teclado matricial | Facilita a conexão de teclados matriciais ao ESP32, convertendo os sinais do teclado para comunicação I2C, economizando pinos no microcontrolador. |
+| **Relé 1 Canal 5V**            | Estado de ativação                                                                                              | Determina se o circuito da fechadura elétrica deve ser ativado ou desativado, coletando o comando enviado pelo ESP32.                                               |
+| **Display LCD 16x2**           | Mensagens de status                                                                                             | Não coleta dados, mas exibe informações como feedback de status ("Acesso Permitido", "Senha Inválida"), orientando o usuário durante o processo de autenticação.    |
+| **Buzzer 12mm 5V Ativo**       | Feedback sonoro                                                                                                 | Não coleta dados, mas emite sinais sonoros que indicam o resultado da autenticação ou erros no sistema.                                                             |
+| **Trava Solenoide**            | Estado da porta                                                                                                 | Não coleta dados diretamente, mas recebe comandos para liberar ou bloquear o acesso com base no status de autenticação.                                            |
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  
+  <img src="../assets/comunicacaoRedePrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Enquanto na camada de Comunicação e Rede estão presentes os seguintes componentes, conforme consta na imagem acima.
+
+**1. Broker MQTT (Hive MQ)**
+- **Descrição**: Servidor MQTT responsável por gerenciar as mensagens publicadas e subscritas no sistema.
+- **Função**: Centraliza a comunicação entre o ESP32 e os sistemas externos, como a aplicação web.
+- **Especificações Técnicas**:
+  - Protocolo: MQTT 3.1.1.
+  - Segurança: Suporte a TLS e autenticação.
+
+**2. Conexão Wi-Fi**
+- **Descrição**: Rede de comunicação sem fio utilizada pelo ESP32 para conexão ao Broker MQTT e ao Supabase.
+- **Função**: Permite a comunicação entre o hardware e a aplicação web em tempo real.
+
+
+<div align="center">
+  
+  <sup>Figura X - Camadas da Aplicação Web<sup>
+  
+  <img src="../assets/aplicacaoWebPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada apresenta as seguintes tecnologias da Aplicação Web:
+
+**1. Front-End**
+- **React**:
+  - **Descrição**: Biblioteca JavaScript para construção de interfaces dinâmicas e responsivas.
+  - **Função**: Interface gráfica para monitorar dados e gerenciar usuários.
+- **Tailwind CSS**:
+  - **Descrição**: Framework CSS utilitário para estilização do front-end.
+  - **Função**: Fornece design visual consistente e moderno.
+
+
+**2. Back-End**
+- **JavaScript e NodeJS**:
+  - **Descrição**: Linguagens e runtime utilizadas para criar APIs e lógica de integração com o banco de dados e o MQTT.
+  - **Função**: Processamento de dados e comunicação com o hardware.
+
+
+**3. Banco de Dados**
+- **Supabase**:
+  - **Descrição**: Plataforma de banco de dados baseada em PostgreSQL com suporte a autenticação e armazenamento em tempo real.
+  - **Função**: Armazena registros de acesso, configurações do sis
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Todos os componentes e tecnologias descritas anteriormente se conectam de duas maneiras, sendo uma conexão por fio ou sem fio, a partir disso é possível estabelecer um fluxo de informações entre cada um dos componentes descritos, e visando entender como se dá essa conexão foi produzido o seguinte diagrama de blocos.
+
+<div align="center">
+  
+  <sup>Figura X - Diagrama de Conexões<sup>
+  
+  <img src="../assets/DiagramaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
+
+| **Item**| **Descrição da Função**| **Tipo**|
+|---------|------------------------|---------|
+| **Sensor Biométrico DY50**       | Captura impressões digitais dos usuários e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.  | Componente - Entrada                 |
+| **Leitor RFID (MFRC522)**        | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial (4x4)**      | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+|**Módulo Expansor de Portas I2C (PCF8574)** | Facilita a conexão do teclado matricial com o ESP32, por meio de uma conexão I2C, diminuindo a quantidade de portas utilizadas pelo microcontrolador. | Componente - Entrada | 
+| **Display LCD (16x2)**           | Exibe mensagens informativas, como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**                      | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer (5V)**                  | Emite sinais sonoros para alertar o usuário sobre eventos, como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé 1 Canal (5V)**            | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide**          | Dispositivo eletromecânico que bloqueia ou libera o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **ESP32**                        | Microcontrolador principal que gerencia a comunicação entre sensores, atuadores e a rede. Também processa dados de autenticação e realiza a integração com o Broker MQTT para envio e recebimento de informações.                                                                          | Componente - Central                 |
+| **Roteador Wi-Fi**               | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**                  | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Componente - Comunicação             |
+| **Front-End**                    | Interface web desenvolvida com React e Tailwind, permitindo que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                  | Componente - Interface               |
+| **API**                          | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end                |
+| **Banco de Dados**               | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento           |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
+
+| **Conexão**  | **Descrição da Função**   | **Tipo**   |
+|--------------|---------------------------|------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      | 
+| **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                      | Conexão com fio                      |
+| **METM-CF**                      | Comunicação via fio entre o Teclado Matricial e o módulo expansor de porta | Conexão com fio    |
+| **PME-CF**  | Comunicação via fio entre o ESP32 e o módulo expansor de porta, utilizando uma comunicação I2C | Conexão com fio    |
+| **PLCD-CF**| Comunicação via fio entre o ESP32 e o módulo expansor de portas, que está conectado ao teclado matricial, visando diminuir a quantida de fios utilizados  | Conexão com fio  |
+| **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                          | Conexão com fio                      |
+| **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos, como erros ou autenticações bem-sucedidas.                                                      | Conexão com fio                      |
+| **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                 | Conexão com fio                      |
+| **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação bem-sucedida.                                                                    | Conexão com fio                      |
+| **PR-SF**                      | Conexão sem fio entre o ESP32 e o Roteador Wi-Fi, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                               | Conexão sem fio                      |
+| **RBR-SF**  | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.    | Conexão sem fio  |
+| **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                      | Conexão sem fio                      |
+| **APIFE-SF**                     | Comunicação sem fio entre a API e o Front-End, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                               | Conexão sem fio                      |
+| **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                              | Conexão sem fio                      |
+| **FEDP-SF**                      | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem logs e interajam com o sistema remotamente.                                                     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+Além disso, cada um dos componentes descritos anteriormente, se conectam no ESP32 por meio de uma conexão com fio, sendo assim as portas em que cada componente se conecta são:
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição dos Componentes conectados ao ESP32 </sub>
+
+| Componente      | Portas ESP                  |
+|------------------|-----------------------------|
+| **Relé**        | 14 (CI)                     |
+| **RFID**        |                             |
+| - SS            | 5                           |
+| - RST           | 4                           |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19                          |
+| - Alimentação   | 3.3 V                       |
+| **Micro SD**    |                             |
+| - CS            | 15                          |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19 (com resistor de 330 Ω) |
+| - Alimentação   | 5 V                         |
+| **Biometria**   |                             |
+| - RX            | 17                          |
+| - TX            | 16                          |
+| - Alimentação   | 3.3 V                       |
+| **LCD**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 5 V                         |
+| **I2C**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 3.3 V                       |
+| **LED Verde**   | 25                          |
+| **LED Vermelho**| 26                          |
+| **Buzzer**      | 27                          |
+| **LDR**         | 33                          |
+| **Botão 1**     | 35                          |
+| **Botão 2**     | 34                          |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando a arquitetura apresentada para implementar um sistema robusto de controle de acesso e frequência, é possível identificar a integração entre os dispositivos físicos, como sensores biométricos, leitores RFID, teclado matricial, e os atuadores, como o relé e a fechadura solenoide. Além do uso de comunicação via MQTT, em conjunto com um front-end desenvolvido em React e Tailwind, possibilitando um gerenciamento centralizado e monitoramento remoto, garantindo escalabilidade e flexibilidade.
 
 ### 3.3.6. Arquitetura Refinada da Solução	
 
@@ -3555,13 +3863,299 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+### 3.4.4. Protótipo Físico do Projeto (online)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção visa a demonstrar as alterações realizadas no protótipo durante a quarta Sprint, detalhando as melhorias e justificativas para as escolhas realizadas.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+#### 3.4.4.1. Montagem Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante essa Sprint, foram adicionados e ajustados diversos componentes ao protótipo, de forma a atender aos requisitos e expandir as funcionalidades do sistema:
+- **Comunicador I2C:** Um comunicador I2C (Inter-Integrated Circuit) é uma interface de comunicação serial desenvolvida para permitir a troca de dados entre dispositivos eletrônicos. O I2C utiliza apenas dois fios para comunicação. Decidiu-se utilizar esse comunicador para reduzir a quantidade de pinos ocupados pelo teclado matricial e, assim, adicionar novos componentes.
+- **Sensor LDR:** Um sensor LDR (Light Dependent Resistor) é um tipo de resistor cuja resistência varia de acordo com a intensidade da luz que incide sobre ele. Para o projeto, ele poderá ser utilizado para detectar se a porta está aberta ou fechada, o que impede que a tranca seja travada com a porta aberta, o que impediria o trancamento da porta.
+- **LED vermelho:** O LED vermelho indica acesso negado, complementando a funcionalidade de alerta visual.
+- **Buzzer:** Um buzzer foi configurado para emitir alertas sonoros, fornecendo feedback sonoro em diferentes cenários.
+- **Botão:** Ativa o modo de cadastro.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a montagem física atual do protótipo na placa de prototipação. Mais evidências do funcionamento do protótipo podem ser encontradas na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso).Detalhes adicionais sobre a configuração e integração podem ser encontrados no [manual de instruções]().
+
+<div align="center">
+<sub>Figura X - Protótipo Sprint 4</sub>
+<img src="..\assets\prototipo04.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados mais de dois sensores distintos, sendo um analógico (LDR, para detecção de luz e status da porta) e dois digitais (Leitor Biométrico e Leitor RFID). O sistema também conta com dois LEDs (vermelho e verde) como saídas informacionais, fornecendo feedback visual para diferentes estados do acesso, além de um buzzer como atuador, emitindo alertas sonoros. Ademais, foi utilizado um botão como entrada booleana para ativar o modo de cadastro do sistema. Outrossim, o sistema também conta com um teclado matricial, o que, de acordo com o conversado com o professor responsável substitui a implemetação de um segundo botão. Para comunicação serial, foi implementado um display LCD 16x2 utilizando protocolo I2C e um Expansor I2C na conexão do teclado matricial, otimizando o uso dos pinos do microcontrolador. Por fim, a integração do sistema com um broker MQTT permite o envio de dados para um dashboard, documentado na seção [3.4.4.3. Dashboard](#3443-dashboard), garantindo monitoramento remoto e registro em tempo real. Assim, o protótipo atende plenamente aos requisitos do artefato, com a adição de funcionalidades extras, como o sensor RFID e o teclado matricial.
+
+#### 3.4.4.2. Código do Dispositivo Físico
+
+#### 3.4.4.3. Dashboard
+
+*Introdução*
+
+Este projeto é um dashboard interativo desenvolvido em React, utilizando a biblioteca Chart.js para visualização de dados. Ele consome dados do Supabase para exibir gráficos interativos em três formatos:
+
+- Gráfico de barras
+- Gráfico de linhas
+- Gráfico de pizza
+
+
+O objetivo do dashboard é fornecer insights sobre os dados armazenados, como:
+
+- Análise de entradas ao longo da semana.
+- Tipos de acessos utilizados.
+- Distribuição de tipos de pessoas registradas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estrutura dos arquivos principais:
+`
+src/
+├── Dashboard.jsx
+├── BarChart.jsx
+├── LineGraph.jsx
+├── PieGraph.jsx
+├── supabaseClient.js
+
+`
+
+*Descrição dos Arquivos*
+1.  Dashboard.jsx: Componente principal que organiza os gráficos no layout.
+2.  BarChart.jsx: Componente que renderiza um gráfico de barras para mostrar entradas ao longo dos dias da semana.
+
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Barras (BarChart):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Barras</sub>
+
+<img src="../assets/grafico_barra.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico apresenta a quantidade de pessoas que entraram no instituto em cada dia útil da semana (Segunda a Sábado). Ele ajuda a entender como as entradas estão distribuídas ao longo da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+- Eixo Y: Quantidade de entradas.
+- Barras: Representam o número de entradas no instituto em cada dia.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a distribuição de acessos (entradas) ao longo da semana.
+Identificar padrões e dias de maior movimento no instituto.
+3.  LineGraph.jsx: Componente que renderiza um gráfico de linhas para exibir os tipos de acesso usados por dia da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Linhas (LineGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Linhas</sub>
+
+<img src="../assets/grafico_linha.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biometria e Senha) ao longo dos dias úteis da semana (Segunda a Sábado).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+
+
+- Eixo Y: Quantidade de acessos.
+
+
+- Linhas:
+
+
+- Cartão RFID: Representada por uma linha verde.
+- Biometria: Representada por uma linha vermelha.
+- Senha: Representada por uma linha azul.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+- Identificar quais métodos de acesso são mais utilizados em cada dia da semana e observar tendências de uso.
+
+4. PieGraph.jsx: Componente que renderiza um gráfico de pizza para exibir a distribuição de tipos de pessoas cadastradas no sistema.
+     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Pizza (PieGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico Pizza</sub>
+
+<img src="../assets/grafico_pizza.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico mostra a distribuição percentual de tipos de pessoas registradas no sistema, com categorias como Aluno, Visitante, e Professor, além de registros com valores indefinidos (null).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Segmentos:
+- Aluno: Representado em rosa claro.
+- Visitante: Representado em amarelo claro.
+- Professor: Representado em rosa claro (mesmo tom do segmento Aluno).
+- null: Indica registros sem valor definido no campo tipo_pessoa.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a composição de tipos de usuários no sistema.
+Identificar quais categorias possuem maior ou menor representação.
+5. supabaseClient.js: Arquivo de configuração para conectar-se ao Supabase.
+
+#### 3.4.4.4. Situações de uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os diagramas de sequência, conforme descrito no artigo “Sequence Diagrams – Unified Modeling Language (UML)” [[X]](#5-referências), são ferramentas poderosas para modelar a interação entre objetos em um sistema ao longo do tempo. Eles demonstram como mensagens ou eventos são trocados entre diferentes partes do sistema, proporcionando uma visualização clara e detalhada dos fluxos de execução. Essa abordagem auxilia na identificação de responsabilidades, gargalos, ineficiências ou erros nos processos do sistema, além de ser valiosa para analisar casos de uso específicos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, ao representar graficamente as interações entre objetos, esses diagramas facilitam a compreensão de processos dinâmicos e fluxos de trabalho. A clareza proporcionada ajuda desenvolvedores e analistas a identificar oportunidades de melhoria e garantir que o sistema atenda aos requisitos definidos. Assim, para construir os diagramas de sequência, são utilizadas notações padronizadas da UML, as quais representam os participantes (internos ou externos) e as mensagens trocadas, organizadas em ordem sequencial de cima para baixo. O Quadro X, abaixo, apresenta as principais notações utilizadas:
+
+<div align="center">
+<sub>Quadro X - Principais Notações do Diagrama</sub>
+</div>
+
+<div align="center">
+
+|#| Notação              | Nome                  | Descrição                                                                                       |
+|--|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+|01| <img src="..\assets\ator.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+|02| <img src="..\assets\lifelines.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+|03| <img src="..\assets\msg_sincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+|04| <img src="..\assets\msg_assincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+|05| <img src="..\assets\msg_create.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+|06| <img src="..\assets\msg_exclusao.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+|07| <img src="..\assets\auto_msg.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+|08| <img src="..\assets\msg_resposta.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+|09| <img src="..\assets\msg_encontrada.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+|10| <img src="..\assets\msg_perdida.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+|11| <img src="..\assets\guards.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+
+</div>
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Desse modo, as notações necessárias foram utilizadas para representar situações de uso do sistema de controle de acesso e frequência produzido pelo grupo para o Instituto Apontar. Essas situações de uso foram divididas em quadro grupos: acesso ao instituto, cadastro, acesso de visistantes e casos em que ocorreram falhas.
+
+##### 3.4.4.4.1. Acesso ao Instituto
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja acessar o sistema (aluno ou colaborador).  
+- **Dispositivo Físico:** O dispositivo que possuiu os sensores de leitura biométrica e de leitura de RFID.  
+- **Fechadura Elétrica:** Componente acionado pelo dispositivo físico para destrancar a porta, permitindo o acesso físico ao local.
+- **Broker MQTT:** O broker MQTT é o sistema de backend que coordena as mensagens entre os diferentes clientes (ESP32 e Sistema Web).
+- **Banco de Dados:** Local onde os dados de acesso, como horário, identificação do usuário e tentativas de entrada, são armazenados.
+- **Dashboard:** Software onde os administradores podem visualizar e monitorar  os dados de acesso registrados.  
+
+###### 3.4.4.4.1.1. Acesso de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse caso aborda o uso da biometria para validar a entrada do usuário e registrar seus dados no sistema, tornando possível a visualização desses dados no Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Leitor Biométrico</sub>
+<img src="../assets/acesso_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 1.1. O usuário insere o dedo no sensor biométrico, iniciando o processo de autenticação.
+- 1.2. O dispositivo físico autentica a biometria do usuário. 
+- 1.3. Se a autenticação for bem-sucedida, o dispositivo envia um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 1.4. O dispositivo físico envia os dados de acesso (como a ID da biometria) para o Broker MQTT.
+- 1.5. O Broker MQTT transfere os dados de acesso para o banco de dados, onde serão armazenados.
+- 1.6. A Dashboard requisita os dados de acesso do banco de dados.
+- 1.7. Os dados são enviados para a Dashboard.
+- 1.8. A Dashboard exibe os dados em uma interface gráfica.
+- 1.9. O dispositivo físico informa ao usuário que o acesso foi liberado, através de um display e um LED.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aGJSdeggHRHC3kwY2gZDucAYTXcl3_4a/view?usp=sharing).
+
+##### 3.4.4.4.1.2. Acesso de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste cenário, o usuário utiliza o cartão RFID para liberar a entrada e registrá-la no sistema, tornando possível a visualização desses dados na Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Cartão RFID</sub>
+<img src="../assets/acesso_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 2.1. O usuário aproxima o cartão do leitor RFID, iniciando o processo de autenticação.
+- 2.2. O dispositivo físico autentica o cartão do usuário. 
+- 2.3. Se a autenticação for bem-sucedida, o dispositivo enviará um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 2.4. O dispositivo físico envia os dados de acesso (como o ID do cartão) para o Broker MQTT.
+- 2.5. O Broker MQTT transfere os dados de acesso para o banco de dados.
+- 2.6. A Dashboard requisita os dados de acesso do banco de dados. 
+- 2.7. Após a consulta, os dados são enviados para o Dashboard, 
+- 2.8. O dispositivo físico informa, no display LCD e com o acendimento do LED verde, que o acesso foi liberado.
+- 2.9. A Dashboard exibe os dados em uma interface gráfica, permitindo a visualização e análise dos acessos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com cartão RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aMTK3LuadH2Y_lQxbhKnEiCa1IlabloW/view?usp=sharing).
+
+##### 3.4.4.4.2. Cadastro
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do cadastro de usuários (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja se cadastrar no sistema (aluno ou colaborador).  
+- **Leitor Biométrico:** Dispositivo responsável por capturar a impressão digital do usuário. Ele converte a imagem da digital em um código único (ID biométrico) que será armazenado para autenticações futuras.
+- **Leitor RFID:** Dispositivo usado para leitura de cartões ou tags RFID (Radio-Frequency Identification). Ele identifica o usuário por meio de um identificador único associado ao cartão/tag e transmite esse dado para o sistema.
+- **Display LCD:** Tela utilizada para exibir mensagens e instruções ao usuário durante o processo de cadastro, como "Insira seu dedo no leitor" ou "Cadastro realizado com sucesso". É a principal interface visual para guiar o usuário.
+- **Botão:** Elemento físico utilizado pelo usuário para iniciar o processo de cadastro.
+- **EEPROM:** Memória eletrônica usada para armazenar de forma persistente os dados de identificação do RFID diretamente no dispositivo. 
+
+###### 3.4.4.4.2.1. Cadastro de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com Digital</sub>
+<img src="../assets/cadastro_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 3.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 3.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor biométrico.
+- 3.3. O sistema solicita que o usuário posicione seu dedo no Leitor Biométrico. O Display LCD exibe uma mensagem de orientação: "Posicione o dedo sensor."
+- 3.4. O usuário posiciona o dedo no sensor.
+- 3.5. O Leitor Biométrico armazena os dados relacionados à digital lida.
+- 3.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com biometria representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aaUD6Uh4CygorWc8K_Uv-COWfjuBsygk/view?usp=sharing).
+
+###### 3.4.4.4.2.2. Cadastro de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com RFID</sub>
+<img src="../assets/cadastro_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 4.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 4.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor RFID.
+- 4.3. O sistema solicita que o usuário aproxime o cartão do leitor. O Display LCD exibe uma mensagem de orientação.
+- 4.4. O usuário aproxima o cartão do leitor.
+- 4.5. Os dados do cartão são enviados para memória EEPROM.
+- 4.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aal5nvnAsticM5LtYNZ4E6pEV29BlDuZ/view?usp=sharing).
+
+##### 3.4.4.4.5. Caso de Falha
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em alguns dos testes realizados com base nas situações representadas nos diagramas apresentados nesta seção, houve erro no cadastro de biometria, o qual pode ser visto no seguinte [vídeo](https://drive.google.com/file/d/1a6iIxm5hA-sjAlZwrJ1obzE_t5Y9RMmB/view?usp=sharing). Dessa forma, o sistema já informa ao usuário o fato de que algum erro aconteceu; contudo, futuramente planeja-se que o sistema informe a causa do erro e como solucioná-lo.
+
+##### 3.4.4.4.6. Conclusões das Situações de Uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a análise das situações de uso do sistema demonstrou como os diagramas de sequência podem ser ferramentas eficazes para descrever e validar os fluxos de interação entre os diferentes componentes e atores envolvidos. Nesse sentido, as etapas detalhadas dos diagramas, aliadas aos testes realizados, permitem identificar pontos fortes e áreas de melhoria, como a necessidade de aprimorar as mensagens de erro e a usabilidade geral do sistema.
+
+### 3.4.5. Protótipo Final do Projeto
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
@@ -3658,4 +4252,7 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
 
+#### [X]GEEKSFORGEEKS. Unified Modeling Language (UML) | Sequence Diagrams. Disponível em: <https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/>.
+
 #### [I] ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. Rock Content. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 04 dez. 2024.
+

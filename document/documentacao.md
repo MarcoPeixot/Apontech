@@ -2482,18 +2482,19 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 #### **Biblioteca: Biometria**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <Adafruit_Fingerprint.h>
 #include <HardwareSerial.h>
 #include "rele.h"
 #include "lcd.h"
+#include "ControlLEDs.h"
 ```
 - **Adafruit_Fingerprint**: Necessária para controlar o sensor de impressão digital, proporcionando funcionalidades para captura e processamento de digitais.
 - **HardwareSerial**: Permite comunicação serial com o sensor de digital, facilitando a transferência de dados de autenticação.
-- **rele.h** e **lcd.h**: Interfaces para controlar o relé (destrancar/trancar) e o display LCD (exibir mensagens de feedback).
+- **rele.h**, **lcd.h** e **ControlLEDs.h**: Interfaces para controlar o relé (destrancar/trancar), o display LCD (exibir mensagens de feedback) e os LEDs.
 
-2. **Configuração do Sensor de Impressão Digital**
+2\. **Configuração do Sensor de Impressão Digital**
 ```cpp
 Adafruit_Fingerprint* sensorDigital;
 sensorDigital = new Adafruit_Fingerprint(&serial);
@@ -2501,38 +2502,42 @@ sensorDigital->begin(57600);
 ```
 O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps. Ele gerencia a captura e verificação das digitais, permitindo interação direta com o hardware.
 
-3. **Configuração do Relé e do Display LCD**
+3\. **Configuração do Relé e do Display LCD**
 ```cpp
 Rele rele;
 LCD* lcd;
+ControlLEDs* ledVermelho;
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”. O objeto `ledVermelho` controla apenas o LED vermelho do protótipo.
 
-4. **Construtor**
+4\. **Construtor**
 ```cpp
-Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
-    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {
+Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* led) 
+    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(led) {  // Inicializa o LCD
     sensorDigital = new Adafruit_Fingerprint(&serial);
     sensorDigital->begin(57600);
 }
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé, o display LCD e o LED vermelho para fornecer feedback visual e controle da porta.
 
-5. **Método de Inicialização**
+5\. **Método de Inicialização**
 ```cpp
 bool Biometria::inicializar() {
-    if (sensorDigital->verifyPassword()) {
-        Serial.println("Sensor de impressão digital encontrado!");
-        return true;
-    } else {
-        Serial.println("Sensor de impressão digital não encontrado :(");
-        return false;
+    unsigned long startAttempt = millis();
+    while (!sensorDigital->verifyPassword()) {
+        if (millis() - startAttempt > 5000) {
+            Serial.println("Falha em conectar ao sensor de digital depois de várias tentativas.");
+            return false;
+        }
+        delay(100);
     }
+    Serial.println("Sensor de impressão digital encontrado!");
+    return true;
 }
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, continua tentando estabelecer a conexão durante 5 segundos, e caso isso falhe também, exibe uma mensagem de erro e retorna `false`.
 
-6. **Cadastro de Digitais**
+6\. **Cadastro de Digitais**
 ```cpp
 bool Biometria::cadastrarDigital(int id);
 ```
@@ -2542,7 +2547,7 @@ O método `cadastrarDigital` inicia o processo de captura e armazenamento de uma
 3. **Armazenamento**: A digital é armazenada no sensor com o ID fornecido.
 4. **Feedback**: Mensagens são exibidas no `Serial` e no LCD para indicar o sucesso ou falha do processo.
 
-7. **Verificação de Digitais**
+7\. **Verificação de Digitais**
 ```cpp
 int Biometria::verificarDigital();
 ```
@@ -2552,7 +2557,7 @@ Este método verifica se a digital capturada está cadastrada:
 3. **Comparação**: Compara a digital capturada com as armazenadas.
 4. **Acesso**: Se a digital for válida, destranca o relé e exibe “Porta destrancada!” no LCD. Retorna o ID da digital. Caso contrário, exibe “Digital não reconhecida.”
 
-8. **Atualização de Digitais**
+8\. **Atualização de Digitais**
 ```cpp
 bool Biometria::atualizarDigital(int id);
 ```
@@ -2561,7 +2566,7 @@ Este método atualiza uma digital existente:
 2. **Cadastro**: Re-cadastra a digital para o mesmo ID.
 3. **Feedback**: Mensagens de confirmação ou erro são exibidas no `Serial`.
 
-9. **Exclusão de Digitais**
+9\. **Exclusão de Digitais**
 ```cpp
 bool Biometria::deletarDigital(int id);
 ```
@@ -2569,41 +2574,45 @@ Esse método remove uma digital específica, identificada pelo ID fornecido:
 1. **Deleção**: O sensor exclui a digital armazenada.
 2. **Feedback**: Exibe uma mensagem de sucesso ou erro conforme o resultado.
 
-10. **Funções Auxiliares**
+10\. **Procura de ID disponível**
 ```cpp
-void destrancarRele() { rele.destrancar(); }
-void trancarRele() { rele.trancar(); }
-void atualizarRele() { rele.atualizar(); }
+int Biometria::proximaIdDisponivel() {
+  for (int id = 1; id <= 240; id++) { // IDs válidas no sensor
+      if (sensorDigital->loadModel(id) != FINGERPRINT_OK) {
+          return id; // Retorna a primeira ID disponível
+      }
+  }
+  return -1; // Retorna -1 se todas as IDs estiverem ocupadas
+}
 ```
-Essas funções simplificam o controle do relé:
-- `destrancarRele`: Destranca a porta.
-- `trancarRele`: Tranca a porta.
-- `atualizarRele`: Atualiza o estado do relé com base no tempo de destrancamento.
+Esse método é chamado na função de cadastro para descobrir a próxima ID a ser registrada. Trabalhando com um limite de 240 IDs, ela retorna um número negativo quando ele é atingido, o que interrompe o processo de cadastro.
 
 #### **Biblioteca: ControllButton**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <Arduino.h>
 ```
 - **Arduino.h**: Esta biblioteca é usada para a execução de códigos em microcontroladores Arduino, fornecendo as funções básicas para manipulação de pinos, controle de tempo e leitura de estados de entradas digitais, como `digitalRead` e `millis`.
 
-2. **Configuração do Botão**
+2\. **Configuração do Botão**
 ```cpp
 int buttonPin;
 int buttonState;
 int lastButtonState;
+unsigned long currentTime;
 unsigned long lastDebounceTime;
 unsigned long debounceDelay = 50;
 void (*funcPtr)();
 ```
 - **buttonPin**: Define o pino ao qual o botão está conectado.
 - **buttonState** e **lastButtonState**: Variáveis que armazenam o estado atual e o estado anterior do botão, utilizadas para detectar mudanças de estado.
+- **currentTime**: Variável que referencia o tempo atual (utilizado nos cálculos de timers como o do debounce).
 - **lastDebounceTime**: Armazena o tempo da última leitura do botão, usada para implementar o debounce.
 - **debounceDelay**: Define o intervalo mínimo (em milissegundos) entre leituras para garantir estabilidade na leitura do botão, evitando detecções falsas.
 - **funcPtr**: Ponteiro para uma função callback que será executada quando o botão é pressionado e passa pelo filtro de debounce.
 
-3. **Construtor**
+3\. **Construtor**
 ```cpp
 ControllButton::ControllButton(int pin, void (*callback)())
 ```
@@ -2611,13 +2620,13 @@ O construtor inicializa a instância `ControllButton`:
 1. Define o pino do botão (`buttonPin`) e a função callback (`funcPtr`).
 2. Inicializa variáveis de controle, como `buttonState`, `lastButtonState`, e `lastDebounceTime`.
 
-4. **Método de Inicialização**
+4\. **Método de Inicialização**
 ```cpp
 void ControllButton::beginButton()
 ```
 Este método configura o `buttonPin` como uma entrada digital, preparando-o para leitura de estado. Deve ser chamado no `setup()` do programa principal.
 
-5. **Leitura e Verificação do Botão**
+5\. **Leitura e Verificação do Botão**
 ```cpp
 void ControllButton::checkButton()
 ```
@@ -2630,7 +2639,7 @@ O método `checkButton` monitora continuamente o estado do botão e executa a fu
 
 #### **Biblioteca: GoogleSheets**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <WiFi.h>
 #include <HTTPClient.h>
@@ -2687,7 +2696,7 @@ void GoogleSheets::enviarDados(String tipoAcesso, String id) {
 
 #### **Biblioteca: LCD**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <LiquidCrystal_I2C.h>
 ```
@@ -2788,6 +2797,67 @@ O construtor inicializa o objeto `ControlLEDs`, definindo o pino do LED e config
    ```
    Este método inverte o estado atual do LED (de aceso para apagado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
 
+#### **Biblioteca: Buzzer**
+
+A biblioteca do buzzer replica a biblioteca do LED quase exatamente. Porém, decidimos criar uma biblioteca dedicada devido à possibilidade de alterações no futuro, como a troca do buzzer ativo para um passivo.
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include "Arduino.h"
+```
+- **Arduino.h**: Biblioteca base do Arduino que fornece funções essenciais para manipulação de hardware, como `digitalWrite` e `pinMode`.
+
+2. **Configuração do LED**
+```cpp
+  int buzzerPin;
+  int buzzerState;
+  unsigned long buzzerOnTime;
+  unsigned long screenTimeout;
+```
+- **buzzerPin**: Pino ao qual o buzzer está conectado.
+- **buzzerState**: Estado atual do buzzer (HIGH para ligado, LOW para desligado).
+- **buzzerOnTime**: Marca o horário em que o buzzer foi ligado para controle de temporização.
+- **screenTimeout**: Define o tempo limite que o buzzer ficará ligado antes de desligar automaticamente.
+
+3. **Construtor**
+```cpp
+Buzzer::Buzzer(int pin)
+```
+O construtor inicializa o objeto `Buzzer`, definindo o pino do buzzer e configurando-o como saída. O buzzer começa no estado desligado (`LOW`) e o temporizador é configurado para o valor padrão de `screenTimeout`.
+
+4. **Métodos**
+
+4.1. **Inicialização do Buzzer**
+   ```cpp
+   void Buzzer::begin()
+   ```
+   Configura o buzzer para o estado inicial desligado e define o tempo de espera (`screenTimeout`) padrão. A função `begin` configura o pino do buzzer como saída e garante que ele comece desligado.
+
+4.2. **Ligar o Buzzer**
+   ```cpp
+   void Buzzer::ligarBuzzer()
+   ```
+   Este método liga o buzzer (definindo `buzzerState` como HIGH), armazena o tempo atual (`buzzerOnTime`), e utiliza `digitalWrite` para atualizar o estado do buzzer no pino especificado.
+
+4.3. **Desligar o Buzzer**
+   ```cpp
+   void Buzzer::desligarBuzzer()
+   ```
+   Define o estado do buzzer como desligado (`LOW`), atualizando o pino correspondente. Este método é chamado para garantir que o buzzer seja desligado após o período definido.
+
+4.4. **Atualizar o Estado do Buzzer**
+   ```cpp
+   void Buzzer::atualizarBuzzer()
+   ```
+   Verifica se o tempo em que o buzzer está ligado ultrapassou o `screenTimeout`. Se o tempo decorrido for maior que `screenTimeout`, o método chama `desligarBuzzer` para desligar o buzzer.
+
+4.5. **Alternar o Estado do Buzzer**
+   ```cpp
+   void Buzzer::alternarBuzzer()
+   ```
+   Este método inverte o estado atual do buzzer (de ligado para desligado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
+
+
 
 #### **Biblioteca: Rele**
 
@@ -2856,7 +2926,7 @@ Este método verifica se o tempo de destrancamento já passou. Caso sim, ele cha
 
 #### **Biblioteca: RFID**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <MFRC522.h>
 #include <LiquidCrystal_I2C.h>
@@ -2870,26 +2940,26 @@ Este método verifica se o tempo de destrancamento já passou. Caso sim, ele cha
 - **rele.h**: Interface para controlar o relé, permitindo destrancar a porta em caso de acesso autorizado.
 - **Arduino.h**: Necessária para manipular tipos e funções como `String` e `Serial`.
 
-2. **Configuração do Módulo RFID**
+2\. **Configuração do Módulo RFID**
 ```cpp
 MFRC522 mfrc522;
 ```
 O objeto `mfrc522` é responsável pela interação com o módulo RFID. Ele gerencia a leitura e autenticação dos cartões RFID, possibilitando a verificação de acesso.
 
-3. **Configuração do Relé**
+3\. **Configuração do Relé**
 ```cpp
 Rele* rele;
 ```
 A classe `Rele` é utilizada para destrancar a porta em caso de acesso autorizado. O relé é ativado quando um cartão RFID válido é detectado.
 
-4. **Construtor**
+4\. **Construtor**
 ```cpp
 RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
     : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
 ```
 O construtor inicializa os pinos de controle `SS_PIN` e `RST_PIN` para o módulo RFID e define o pino do botão. Ele também recebe um ponteiro `rele` para gerenciar a trava da porta.
 
-5. **Inicialização do RFID**
+5\. **Inicialização do RFID**
 ```cpp
 void RFID::RFIDBegin() {
     SPI.begin();
@@ -2899,22 +2969,28 @@ void RFID::RFIDBegin() {
 ```
 Este método configura o SPI para comunicação e inicializa o módulo RFID. Uma mensagem é exibida para confirmar que o módulo RFID foi configurado corretamente.
 
-6. **Inicialização da EEPROM**
+6\. **Inicialização da EEPROM**
 ```cpp
 void RFID::initEEPROM(int size);
 ```
 Define o tamanho da EEPROM, que será usada para armazenar o UID do cartão RFID. Essa configuração permite armazenar permanentemente dados de autenticação entre reinicializações.
 
-7. **Função de Cadastro de Cartão**
+7\. **Função de Cadastro de Cartão**
 ```cpp
 bool RFID::cadastrarCartao(String uid);
 ```
 A função `cadastrarCartao` salva o UID do cartão na EEPROM:
 1. **Verificação de Duplicidade**: Confere se o UID já está registrado na memória.
-2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM e um commit é realizado para persistir os dados.
+2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM (saveUIDtoEEPROM()) e um commit é realizado para persistir os dados.
 3. **Feedback**: Mensagens no `Serial` indicam se o processo foi bem-sucedido ou se o UID já estava registrado.
 
-8. **Verificação de Cartão**
+8\. **Salvamento na EEPROM**
+```cpp
+void RFID::saveUIDtoEEPROM(const String& uid)
+```
+Função utilizada dentro da função de cadastro, encontra um espaço livre na memória do EEPROM e salva o UID especificado nele.
+
+9\. **Verificação de Cartão**
 ```cpp
 bool RFID::verificarCartao();
 ```
@@ -2923,7 +2999,7 @@ Este método verifica a validade de um cartão RFID:
 2. **Comparação**: Compara o UID lido com o armazenado na EEPROM.
 3. **Destrancamento do Relé**: Caso o UID corresponda, o relé é ativado e a porta é destrancada, concedendo acesso. Em caso de UID não reconhecido, uma mensagem é exibida.
 
-9. **Leitura do UID Registrado**
+10\. **Leitura do UID Registrado**
 ```cpp
 String RFID::lerCartaoCadastrado();
 ```
@@ -2931,7 +3007,7 @@ Esta função lê o UID do cartão armazenado na EEPROM e retorna o valor:
 1. **Iteração pela EEPROM**: Lê cada byte da EEPROM até o limite de 16 caracteres.
 2. **Retorno**: Retorna o UID como uma `String`, ou uma string vazia se o UID não estiver registrado.
 
-10. **Leitura do UID Atual**
+11\. **Leitura do UID Atual**
 ```cpp
 String RFID::lerUID();
 ```
@@ -2939,7 +3015,7 @@ Lê o UID do cartão presente:
 1. **Detecção do Cartão**: Verifica se há um novo cartão e se seu UID pode ser lido.
 2. **UID**: Concatena os bytes do UID e retorna uma `String` com o valor do UID lido. Exibe o UID lido no `Serial` para verificação.
 
-11. **Atualização do Cartão**
+12\. **Atualização do Cartão**
 ```cpp
 bool RFID::atualizarCartao(String uid);
 ```
@@ -2948,7 +3024,7 @@ Esta função atualiza o UID de um cartão:
 2. **Cadastro do Novo UID**: Cadastra o novo UID no lugar do anterior.
 3. **Feedback**: Exibe uma mensagem de confirmação ou erro conforme o resultado.
 
-12. **Remoção de Cartão**
+13\. **Remoção de Cartão**
 ```cpp
 bool RFID::deletarCartao();
 ```
@@ -2962,57 +3038,76 @@ Remove o UID do cartão da EEPROM:
 1. **Bibliotecas Utilizadas**
 ```cpp
 #include <Arduino.h>
-#include <Keypad.h>
+#include <I2CKeyPad.h>
+#include <Wire.h>
 ```
 - **Arduino.h**: Inclui as funcionalidades principais para programação com Arduino, como uso de `String` e funções básicas de entrada e saída.
-- **Keypad**: Controla a matriz do teclado, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+- **I2CKeypad**: Controla a matriz do teclado com o módulo, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+- **Wire.h**: Permite alteração nos parâmetros do funcionamento do I2C, como aumento na taxa de envio de buses de dados.
 
 2. **Configuração do Teclado Matricial**
 ```cpp
-Keypad* teclado;
+I2CKeyPad keyPad;
 String senhaDigitada;
 ```
-- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `Keypad`. Esse objeto facilita a leitura das teclas.
+- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `keyPad`. Esse objeto facilita a leitura das teclas.
 - `senhaDigitada` armazena as teclas digitadas como uma `String`, que representa a entrada do usuário no teclado.
 
 3. **Construtor**
 ```cpp
-Teclado::Teclado(byte* linhas, byte* colunas, char keys[4][4])
+Teclado::Teclado() : keyPad(0x20)
 ```
-- O construtor inicializa o objeto `Keypad` usando a matriz de teclas (`keys`) e os pinos das linhas e colunas fornecidos como argumentos.
+- O construtor inicializa o objeto `Keypad` usando o seu endereço I2C, permitindo o seu funcionamento em conjunto com o LCD I2C.
 - Este método permite a configuração de um teclado matricial de 4x4, comum em sistemas de segurança e acesso.
 
 4. **Métodos para Operação do Teclado**
 
-4.1. **Método para Obter a Tecla Pressionada**
+4.1. **Método para Iniciar o Teclado**
+   ```cpp
+   bool Teclado::inicializar() {
+  Wire.begin();
+  Wire.setClock(400000);
+  if (!keyPad.begin()) {
+    Serial.println("\nERRO: não foi possível comunicar com o teclado.");
+    return false;
+  }
+  
+  keyPad.loadKeyMap("123A456B789C*0#DNF");
+  return true;
+}
+   ```
+   - Inicializa o teclado com velocidade do clock I2C aumentada e verifica se teve sucesso, retornando resultado booleano caso sim ou não.
+   - Define as teclas a serem utilizadas usando a função `keyPad.loadKeyMap()`. 
+
+4.2. **Método para Obter a Tecla Pressionada**
    ```cpp
    char Teclado::obterTecla()
    ```
    - Retorna o caractere da tecla atualmente pressionada, usando o método `getKey()` da biblioteca `Keypad`.
    - Facilita o processamento da entrada do usuário ao capturar diretamente a tecla pressionada.
 
-4.2. **Método para Adicionar Tecla à Senha**
+4.3. **Método para Adicionar Tecla à Senha**
    ```cpp
    void Teclado::adicionarTecla(char tecla)
    ```
    - Adiciona a tecla pressionada à `senhaDigitada`.
    - Esse método é usado para construir a senha com base nas entradas do teclado, acumulando os caracteres digitados.
 
-4.3. **Método para Apagar a Última Tecla da Senha**
+4.4. **Método para Apagar a Última Tecla da Senha**
    ```cpp
    void Teclado::apagarUltimaTecla()
    ```
    - Remove o último caractere de `senhaDigitada`, permitindo correções de digitação.
    - A função verifica se há caracteres na `senhaDigitada` antes de apagar, evitando erros.
 
-4.4. **Método para Obter a Senha Digitada**
+4.5. **Método para Obter a Senha Digitada**
    ```cpp
    String Teclado::getSenhaDigitada()
    ```
    - Retorna a `senhaDigitada` completa.
    - Esse método permite a verificação da senha digitada em outras partes do código, como na validação de acesso.
 
-4.5. **Método para Limpar a Senha Digitada**
+4.6. **Método para Limpar a Senha Digitada**
    ```cpp
    void Teclado::limparSenha()
    ```
@@ -3025,7 +3120,10 @@ Esses métodos simplificam a interação com o teclado e ajudam na gestão da se
 
 **Bibliotecas Utilizadas**
 ```cpp
+#include <ArduinoJson.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
 #include "GoogleSheets.h"
 #include "rfid.h"
 #include "biometria.h"
@@ -3033,52 +3131,62 @@ Esses métodos simplificam a interação com o teclado e ajudam na gestão da se
 #include "lcd.h"
 #include "ControlLEDs.h"
 #include "rele.h"
+#include "controllButton.h"
+#include "buzzer.h"
 #include <SPI.h>
 ```
-- **WiFi.h**: Configura a conexão Wi-Fi para enviar dados ao Google Sheets.
+- **WiFi.h e WifiClientSecure**: Configura a conexão Wi-Fi para enviar dados ao broker MQTT e ao Google Sheets.
+- **PubSubClient.h**: Permite a conexão do dispositivo com brokers MQTT, permitindo o envio e recebimento de mensagens on-line.
 - **GoogleSheets.h**: Envia dados de autenticação para uma planilha do Google Sheets.
-- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs e relé.
+- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h, controllButton.h, buzzer.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs, relé, botões e buzzer.
 - **SPI.h**: Controla a comunicação SPI para o módulo RFID.
 
 
 **Configuração do Wi-Fi e URL do Google Sheets**
 ```cpp
-const char* ssid = "Galaxy A03 0857";
-const char* password = "jpgt7356";
+const char* ssid = "wifi-ssid";
+const char* password = "senha12345";
 GoogleSheets googleSheets("https://script.google.com/macros/s/...");
 ```
 - Conecta ao Wi-Fi e define a URL do Google Sheets para envio dos dados.
+
+**Configuração ao broker MQTT**
+```cpp
+const char *mqtt_broker = "test.mosquitto.org";
+const char *topic = "apontech";
+const int mqtt_port = 1883;
+WiFiClient espClient;
+PubSubClient client(espClient);
+```
+- Define as informações do broker MQTT a ser conectado e do cliente.
 
 
 **Definições de Pinos e Configuração do Teclado**
 ```cpp
 const int PINO_RELE = 2;
-const int SS_PIN = 5;
-const int RST_PIN = 4;
-const int BOTAO_PIN = 15;
+const int SS_PIN = 5;   // Pino SS do RFID
+const int RST_PIN = 4;  // Pino RST do RFID
+const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-
-byte pinosLinhas[4] = {12, 13, 14, 27};
-byte pinosColunas[4] = {25, 26, 32, 33};
-char teclas[4][4] = {
-    {'1', '2', '3', 'A'},
-    {'4', '5', '6', 'B'},
-    {'7', '8', '9', 'C'},
-    {'*', '0', '#', 'D'}
-};
+const int LED_VERDE = 25;
+const int LED_VERMELHO = 32;
+const int LDR_PIN = 33;
+const int BUZZER_PIN = 27;
 ```
-- Define pinos para relé, RFID, botões, e comunicação com o sensor biométrico.
-- Configura o teclado matricial com pinos de linha e coluna, além de um layout de 4x4.
+- Define pinos para relé, RFID, LEDs, LDR, buzzer, botões, e comunicação com o sensor biométrico.
 
 
 **Instâncias dos Componentes**
 ```cpp
+Teclado teclado;
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
-RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
-Biometria biometria(Serial2, PINO_RELE, &lcd);
-Teclado teclado(pinosLinhas, pinosColunas, teclas);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
+Buzzer buzzer(BUZZER_PIN);
+ControlLEDs ledVerde(LED_VERDE);
+ControlLEDs ledVermelho(LED_VERMELHO);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
 ```
 - Instancia cada componente, associando-os aos pinos corretos.
 
@@ -3086,16 +3194,25 @@ Teclado teclado(pinosLinhas, pinosColunas, teclas);
 **Função de Conexão ao Wi-Fi**
 ```cpp
 void conectarWiFi() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
-    Serial.println("\nWi-Fi Conectado!");
+  Serial.println("Conectando ao Wi-Fi...");
+  WiFi.begin(ssid, password);
+  WiFi.disconnect();
+  WiFi.reconnect();
+  if (WiFi.status() != WL_CONNECTED) {
+    ++retryCount;
+  }
 }
 ```
-- Estabelece a conexão com o Wi-Fi e exibe uma mensagem quando conectada.
+- Tenta estabelecer uma conexão Wi-Fi. A quantidade de tentativas de conexão são contadas.
+
+**Conexão ao Broker MQTT**
+```cpp
+void conectarMQTT(PubSubClient &client, const char *topic)
+void callback(char *topic, byte *message, unsigned int length)
+```
+1. **conectarMQTT()**: Tenta estabelecer uma conexão ao broker MQTT e ao tópico especificado usando um id de cliente único usando o endereço MAC. A quantidade de tentativas de conexão são contadas.
+2. **callback()**: Função que recebe mensagens enviadas no tópico subscrito e permite a chamada de outras funções com o recebimento de mensagens específicas (ex.: comando de modo cadastro recebido, chama a função iniciarCadastro()).
+
 
 
 **Menu de Seleção de Acesso**
@@ -3109,17 +3226,18 @@ void escolherFormaDeAcesso();
 
 **Cadastro de ID**
 ```cpp
-int obterIdDoTeclado();
 void iniciarCadastro();
 ```
-- `obterIdDoTeclado()`: Solicita um ID do usuário usando o teclado matricial.
 - `iniciarCadastro()`: Realiza o cadastro de um novo usuário, dependendo do modo de acesso escolhido (`modoAcesso` = "A" para biometria ou "B" para RFID). Caso bem-sucedido, exibe uma mensagem de confirmação no LCD.
 
 **Validação de Acesso**
 ```cpp
 void validarAcessoDigital();
 void validarAcessoRFID();
-void validarAcessoSenha();
+void validarAcessoSenhaTeclado();
+void enviarAcessoMQTT(String id, String tipoDeAcesso);
+void liberarAcesso()
+void negarAcesso()
 ```
 1. **`validarAcessoDigital()`**:
    - Verifica o ID biométrico. Caso válido, envia os dados ao Google Sheets e destranca o relé.
@@ -3127,8 +3245,14 @@ void validarAcessoSenha();
 2. **`validarAcessoRFID()`**:
    - Verifica o UID do cartão RFID. Se válido, envia os dados ao Google Sheets e destranca o relé.
 
-3. **`validarAcessoSenha()`**:
-   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao Google Sheets e destranca o relé.
+3. **`validarAcessoSenhaTeclado()`**:
+   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao MQTT e ao Google Sheets, e destranca o relé.
+4. **`enviarAcessoMQTT()`**:
+   - Envia dados do acesso realizado ao broker MQTT, com o ID do usuário e o tipo de acesso utilizado.
+5. **`liberarAcesso()`**:
+   - Libera o acesso, abre o relé e liga o LED verde e o buzzer por um intervalo determinado.
+6. **`negarAcesso()`**:
+   - Nega o acesso, liga o LED vermelho e o buzzer por um intervalo determinado.
 
 
 **Funções Setup e Loop**
@@ -3137,11 +3261,12 @@ void setup();
 void loop();
 ```
 1. **`setup()`**:
-   - Inicializa a comunicação serial, Wi-Fi, LCD, e configura o menu inicial de acesso.
+   - Inicializa a comunicação com o monitor serial e com o RFID, Wi-Fi, tópico MQTT, LCD, teclado, LEDs, botões, e configura o menu inicial de acesso.
 
 2. **`loop()`**:
-   - Executa o menu e monitora as entradas do usuário no teclado.
-   - Gerencia o cadastro e as tentativas de autenticação conforme o modo selecionado (`modoAcesso`).
+   - Checa periodicamente a conexão com o Wi-Fi e o broker MQTT, reconectando ou entrando em modo off-line e reduzindo as tentativas de reconexão.
+   - Se conectado, mantêm a conexão com o broker usando `client.loop()`;
+   - Executa o menu e monitora as entradas do usuário no teclado, no sensor RFID, no sensor biométrico e nos botões.
 
 
 Esse código integra os módulos para fornecer um sistema de autenticação multifatorial robusto, enviando informações de acesso a uma planilha no Google Sheets para registro e auditoria.

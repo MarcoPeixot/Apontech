@@ -707,16 +707,18 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 | **Entradas**              | 1               | Teclado 4x4                           | Teclado Matricial 4x4                   |
 | **Módulos**               | 1               | Módulo I2C para Teclado 4x4           | Módulo I2C 8 bit PCF8574                |
 | **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Sensores**              | 1               | Sensor LDR                            | Sensor Fotoresistor LDR 5mm             |
 | **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
 | **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
 | **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
 | **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
 | **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
-| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
-| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Cabos**                 | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Cabos**                 | 30              | Cabos Jumper Macho x Macho            | 20 cm                                   |
 | **Resistores**            | 2               | Resistor 10K 1/4W                     | Resistor 10K                            |
 | **Resistores**            | 3               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
-| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+| **Atuadores**             | 1               | Fechadura Solenoide                   | Trava Elétrica Solenóide 12V            |
+| **Circuitos**             | 1               | Circuito Integrado                    | CMOS 4060                               |
 
 <sub>Fonte: material produzido pelos autores (2024)</sub>
 </div>
@@ -738,15 +740,20 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 4. **Módulos I2C**
 - **Módulo I2C para Display LCD**: Módulo I2C que permite redução do uso de pinos do LCD, requerindo apenas dois pinos para comunicar-se com o microcontrolador.
+
 - **Módulo I2C para Teclado 4x4**: Módulo I2C que permite redução do uso de pinos do teclado matricial, requerindo apenas dois pinos para comunicar-se com o microcontrolador, e esses pinos podendo ser os mesmos do que o do LCD.
 
-5. **Sensores Biométricos**
+5. **Sensores**
 - **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
+
+- **Sensor LDR**: Sensor capaz de retornar dados analógicos sobre a atual luminosidade recebida por ele.
 
 6. **Relés e Atuadores**
 - **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
 
 - **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
+
+- **Fechadura Solenóide**: Fechadura afetada pelo relé que irá abrir e fechar de acordo com o acesso realizado.
 
 7. **Indicadores Visuais**
 - **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
@@ -766,8 +773,8 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 - **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
 
-11. **Capacitores**
-- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+11. **Circuitos**
+- **Circuito Integrado CMOS 4060**: Divide sinais elétricos e controla temporizações em circuitos eletrônicos. Usado para regular o circuito do relé.
 
 **Conclusão**
 

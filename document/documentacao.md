@@ -14,7 +14,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[1.3. Justificativa](#13-justificativa)<br>
 
 
-[2. Metodologia](#2-metodologia)
+[2. Metodologia](#2-metodologia)<br>
+&nbsp;&nbsp;&nbsp;&nbsp; [2.1. Visão de Tecnologia na Metodologia RM-ODP](#21-visão-de-tecnologia-na-metodologia-rm-odp)
 
 [3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1. Domínio de Fundamentos de Negócio](#31-domínio-de-fundamentos-de-negócio)<br>
@@ -185,7 +186,32 @@
 
 4. Implementation and Generation (Implementação e Geração): A visão Tecnológica é o último estágio, onde se escolhem as tecnologias e ferramentas específicas para transformar o design em um sistema funcional.
 
-&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação. Essa abordagem permite uma modelagem mais estruturada e detalhada, garantindo que o sistema atenda aos requisitos dos usuários, mantenha a interoperabilidade, seja flexível para adaptações futuras e respeite padrões de segurança.
+&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação, conforme descrito na seção abaixo.
+
+### 2.1. Visão de Tecnologia na Metodologia RM-ODP
+
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspectos práticos da implementação do sistema, detalhando as tecnologias específicas utilizadas, como hardware, software e protocolos de comunicação, que garantem a funcionalidade, conectividade e integração entre os componentes. No desenvolvimento do protótipo de controle de acesso e frequência para o Instituto Apontar, a visão de tecnologia detalha a escolha e integração das tecnologias utilizadas, considerando aspectos como eficiência, segurança e compatibilidade com os requisitos do sistema. Abaixo, os componentes principais do protótipo são apresentados conforme sua função tecnológica:
+
+#### 1. Dispositivos Físicos
+- **ESP32-WROOM-32U**: O microcontrolador principal é responsável por realizar o processamento de dados localmente, se conectar à rede Wi-Fi e gerenciar a comunicação com sensores, atuadores e o Broker MQTT. Suas interfaces UART, I2C e SPI permitem a conexão com os sensores biométricos, RFID e teclado matricial.
+- **Sensor Biométrico DY50**: Utiliza comunicação UART para capturar e autenticar impressões digitais com alta precisão, funcionando como um método de autenticação de alta segurança.
+- **Leitor RFID MFRC522**: Emprega comunicação SPI para leitura de tags RFID. Permite autenticação sem contato, operando em 13,56 MHz com distância de leitura de até 5 cm.
+- **Teclado Matricial 4x4**: Interface de entrada configurada em matriz, conectada ao ESP32 por comunicação digital, para coleta de senhas numéricas.
+- **Display LCD 16x2 com Backlight Azul**: Utiliza protocolo I2C para comunicação eficiente com o ESP32, exibindo mensagens informativas ao usuário.
+- **Relé 1 Canal 5V**: Atua como um interruptor eletromecânico controlado pelo ESP32 para liberar a corrente que aciona a fechadura solenoide.
+- **Fechadura Solenoide**: Dispositivo eletromecânico que bloqueia ou libera o acesso físico ao ambiente controlado, operado indiretamente pelo relé.
+- **Buzzer e LED Verde**: Indicadores sonoro e visual para feedback do sistema, controlados diretamente pelo ESP32.
+
+#### 2. Comunicação e Rede
+- **Broker MQTT (HiveMQ)**: Responsável por gerenciar a troca de mensagens entre o ESP32 e a aplicação web. Utiliza o protocolo MQTT, que garante comunicação eficiente e em tempo real, essencial para a operação do sistema distribuído.
+- **Conexão Wi-Fi**: A comunicação sem fio entre o ESP32 e o Broker MQTT é estabelecida via rede local, utilizando o padrão IEEE 802.11 (Wi-Fi), permitindo integração com a aplicação web e banco de dados.
+
+#### 3. Aplicação Web
+- **Front-End (React e Tailwind)**: React é utilizado para desenvolver uma interface de usuário dinâmica e responsiva. Tailwind CSS adiciona estilização consistente, facilitando a interação com os dados do sistema, como logs de acesso e status de dispositivos.
+- **Back-End (Node.js e JavaScript)**: Gerencia a lógica de negócios do sistema, atuando como intermediário entre o banco de dados e o Broker MQTT. Permite integração eficiente dos dados coletados pelo ESP32.
+- **Banco de Dados (Supabase)**: Armazena informações críticas, como logs de autenticação, permissões de usuários e configurações do sistema, utilizando a infraestrutura do PostgreSQL.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Sendo assim, a arquitetura do sistema combina tecnologias de hardware e software de forma integrada, utilizando o **ESP32** como unidade de controle central, conectado a dispositivos periféricos (sensores, atuadores e interfaces de entrada/saída). Enquanto, o protocolo MQTT centraliza a troca de informações entre os dispositivos físicos e a aplicação web, garantindo baixa latência e comunicação segura. Por fim, o banco de dados Supabase garante armazenamento confiável e acesso rápido às informações, enquanto o front-end permite monitoramento e gestão do sistema.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -1937,23 +1963,305 @@ A segurança do sistema é garantida por meio dos seguintes aspectos:
 
 ### 3.3.5. Arquitetura do Protótipo
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.google.com/drive/folders/151T7CNZkSD1MPyL0Fgu4aZv9iv5QVg_f
 
-_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de protótipo refere-se à estrutura de um sistema em desenvolvimento, detalhando seus componentes principais, suas interações e o fluxo de informações entre eles. Essa arquitetura serve como um modelo preliminar que orienta o design e a implementação do sistema, permitindo a visualização e avaliação de suas funcionalidades antes da construção final. No contexto de desenvolvimento de produtos e sistemas, a prototipagem é a etapa que possibilita a validação de conceitos, a identificação de possíveis falhas e a realização de ajustes necessários, garantindo que o produto final atenda às expectativas dos usuários e aos requisitos do projeto. 
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, no desenvolvimento do protótipo para o sistema de controle de acesso e frequência do Instituto Apontar, a arquitetura foi feita para integrar diversos componentes de hardware e software, como microcontroladores, sensores biométricos, leitores RFID, interfaces de usuário e sistemas de comunicação, todos interconectados para fornecer uma solução funcional e eficiente. A elaboração dessa arquitetura envolveu uma seleção de tecnologias compatíveis e a definição das interações entre os componentes, assegurando que o sistema atenda aos requisitos de desempenho, segurança e usabilidade estabelecidos pelo projeto, conforme consta abaixo. 
 
-| **Componente** | **Descrição** | **Tipo** | 
-|-------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+<div align="center">
+  
+  <sup>Figura X - Arquitetura do Protótipo<sup>
+  
+  <img src="../assets/EsquemaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura apresentada no diagrama consiste em uma estrutura que integra componentes físicos, comunicação via rede e uma aplicação web para oferecer um sistema completo de controle de acesso e frequência. A seguir, cada camada da arquitetura é detalhada:
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Componentes Físico<sup>
+  
+  <img src="../assets/DispositivoFisicoPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Na camada do dispositivo físico são apresentados os seguintes componentes:
+
+**1. Leitor RFID (MFRC522)**
+
+- **Descrição**: Módulo de leitura e escrita RFID que opera na frequência de 13,56 MHz. Permite autenticação por meio de cartões ou etiquetas RFID, sendo um método alternativo de validação de usuários.
+- **Função**: Captura informações de identificação de tags RFID, validando o acesso de usuários cadastrados no sistema.
+- **Especificações Técnicas**:
+  - Interface: Comunicação SPI.
+  - Tensão de operação: 3.3V.
+  - Distância de leitura: 0 a 5 cm.
+
+
+**2. Sensor Leitor Biométrico DY50**
+- **Descrição**: Sensor de impressões digitais que permite captura, armazenamento e autenticação biométrica. Utiliza comunicação serial para envio e recebimento de dados.
+- **Função**: Autenticação de usuários por meio da análise e validação de impressões digitais.
+- **Especificações Técnicas**:
+  - Interface: UART (Serial).
+  - Taxa de transmissão: 57600 bps.
+  - Tensão de operação: 3.3V ou 5V.
+  - Tempo de reconhecimento: < 1 segundo.
+
+
+**3. ESP32-WROOM-32U**
+- **Descrição**: Microcontrolador com Wi-Fi e Bluetooth integrados. Possui alta capacidade de processamento e suporte a vários protocolos de comunicação.
+- **Função**: Processamento de dados, comunicação com sensores e atuadores, e integração com o Broker MQTT.
+- **Especificações Técnicas**:
+  - CPU: Dual-core Tensilica LX6, até 240 MHz.
+  - Memória: 520 KB SRAM.
+  - Comunicação: UART, SPI, I2C, Wi-Fi (802.11 b/g/n).
+  - Tensão de operação: 3.3V.
+
+
+**4. Módulo Expansor de Portas I2C (PCF8574)**
+
+- **Descrição**: Módulo expansor de portas que utiliza o protocolo I2C para comunicação, permite aumentar o número de entradas/saídas digitais disponíveis em microcontroladores, como o ESP32, de maneira eficiente. Nesse projeto ele está sendo utilizado para conectar o teclado matricial ao microcontrolador.
+- **Função**: Facilita a conexão do teclado matricial ao ESP32 ao reduzir a quantidade de pinos necessários, convertendo os sinais do teclado para o barramento I2C, economizando recursos no microcontrolador.
+- **Especificações Técnicas**:
+  - Interface: Comunicação I2C.
+  - Endereço I2C: Configurável (0x20 a 0x27, dependendo do estado dos pinos A0, A1 e A2).
+  - Tensão de operação: 2.5V a 6V.
+  - Quantidade de portas: 8 portas digitais configuráveis como entrada ou saída.
+  - Corrente máxima por porta: 25 mA.
+  - Alta confiabilidade para comunicação de periféricos.
+
+
+**5. Trava Solenoide**
+- **Descrição**: Dispositivo eletromecânico que bloqueia ou libera portas ao receber um sinal elétrico.
+- **Função**: Permite ou nega o acesso físico ao espaço controlado.
+- **Especificações Técnicas**:
+  - Tensão de operação: 12V.
+  - Corrente de operação: 300 mA.
+
+
+**6. Relé 1 Canal 5V**
+- **Descrição**: Componente eletromecânico que funciona como um interruptor controlado eletricamente, permitindo o controle de dispositivos de alta corrente por sinais de baixa corrente.
+- **Função**: Aciona a trava solenoide sob o comando do ESP32.
+- **Especificações Técnicas**:
+  - Tensão de acionamento: 5V.
+  - Capacidade de corrente: Até 10A.
+
+
+**7. Buzzer 12mm 5V Ativo Contínuo**
+- **Descrição**: Dispositivo sonoro utilizado para alertas e notificações.
+- **Função**: Emite sons para indicar eventos, como autenticação negada ou erro.
+- **Especificações Técnicas**:
+  - Tensão de operação: 5V.
+  - Frequência: ~3 kHz.
+
+
+**8. LED Verde Difuso 5mm**
+- **Descrição**: LED indicador que exibe estados do sistema, como autenticação bem-sucedida.
+- **Função**: Feedback visual para usuários.
+- **Especificações Técnicas**:
+  - Tensão de operação: 2.1V.
+  - Corrente máxima: 20 mA.
+
+
+**9. Teclado Matricial Membrana 4x4**
+- **Descrição**: Interface de entrada com 16 teclas configuradas em uma matriz de 4 linhas e 4 colunas.
+- **Função**: Permite inserção de senhas numéricas para autenticação.
+- **Especificações Técnicas**:
+  - Tensão de operação: 3.3V a 5V.
+  - Tipo de conexão: 8 pinos para linhas e colunas.
+
+
+**10. Display LCD 16x2 com Backlight Azul**
+- **Descrição**: Tela de 16 colunas e 2 linhas para exibição de mensagens e informações de status.
+- **Função**: Exibe mensagens como "Acesso Permitido" ou "Erro na Autenticação".
+- **Especificações Técnicas**:
+  - Interface: I2C.
+  - Endereço padrão: 0x27.
+  - Tensão de operação: 5V.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Em relação à coleta ou exibição de dados, cada um desses componentes apresentam uma função, conforme apresentado na tabela a seguir.
+
+
+| **Sensor/Dispositivo**         | **Tipo de Informação Coletada/Exibida**                                                                                  | **Descrição**                                                                                                                                                          |
+|--------------------------------|------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Leitor RFID (MFRC522)**      | Código único do cartão RFID                                                                                      | Captura e valida o identificador único (UID) de cartões ou tags RFID, usado para autenticar usuários previamente cadastrados.                                        |
+| **Sensor Biométrico DY50**     | Impressão digital                                                                                               | Coleta e processa os dados de impressão digital do usuário, verificando se correspondem às digitais registradas no banco de dados.                                  |
+| **Teclado Matricial 4x4**      | Entrada de senha numérica                                                                                        | Registra a sequência numérica digitada pelo usuário, que será comparada à senha cadastrada no sistema para autenticação.                                            |
+| **Módulo Expansor de Portas I2C (PCF8574)** | Estado das teclas pressionadas em um teclado matricial | Facilita a conexão de teclados matriciais ao ESP32, convertendo os sinais do teclado para comunicação I2C, economizando pinos no microcontrolador. |
+| **Relé 1 Canal 5V**            | Estado de ativação                                                                                              | Determina se o circuito da fechadura elétrica deve ser ativado ou desativado, coletando o comando enviado pelo ESP32.                                               |
+| **Display LCD 16x2**           | Mensagens de status                                                                                             | Não coleta dados, mas exibe informações como feedback de status ("Acesso Permitido", "Senha Inválida"), orientando o usuário durante o processo de autenticação.    |
+| **Buzzer 12mm 5V Ativo**       | Feedback sonoro                                                                                                 | Não coleta dados, mas emite sinais sonoros que indicam o resultado da autenticação ou erros no sistema.                                                             |
+| **Trava Solenoide**            | Estado da porta                                                                                                 | Não coleta dados diretamente, mas recebe comandos para liberar ou bloquear o acesso com base no status de autenticação.                                            |
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  
+  <img src="../assets/comunicacaoRedePrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Enquanto na camada de Comunicação e Rede estão presentes os seguintes componentes, conforme consta na imagem acima.
+
+**1. Broker MQTT (Hive MQ)**
+- **Descrição**: Servidor MQTT responsável por gerenciar as mensagens publicadas e subscritas no sistema.
+- **Função**: Centraliza a comunicação entre o ESP32 e os sistemas externos, como a aplicação web.
+- **Especificações Técnicas**:
+  - Protocolo: MQTT 3.1.1.
+  - Segurança: Suporte a TLS e autenticação.
+
+**2. Conexão Wi-Fi**
+- **Descrição**: Rede de comunicação sem fio utilizada pelo ESP32 para conexão ao Broker MQTT e ao Supabase.
+- **Função**: Permite a comunicação entre o hardware e a aplicação web em tempo real.
+
+
+<div align="center">
+  
+  <sup>Figura X - Camadas da Aplicação Web<sup>
+  
+  <img src="../assets/aplicacaoWebPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada apresenta as seguintes tecnologias da Aplicação Web:
+
+**1. Front-End**
+- **React**:
+  - **Descrição**: Biblioteca JavaScript para construção de interfaces dinâmicas e responsivas.
+  - **Função**: Interface gráfica para monitorar dados e gerenciar usuários.
+- **Tailwind CSS**:
+  - **Descrição**: Framework CSS utilitário para estilização do front-end.
+  - **Função**: Fornece design visual consistente e moderno.
+
+
+**2. Back-End**
+- **JavaScript e NodeJS**:
+  - **Descrição**: Linguagens e runtime utilizadas para criar APIs e lógica de integração com o banco de dados e o MQTT.
+  - **Função**: Processamento de dados e comunicação com o hardware.
+
+
+**3. Banco de Dados**
+- **Supabase**:
+  - **Descrição**: Plataforma de banco de dados baseada em PostgreSQL com suporte a autenticação e armazenamento em tempo real.
+  - **Função**: Armazena registros de acesso, configurações do sis
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Todos os componentes e tecnologias descritas anteriormente se conectam de duas maneiras, sendo uma conexão por fio ou sem fio, a partir disso é possível estabelecer um fluxo de informações entre cada um dos componentes descritos, e visando entender como se dá essa conexão foi produzido o seguinte diagrama de blocos.
+
+<div align="center">
+  
+  <sup>Figura X - Diagrama de Conexões<sup>
+  
+  <img src="../assets/DiagramaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
+
+| **Item**| **Descrição da Função**| **Tipo**|
+|---------|------------------------|---------|
+| **Sensor Biométrico DY50**       | Captura impressões digitais dos usuários e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.  | Componente - Entrada                 |
+| **Leitor RFID (MFRC522)**        | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial (4x4)**      | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+|**Módulo Expansor de Portas I2C (PCF8574)** | Facilita a conexão do teclado matricial com o ESP32, por meio de uma conexão I2C, diminuindo a quantidade de portas utilizadas pelo microcontrolador. | Componente - Entrada | 
+| **Display LCD (16x2)**           | Exibe mensagens informativas, como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**                      | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer (5V)**                  | Emite sinais sonoros para alertar o usuário sobre eventos, como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé 1 Canal (5V)**            | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide**          | Dispositivo eletromecânico que bloqueia ou libera o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **ESP32**                        | Microcontrolador principal que gerencia a comunicação entre sensores, atuadores e a rede. Também processa dados de autenticação e realiza a integração com o Broker MQTT para envio e recebimento de informações.                                                                          | Componente - Central                 |
+| **Roteador Wi-Fi**               | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**                  | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Componente - Comunicação             |
+| **Front-End**                    | Interface web desenvolvida com React e Tailwind, permitindo que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                  | Componente - Interface               |
+| **API**                          | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end                |
+| **Banco de Dados**               | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento           |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
+
+| **Conexão**  | **Descrição da Função**   | **Tipo**   |
+|--------------|---------------------------|------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      | 
+| **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                      | Conexão com fio                      |
+| **METM-CF**                      | Comunicação via fio entre o Teclado Matricial e o módulo expansor de porta | Conexão com fio    |
+| **PME-CF**  | Comunicação via fio entre o ESP32 e o módulo expansor de porta, utilizando uma comunicação I2C | Conexão com fio    |
+| **PLCD-CF**| Comunicação via fio entre o ESP32 e o módulo expansor de portas, que está conectado ao teclado matricial, visando diminuir a quantida de fios utilizados  | Conexão com fio  |
+| **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                          | Conexão com fio                      |
+| **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos, como erros ou autenticações bem-sucedidas.                                                      | Conexão com fio                      |
+| **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                 | Conexão com fio                      |
+| **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação bem-sucedida.                                                                    | Conexão com fio                      |
+| **PR-SF**                      | Conexão sem fio entre o ESP32 e o Roteador Wi-Fi, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                               | Conexão sem fio                      |
+| **RBR-SF**  | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.    | Conexão sem fio  |
+| **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                      | Conexão sem fio                      |
+| **APIFE-SF**                     | Comunicação sem fio entre a API e o Front-End, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                               | Conexão sem fio                      |
+| **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                              | Conexão sem fio                      |
+| **FEDP-SF**                      | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem logs e interajam com o sistema remotamente.                                                     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+Além disso, cada um dos componentes descritos anteriormente, se conectam no ESP32 por meio de uma conexão com fio, sendo assim as portas em que cada componente se conecta são:
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição dos Componentes conectados ao ESP32 </sub>
+
+| Componente      | Portas ESP                  |
+|------------------|-----------------------------|
+| **Relé**        | 14 (CI)                     |
+| **RFID**        |                             |
+| - SS            | 5                           |
+| - RST           | 4                           |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19                          |
+| - Alimentação   | 3.3 V                       |
+| **Micro SD**    |                             |
+| - CS            | 15                          |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19 (com resistor de 330 Ω) |
+| - Alimentação   | 5 V                         |
+| **Biometria**   |                             |
+| - RX            | 17                          |
+| - TX            | 16                          |
+| - Alimentação   | 3.3 V                       |
+| **LCD**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 5 V                         |
+| **I2C**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 3.3 V                       |
+| **LED Verde**   | 25                          |
+| **LED Vermelho**| 26                          |
+| **Buzzer**      | 27                          |
+| **LDR**         | 33                          |
+| **Botão 1**     | 35                          |
+| **Botão 2**     | 34                          |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando a arquitetura apresentada para implementar um sistema robusto de controle de acesso e frequência, é possível identificar a integração entre os dispositivos físicos, como sensores biométricos, leitores RFID, teclado matricial, e os atuadores, como o relé e a fechadura solenoide. Além do uso de comunicação via MQTT, em conjunto com um front-end desenvolvido em React e Tailwind, possibilitando um gerenciamento centralizado e monitoramento remoto, garantindo escalabilidade e flexibilidade.
 
 ### 3.3.6. Arquitetura Refinada da Solução	
 

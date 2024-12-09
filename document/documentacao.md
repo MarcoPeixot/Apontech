@@ -3494,7 +3494,7 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 
 <div align="center">
 <sub>Figura X - Protótipo Sprint 4</sub>
-<img src="" width="100%">
+<img src="..\assets\prototipo04.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 

@@ -3536,7 +3536,15 @@ src/
 
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Barras (BarChart):
 
-[foto]
+<div align="center">
+
+<sub>Figura X - Gráfico de Barras</sub>
+
+<img src="../assets/grafico_barra.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
 Este gráfico apresenta a quantidade de pessoas que entraram no instituto em cada dia útil da semana (Segunda a Sábado). Ele ajuda a entender como as entradas estão distribuídas ao longo da semana.
@@ -3556,9 +3564,9 @@ Identificar padrões e dias de maior movimento no instituto.
 
 <div align="center">
 
-<sub>Figura X - Protocolo MQTT</sub>
+<sub>Figura X - Gráfico de Linhas</sub>
 
-<img src="../assets/" width="100%">
+<img src="../assets/grafico_linha.jpg" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 
@@ -3590,9 +3598,9 @@ Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biom
 
 <div align="center">
 
-<sub>Figura X - Protocolo MQTT</sub>
+<sub>Figura X - Gráfico Pizza</sub>
 
-<img src="../assets/" width="100%">
+<img src="../assets/grafico_pizza.jpg" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 

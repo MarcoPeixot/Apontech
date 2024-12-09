@@ -6,8 +6,8 @@ export const conectarClienteMQTT = (setClient, setIsConnected, setReceivedMessag
     clientId: "clientId-12345", // Substitua por um ID único
     username: "GustavoBrabo", // Substitua pelo seu username do HiveMQ
     password: "Astalavista123", // Substitua pela sua senha do HiveMQ
-    clean: true, // Sessão limpa
-    keepalive: 60, // Tempo de keepalive (60 segundos)
+    clean: true,
+    keepalive: 60,
   });
 
   mqttClient.on("connect", () => {
@@ -28,14 +28,10 @@ export const conectarClienteMQTT = (setClient, setIsConnected, setReceivedMessag
     console.error("Erro na conexão MQTT:", err);
   });
 
-  // Define o cliente MQTT no estado
   setClient(mqttClient);
-
-  // Retorna o cliente para ser usado externamente
   return mqttClient;
 };
 
-// Publica uma mensagem em um tópico
 export const publicarMensagem = (client, topic, message) => {
   if (client) {
     client.publish(topic, message);
@@ -45,7 +41,6 @@ export const publicarMensagem = (client, topic, message) => {
   }
 };
 
-// Inscreve-se em um tópico
 export const inscreverNoTopico = (client, topic) => {
   if (client) {
     client.subscribe(topic, (err) => {

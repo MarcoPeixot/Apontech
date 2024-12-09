@@ -14,7 +14,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[1.3. Justificativa](#13-justificativa)<br>
 
 
-[2. Metodologia](#2-metodologia)
+[2. Metodologia](#2-metodologia)<br>
+&nbsp;&nbsp;&nbsp;&nbsp; [2.1. Visão de Tecnologia na Metodologia RM-ODP](#21-visão-de-tecnologia-na-metodologia-rm-odp)
 
 [3. Desenvolvimento e Resultados](#3-desenvolvimento-e-resultados)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[3.1. Domínio de Fundamentos de Negócio](#31-domínio-de-fundamentos-de-negócio)<br>
@@ -66,6 +67,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3.1. Casos de Teste](#3431-casos-de-teste)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4. Protótipo Físico do Projeto (online)](#344-protótipo-físico-do-projeto-online)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5. Protótipo Final do Projeto](#345-protótipo-final-do-projeto)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.6. Teste de Usabilidade](#346-testes-de-usabilidade)<br>
 
 [4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
 
@@ -184,7 +186,32 @@
 
 4. Implementation and Generation (Implementação e Geração): A visão Tecnológica é o último estágio, onde se escolhem as tecnologias e ferramentas específicas para transformar o design em um sistema funcional.
 
-&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação. Essa abordagem permite uma modelagem mais estruturada e detalhada, garantindo que o sistema atenda aos requisitos dos usuários, mantenha a interoperabilidade, seja flexível para adaptações futuras e respeite padrões de segurança.
+&nbsp;&nbsp;&nbsp;&nbsp; Por meio disso é possível concluir que o RM-ODP fornece uma estrutura organizada para o desenvolvimento de sistemas distribuídos ao dividir o processo em cinco visões arquiteturais, no qual cada visão aborda uma dimensão específica do sistema, desde a definição dos objetivos de negócio até a seleção das tecnologias que serão usadas na implementação, conforme descrito na seção abaixo.
+
+### 2.1. Visão de Tecnologia na Metodologia RM-ODP
+
+&nbsp;&nbsp;&nbsp;&nbsp; Conforme apresentado, a visão de tecnologia na metodologia RM-ODP foca nos aspectos práticos da implementação do sistema, detalhando as tecnologias específicas utilizadas, como hardware, software e protocolos de comunicação, que garantem a funcionalidade, conectividade e integração entre os componentes. No desenvolvimento do protótipo de controle de acesso e frequência para o Instituto Apontar, a visão de tecnologia detalha a escolha e integração das tecnologias utilizadas, considerando aspectos como eficiência, segurança e compatibilidade com os requisitos do sistema. Abaixo, os componentes principais do protótipo são apresentados conforme sua função tecnológica:
+
+#### 1. Dispositivos Físicos
+- **ESP32-WROOM-32U**: O microcontrolador principal é responsável por realizar o processamento de dados localmente, se conectar à rede Wi-Fi e gerenciar a comunicação com sensores, atuadores e o Broker MQTT. Suas interfaces UART, I2C e SPI permitem a conexão com os sensores biométricos, RFID e teclado matricial.
+- **Sensor Biométrico DY50**: Utiliza comunicação UART para capturar e autenticar impressões digitais com alta precisão, funcionando como um método de autenticação de alta segurança.
+- **Leitor RFID MFRC522**: Emprega comunicação SPI para leitura de tags RFID. Permite autenticação sem contato, operando em 13,56 MHz com distância de leitura de até 5 cm.
+- **Teclado Matricial 4x4**: Interface de entrada configurada em matriz, conectada ao ESP32 por comunicação digital, para coleta de senhas numéricas.
+- **Display LCD 16x2 com Backlight Azul**: Utiliza protocolo I2C para comunicação eficiente com o ESP32, exibindo mensagens informativas ao usuário.
+- **Relé 1 Canal 5V**: Atua como um interruptor eletromecânico controlado pelo ESP32 para liberar a corrente que aciona a fechadura solenoide.
+- **Fechadura Solenoide**: Dispositivo eletromecânico que bloqueia ou libera o acesso físico ao ambiente controlado, operado indiretamente pelo relé.
+- **Buzzer e LED Verde**: Indicadores sonoro e visual para feedback do sistema, controlados diretamente pelo ESP32.
+
+#### 2. Comunicação e Rede
+- **Broker MQTT (HiveMQ)**: Responsável por gerenciar a troca de mensagens entre o ESP32 e a aplicação web. Utiliza o protocolo MQTT, que garante comunicação eficiente e em tempo real, essencial para a operação do sistema distribuído.
+- **Conexão Wi-Fi**: A comunicação sem fio entre o ESP32 e o Broker MQTT é estabelecida via rede local, utilizando o padrão IEEE 802.11 (Wi-Fi), permitindo integração com a aplicação web e banco de dados.
+
+#### 3. Aplicação Web
+- **Front-End (React e Tailwind)**: React é utilizado para desenvolver uma interface de usuário dinâmica e responsiva. Tailwind CSS adiciona estilização consistente, facilitando a interação com os dados do sistema, como logs de acesso e status de dispositivos.
+- **Back-End (Node.js e JavaScript)**: Gerencia a lógica de negócios do sistema, atuando como intermediário entre o banco de dados e o Broker MQTT. Permite integração eficiente dos dados coletados pelo ESP32.
+- **Banco de Dados (Supabase)**: Armazena informações críticas, como logs de autenticação, permissões de usuários e configurações do sistema, utilizando a infraestrutura do PostgreSQL.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Sendo assim, a arquitetura do sistema combina tecnologias de hardware e software de forma integrada, utilizando o **ESP32** como unidade de controle central, conectado a dispositivos periféricos (sensores, atuadores e interfaces de entrada/saída). Enquanto, o protocolo MQTT centraliza a troca de informações entre os dispositivos físicos e a aplicação web, garantindo baixa latência e comunicação segura. Por fim, o banco de dados Supabase garante armazenamento confiável e acesso rápido às informações, enquanto o front-end permite monitoramento e gestão do sistema.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -699,21 +726,25 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 | **Categorias**           | **Quantidades** | **Referências dos Componentes na PCI** | **Códigos dos Componentes (Fabricante)** |
 |--------------------------|-----------------|----------------------------------------|-----------------------------------------|
-| **Microcontroladores**    | 1               | Placa de Arduino Uno                  | ATMEGA328P                              |
 | **Microcontroladores**    | 1               | ESP32                                 | ESP32-WROOM-32U                         |
 | **Antenas**               | 1               | Antena                                | 433MHz 3dbi + Cabo Pigtail UFL/IPX4     |
-| **Displays**              | 1               | Arduino Display LCD                   | LCD 16x2                                |
+| **Displays**              | 1               | Display LCD                           | LCD 16x2                                |
+| **Módulos**               | 1               | Módulo I2C para display LCD           | Módulo I2C para display LCD             |
+| **Entradas**              | 1               | Teclado 4x4                           | Teclado Matricial 4x4                   |
+| **Módulos**               | 1               | Módulo I2C para Teclado 4x4           | Módulo I2C 8 bit PCF8574                |
 | **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Sensores**              | 1               | Sensor LDR                            | Sensor Fotoresistor LDR 5mm             |
 | **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
 | **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
 | **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
 | **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
 | **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
-| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
-| **Resistores**            | 4               | Resistor 10K 1/4W                     | Resistor 10K                            |
-| **Resistores**            | 4               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
-| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
-| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+| **Cabos**                 | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Cabos**                 | 30              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Resistores**            | 2               | Resistor 10K 1/4W                     | Resistor 10K                            |
+| **Resistores**            | 3               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
+| **Atuadores**             | 1               | Fechadura Solenoide                   | Trava Elétrica Solenóide 12V            |
+| **Circuitos**             | 1               | Circuito Integrado                    | CMOS 4060                               |
 
 <sub>Fonte: material produzido pelos autores (2024)</sub>
 </div>
@@ -721,10 +752,8 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 &nbsp;&nbsp;&nbsp;&nbsp; A partir dessa tabela, é possível verificar os seguintes componentes do projeto:
 
-1. **Microcontroladores**
-- **Placa de Arduino Uno (ATMEGA328P)**: Responsável por controlar os outros componentes eletrônicos e sensores. Sendo que, o microcontrolador ATMEGA328P oferece recursos de processamento para gerenciar a leitura dos dados biométricos e a interface com outros dispositivos.
-  
-- **ESP32-WROOM-32U**: Um microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
+1. **Microcontroladores**  
+- **ESP32-WROOM-32U**: Responsável por controlar os outros componentes eletrônicos e sensores. Microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
 
 2. **Antenas**
 - **Antena 433MHz 3dbi com Cabo Pigtail UFL/IPX4**: Utilizada para comunicação sem fio em frequências de 433MHz, permitindo que os dados sejam enviados entre o dispositivo e o servidor de controle de acesso.
@@ -732,34 +761,46 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 3. **Displays**
 - **Arduino Display LCD 16x2**: Um display que permite exibir informações sobre o status do sistema, como indicações de acesso autorizado, tempo de resposta ou erro no processo de leitura biométrica.
 
-4. **Sensores Biométricos**
+4. **Entradas**
+- **Teclado 4x4**: Teclado matricial de 16 botões, permite a entrada de senhas para acesso de pessoas não cadastradas que precisem entrar no instituto ou que por alguma necessidade não possam utilizar os outros modos de acesso.
+
+4. **Módulos I2C**
+- **Módulo I2C para Display LCD**: Módulo I2C que permite redução do uso de pinos do LCD, requerindo apenas dois pinos para comunicar-se com o microcontrolador.
+
+- **Módulo I2C para Teclado 4x4**: Módulo I2C que permite redução do uso de pinos do teclado matricial, requerindo apenas dois pinos para comunicar-se com o microcontrolador, e esses pinos podendo ser os mesmos do que o do LCD.
+
+5. **Sensores**
 - **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
 
-5. **Relés e Atuadores**
+- **Sensor LDR**: Sensor capaz de retornar dados analógicos sobre a atual luminosidade recebida por ele.
+
+6. **Relés e Atuadores**
 - **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
 
 - **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
 
-6. **Indicadores Visuais**
+- **Fechadura Solenóide**: Fechadura afetada pelo relé que irá abrir e fechar de acordo com o acesso realizado.
+
+7. **Indicadores Visuais**
 - **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
 
 - **LED Difuso 5mm Verde**: Indica o sucesso na leitura da impressão digital e a autorização do acesso. No qual, o LED verde é aceso para confirmar visualmente que o usuário foi identificado corretamente.
 
-7. **Placas de Montagem**
+8. **Placas de Montagem**
 - **Protoboard 830 Pontos**: Utilizado para montagem e testes dos circuitos sem a necessidade de soldagem. 
 
-8. **Cabos**
+9. **Cabos**
 - **Cabo USB para Micro USB**: Utilizado para fornecer energia ao microcontrolador ESP32 e também para comunicação com o Arduino.
 
 - **Cabos Jumper Macho x Macho 20 cm**: Usados para conectar os diferentes componentes na protoboard, facilitando o design do sistema e a interconexão entre o microcontrolador, sensores e atuadores.
 
-9. **Resistores**
+10. **Resistores**
 - **Resistor 10K 1/4W**: Usado em circuitos para controlar os níveis de tensão em sinais digitais, garantindo que os sinais de entrada e saída sejam lidos corretamente.
 
 - **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
 
-10. **Capacitores**
-- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+11. **Circuitos**
+- **Circuito Integrado CMOS 4060**: Divide sinais elétricos e controla temporizações em circuitos eletrônicos. Usado para regular o circuito do relé.
 
 **Conclusão**
 
@@ -1936,23 +1977,305 @@ A segurança do sistema é garantida por meio dos seguintes aspectos:
 
 ### 3.3.5. Arquitetura do Protótipo
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.google.com/drive/folders/151T7CNZkSD1MPyL0Fgu4aZv9iv5QVg_f
 
-_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de protótipo refere-se à estrutura de um sistema em desenvolvimento, detalhando seus componentes principais, suas interações e o fluxo de informações entre eles. Essa arquitetura serve como um modelo preliminar que orienta o design e a implementação do sistema, permitindo a visualização e avaliação de suas funcionalidades antes da construção final. No contexto de desenvolvimento de produtos e sistemas, a prototipagem é a etapa que possibilita a validação de conceitos, a identificação de possíveis falhas e a realização de ajustes necessários, garantindo que o produto final atenda às expectativas dos usuários e aos requisitos do projeto. 
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sendo assim, no desenvolvimento do protótipo para o sistema de controle de acesso e frequência do Instituto Apontar, a arquitetura foi feita para integrar diversos componentes de hardware e software, como microcontroladores, sensores biométricos, leitores RFID, interfaces de usuário e sistemas de comunicação, todos interconectados para fornecer uma solução funcional e eficiente. A elaboração dessa arquitetura envolveu uma seleção de tecnologias compatíveis e a definição das interações entre os componentes, assegurando que o sistema atenda aos requisitos de desempenho, segurança e usabilidade estabelecidos pelo projeto, conforme consta abaixo. 
 
-| **Componente** | **Descrição** | **Tipo** | 
-|-------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+<div align="center">
+  
+  <sup>Figura X - Arquitetura do Protótipo<sup>
+  
+  <img src="../assets/EsquemaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura apresentada no diagrama consiste em uma estrutura que integra componentes físicos, comunicação via rede e uma aplicação web para oferecer um sistema completo de controle de acesso e frequência. A seguir, cada camada da arquitetura é detalhada:
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Componentes Físico<sup>
+  
+  <img src="../assets/DispositivoFisicoPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Na camada do dispositivo físico são apresentados os seguintes componentes:
+
+**1. Leitor RFID (MFRC522)**
+
+- **Descrição**: Módulo de leitura e escrita RFID que opera na frequência de 13,56 MHz. Permite autenticação por meio de cartões ou etiquetas RFID, sendo um método alternativo de validação de usuários.
+- **Função**: Captura informações de identificação de tags RFID, validando o acesso de usuários cadastrados no sistema.
+- **Especificações Técnicas**:
+  - Interface: Comunicação SPI.
+  - Tensão de operação: 3.3V.
+  - Distância de leitura: 0 a 5 cm.
+
+
+**2. Sensor Leitor Biométrico DY50**
+- **Descrição**: Sensor de impressões digitais que permite captura, armazenamento e autenticação biométrica. Utiliza comunicação serial para envio e recebimento de dados.
+- **Função**: Autenticação de usuários por meio da análise e validação de impressões digitais.
+- **Especificações Técnicas**:
+  - Interface: UART (Serial).
+  - Taxa de transmissão: 57600 bps.
+  - Tensão de operação: 3.3V ou 5V.
+  - Tempo de reconhecimento: < 1 segundo.
+
+
+**3. ESP32-WROOM-32U**
+- **Descrição**: Microcontrolador com Wi-Fi e Bluetooth integrados. Possui alta capacidade de processamento e suporte a vários protocolos de comunicação.
+- **Função**: Processamento de dados, comunicação com sensores e atuadores, e integração com o Broker MQTT.
+- **Especificações Técnicas**:
+  - CPU: Dual-core Tensilica LX6, até 240 MHz.
+  - Memória: 520 KB SRAM.
+  - Comunicação: UART, SPI, I2C, Wi-Fi (802.11 b/g/n).
+  - Tensão de operação: 3.3V.
+
+
+**4. Módulo Expansor de Portas I2C (PCF8574)**
+
+- **Descrição**: Módulo expansor de portas que utiliza o protocolo I2C para comunicação, permite aumentar o número de entradas/saídas digitais disponíveis em microcontroladores, como o ESP32, de maneira eficiente. Nesse projeto ele está sendo utilizado para conectar o teclado matricial ao microcontrolador.
+- **Função**: Facilita a conexão do teclado matricial ao ESP32 ao reduzir a quantidade de pinos necessários, convertendo os sinais do teclado para o barramento I2C, economizando recursos no microcontrolador.
+- **Especificações Técnicas**:
+  - Interface: Comunicação I2C.
+  - Endereço I2C: Configurável (0x20 a 0x27, dependendo do estado dos pinos A0, A1 e A2).
+  - Tensão de operação: 2.5V a 6V.
+  - Quantidade de portas: 8 portas digitais configuráveis como entrada ou saída.
+  - Corrente máxima por porta: 25 mA.
+  - Alta confiabilidade para comunicação de periféricos.
+
+
+**5. Trava Solenoide**
+- **Descrição**: Dispositivo eletromecânico que bloqueia ou libera portas ao receber um sinal elétrico.
+- **Função**: Permite ou nega o acesso físico ao espaço controlado.
+- **Especificações Técnicas**:
+  - Tensão de operação: 12V.
+  - Corrente de operação: 300 mA.
+
+
+**6. Relé 1 Canal 5V**
+- **Descrição**: Componente eletromecânico que funciona como um interruptor controlado eletricamente, permitindo o controle de dispositivos de alta corrente por sinais de baixa corrente.
+- **Função**: Aciona a trava solenoide sob o comando do ESP32.
+- **Especificações Técnicas**:
+  - Tensão de acionamento: 5V.
+  - Capacidade de corrente: Até 10A.
+
+
+**7. Buzzer 12mm 5V Ativo Contínuo**
+- **Descrição**: Dispositivo sonoro utilizado para alertas e notificações.
+- **Função**: Emite sons para indicar eventos, como autenticação negada ou erro.
+- **Especificações Técnicas**:
+  - Tensão de operação: 5V.
+  - Frequência: ~3 kHz.
+
+
+**8. LED Verde Difuso 5mm**
+- **Descrição**: LED indicador que exibe estados do sistema, como autenticação bem-sucedida.
+- **Função**: Feedback visual para usuários.
+- **Especificações Técnicas**:
+  - Tensão de operação: 2.1V.
+  - Corrente máxima: 20 mA.
+
+
+**9. Teclado Matricial Membrana 4x4**
+- **Descrição**: Interface de entrada com 16 teclas configuradas em uma matriz de 4 linhas e 4 colunas.
+- **Função**: Permite inserção de senhas numéricas para autenticação.
+- **Especificações Técnicas**:
+  - Tensão de operação: 3.3V a 5V.
+  - Tipo de conexão: 8 pinos para linhas e colunas.
+
+
+**10. Display LCD 16x2 com Backlight Azul**
+- **Descrição**: Tela de 16 colunas e 2 linhas para exibição de mensagens e informações de status.
+- **Função**: Exibe mensagens como "Acesso Permitido" ou "Erro na Autenticação".
+- **Especificações Técnicas**:
+  - Interface: I2C.
+  - Endereço padrão: 0x27.
+  - Tensão de operação: 5V.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Em relação à coleta ou exibição de dados, cada um desses componentes apresentam uma função, conforme apresentado na tabela a seguir.
+
+
+| **Sensor/Dispositivo**         | **Tipo de Informação Coletada/Exibida**                                                                                  | **Descrição**                                                                                                                                                          |
+|--------------------------------|------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Leitor RFID (MFRC522)**      | Código único do cartão RFID                                                                                      | Captura e valida o identificador único (UID) de cartões ou tags RFID, usado para autenticar usuários previamente cadastrados.                                        |
+| **Sensor Biométrico DY50**     | Impressão digital                                                                                               | Coleta e processa os dados de impressão digital do usuário, verificando se correspondem às digitais registradas no banco de dados.                                  |
+| **Teclado Matricial 4x4**      | Entrada de senha numérica                                                                                        | Registra a sequência numérica digitada pelo usuário, que será comparada à senha cadastrada no sistema para autenticação.                                            |
+| **Módulo Expansor de Portas I2C (PCF8574)** | Estado das teclas pressionadas em um teclado matricial | Facilita a conexão de teclados matriciais ao ESP32, convertendo os sinais do teclado para comunicação I2C, economizando pinos no microcontrolador. |
+| **Relé 1 Canal 5V**            | Estado de ativação                                                                                              | Determina se o circuito da fechadura elétrica deve ser ativado ou desativado, coletando o comando enviado pelo ESP32.                                               |
+| **Display LCD 16x2**           | Mensagens de status                                                                                             | Não coleta dados, mas exibe informações como feedback de status ("Acesso Permitido", "Senha Inválida"), orientando o usuário durante o processo de autenticação.    |
+| **Buzzer 12mm 5V Ativo**       | Feedback sonoro                                                                                                 | Não coleta dados, mas emite sinais sonoros que indicam o resultado da autenticação ou erros no sistema.                                                             |
+| **Trava Solenoide**            | Estado da porta                                                                                                 | Não coleta dados diretamente, mas recebe comandos para liberar ou bloquear o acesso com base no status de autenticação.                                            |
+
+
+<div align="center">
+  
+  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  
+  <img src="../assets/comunicacaoRedePrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Enquanto na camada de Comunicação e Rede estão presentes os seguintes componentes, conforme consta na imagem acima.
+
+**1. Broker MQTT (Hive MQ)**
+- **Descrição**: Servidor MQTT responsável por gerenciar as mensagens publicadas e subscritas no sistema.
+- **Função**: Centraliza a comunicação entre o ESP32 e os sistemas externos, como a aplicação web.
+- **Especificações Técnicas**:
+  - Protocolo: MQTT 3.1.1.
+  - Segurança: Suporte a TLS e autenticação.
+
+**2. Conexão Wi-Fi**
+- **Descrição**: Rede de comunicação sem fio utilizada pelo ESP32 para conexão ao Broker MQTT e ao Supabase.
+- **Função**: Permite a comunicação entre o hardware e a aplicação web em tempo real.
+
+
+<div align="center">
+  
+  <sup>Figura X - Camadas da Aplicação Web<sup>
+  
+  <img src="../assets/aplicacaoWebPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada apresenta as seguintes tecnologias da Aplicação Web:
+
+**1. Front-End**
+- **React**:
+  - **Descrição**: Biblioteca JavaScript para construção de interfaces dinâmicas e responsivas.
+  - **Função**: Interface gráfica para monitorar dados e gerenciar usuários.
+- **Tailwind CSS**:
+  - **Descrição**: Framework CSS utilitário para estilização do front-end.
+  - **Função**: Fornece design visual consistente e moderno.
+
+
+**2. Back-End**
+- **JavaScript e NodeJS**:
+  - **Descrição**: Linguagens e runtime utilizadas para criar APIs e lógica de integração com o banco de dados e o MQTT.
+  - **Função**: Processamento de dados e comunicação com o hardware.
+
+
+**3. Banco de Dados**
+- **Supabase**:
+  - **Descrição**: Plataforma de banco de dados baseada em PostgreSQL com suporte a autenticação e armazenamento em tempo real.
+  - **Função**: Armazena registros de acesso, configurações do sis
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Todos os componentes e tecnologias descritas anteriormente se conectam de duas maneiras, sendo uma conexão por fio ou sem fio, a partir disso é possível estabelecer um fluxo de informações entre cada um dos componentes descritos, e visando entender como se dá essa conexão foi produzido o seguinte diagrama de blocos.
+
+<div align="center">
+  
+  <sup>Figura X - Diagrama de Conexões<sup>
+  
+  <img src="../assets/DiagramaPrototipo.png" alt="Camadas da Arquitetura">
+  
+  <sup>Fonte: Material produzido pelos autores (2024)<sup>
+
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com os Componentes do Diagrama </sub>
+
+| **Item**| **Descrição da Função**| **Tipo**|
+|---------|------------------------|---------|
+| **Sensor Biométrico DY50**       | Captura impressões digitais dos usuários e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.  | Componente - Entrada                 |
+| **Leitor RFID (MFRC522)**        | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial (4x4)**      | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
+|**Módulo Expansor de Portas I2C (PCF8574)** | Facilita a conexão do teclado matricial com o ESP32, por meio de uma conexão I2C, diminuindo a quantidade de portas utilizadas pelo microcontrolador. | Componente - Entrada | 
+| **Display LCD (16x2)**           | Exibe mensagens informativas, como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**                      | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer (5V)**                  | Emite sinais sonoros para alertar o usuário sobre eventos, como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé 1 Canal (5V)**            | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide**          | Dispositivo eletromecânico que bloqueia ou libera o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **ESP32**                        | Microcontrolador principal que gerencia a comunicação entre sensores, atuadores e a rede. Também processa dados de autenticação e realiza a integração com o Broker MQTT para envio e recebimento de informações.                                                                          | Componente - Central                 |
+| **Roteador Wi-Fi**               | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**                  | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Componente - Comunicação             |
+| **Front-End**                    | Interface web desenvolvida com React e Tailwind, permitindo que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                  | Componente - Interface               |
+| **API**                          | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end                |
+| **Banco de Dados**               | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento           |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição das Conexões da Arquitetura </sub>
+
+| **Conexão**  | **Descrição da Função**   | **Tipo**   |
+|--------------|---------------------------|------------|
+| **PBIO-CF**                      | Comunicação via fio entre o ESP32 e o Sensor Biométrico, permitindo a captura de impressões digitais e envio para validação.                                                                               | Conexão com fio                      | 
+| **PRFID-CF**                     | Comunicação via fio entre o ESP32 e o Leitor RFID, possibilitando a leitura do UID dos cartões e envio das informações para o ESP32.                                                                      | Conexão com fio                      |
+| **METM-CF**                      | Comunicação via fio entre o Teclado Matricial e o módulo expansor de porta | Conexão com fio    |
+| **PME-CF**  | Comunicação via fio entre o ESP32 e o módulo expansor de porta, utilizando uma comunicação I2C | Conexão com fio    |
+| **PLCD-CF**| Comunicação via fio entre o ESP32 e o módulo expansor de portas, que está conectado ao teclado matricial, visando diminuir a quantida de fios utilizados  | Conexão com fio  |
+| **PLED-CF**                      | Comunicação via fio entre o ESP32 e os LEDs RGB, fornecendo feedback visual imediato sobre o status do sistema.                                                                                          | Conexão com fio                      |
+| **PBUZ-CF**                      | Comunicação via fio entre o ESP32 e o Buzzer, possibilitando a emissão de alertas sonoros para eventos, como erros ou autenticações bem-sucedidas.                                                      | Conexão com fio                      |
+| **PRELE-CF**                     | Comunicação via fio entre o ESP32 e o Relé, permitindo o controle de ativação do mecanismo que libera ou bloqueia a fechadura solenoide.                                                                 | Conexão com fio                      |
+| **RFS-CF**                       | Comunicação via fio entre o Relé e a Fechadura Solenoide, permitindo o destravamento físico da porta após autenticação bem-sucedida.                                                                    | Conexão com fio                      |
+| **PR-SF**                      | Conexão sem fio entre o ESP32 e o Roteador Wi-Fi, estabelecendo o envio de dados ao Broker MQTT para processamento remoto.                                                                               | Conexão sem fio                      |
+| **RBR-SF**  | Conexão sem fio entre o Roteador e o Broker MQTT, utilizando o protocolo MQTT para troca de mensagens de forma eficiente e em baixa latência.    | Conexão sem fio  |
+| **BRAPI-SF**                     | Comunicação sem fio entre o Broker MQTT e a API, permitindo o envio de mensagens processadas para o sistema web e banco de dados.                                                                      | Conexão sem fio                      |
+| **APIFE-SF**                     | Comunicação sem fio entre a API e o Front-End, garantindo a interação entre a interface do usuário e os dados do sistema.                                                                               | Conexão sem fio                      |
+| **APIBD-SF**                     | Comunicação sem fio entre a API e o Banco de Dados, permitindo armazenamento e recuperação de informações para auditoria e monitoramento.                                                              | Conexão sem fio                      |
+| **FEDP-SF**                      | Comunicação sem fio entre o Front-End e os dispositivos físicos, permitindo que os usuários visualizem logs e interajam com o sistema remotamente.                                                     | Conexão sem fio                      |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+Além disso, cada um dos componentes descritos anteriormente, se conectam no ESP32 por meio de uma conexão com fio, sendo assim as portas em que cada componente se conecta são:
+
+<div align="center">
+<sub>Tabela Y - Tabela com a Descrição dos Componentes conectados ao ESP32 </sub>
+
+| Componente      | Portas ESP                  |
+|------------------|-----------------------------|
+| **Relé**        | 14 (CI)                     |
+| **RFID**        |                             |
+| - SS            | 5                           |
+| - RST           | 4                           |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19                          |
+| - Alimentação   | 3.3 V                       |
+| **Micro SD**    |                             |
+| - CS            | 15                          |
+| - SCK           | 18                          |
+| - MOSI          | 23                          |
+| - MISO          | 19 (com resistor de 330 Ω) |
+| - Alimentação   | 5 V                         |
+| **Biometria**   |                             |
+| - RX            | 17                          |
+| - TX            | 16                          |
+| - Alimentação   | 3.3 V                       |
+| **LCD**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 5 V                         |
+| **I2C**         |                             |
+| - SDA           | 21                          |
+| - SCL           | 22                          |
+| - Alimentação   | 3.3 V                       |
+| **LED Verde**   | 25                          |
+| **LED Vermelho**| 26                          |
+| **Buzzer**      | 27                          |
+| **LDR**         | 33                          |
+| **Botão 1**     | 35                          |
+| **Botão 2**     | 34                          |
+
+<sup>Fonte: Material produzido pelos autores (2024).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando a arquitetura apresentada para implementar um sistema robusto de controle de acesso e frequência, é possível identificar a integração entre os dispositivos físicos, como sensores biométricos, leitores RFID, teclado matricial, e os atuadores, como o relé e a fechadura solenoide. Além do uso de comunicação via MQTT, em conjunto com um front-end desenvolvido em React e Tailwind, possibilitando um gerenciamento centralizado e monitoramento remoto, garantindo escalabilidade e flexibilidade.
 
 ### 3.3.6. Arquitetura Refinada da Solução	
 
@@ -2481,18 +2804,19 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 #### **Biblioteca: Biometria**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <Adafruit_Fingerprint.h>
 #include <HardwareSerial.h>
 #include "rele.h"
 #include "lcd.h"
+#include "ControlLEDs.h"
 ```
 - **Adafruit_Fingerprint**: Necessária para controlar o sensor de impressão digital, proporcionando funcionalidades para captura e processamento de digitais.
 - **HardwareSerial**: Permite comunicação serial com o sensor de digital, facilitando a transferência de dados de autenticação.
-- **rele.h** e **lcd.h**: Interfaces para controlar o relé (destrancar/trancar) e o display LCD (exibir mensagens de feedback).
+- **rele.h**, **lcd.h** e **ControlLEDs.h**: Interfaces para controlar o relé (destrancar/trancar), o display LCD (exibir mensagens de feedback) e os LEDs.
 
-2. **Configuração do Sensor de Impressão Digital**
+2\. **Configuração do Sensor de Impressão Digital**
 ```cpp
 Adafruit_Fingerprint* sensorDigital;
 sensorDigital = new Adafruit_Fingerprint(&serial);
@@ -2500,38 +2824,42 @@ sensorDigital->begin(57600);
 ```
 O objeto `sensorDigital` é inicializado com o serial configurado para 57600 bps. Ele gerencia a captura e verificação das digitais, permitindo interação direta com o hardware.
 
-3. **Configuração do Relé e do Display LCD**
+3\. **Configuração do Relé e do Display LCD**
 ```cpp
 Rele rele;
 LCD* lcd;
+ControlLEDs* ledVermelho;
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”.
+&nbsp;&nbsp;&nbsp;&nbsp; A classe `Rele` é usada para gerenciar o estado da porta, destrancando-a quando uma digital válida é identificada. O objeto `lcd` controla o display, exibindo mensagens como “Digital cadastrada” ou “Digital não reconhecida”. O objeto `ledVermelho` controla apenas o LED vermelho do protótipo.
 
-4. **Construtor**
+4\. **Construtor**
 ```cpp
-Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay)
-    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay) {
+Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* led) 
+    : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(led) {  // Inicializa o LCD
     sensorDigital = new Adafruit_Fingerprint(&serial);
     sensorDigital->begin(57600);
 }
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé e o display LCD para fornecer feedback visual e controle da porta.
+&nbsp;&nbsp;&nbsp;&nbsp; O construtor inicializa o sensor de impressão digital com o `HardwareSerial` especificado, configurando também o relé, o display LCD e o LED vermelho para fornecer feedback visual e controle da porta.
 
-5. **Método de Inicialização**
+5\. **Método de Inicialização**
 ```cpp
 bool Biometria::inicializar() {
-    if (sensorDigital->verifyPassword()) {
-        Serial.println("Sensor de impressão digital encontrado!");
-        return true;
-    } else {
-        Serial.println("Sensor de impressão digital não encontrado :(");
-        return false;
+    unsigned long startAttempt = millis();
+    while (!sensorDigital->verifyPassword()) {
+        if (millis() - startAttempt > 5000) {
+            Serial.println("Falha em conectar ao sensor de digital depois de várias tentativas.");
+            return false;
+        }
+        delay(100);
     }
+    Serial.println("Sensor de impressão digital encontrado!");
+    return true;
 }
 ```
-&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, exibe uma mensagem de erro e retorna `false`.
+&nbsp;&nbsp;&nbsp;&nbsp; Este método verifica a conexão com o sensor de digital. Se a conexão for bem-sucedida, exibe uma mensagem de confirmação e retorna `true`; caso contrário, continua tentando estabelecer a conexão durante 5 segundos, e caso isso falhe também, exibe uma mensagem de erro e retorna `false`.
 
-6. **Cadastro de Digitais**
+6\. **Cadastro de Digitais**
 ```cpp
 bool Biometria::cadastrarDigital(int id);
 ```
@@ -2541,7 +2869,7 @@ O método `cadastrarDigital` inicia o processo de captura e armazenamento de uma
 3. **Armazenamento**: A digital é armazenada no sensor com o ID fornecido.
 4. **Feedback**: Mensagens são exibidas no `Serial` e no LCD para indicar o sucesso ou falha do processo.
 
-7. **Verificação de Digitais**
+7\. **Verificação de Digitais**
 ```cpp
 int Biometria::verificarDigital();
 ```
@@ -2551,7 +2879,7 @@ Este método verifica se a digital capturada está cadastrada:
 3. **Comparação**: Compara a digital capturada com as armazenadas.
 4. **Acesso**: Se a digital for válida, destranca o relé e exibe “Porta destrancada!” no LCD. Retorna o ID da digital. Caso contrário, exibe “Digital não reconhecida.”
 
-8. **Atualização de Digitais**
+8\. **Atualização de Digitais**
 ```cpp
 bool Biometria::atualizarDigital(int id);
 ```
@@ -2560,7 +2888,7 @@ Este método atualiza uma digital existente:
 2. **Cadastro**: Re-cadastra a digital para o mesmo ID.
 3. **Feedback**: Mensagens de confirmação ou erro são exibidas no `Serial`.
 
-9. **Exclusão de Digitais**
+9\. **Exclusão de Digitais**
 ```cpp
 bool Biometria::deletarDigital(int id);
 ```
@@ -2568,41 +2896,45 @@ Esse método remove uma digital específica, identificada pelo ID fornecido:
 1. **Deleção**: O sensor exclui a digital armazenada.
 2. **Feedback**: Exibe uma mensagem de sucesso ou erro conforme o resultado.
 
-10. **Funções Auxiliares**
+10\. **Procura de ID disponível**
 ```cpp
-void destrancarRele() { rele.destrancar(); }
-void trancarRele() { rele.trancar(); }
-void atualizarRele() { rele.atualizar(); }
+int Biometria::proximaIdDisponivel() {
+  for (int id = 1; id <= 240; id++) { // IDs válidas no sensor
+      if (sensorDigital->loadModel(id) != FINGERPRINT_OK) {
+          return id; // Retorna a primeira ID disponível
+      }
+  }
+  return -1; // Retorna -1 se todas as IDs estiverem ocupadas
+}
 ```
-Essas funções simplificam o controle do relé:
-- `destrancarRele`: Destranca a porta.
-- `trancarRele`: Tranca a porta.
-- `atualizarRele`: Atualiza o estado do relé com base no tempo de destrancamento.
+Esse método é chamado na função de cadastro para descobrir a próxima ID a ser registrada. Trabalhando com um limite de 240 IDs, ela retorna um número negativo quando ele é atingido, o que interrompe o processo de cadastro.
 
 #### **Biblioteca: ControllButton**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <Arduino.h>
 ```
 - **Arduino.h**: Esta biblioteca é usada para a execução de códigos em microcontroladores Arduino, fornecendo as funções básicas para manipulação de pinos, controle de tempo e leitura de estados de entradas digitais, como `digitalRead` e `millis`.
 
-2. **Configuração do Botão**
+2\. **Configuração do Botão**
 ```cpp
 int buttonPin;
 int buttonState;
 int lastButtonState;
+unsigned long currentTime;
 unsigned long lastDebounceTime;
 unsigned long debounceDelay = 50;
 void (*funcPtr)();
 ```
 - **buttonPin**: Define o pino ao qual o botão está conectado.
 - **buttonState** e **lastButtonState**: Variáveis que armazenam o estado atual e o estado anterior do botão, utilizadas para detectar mudanças de estado.
+- **currentTime**: Variável que referencia o tempo atual (utilizado nos cálculos de timers como o do debounce).
 - **lastDebounceTime**: Armazena o tempo da última leitura do botão, usada para implementar o debounce.
 - **debounceDelay**: Define o intervalo mínimo (em milissegundos) entre leituras para garantir estabilidade na leitura do botão, evitando detecções falsas.
 - **funcPtr**: Ponteiro para uma função callback que será executada quando o botão é pressionado e passa pelo filtro de debounce.
 
-3. **Construtor**
+3\. **Construtor**
 ```cpp
 ControllButton::ControllButton(int pin, void (*callback)())
 ```
@@ -2610,13 +2942,13 @@ O construtor inicializa a instância `ControllButton`:
 1. Define o pino do botão (`buttonPin`) e a função callback (`funcPtr`).
 2. Inicializa variáveis de controle, como `buttonState`, `lastButtonState`, e `lastDebounceTime`.
 
-4. **Método de Inicialização**
+4\. **Método de Inicialização**
 ```cpp
 void ControllButton::beginButton()
 ```
 Este método configura o `buttonPin` como uma entrada digital, preparando-o para leitura de estado. Deve ser chamado no `setup()` do programa principal.
 
-5. **Leitura e Verificação do Botão**
+5\. **Leitura e Verificação do Botão**
 ```cpp
 void ControllButton::checkButton()
 ```
@@ -2629,7 +2961,7 @@ O método `checkButton` monitora continuamente o estado do botão e executa a fu
 
 #### **Biblioteca: GoogleSheets**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <WiFi.h>
 #include <HTTPClient.h>
@@ -2686,7 +3018,7 @@ void GoogleSheets::enviarDados(String tipoAcesso, String id) {
 
 #### **Biblioteca: LCD**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <LiquidCrystal_I2C.h>
 ```
@@ -2787,6 +3119,67 @@ O construtor inicializa o objeto `ControlLEDs`, definindo o pino do LED e config
    ```
    Este método inverte o estado atual do LED (de aceso para apagado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
 
+#### **Biblioteca: Buzzer**
+
+A biblioteca do buzzer replica a biblioteca do LED quase exatamente. Porém, decidimos criar uma biblioteca dedicada devido à possibilidade de alterações no futuro, como a troca do buzzer ativo para um passivo.
+
+1. **Bibliotecas Utilizadas**
+```cpp
+#include "Arduino.h"
+```
+- **Arduino.h**: Biblioteca base do Arduino que fornece funções essenciais para manipulação de hardware, como `digitalWrite` e `pinMode`.
+
+2. **Configuração do LED**
+```cpp
+  int buzzerPin;
+  int buzzerState;
+  unsigned long buzzerOnTime;
+  unsigned long screenTimeout;
+```
+- **buzzerPin**: Pino ao qual o buzzer está conectado.
+- **buzzerState**: Estado atual do buzzer (HIGH para ligado, LOW para desligado).
+- **buzzerOnTime**: Marca o horário em que o buzzer foi ligado para controle de temporização.
+- **screenTimeout**: Define o tempo limite que o buzzer ficará ligado antes de desligar automaticamente.
+
+3. **Construtor**
+```cpp
+Buzzer::Buzzer(int pin)
+```
+O construtor inicializa o objeto `Buzzer`, definindo o pino do buzzer e configurando-o como saída. O buzzer começa no estado desligado (`LOW`) e o temporizador é configurado para o valor padrão de `screenTimeout`.
+
+4. **Métodos**
+
+4.1. **Inicialização do Buzzer**
+   ```cpp
+   void Buzzer::begin()
+   ```
+   Configura o buzzer para o estado inicial desligado e define o tempo de espera (`screenTimeout`) padrão. A função `begin` configura o pino do buzzer como saída e garante que ele comece desligado.
+
+4.2. **Ligar o Buzzer**
+   ```cpp
+   void Buzzer::ligarBuzzer()
+   ```
+   Este método liga o buzzer (definindo `buzzerState` como HIGH), armazena o tempo atual (`buzzerOnTime`), e utiliza `digitalWrite` para atualizar o estado do buzzer no pino especificado.
+
+4.3. **Desligar o Buzzer**
+   ```cpp
+   void Buzzer::desligarBuzzer()
+   ```
+   Define o estado do buzzer como desligado (`LOW`), atualizando o pino correspondente. Este método é chamado para garantir que o buzzer seja desligado após o período definido.
+
+4.4. **Atualizar o Estado do Buzzer**
+   ```cpp
+   void Buzzer::atualizarBuzzer()
+   ```
+   Verifica se o tempo em que o buzzer está ligado ultrapassou o `screenTimeout`. Se o tempo decorrido for maior que `screenTimeout`, o método chama `desligarBuzzer` para desligar o buzzer.
+
+4.5. **Alternar o Estado do Buzzer**
+   ```cpp
+   void Buzzer::alternarBuzzer()
+   ```
+   Este método inverte o estado atual do buzzer (de ligado para desligado e vice-versa). Ele utiliza `digitalWrite` para refletir a mudança no hardware.
+
+
 
 #### **Biblioteca: Rele**
 
@@ -2855,7 +3248,7 @@ Este método verifica se o tempo de destrancamento já passou. Caso sim, ele cha
 
 #### **Biblioteca: RFID**
 
-1. **Bibliotecas Utilizadas**
+1\. **Bibliotecas Utilizadas**
 ```cpp
 #include <MFRC522.h>
 #include <LiquidCrystal_I2C.h>
@@ -2869,26 +3262,26 @@ Este método verifica se o tempo de destrancamento já passou. Caso sim, ele cha
 - **rele.h**: Interface para controlar o relé, permitindo destrancar a porta em caso de acesso autorizado.
 - **Arduino.h**: Necessária para manipular tipos e funções como `String` e `Serial`.
 
-2. **Configuração do Módulo RFID**
+2\. **Configuração do Módulo RFID**
 ```cpp
 MFRC522 mfrc522;
 ```
 O objeto `mfrc522` é responsável pela interação com o módulo RFID. Ele gerencia a leitura e autenticação dos cartões RFID, possibilitando a verificação de acesso.
 
-3. **Configuração do Relé**
+3\. **Configuração do Relé**
 ```cpp
 Rele* rele;
 ```
 A classe `Rele` é utilizada para destrancar a porta em caso de acesso autorizado. O relé é ativado quando um cartão RFID válido é detectado.
 
-4. **Construtor**
+4\. **Construtor**
 ```cpp
 RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel)
     : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel) {}
 ```
 O construtor inicializa os pinos de controle `SS_PIN` e `RST_PIN` para o módulo RFID e define o pino do botão. Ele também recebe um ponteiro `rele` para gerenciar a trava da porta.
 
-5. **Inicialização do RFID**
+5\. **Inicialização do RFID**
 ```cpp
 void RFID::RFIDBegin() {
     SPI.begin();
@@ -2898,22 +3291,28 @@ void RFID::RFIDBegin() {
 ```
 Este método configura o SPI para comunicação e inicializa o módulo RFID. Uma mensagem é exibida para confirmar que o módulo RFID foi configurado corretamente.
 
-6. **Inicialização da EEPROM**
+6\. **Inicialização da EEPROM**
 ```cpp
 void RFID::initEEPROM(int size);
 ```
 Define o tamanho da EEPROM, que será usada para armazenar o UID do cartão RFID. Essa configuração permite armazenar permanentemente dados de autenticação entre reinicializações.
 
-7. **Função de Cadastro de Cartão**
+7\. **Função de Cadastro de Cartão**
 ```cpp
 bool RFID::cadastrarCartao(String uid);
 ```
 A função `cadastrarCartao` salva o UID do cartão na EEPROM:
 1. **Verificação de Duplicidade**: Confere se o UID já está registrado na memória.
-2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM e um commit é realizado para persistir os dados.
+2. **Armazenamento**: Caso seja um novo cartão, o UID é salvo na EEPROM (saveUIDtoEEPROM()) e um commit é realizado para persistir os dados.
 3. **Feedback**: Mensagens no `Serial` indicam se o processo foi bem-sucedido ou se o UID já estava registrado.
 
-8. **Verificação de Cartão**
+8\. **Salvamento na EEPROM**
+```cpp
+void RFID::saveUIDtoEEPROM(const String& uid)
+```
+Função utilizada dentro da função de cadastro, encontra um espaço livre na memória do EEPROM e salva o UID especificado nele.
+
+9\. **Verificação de Cartão**
 ```cpp
 bool RFID::verificarCartao();
 ```
@@ -2922,7 +3321,7 @@ Este método verifica a validade de um cartão RFID:
 2. **Comparação**: Compara o UID lido com o armazenado na EEPROM.
 3. **Destrancamento do Relé**: Caso o UID corresponda, o relé é ativado e a porta é destrancada, concedendo acesso. Em caso de UID não reconhecido, uma mensagem é exibida.
 
-9. **Leitura do UID Registrado**
+10\. **Leitura do UID Registrado**
 ```cpp
 String RFID::lerCartaoCadastrado();
 ```
@@ -2930,7 +3329,7 @@ Esta função lê o UID do cartão armazenado na EEPROM e retorna o valor:
 1. **Iteração pela EEPROM**: Lê cada byte da EEPROM até o limite de 16 caracteres.
 2. **Retorno**: Retorna o UID como uma `String`, ou uma string vazia se o UID não estiver registrado.
 
-10. **Leitura do UID Atual**
+11\. **Leitura do UID Atual**
 ```cpp
 String RFID::lerUID();
 ```
@@ -2938,7 +3337,7 @@ Lê o UID do cartão presente:
 1. **Detecção do Cartão**: Verifica se há um novo cartão e se seu UID pode ser lido.
 2. **UID**: Concatena os bytes do UID e retorna uma `String` com o valor do UID lido. Exibe o UID lido no `Serial` para verificação.
 
-11. **Atualização do Cartão**
+12\. **Atualização do Cartão**
 ```cpp
 bool RFID::atualizarCartao(String uid);
 ```
@@ -2947,7 +3346,7 @@ Esta função atualiza o UID de um cartão:
 2. **Cadastro do Novo UID**: Cadastra o novo UID no lugar do anterior.
 3. **Feedback**: Exibe uma mensagem de confirmação ou erro conforme o resultado.
 
-12. **Remoção de Cartão**
+13\. **Remoção de Cartão**
 ```cpp
 bool RFID::deletarCartao();
 ```
@@ -2961,57 +3360,76 @@ Remove o UID do cartão da EEPROM:
 1. **Bibliotecas Utilizadas**
 ```cpp
 #include <Arduino.h>
-#include <Keypad.h>
+#include <I2CKeyPad.h>
+#include <Wire.h>
 ```
 - **Arduino.h**: Inclui as funcionalidades principais para programação com Arduino, como uso de `String` e funções básicas de entrada e saída.
-- **Keypad**: Controla a matriz do teclado, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+- **I2CKeypad**: Controla a matriz do teclado com o módulo, gerenciando a leitura de teclas pressionadas e facilitando o acesso ao teclado matricial.
+- **Wire.h**: Permite alteração nos parâmetros do funcionamento do I2C, como aumento na taxa de envio de buses de dados.
 
 2. **Configuração do Teclado Matricial**
 ```cpp
-Keypad* teclado;
+I2CKeyPad keyPad;
 String senhaDigitada;
 ```
-- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `Keypad`. Esse objeto facilita a leitura das teclas.
+- O ponteiro `teclado` é configurado para usar um teclado matricial com a biblioteca `keyPad`. Esse objeto facilita a leitura das teclas.
 - `senhaDigitada` armazena as teclas digitadas como uma `String`, que representa a entrada do usuário no teclado.
 
 3. **Construtor**
 ```cpp
-Teclado::Teclado(byte* linhas, byte* colunas, char keys[4][4])
+Teclado::Teclado() : keyPad(0x20)
 ```
-- O construtor inicializa o objeto `Keypad` usando a matriz de teclas (`keys`) e os pinos das linhas e colunas fornecidos como argumentos.
+- O construtor inicializa o objeto `Keypad` usando o seu endereço I2C, permitindo o seu funcionamento em conjunto com o LCD I2C.
 - Este método permite a configuração de um teclado matricial de 4x4, comum em sistemas de segurança e acesso.
 
 4. **Métodos para Operação do Teclado**
 
-4.1. **Método para Obter a Tecla Pressionada**
+4.1. **Método para Iniciar o Teclado**
+   ```cpp
+   bool Teclado::inicializar() {
+  Wire.begin();
+  Wire.setClock(400000);
+  if (!keyPad.begin()) {
+    Serial.println("\nERRO: não foi possível comunicar com o teclado.");
+    return false;
+  }
+  
+  keyPad.loadKeyMap("123A456B789C*0#DNF");
+  return true;
+}
+   ```
+   - Inicializa o teclado com velocidade do clock I2C aumentada e verifica se teve sucesso, retornando resultado booleano caso sim ou não.
+   - Define as teclas a serem utilizadas usando a função `keyPad.loadKeyMap()`. 
+
+4.2. **Método para Obter a Tecla Pressionada**
    ```cpp
    char Teclado::obterTecla()
    ```
    - Retorna o caractere da tecla atualmente pressionada, usando o método `getKey()` da biblioteca `Keypad`.
    - Facilita o processamento da entrada do usuário ao capturar diretamente a tecla pressionada.
 
-4.2. **Método para Adicionar Tecla à Senha**
+4.3. **Método para Adicionar Tecla à Senha**
    ```cpp
    void Teclado::adicionarTecla(char tecla)
    ```
    - Adiciona a tecla pressionada à `senhaDigitada`.
    - Esse método é usado para construir a senha com base nas entradas do teclado, acumulando os caracteres digitados.
 
-4.3. **Método para Apagar a Última Tecla da Senha**
+4.4. **Método para Apagar a Última Tecla da Senha**
    ```cpp
    void Teclado::apagarUltimaTecla()
    ```
    - Remove o último caractere de `senhaDigitada`, permitindo correções de digitação.
    - A função verifica se há caracteres na `senhaDigitada` antes de apagar, evitando erros.
 
-4.4. **Método para Obter a Senha Digitada**
+4.5. **Método para Obter a Senha Digitada**
    ```cpp
    String Teclado::getSenhaDigitada()
    ```
    - Retorna a `senhaDigitada` completa.
    - Esse método permite a verificação da senha digitada em outras partes do código, como na validação de acesso.
 
-4.5. **Método para Limpar a Senha Digitada**
+4.6. **Método para Limpar a Senha Digitada**
    ```cpp
    void Teclado::limparSenha()
    ```
@@ -3024,7 +3442,10 @@ Esses métodos simplificam a interação com o teclado e ajudam na gestão da se
 
 **Bibliotecas Utilizadas**
 ```cpp
+#include <ArduinoJson.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
 #include "GoogleSheets.h"
 #include "rfid.h"
 #include "biometria.h"
@@ -3032,52 +3453,62 @@ Esses métodos simplificam a interação com o teclado e ajudam na gestão da se
 #include "lcd.h"
 #include "ControlLEDs.h"
 #include "rele.h"
+#include "controllButton.h"
+#include "buzzer.h"
 #include <SPI.h>
 ```
-- **WiFi.h**: Configura a conexão Wi-Fi para enviar dados ao Google Sheets.
+- **WiFi.h e WifiClientSecure**: Configura a conexão Wi-Fi para enviar dados ao broker MQTT e ao Google Sheets.
+- **PubSubClient.h**: Permite a conexão do dispositivo com brokers MQTT, permitindo o envio e recebimento de mensagens on-line.
 - **GoogleSheets.h**: Envia dados de autenticação para uma planilha do Google Sheets.
-- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs e relé.
+- **rfid.h, biometria.h, teclado.h, lcd.h, ControlLEDs.h, rele.h, controllButton.h, buzzer.h**: Bibliotecas dos componentes físicos, incluindo RFID, sensor biométrico, teclado, display LCD, LEDs, relé, botões e buzzer.
 - **SPI.h**: Controla a comunicação SPI para o módulo RFID.
 
 
 **Configuração do Wi-Fi e URL do Google Sheets**
 ```cpp
-const char* ssid = "Galaxy A03 0857";
-const char* password = "jpgt7356";
+const char* ssid = "wifi-ssid";
+const char* password = "senha12345";
 GoogleSheets googleSheets("https://script.google.com/macros/s/...");
 ```
 - Conecta ao Wi-Fi e define a URL do Google Sheets para envio dos dados.
+
+**Configuração ao broker MQTT**
+```cpp
+const char *mqtt_broker = "test.mosquitto.org";
+const char *topic = "apontech";
+const int mqtt_port = 1883;
+WiFiClient espClient;
+PubSubClient client(espClient);
+```
+- Define as informações do broker MQTT a ser conectado e do cliente.
 
 
 **Definições de Pinos e Configuração do Teclado**
 ```cpp
 const int PINO_RELE = 2;
-const int SS_PIN = 5;
-const int RST_PIN = 4;
-const int BOTAO_PIN = 15;
+const int SS_PIN = 5;   // Pino SS do RFID
+const int RST_PIN = 4;  // Pino RST do RFID
+const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-
-byte pinosLinhas[4] = {12, 13, 14, 27};
-byte pinosColunas[4] = {25, 26, 32, 33};
-char teclas[4][4] = {
-    {'1', '2', '3', 'A'},
-    {'4', '5', '6', 'B'},
-    {'7', '8', '9', 'C'},
-    {'*', '0', '#', 'D'}
-};
+const int LED_VERDE = 25;
+const int LED_VERMELHO = 32;
+const int LDR_PIN = 33;
+const int BUZZER_PIN = 27;
 ```
-- Define pinos para relé, RFID, botões, e comunicação com o sensor biométrico.
-- Configura o teclado matricial com pinos de linha e coluna, além de um layout de 4x4.
+- Define pinos para relé, RFID, LEDs, LDR, buzzer, botões, e comunicação com o sensor biométrico.
 
 
 **Instâncias dos Componentes**
 ```cpp
+Teclado teclado;
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
-RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele);
-Biometria biometria(Serial2, PINO_RELE, &lcd);
-Teclado teclado(pinosLinhas, pinosColunas, teclas);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
+Buzzer buzzer(BUZZER_PIN);
+ControlLEDs ledVerde(LED_VERDE);
+ControlLEDs ledVermelho(LED_VERMELHO);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
 ```
 - Instancia cada componente, associando-os aos pinos corretos.
 
@@ -3085,16 +3516,25 @@ Teclado teclado(pinosLinhas, pinosColunas, teclas);
 **Função de Conexão ao Wi-Fi**
 ```cpp
 void conectarWiFi() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
-    Serial.println("\nWi-Fi Conectado!");
+  Serial.println("Conectando ao Wi-Fi...");
+  WiFi.begin(ssid, password);
+  WiFi.disconnect();
+  WiFi.reconnect();
+  if (WiFi.status() != WL_CONNECTED) {
+    ++retryCount;
+  }
 }
 ```
-- Estabelece a conexão com o Wi-Fi e exibe uma mensagem quando conectada.
+- Tenta estabelecer uma conexão Wi-Fi. A quantidade de tentativas de conexão são contadas.
+
+**Conexão ao Broker MQTT**
+```cpp
+void conectarMQTT(PubSubClient &client, const char *topic)
+void callback(char *topic, byte *message, unsigned int length)
+```
+1. **conectarMQTT()**: Tenta estabelecer uma conexão ao broker MQTT e ao tópico especificado usando um id de cliente único usando o endereço MAC. A quantidade de tentativas de conexão são contadas.
+2. **callback()**: Função que recebe mensagens enviadas no tópico subscrito e permite a chamada de outras funções com o recebimento de mensagens específicas (ex.: comando de modo cadastro recebido, chama a função iniciarCadastro()).
+
 
 
 **Menu de Seleção de Acesso**
@@ -3108,17 +3548,18 @@ void escolherFormaDeAcesso();
 
 **Cadastro de ID**
 ```cpp
-int obterIdDoTeclado();
 void iniciarCadastro();
 ```
-- `obterIdDoTeclado()`: Solicita um ID do usuário usando o teclado matricial.
 - `iniciarCadastro()`: Realiza o cadastro de um novo usuário, dependendo do modo de acesso escolhido (`modoAcesso` = "A" para biometria ou "B" para RFID). Caso bem-sucedido, exibe uma mensagem de confirmação no LCD.
 
 **Validação de Acesso**
 ```cpp
 void validarAcessoDigital();
 void validarAcessoRFID();
-void validarAcessoSenha();
+void validarAcessoSenhaTeclado();
+void enviarAcessoMQTT(String id, String tipoDeAcesso);
+void liberarAcesso()
+void negarAcesso()
 ```
 1. **`validarAcessoDigital()`**:
    - Verifica o ID biométrico. Caso válido, envia os dados ao Google Sheets e destranca o relé.
@@ -3126,8 +3567,14 @@ void validarAcessoSenha();
 2. **`validarAcessoRFID()`**:
    - Verifica o UID do cartão RFID. Se válido, envia os dados ao Google Sheets e destranca o relé.
 
-3. **`validarAcessoSenha()`**:
-   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao Google Sheets e destranca o relé.
+3. **`validarAcessoSenhaTeclado()`**:
+   - Verifica a senha digitada no teclado. Caso coincida com a senha correta ("1234"), envia os dados ao MQTT e ao Google Sheets, e destranca o relé.
+4. **`enviarAcessoMQTT()`**:
+   - Envia dados do acesso realizado ao broker MQTT, com o ID do usuário e o tipo de acesso utilizado.
+5. **`liberarAcesso()`**:
+   - Libera o acesso, abre o relé e liga o LED verde e o buzzer por um intervalo determinado.
+6. **`negarAcesso()`**:
+   - Nega o acesso, liga o LED vermelho e o buzzer por um intervalo determinado.
 
 
 **Funções Setup e Loop**
@@ -3136,11 +3583,12 @@ void setup();
 void loop();
 ```
 1. **`setup()`**:
-   - Inicializa a comunicação serial, Wi-Fi, LCD, e configura o menu inicial de acesso.
+   - Inicializa a comunicação com o monitor serial e com o RFID, Wi-Fi, tópico MQTT, LCD, teclado, LEDs, botões, e configura o menu inicial de acesso.
 
 2. **`loop()`**:
-   - Executa o menu e monitora as entradas do usuário no teclado.
-   - Gerencia o cadastro e as tentativas de autenticação conforme o modo selecionado (`modoAcesso`).
+   - Checa periodicamente a conexão com o Wi-Fi e o broker MQTT, reconectando ou entrando em modo off-line e reduzindo as tentativas de reconexão.
+   - Se conectado, mantêm a conexão com o broker usando `client.loop()`;
+   - Executa o menu e monitora as entradas do usuário no teclado, no sensor RFID, no sensor biométrico e nos botões.
 
 
 Esse código integra os módulos para fornecer um sistema de autenticação multifatorial robusto, enviando informações de acesso a uma planilha no Google Sheets para registro e auditoria.
@@ -3554,16 +4002,357 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+### 3.4.4. Protótipo Físico do Projeto (online)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção visa a demonstrar as alterações realizadas no protótipo durante a quarta Sprint, detalhando as melhorias e justificativas para as escolhas realizadas.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+#### 3.4.4.1. Montagem Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante essa Sprint, foram adicionados e ajustados diversos componentes ao protótipo, de forma a atender aos requisitos e expandir as funcionalidades do sistema:
+- **Comunicador I2C:** Um comunicador I2C (Inter-Integrated Circuit) é uma interface de comunicação serial desenvolvida para permitir a troca de dados entre dispositivos eletrônicos. O I2C utiliza apenas dois fios para comunicação. Decidiu-se utilizar esse comunicador para reduzir a quantidade de pinos ocupados pelo teclado matricial e, assim, adicionar novos componentes.
+- **Sensor LDR:** Um sensor LDR (Light Dependent Resistor) é um tipo de resistor cuja resistência varia de acordo com a intensidade da luz que incide sobre ele. Para o projeto, ele poderá ser utilizado para detectar se a porta está aberta ou fechada, o que impede que a tranca seja travada com a porta aberta, o que impediria o trancamento da porta.
+- **LED vermelho:** O LED vermelho indica acesso negado, complementando a funcionalidade de alerta visual.
+- **Buzzer:** Um buzzer foi configurado para emitir alertas sonoros, fornecendo feedback sonoro em diferentes cenários.
+- **Botão:** Ativa o modo de cadastro.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a montagem física atual do protótipo na placa de prototipação. Mais evidências do funcionamento do protótipo podem ser encontradas na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso).Detalhes adicionais sobre a configuração e integração podem ser encontrados no [manual de instruções]().
+
+<div align="center">
+<sub>Figura X - Protótipo Sprint 4</sub>
+<img src="..\assets\prototipo04.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados mais de dois sensores distintos, sendo um analógico (LDR, para detecção de luz e status da porta) e dois digitais (Leitor Biométrico e Leitor RFID). O sistema também conta com dois LEDs (vermelho e verde) como saídas informacionais, fornecendo feedback visual para diferentes estados do acesso, além de um buzzer como atuador, emitindo alertas sonoros. Ademais, foi utilizado um botão como entrada booleana para ativar o modo de cadastro do sistema. Outrossim, o sistema também conta com um teclado matricial, o que, de acordo com o conversado com o professor responsável substitui a implemetação de um segundo botão. Para comunicação serial, foi implementado um display LCD 16x2 utilizando protocolo I2C e um Expansor I2C na conexão do teclado matricial, otimizando o uso dos pinos do microcontrolador. Por fim, a integração do sistema com um broker MQTT permite o envio de dados para um dashboard, documentado na seção [3.4.4.3. Dashboard](#3443-dashboard), garantindo monitoramento remoto e registro em tempo real. Assim, o protótipo atende plenamente aos requisitos do artefato, com a adição de funcionalidades extras, como o sensor RFID e o teclado matricial.
+
+#### 3.4.4.2. Código do Dispositivo Físico
+
+#### 3.4.4.3. Dashboard
+
+*Introdução*
+
+Este projeto é um dashboard interativo desenvolvido em React, utilizando a biblioteca Chart.js para visualização de dados. Ele consome dados do Supabase para exibir gráficos interativos em três formatos:
+
+- Gráfico de barras
+- Gráfico de linhas
+- Gráfico de pizza
+
+
+O objetivo do dashboard é fornecer insights sobre os dados armazenados, como:
+
+- Análise de entradas ao longo da semana.
+- Tipos de acessos utilizados.
+- Distribuição de tipos de pessoas registradas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estrutura dos arquivos principais:
+`
+src/
+├── Dashboard.jsx
+├── BarChart.jsx
+├── LineGraph.jsx
+├── PieGraph.jsx
+├── supabaseClient.js
+
+`
+
+*Descrição dos Arquivos*
+1.  Dashboard.jsx: Componente principal que organiza os gráficos no layout.
+2.  BarChart.jsx: Componente que renderiza um gráfico de barras para mostrar entradas ao longo dos dias da semana.
+
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Barras (BarChart):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Barras</sub>
+
+<img src="../assets/grafico_barra.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico apresenta a quantidade de pessoas que entraram no instituto em cada dia útil da semana (Segunda a Sábado). Ele ajuda a entender como as entradas estão distribuídas ao longo da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+- Eixo Y: Quantidade de entradas.
+- Barras: Representam o número de entradas no instituto em cada dia.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a distribuição de acessos (entradas) ao longo da semana.
+Identificar padrões e dias de maior movimento no instituto.
+3.  LineGraph.jsx: Componente que renderiza um gráfico de linhas para exibir os tipos de acesso usados por dia da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Linhas (LineGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Linhas</sub>
+
+<img src="../assets/grafico_linha.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biometria e Senha) ao longo dos dias úteis da semana (Segunda a Sábado).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+
+
+- Eixo Y: Quantidade de acessos.
+
+
+- Linhas:
+
+
+- Cartão RFID: Representada por uma linha verde.
+- Biometria: Representada por uma linha vermelha.
+- Senha: Representada por uma linha azul.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+- Identificar quais métodos de acesso são mais utilizados em cada dia da semana e observar tendências de uso.
+
+4. PieGraph.jsx: Componente que renderiza um gráfico de pizza para exibir a distribuição de tipos de pessoas cadastradas no sistema.
+     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Pizza (PieGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico Pizza</sub>
+
+<img src="../assets/grafico_pizza.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico mostra a distribuição percentual de tipos de pessoas registradas no sistema, com categorias como Aluno, Visitante, e Professor, além de registros com valores indefinidos (null).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Segmentos:
+- Aluno: Representado em rosa claro.
+- Visitante: Representado em amarelo claro.
+- Professor: Representado em rosa claro (mesmo tom do segmento Aluno).
+- null: Indica registros sem valor definido no campo tipo_pessoa.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a composição de tipos de usuários no sistema.
+Identificar quais categorias possuem maior ou menor representação.
+5. supabaseClient.js: Arquivo de configuração para conectar-se ao Supabase.
+
+#### 3.4.4.4. Situações de uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os diagramas de sequência, conforme descrito no artigo “Sequence Diagrams – Unified Modeling Language (UML)” [[X]](#5-referências), são ferramentas poderosas para modelar a interação entre objetos em um sistema ao longo do tempo. Eles demonstram como mensagens ou eventos são trocados entre diferentes partes do sistema, proporcionando uma visualização clara e detalhada dos fluxos de execução. Essa abordagem auxilia na identificação de responsabilidades, gargalos, ineficiências ou erros nos processos do sistema, além de ser valiosa para analisar casos de uso específicos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, ao representar graficamente as interações entre objetos, esses diagramas facilitam a compreensão de processos dinâmicos e fluxos de trabalho. A clareza proporcionada ajuda desenvolvedores e analistas a identificar oportunidades de melhoria e garantir que o sistema atenda aos requisitos definidos. Assim, para construir os diagramas de sequência, são utilizadas notações padronizadas da UML, as quais representam os participantes (internos ou externos) e as mensagens trocadas, organizadas em ordem sequencial de cima para baixo. O Quadro X, abaixo, apresenta as principais notações utilizadas:
+
+<div align="center">
+<sub>Quadro X - Principais Notações do Diagrama</sub>
+</div>
+
+<div align="center">
+
+|#| Notação              | Nome                  | Descrição                                                                                       |
+|--|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+|01| <img src="..\assets\ator.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+|02| <img src="..\assets\lifelines.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+|03| <img src="..\assets\msg_sincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+|04| <img src="..\assets\msg_assincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+|05| <img src="..\assets\msg_create.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+|06| <img src="..\assets\msg_exclusao.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+|07| <img src="..\assets\auto_msg.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+|08| <img src="..\assets\msg_resposta.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+|09| <img src="..\assets\msg_encontrada.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+|10| <img src="..\assets\msg_perdida.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+|11| <img src="..\assets\guards.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+
+</div>
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Desse modo, as notações necessárias foram utilizadas para representar situações de uso do sistema de controle de acesso e frequência produzido pelo grupo para o Instituto Apontar. Essas situações de uso foram divididas em quadro grupos: acesso ao instituto, cadastro, acesso de visistantes e casos em que ocorreram falhas.
+
+##### 3.4.4.4.1. Acesso ao Instituto
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja acessar o sistema (aluno ou colaborador).  
+- **Dispositivo Físico:** O dispositivo que possuiu os sensores de leitura biométrica e de leitura de RFID.  
+- **Fechadura Elétrica:** Componente acionado pelo dispositivo físico para destrancar a porta, permitindo o acesso físico ao local.
+- **Broker MQTT:** O broker MQTT é o sistema de backend que coordena as mensagens entre os diferentes clientes (ESP32 e Sistema Web).
+- **Banco de Dados:** Local onde os dados de acesso, como horário, identificação do usuário e tentativas de entrada, são armazenados.
+- **Dashboard:** Software onde os administradores podem visualizar e monitorar  os dados de acesso registrados.  
+
+###### 3.4.4.4.1.1. Acesso de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse caso aborda o uso da biometria para validar a entrada do usuário e registrar seus dados no sistema, tornando possível a visualização desses dados no Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Leitor Biométrico</sub>
+<img src="../assets/acesso_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 1.1. O usuário insere o dedo no sensor biométrico, iniciando o processo de autenticação.
+- 1.2. O dispositivo físico autentica a biometria do usuário. 
+- 1.3. Se a autenticação for bem-sucedida, o dispositivo envia um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 1.4. O dispositivo físico envia os dados de acesso (como a ID da biometria) para o Broker MQTT.
+- 1.5. O Broker MQTT transfere os dados de acesso para o banco de dados, onde serão armazenados.
+- 1.6. A Dashboard requisita os dados de acesso do banco de dados.
+- 1.7. Os dados são enviados para a Dashboard.
+- 1.8. A Dashboard exibe os dados em uma interface gráfica.
+- 1.9. O dispositivo físico informa ao usuário que o acesso foi liberado, através de um display e um LED.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aGJSdeggHRHC3kwY2gZDucAYTXcl3_4a/view?usp=sharing).
+
+##### 3.4.4.4.1.2. Acesso de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste cenário, o usuário utiliza o cartão RFID para liberar a entrada e registrá-la no sistema, tornando possível a visualização desses dados na Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Cartão RFID</sub>
+<img src="../assets/acesso_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 2.1. O usuário aproxima o cartão do leitor RFID, iniciando o processo de autenticação.
+- 2.2. O dispositivo físico autentica o cartão do usuário. 
+- 2.3. Se a autenticação for bem-sucedida, o dispositivo enviará um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 2.4. O dispositivo físico envia os dados de acesso (como o ID do cartão) para o Broker MQTT.
+- 2.5. O Broker MQTT transfere os dados de acesso para o banco de dados.
+- 2.6. A Dashboard requisita os dados de acesso do banco de dados. 
+- 2.7. Após a consulta, os dados são enviados para o Dashboard, 
+- 2.8. O dispositivo físico informa, no display LCD e com o acendimento do LED verde, que o acesso foi liberado.
+- 2.9. A Dashboard exibe os dados em uma interface gráfica, permitindo a visualização e análise dos acessos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com cartão RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aMTK3LuadH2Y_lQxbhKnEiCa1IlabloW/view?usp=sharing).
+
+##### 3.4.4.4.2. Cadastro
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do cadastro de usuários (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja se cadastrar no sistema (aluno ou colaborador).  
+- **Leitor Biométrico:** Dispositivo responsável por capturar a impressão digital do usuário. Ele converte a imagem da digital em um código único (ID biométrico) que será armazenado para autenticações futuras.
+- **Leitor RFID:** Dispositivo usado para leitura de cartões ou tags RFID (Radio-Frequency Identification). Ele identifica o usuário por meio de um identificador único associado ao cartão/tag e transmite esse dado para o sistema.
+- **Display LCD:** Tela utilizada para exibir mensagens e instruções ao usuário durante o processo de cadastro, como "Insira seu dedo no leitor" ou "Cadastro realizado com sucesso". É a principal interface visual para guiar o usuário.
+- **Botão:** Elemento físico utilizado pelo usuário para iniciar o processo de cadastro.
+- **EEPROM:** Memória eletrônica usada para armazenar de forma persistente os dados de identificação do RFID diretamente no dispositivo. 
+
+###### 3.4.4.4.2.1. Cadastro de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com Digital</sub>
+<img src="../assets/cadastro_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 3.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 3.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor biométrico.
+- 3.3. O sistema solicita que o usuário posicione seu dedo no Leitor Biométrico. O Display LCD exibe uma mensagem de orientação: "Posicione o dedo sensor."
+- 3.4. O usuário posiciona o dedo no sensor.
+- 3.5. O Leitor Biométrico armazena os dados relacionados à digital lida.
+- 3.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com biometria representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aaUD6Uh4CygorWc8K_Uv-COWfjuBsygk/view?usp=sharing).
+
+###### 3.4.4.4.2.2. Cadastro de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com RFID</sub>
+<img src="../assets/cadastro_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 4.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 4.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor RFID.
+- 4.3. O sistema solicita que o usuário aproxime o cartão do leitor. O Display LCD exibe uma mensagem de orientação.
+- 4.4. O usuário aproxima o cartão do leitor.
+- 4.5. Os dados do cartão são enviados para memória EEPROM.
+- 4.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aal5nvnAsticM5LtYNZ4E6pEV29BlDuZ/view?usp=sharing).
+
+##### 3.4.4.4.5. Caso de Falha
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em alguns dos testes realizados com base nas situações representadas nos diagramas apresentados nesta seção, houve erro no cadastro de biometria, o qual pode ser visto no seguinte [vídeo](https://drive.google.com/file/d/1a6iIxm5hA-sjAlZwrJ1obzE_t5Y9RMmB/view?usp=sharing). Dessa forma, o sistema já informa ao usuário o fato de que algum erro aconteceu; contudo, futuramente planeja-se que o sistema informe a causa do erro e como solucioná-lo.
+
+##### 3.4.4.4.6. Conclusões das Situações de Uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a análise das situações de uso do sistema demonstrou como os diagramas de sequência podem ser ferramentas eficazes para descrever e validar os fluxos de interação entre os diferentes componentes e atores envolvidos. Nesse sentido, as etapas detalhadas dos diagramas, aliadas aos testes realizados, permitem identificar pontos fortes e áreas de melhoria, como a necessidade de aprimorar as mensagens de erro e a usabilidade geral do sistema.
+
+### 3.4.5. Protótipo Final do Projeto
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+### 3.4.6. Testes de Usabilidade	
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes de usabilidade são uma das etapas mais importantes no processo de criação de projetos de tecnologia, pois representam o momento em que a equipe pode avaliar a qualidade do produto a partir da perspectiva do usuário. Este é o momento  para identificar se a interface está intuitiva, se a navegação é fluida e se o conteúdo está claro para o público-alvo. Realizar esses testes permite que se verifique não apenas a funcionalidade do sistema, mas também a experiência do usuário ao interagir com ele. Para que os resultados sejam verdadeiramente representativos, é recomendado que os testes sejam conduzidos com usuários que possuam características semelhantes às da persona definida para o projeto. Dessa forma, é possível obter *insights* valiosos sobre o comportamento e as necessidades do público que realmente utilizará o produto. Além disso, ao testar com usuários similares à persona, a equipe consegue fazer ajustes mais precisos, maximizando a usabilidade e garantindo que o produto final seja o mais acessível e funcional possível. [I]
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes realizados pela equipe ocorreram na instituição Inteli, tendo como usuários voluntários alunos do primeiro ano de outras turmas. Ou seja, essas pessoas não tinham uma compreensão clara sobre os detalhes específicos do projeto, mas possuíam um conhecimento mais avançado em relação à tecnologia. Embora esses participantes não estivessem perfeitamente alinhados com o perfil da persona, sua experiência em tecnologia ajudou a trazer uma variedade de pontos de vista e *feedbacks* valiosos, que contribuíram para o aprimoramento do projeto. Os testes de usabilidade aconteceram no dia 02/12/2024, e os alunos participantes tinham idades entre 17 e 19 anos, na maioria dos casos. Embora não fossem o público-alvo exato, suas respostas ajudaram a identificar aspectos importantes sobre a interface, navegação e usabilidade do projeto, proporcionando à equipe *feedbacks* que enriqueceram o processo de ajustes e melhorias da experiência do usuário. Abaixo é possível ver alguns dos registros feitos.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os testes seguiram o roteiro apresentado abaixo, sendo executados na ordem do item 1 ao item 5. Cada uma das etapas do roteiro contou com subetapas específicas, que tiveram como objetivo analisar com mais profundidade o desempenho dos usuários em cada fase do processo. Essas etapas e subetapas servem para identificar quais passos os usuários conseguiram concluir com mais sucesso e em que momentos surgiram dificuldades. Em alguns casos, um usuário pode ter concluído uma etapa com sucesso, mas uma das subetapas dentro dessa etapa pode não ter apresentado o mesmo nível de sucesso. A análise detalhada dessas subetapas é essencial para entender melhor os pontos críticos do processo e possibilitar ajustes que melhorem a experiência do usuário de forma contínua e eficaz.
+
+
+<div align="center">
+
+<sub>Figura X - Roteiro de testes</sub>
+
+<img src="../assets/roteiro de testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+
+<div align="center">
+
+<sub>Figura X - Testes de usabilidade</sub>
+
+<img src="../assets/Testes de usabilidade .png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura X, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+
+<div align="center">
+
+<sub>Figura X - Anotação dos testes </sub>
+
+<img src="../assets/anotações testes.png" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.
+
+Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https://docs.google.com/spreadsheets/d/1xiUGXHhC8LqQafwqmD1cNGHNip2L8NVdRDIGrGRijFE/edit?usp=sharing)
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao final dos testes, a equipe conseguiu coletar uma série de *feedbacks* construtivos que ajudaram a identificar pontos a serem aprimorados. Alguns dos principais insights mencionados acima incluem a dificuldade dos usuários em entender a necessidade do símbolo "#" para completar certas operações e a hesitação de alguns participantes ao utilizarem a funcionalidade de acesso por digital. Esses *feedbacks* foram essenciais para a equipe perceber onde o projeto ainda não estava atendendo completamente às expectativas dos usuários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além desses pontos específicos, os testes também revelaram que certos objetivos do projeto não foram tão bem construídos ou implementados como esperado. Por exemplo, a interação inicial com o sistema não foi totalmente intuitiva para todos os usuários, o que indicou que algumas funcionalidades precisavam ser mais claras ou autoexplicativas. Com esses resultados, a equipe pode corrigir essas falhas e ajustar o design e a funcionalidade do produto de maneira mais eficaz. A ideia é que, com as melhorias feitas, o produto final proporcione uma experiência de usuário mais fluida, agradável e sem frustrações, atendendo de forma mais eficiente às necessidades e expectativas do público-alvo. Assim, o projeto poderá oferecer uma solução mais funcional e intuitiva, garantindo uma interação mais natural para os usuários.
+
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
@@ -3601,3 +4390,8 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 #### [H] UM10204 I 2 C-Bus Specification and User Manual Rev. 6 -4 April 2014 User Manual Document Information Info Content.
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
+
+#### [X]GEEKSFORGEEKS. Unified Modeling Language (UML) | Sequence Diagrams. Disponível em: <https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/>.
+
+#### [I] ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. Rock Content. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 04 dez. 2024.
+

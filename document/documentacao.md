@@ -1963,7 +1963,7 @@ A segurança do sistema é garantida por meio dos seguintes aspectos:
 
 ### 3.3.5. Arquitetura do Protótipo
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.google.com/drive/folders/151T7CNZkSD1MPyL0Fgu4aZv9iv5QVg_f
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A arquitetura de protótipo refere-se à estrutura de um sistema em desenvolvimento, detalhando seus componentes principais, suas interações e o fluxo de informações entre eles. Essa arquitetura serve como um modelo preliminar que orienta o design e a implementação do sistema, permitindo a visualização e avaliação de suas funcionalidades antes da construção final. No contexto de desenvolvimento de produtos e sistemas, a prototipagem é a etapa que possibilita a validação de conceitos, a identificação de possíveis falhas e a realização de ajustes necessários, garantindo que o produto final atenda às expectativas dos usuários e aos requisitos do projeto. 
 

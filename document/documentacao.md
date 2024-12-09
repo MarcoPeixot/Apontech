@@ -726,21 +726,25 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 | **Categorias**           | **Quantidades** | **Referências dos Componentes na PCI** | **Códigos dos Componentes (Fabricante)** |
 |--------------------------|-----------------|----------------------------------------|-----------------------------------------|
-| **Microcontroladores**    | 1               | Placa de Arduino Uno                  | ATMEGA328P                              |
 | **Microcontroladores**    | 1               | ESP32                                 | ESP32-WROOM-32U                         |
 | **Antenas**               | 1               | Antena                                | 433MHz 3dbi + Cabo Pigtail UFL/IPX4     |
-| **Displays**              | 1               | Arduino Display LCD                   | LCD 16x2                                |
+| **Displays**              | 1               | Display LCD                           | LCD 16x2                                |
+| **Módulos**               | 1               | Módulo I2C para display LCD           | Módulo I2C para display LCD             |
+| **Entradas**              | 1               | Teclado 4x4                           | Teclado Matricial 4x4                   |
+| **Módulos**               | 1               | Módulo I2C para Teclado 4x4           | Módulo I2C 8 bit PCF8574                |
 | **Sensores Biométricos**  | 1               | Sensor Leitor Biométrico              | DY50                                    |
+| **Sensores**              | 1               | Sensor LDR                            | Sensor Fotoresistor LDR 5mm             |
 | **Relés**                 | 1               | Módulo Relé                           | Relé 1 Canal 5V                         |
 | **Atuadores**             | 1               | Buzzer                                | 12mm 5V Ativo Contínuo                  |
 | **Indicadores Visuais**   | 1               | LED Vermelho                          | Difuso 5mm                              |
 | **Indicadores Visuais**   | 1               | LED Verde                             | Difuso 5mm                              |
 | **Placas de Montagem**    | 1               | Protoboard                            | 830 Pontos                              |
-| **Cables**                | 1               | Cabo USB                              | Cabo Micro USB                          |
-| **Resistores**            | 4               | Resistor 10K 1/4W                     | Resistor 10K                            |
-| **Resistores**            | 4               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
-| **Cables**                | 20              | Cabos Jumper Macho x Macho            | 20 cm                                   |
-| **Capacitores**           | 1               | Capacitor Eletrolítico                | 1000uF 25v                              |
+| **Cabos**                 | 1               | Cabo USB                              | Cabo Micro USB                          |
+| **Cabos**                 | 30              | Cabos Jumper Macho x Macho            | 20 cm                                   |
+| **Resistores**            | 2               | Resistor 10K 1/4W                     | Resistor 10K                            |
+| **Resistores**            | 3               | Resistor 330R 1/4W                    | Resistor 330R - 5%                      |
+| **Atuadores**             | 1               | Fechadura Solenoide                   | Trava Elétrica Solenóide 12V            |
+| **Circuitos**             | 1               | Circuito Integrado                    | CMOS 4060                               |
 
 <sub>Fonte: material produzido pelos autores (2024)</sub>
 </div>
@@ -748,10 +752,8 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 
 &nbsp;&nbsp;&nbsp;&nbsp; A partir dessa tabela, é possível verificar os seguintes componentes do projeto:
 
-1. **Microcontroladores**
-- **Placa de Arduino Uno (ATMEGA328P)**: Responsável por controlar os outros componentes eletrônicos e sensores. Sendo que, o microcontrolador ATMEGA328P oferece recursos de processamento para gerenciar a leitura dos dados biométricos e a interface com outros dispositivos.
-  
-- **ESP32-WROOM-32U**: Um microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
+1. **Microcontroladores**  
+- **ESP32-WROOM-32U**: Responsável por controlar os outros componentes eletrônicos e sensores. Microcontrolador com funcionalidades de comunicação via Wi-Fi e Bluetooth, permitindo uma comunicação sem fio e possibilitando que os dados de acesso sejam transmitidos a um servidor ou uma plataforma de gerenciamento.
 
 2. **Antenas**
 - **Antena 433MHz 3dbi com Cabo Pigtail UFL/IPX4**: Utilizada para comunicação sem fio em frequências de 433MHz, permitindo que os dados sejam enviados entre o dispositivo e o servidor de controle de acesso.
@@ -759,34 +761,46 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 3. **Displays**
 - **Arduino Display LCD 16x2**: Um display que permite exibir informações sobre o status do sistema, como indicações de acesso autorizado, tempo de resposta ou erro no processo de leitura biométrica.
 
-4. **Sensores Biométricos**
+4. **Entradas**
+- **Teclado 4x4**: Teclado matricial de 16 botões, permite a entrada de senhas para acesso de pessoas não cadastradas que precisem entrar no instituto ou que por alguma necessidade não possam utilizar os outros modos de acesso.
+
+4. **Módulos I2C**
+- **Módulo I2C para Display LCD**: Módulo I2C que permite redução do uso de pinos do LCD, requerindo apenas dois pinos para comunicar-se com o microcontrolador.
+
+- **Módulo I2C para Teclado 4x4**: Módulo I2C que permite redução do uso de pinos do teclado matricial, requerindo apenas dois pinos para comunicar-se com o microcontrolador, e esses pinos podendo ser os mesmos do que o do LCD.
+
+5. **Sensores**
 - **Sensor Leitor Biométrico DY50**: utilizado para capturar as impressões digitais dos usuários, armazenando e verificando as digitais para controlar o acesso, de forma a garantir a segurança na identificação.
 
-5. **Relés e Atuadores**
+- **Sensor LDR**: Sensor capaz de retornar dados analógicos sobre a atual luminosidade recebida por ele.
+
+6. **Relés e Atuadores**
 - **Módulo Relé 1 Canal 5V**: Permite controlar dispositivos de maior potência, como o sistema de travamento de portas, com base nos comandos recebidos do Arduino.
 
 - **Buzzer 12mm 5V Ativo Contínuo**: Um pequeno atuador utilizado para gerar alertas sonoros, como confirmação de acesso ou aviso de erro, proporcionando uma indicação auditiva do status do sistema, de forma a torná-lo mais acessível.
 
-6. **Indicadores Visuais**
+- **Fechadura Solenóide**: Fechadura afetada pelo relé que irá abrir e fechar de acordo com o acesso realizado.
+
+7. **Indicadores Visuais**
 - **LED Difuso 5mm Vermelho**: Indica visualmente o estado de erro ou acesso negado. Quando aceso, o LED vermelho sinaliza que houve uma falha na leitura ou na autorização do acesso.
 
 - **LED Difuso 5mm Verde**: Indica o sucesso na leitura da impressão digital e a autorização do acesso. No qual, o LED verde é aceso para confirmar visualmente que o usuário foi identificado corretamente.
 
-7. **Placas de Montagem**
+8. **Placas de Montagem**
 - **Protoboard 830 Pontos**: Utilizado para montagem e testes dos circuitos sem a necessidade de soldagem. 
 
-8. **Cabos**
+9. **Cabos**
 - **Cabo USB para Micro USB**: Utilizado para fornecer energia ao microcontrolador ESP32 e também para comunicação com o Arduino.
 
 - **Cabos Jumper Macho x Macho 20 cm**: Usados para conectar os diferentes componentes na protoboard, facilitando o design do sistema e a interconexão entre o microcontrolador, sensores e atuadores.
 
-9. **Resistores**
+10. **Resistores**
 - **Resistor 10K 1/4W**: Usado em circuitos para controlar os níveis de tensão em sinais digitais, garantindo que os sinais de entrada e saída sejam lidos corretamente.
 
 - **Resistor 330R 1/4W 5%**: Utilizado principalmente para limitar a corrente dos LEDs, protegendo-os contra queima ao regular a corrente que passa através deles.
 
-10. **Capacitores**
-- **Capacitor Eletrolítico 1000uF 25V**: Utilizado para suavizar a variação de tensão no sistema, ajudando a estabilizar a alimentação dos circuitos e reduzir interferências causadas por picos de corrente.
+11. **Circuitos**
+- **Circuito Integrado CMOS 4060**: Divide sinais elétricos e controla temporizações em circuitos eletrônicos. Usado para regular o circuito do relé.
 
 **Conclusão**
 

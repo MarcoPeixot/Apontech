@@ -1,5 +1,5 @@
-#include "rfid.h"  // Inclui o cabeçalho da classe RFID
-#include <EEPROM.h> // Biblioteca para manipular a memória EEPROM do microcontrolador
+#include "rfid.h"
+#include <EEPROM.h>
 
 RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel, LCD* lcdDisplay)
     : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay) {}
@@ -120,17 +120,17 @@ bool RFID::verificarCartao() {
         String uidComSeparador = uid + ";";
         if (uids.indexOf(uidComSeparador) >= 0) {
             Serial.println("Cartão reconhecido com UID: " + uid);
-            rele->destrancar(); // Destranca a porta se o cartão for reconhecido
+            rele->destrancar();
             return true;
         }
 
         Serial.println("Cartão não reconhecido.");
         Serial.println("UIDs cadastrados: " + uids);
     }
-    return false; // Retorna falso se o cartão não for reconhecido ou UID estiver vazio
+    return false;
 }
 
-// Função para ler o UID armazenado na EEPROM
+// Função para ler o UID salvo na EEPROM
 String RFID::lerCartaoCadastrado() {
     String uid = "";
     for (int i = 0; i < size; i++) {
@@ -138,41 +138,38 @@ String RFID::lerCartaoCadastrado() {
         if (data == '\0') break; // Fim do UID
         uid += char(data); // Converte o byte em caractere
     }
-    return uid; // Retorna o UID armazenado
+    return uid;
 }
 
 // Inicializa o RFID
 void RFID::RFIDBegin() {
-    SPI.begin(); // Inicializa a comunicação SPI
-    mfrc522.PCD_Init(); // Inicializa o módulo RFID
+    SPI.begin();
+    mfrc522.PCD_Init();
     Serial.println("RFID inicializado.");
 }
 
-// Função para ler o UID do cartão presente
+// Lê o UID do cartão presente
 String RFID::lerUID() {
     if (!mfrc522.PICC_IsNewCardPresent() || !mfrc522.PICC_ReadCardSerial()) {
-        // Retorna vazio se não houver novo cartão ou leitura falhar
         return "";
     }
     String uid = "";
     for (byte i = 0; i < mfrc522.uid.size; i++) {
-        // Converte cada byte do UID para formato hexadecimal
         uid += String(mfrc522.uid.uidByte[i], HEX);
     }
-    mfrc522.PICC_HaltA(); // Para a comunicação com o cartão atual
-    Serial.println("UID lido: " + uid); // Exibe o UID lido no console
-    return uid; // Retorna o UID lido
+    mfrc522.PICC_HaltA();
+    Serial.println("UID lido: " + uid); // Confirmação de UID lido
+    return uid;
 }
 
-// Atualiza o cartão na EEPROM, primeiro deletando o existente
 bool RFID::atualizarCartao(String uid) {
     if (deletarCartao()) {
         return cadastrarCartao();
     }
-    return false; // Retorna falso se a deleção falhar
+    return false;
 }
 
-// Remove o UID armazenado na EEPROM
+// Remove o UID da EEPROM (define como '\0')
 bool RFID::deletarCartao() {
     for (int i = 0; i < size; i++) {
         EEPROM.write(i, 255); // Reseta para valor padrão

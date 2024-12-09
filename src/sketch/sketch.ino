@@ -366,7 +366,6 @@ void validarAcessoDigital() {
   }
 }
 
-
 void validarAcessoRFID() {
   String uid = rfid.lerUID();
   if (uid != "") {
@@ -391,8 +390,6 @@ void validarAcessoRFID() {
     }
   }
 }
-
-
 
 void validarAcessoSenha() {
   if (Serial.available()) {

@@ -31,7 +31,6 @@ void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
 // Mensagens padrão para diferentes acessos
 // Exemplo: i = 1; mensagem: Aluno \n aguarde!
 void LCD::atualizarDisplayTipoAcesso(int i) {
-    // Array de mensagens para diferentes tipos de acesso.
     const char* messages[4][2] = {
         {"Colaborador ", "Bem-vindo!"},
         {"Aluno ", "Aguarde!"},
@@ -39,19 +38,18 @@ void LCD::atualizarDisplayTipoAcesso(int i) {
         {"Aluno", "Acesso liberado"}
     };
 
-    clear();         // Limpa o display.
-    setCursor(0, 0); // Move o cursor para a primeira linha.
-    print(messages[i][0]); // Exibe a primeira parte da mensagem.
-    setCursor(0, 1); // Move o cursor para a segunda linha.
-    print(messages[i][1]); // Exibe a segunda parte da mensagem.
+    clear();
+    setCursor(0, 0);
+    print(messages[i][0]);
+    setCursor(0, 1);
+    print(messages[i][1]);
 }
 
 // Retorna ao estado padrão após screenTimeout
 void LCD::atualizarDisplay(unsigned long lastInteractionTime) {
     const unsigned long screenTimeout = 5000;  // Tempo limite de 5 segundos para o display
 
-    // Verifica se o tempo ocioso ultrapassou o limite.
     if (millis() - lastInteractionTime > screenTimeout) {
-        mensagemInicial(); // Redefine para a mensagem inicial.
+        mensagemInicial();
     }
 }

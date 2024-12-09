@@ -3863,13 +3863,299 @@ Sendo assim, os casos de teste desenvolvidos consistem em:
 
 Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenticação por biometria, RFID e senha, até a comunicação com o broker MQTT e a exibição de mensagens no LCD via I2C. Eles também consideram cenários de falha, como desconexões ou configurações incorretas, garantindo que o sistema seja robusto e confiável. Caso precise de ajustes ou mais detalhes em algum caso específico, estou à disposição!
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+### 3.4.4. Protótipo Físico do Projeto (online)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção visa a demonstrar as alterações realizadas no protótipo durante a quarta Sprint, detalhando as melhorias e justificativas para as escolhas realizadas.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+#### 3.4.4.1. Montagem Física
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante essa Sprint, foram adicionados e ajustados diversos componentes ao protótipo, de forma a atender aos requisitos e expandir as funcionalidades do sistema:
+- **Comunicador I2C:** Um comunicador I2C (Inter-Integrated Circuit) é uma interface de comunicação serial desenvolvida para permitir a troca de dados entre dispositivos eletrônicos. O I2C utiliza apenas dois fios para comunicação. Decidiu-se utilizar esse comunicador para reduzir a quantidade de pinos ocupados pelo teclado matricial e, assim, adicionar novos componentes.
+- **Sensor LDR:** Um sensor LDR (Light Dependent Resistor) é um tipo de resistor cuja resistência varia de acordo com a intensidade da luz que incide sobre ele. Para o projeto, ele poderá ser utilizado para detectar se a porta está aberta ou fechada, o que impede que a tranca seja travada com a porta aberta, o que impediria o trancamento da porta.
+- **LED vermelho:** O LED vermelho indica acesso negado, complementando a funcionalidade de alerta visual.
+- **Buzzer:** Um buzzer foi configurado para emitir alertas sonoros, fornecendo feedback sonoro em diferentes cenários.
+- **Botão:** Ativa o modo de cadastro.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a montagem física atual do protótipo na placa de prototipação. Mais evidências do funcionamento do protótipo podem ser encontradas na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso).Detalhes adicionais sobre a configuração e integração podem ser encontrados no [manual de instruções]().
+
+<div align="center">
+<sub>Figura X - Protótipo Sprint 4</sub>
+<img src="..\assets\prototipo04.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, para a construção do sistema foram utilizados mais de dois sensores distintos, sendo um analógico (LDR, para detecção de luz e status da porta) e dois digitais (Leitor Biométrico e Leitor RFID). O sistema também conta com dois LEDs (vermelho e verde) como saídas informacionais, fornecendo feedback visual para diferentes estados do acesso, além de um buzzer como atuador, emitindo alertas sonoros. Ademais, foi utilizado um botão como entrada booleana para ativar o modo de cadastro do sistema. Outrossim, o sistema também conta com um teclado matricial, o que, de acordo com o conversado com o professor responsável substitui a implemetação de um segundo botão. Para comunicação serial, foi implementado um display LCD 16x2 utilizando protocolo I2C e um Expansor I2C na conexão do teclado matricial, otimizando o uso dos pinos do microcontrolador. Por fim, a integração do sistema com um broker MQTT permite o envio de dados para um dashboard, documentado na seção [3.4.4.3. Dashboard](#3443-dashboard), garantindo monitoramento remoto e registro em tempo real. Assim, o protótipo atende plenamente aos requisitos do artefato, com a adição de funcionalidades extras, como o sensor RFID e o teclado matricial.
+
+#### 3.4.4.2. Código do Dispositivo Físico
+
+#### 3.4.4.3. Dashboard
+
+*Introdução*
+
+Este projeto é um dashboard interativo desenvolvido em React, utilizando a biblioteca Chart.js para visualização de dados. Ele consome dados do Supabase para exibir gráficos interativos em três formatos:
+
+- Gráfico de barras
+- Gráfico de linhas
+- Gráfico de pizza
+
+
+O objetivo do dashboard é fornecer insights sobre os dados armazenados, como:
+
+- Análise de entradas ao longo da semana.
+- Tipos de acessos utilizados.
+- Distribuição de tipos de pessoas registradas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estrutura dos arquivos principais:
+`
+src/
+├── Dashboard.jsx
+├── BarChart.jsx
+├── LineGraph.jsx
+├── PieGraph.jsx
+├── supabaseClient.js
+
+`
+
+*Descrição dos Arquivos*
+1.  Dashboard.jsx: Componente principal que organiza os gráficos no layout.
+2.  BarChart.jsx: Componente que renderiza um gráfico de barras para mostrar entradas ao longo dos dias da semana.
+
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Barras (BarChart):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Barras</sub>
+
+<img src="../assets/grafico_barra.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico apresenta a quantidade de pessoas que entraram no instituto em cada dia útil da semana (Segunda a Sábado). Ele ajuda a entender como as entradas estão distribuídas ao longo da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+- Eixo Y: Quantidade de entradas.
+- Barras: Representam o número de entradas no instituto em cada dia.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a distribuição de acessos (entradas) ao longo da semana.
+Identificar padrões e dias de maior movimento no instituto.
+3.  LineGraph.jsx: Componente que renderiza um gráfico de linhas para exibir os tipos de acesso usados por dia da semana.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Linhas (LineGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico de Linhas</sub>
+
+<img src="../assets/grafico_linha.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biometria e Senha) ao longo dos dias úteis da semana (Segunda a Sábado).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalhes:
+
+- Eixo X: Dias da semana (Segunda a Sábado).
+
+
+- Eixo Y: Quantidade de acessos.
+
+
+- Linhas:
+
+
+- Cartão RFID: Representada por uma linha verde.
+- Biometria: Representada por uma linha vermelha.
+- Senha: Representada por uma linha azul.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+- Identificar quais métodos de acesso são mais utilizados em cada dia da semana e observar tendências de uso.
+
+4. PieGraph.jsx: Componente que renderiza um gráfico de pizza para exibir a distribuição de tipos de pessoas cadastradas no sistema.
+     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráfico de Pizza (PieGraph):
+
+<div align="center">
+
+<sub>Figura X - Gráfico Pizza</sub>
+
+<img src="../assets/grafico_pizza.jpg" width="100%">
+
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Descrição:
+Este gráfico mostra a distribuição percentual de tipos de pessoas registradas no sistema, com categorias como Aluno, Visitante, e Professor, além de registros com valores indefinidos (null).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Segmentos:
+- Aluno: Representado em rosa claro.
+- Visitante: Representado em amarelo claro.
+- Professor: Representado em rosa claro (mesmo tom do segmento Aluno).
+- null: Indica registros sem valor definido no campo tipo_pessoa.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objetivo:
+
+- Visualizar a composição de tipos de usuários no sistema.
+Identificar quais categorias possuem maior ou menor representação.
+5. supabaseClient.js: Arquivo de configuração para conectar-se ao Supabase.
+
+#### 3.4.4.4. Situações de uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os diagramas de sequência, conforme descrito no artigo “Sequence Diagrams – Unified Modeling Language (UML)” [[X]](#5-referências), são ferramentas poderosas para modelar a interação entre objetos em um sistema ao longo do tempo. Eles demonstram como mensagens ou eventos são trocados entre diferentes partes do sistema, proporcionando uma visualização clara e detalhada dos fluxos de execução. Essa abordagem auxilia na identificação de responsabilidades, gargalos, ineficiências ou erros nos processos do sistema, além de ser valiosa para analisar casos de uso específicos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, ao representar graficamente as interações entre objetos, esses diagramas facilitam a compreensão de processos dinâmicos e fluxos de trabalho. A clareza proporcionada ajuda desenvolvedores e analistas a identificar oportunidades de melhoria e garantir que o sistema atenda aos requisitos definidos. Assim, para construir os diagramas de sequência, são utilizadas notações padronizadas da UML, as quais representam os participantes (internos ou externos) e as mensagens trocadas, organizadas em ordem sequencial de cima para baixo. O Quadro X, abaixo, apresenta as principais notações utilizadas:
+
+<div align="center">
+<sub>Quadro X - Principais Notações do Diagrama</sub>
+</div>
+
+<div align="center">
+
+|#| Notação              | Nome                  | Descrição                                                                                       |
+|--|----------------------|-----------------------|-----------------------------------------------------------------------------------------------|
+|01| <img src="..\assets\ator.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Atores**            | Representam papéis externos ao sistema, como usuários ou outros sistemas.                     |
+|02| <img src="..\assets\lifelines.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Lifelines**         | Participantes individuais no sistema, exibidos como um retângulo conectado a uma linha tracejada. |
+|03| <img src="..\assets\msg_sincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens Síncronas** | Requerem uma resposta antes de prosseguir.                                                    |
+|04| <img src="..\assets\msg_assincrona.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Mensagens Assíncronas** | Não exigem resposta para continuar.                                                          |
+|05| <img src="..\assets\msg_create.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Criação** | Representam a criação de um objeto.                                                          |
+|06| <img src="..\assets\msg_exclusao.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagens de Exclusão** | Indicam a destruição de um objeto.                                                           |
+|07| <img src="..\assets\auto_msg.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup>| **Auto-Mensagem**     | Quando um objeto envia uma mensagem para si mesmo.                                           |
+|08| <img src="..\assets\msg_resposta.png" width="100%"><br><sup>Fonte: [Sequence Diagram Template - Miro](https://miro.com/pt/modelos/diagrama-sequencia-uml/) (2024)</sup> | **Mensagens de Resposta** | Respostas de um receptor para um remetente.                                                 |
+|09| <img src="..\assets\msg_encontrada.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup>| **Mensagem Encontrada** | Mensagem enviada por uma fonte desconhecida para o sistema.                                 |
+|10| <img src="..\assets\msg_perdida.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Mensagem Perdida**  | Mensagem enviada para um destino desconhecido.                                              |
+|11| <img src="..\assets\guards.png" width="100%"><br><sup>Fonte: [Sequence Diagrams – Unified Modeling Language (UML)](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams) (2024)</sup> | **Guards (Condicionais)** | Restringem o fluxo de mensagens com base em critérios específicos.                           |
+
+</div>
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Desse modo, as notações necessárias foram utilizadas para representar situações de uso do sistema de controle de acesso e frequência produzido pelo grupo para o Instituto Apontar. Essas situações de uso foram divididas em quadro grupos: acesso ao instituto, cadastro, acesso de visistantes e casos em que ocorreram falhas.
+
+##### 3.4.4.4.1. Acesso ao Instituto
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja acessar o sistema (aluno ou colaborador).  
+- **Dispositivo Físico:** O dispositivo que possuiu os sensores de leitura biométrica e de leitura de RFID.  
+- **Fechadura Elétrica:** Componente acionado pelo dispositivo físico para destrancar a porta, permitindo o acesso físico ao local.
+- **Broker MQTT:** O broker MQTT é o sistema de backend que coordena as mensagens entre os diferentes clientes (ESP32 e Sistema Web).
+- **Banco de Dados:** Local onde os dados de acesso, como horário, identificação do usuário e tentativas de entrada, são armazenados.
+- **Dashboard:** Software onde os administradores podem visualizar e monitorar  os dados de acesso registrados.  
+
+###### 3.4.4.4.1.1. Acesso de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse caso aborda o uso da biometria para validar a entrada do usuário e registrar seus dados no sistema, tornando possível a visualização desses dados no Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Leitor Biométrico</sub>
+<img src="../assets/acesso_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 1.1. O usuário insere o dedo no sensor biométrico, iniciando o processo de autenticação.
+- 1.2. O dispositivo físico autentica a biometria do usuário. 
+- 1.3. Se a autenticação for bem-sucedida, o dispositivo envia um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 1.4. O dispositivo físico envia os dados de acesso (como a ID da biometria) para o Broker MQTT.
+- 1.5. O Broker MQTT transfere os dados de acesso para o banco de dados, onde serão armazenados.
+- 1.6. A Dashboard requisita os dados de acesso do banco de dados.
+- 1.7. Os dados são enviados para a Dashboard.
+- 1.8. A Dashboard exibe os dados em uma interface gráfica.
+- 1.9. O dispositivo físico informa ao usuário que o acesso foi liberado, através de um display e um LED.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aGJSdeggHRHC3kwY2gZDucAYTXcl3_4a/view?usp=sharing).
+
+##### 3.4.4.4.1.2. Acesso de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste cenário, o usuário utiliza o cartão RFID para liberar a entrada e registrá-la no sistema, tornando possível a visualização desses dados na Dashboard.
+
+<div align="center">
+<sub>Figura X - Acesso de Usuário com Cartão RFID</sub>
+<img src="../assets/acesso_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 2.1. O usuário aproxima o cartão do leitor RFID, iniciando o processo de autenticação.
+- 2.2. O dispositivo físico autentica o cartão do usuário. 
+- 2.3. Se a autenticação for bem-sucedida, o dispositivo enviará um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
+- 2.4. O dispositivo físico envia os dados de acesso (como o ID do cartão) para o Broker MQTT.
+- 2.5. O Broker MQTT transfere os dados de acesso para o banco de dados.
+- 2.6. A Dashboard requisita os dados de acesso do banco de dados. 
+- 2.7. Após a consulta, os dados são enviados para o Dashboard, 
+- 2.8. O dispositivo físico informa, no display LCD e com o acendimento do LED verde, que o acesso foi liberado.
+- 2.9. A Dashboard exibe os dados em uma interface gráfica, permitindo a visualização e análise dos acessos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com cartão RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aMTK3LuadH2Y_lQxbhKnEiCa1IlabloW/view?usp=sharing).
+
+##### 3.4.4.4.2. Cadastro
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do cadastro de usuários (Figuras X e X), os atores e componentes considerados são:
+- **Usuário:** Pessoa que deseja se cadastrar no sistema (aluno ou colaborador).  
+- **Leitor Biométrico:** Dispositivo responsável por capturar a impressão digital do usuário. Ele converte a imagem da digital em um código único (ID biométrico) que será armazenado para autenticações futuras.
+- **Leitor RFID:** Dispositivo usado para leitura de cartões ou tags RFID (Radio-Frequency Identification). Ele identifica o usuário por meio de um identificador único associado ao cartão/tag e transmite esse dado para o sistema.
+- **Display LCD:** Tela utilizada para exibir mensagens e instruções ao usuário durante o processo de cadastro, como "Insira seu dedo no leitor" ou "Cadastro realizado com sucesso". É a principal interface visual para guiar o usuário.
+- **Botão:** Elemento físico utilizado pelo usuário para iniciar o processo de cadastro.
+- **EEPROM:** Memória eletrônica usada para armazenar de forma persistente os dados de identificação do RFID diretamente no dispositivo. 
+
+###### 3.4.4.4.2.1. Cadastro de Usuário com Leitor Biométrico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com Digital</sub>
+<img src="../assets/cadastro_biometria_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 3.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 3.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor biométrico.
+- 3.3. O sistema solicita que o usuário posicione seu dedo no Leitor Biométrico. O Display LCD exibe uma mensagem de orientação: "Posicione o dedo sensor."
+- 3.4. O usuário posiciona o dedo no sensor.
+- 3.5. O Leitor Biométrico armazena os dados relacionados à digital lida.
+- 3.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com biometria representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aaUD6Uh4CygorWc8K_Uv-COWfjuBsygk/view?usp=sharing).
+
+###### 3.4.4.4.2.2. Cadastro de Usuário com Cartão RFID
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
+
+<div align="center">
+<sub>Figura X - Cadastro de usuário com RFID</sub>
+<img src="../assets/cadastro_rfid_uml.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+- 4.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
+- 4.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor RFID.
+- 4.3. O sistema solicita que o usuário aproxime o cartão do leitor. O Display LCD exibe uma mensagem de orientação.
+- 4.4. O usuário aproxima o cartão do leitor.
+- 4.5. Os dados do cartão são enviados para memória EEPROM.
+- 4.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aal5nvnAsticM5LtYNZ4E6pEV29BlDuZ/view?usp=sharing).
+
+##### 3.4.4.4.5. Caso de Falha
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em alguns dos testes realizados com base nas situações representadas nos diagramas apresentados nesta seção, houve erro no cadastro de biometria, o qual pode ser visto no seguinte [vídeo](https://drive.google.com/file/d/1a6iIxm5hA-sjAlZwrJ1obzE_t5Y9RMmB/view?usp=sharing). Dessa forma, o sistema já informa ao usuário o fato de que algum erro aconteceu; contudo, futuramente planeja-se que o sistema informe a causa do erro e como solucioná-lo.
+
+##### 3.4.4.4.6. Conclusões das Situações de Uso
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, a análise das situações de uso do sistema demonstrou como os diagramas de sequência podem ser ferramentas eficazes para descrever e validar os fluxos de interação entre os diferentes componentes e atores envolvidos. Nesse sentido, as etapas detalhadas dos diagramas, aliadas aos testes realizados, permitem identificar pontos fortes e áreas de melhoria, como a necessidade de aprimorar as mensagens de erro e a usabilidade geral do sistema.
+
+### 3.4.5. Protótipo Final do Projeto
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
@@ -3966,4 +4252,7 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 ‌
 #### [X] Bem-vindo ao Wokwi! | Wokwi Docs. Disponível em: https://docs.wokwi.com/pt-BR/. Acesso em: 24 out. 2024.
 
+#### [X]GEEKSFORGEEKS. Unified Modeling Language (UML) | Sequence Diagrams. Disponível em: <https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/>.
+
 #### [I] ROCK CONTENT. Teste de usabilidade: entenda o que é e como realizar. Rock Content. 10 abr. 2020. Disponível em: https://rockcontent.com/br/blog/teste-de-usabilidade/. Acesso em: 04 dez. 2024.
+

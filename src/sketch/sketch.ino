@@ -15,7 +15,6 @@
 #include "controllButton.h"
 #include "buzzer.h"
 #include "lcd.h"
-
 #include "teclado.h"
 
 
@@ -173,23 +172,23 @@ void conectarWiFi() {
 }
 
 
-// void conectarMQTT(PubSubClient &client, const char *topic) {
-//   if (!client.connected()) {
-//     String client_id = "apontech-client-";
-//     client_id += String(WiFi.macAddress());  // Cria id único usando endereço MAC
-//     Serial.printf("Tentando conectar as %s ao MQTT broker...\n", client_id.c_str());
-//     if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
-//       Serial.println("Connectado ao MQTT broker.");
-//       client.publish(topico, "Dispositivo Apontech conectado!");
-//       client.subscribe(topico);
-//       Serial.println("Subscrito ao tópico.");
-//       offlineMode = 0;
-//     } else {
-//       Serial.println("Falha ao conectar ao MQTT broker.");
-//       ++retryCount;
-//     }
-//   }
-// }
+void conectarMQTT(PubSubClient &client, const char *topic) {
+  if (!client.connected()) {
+    String client_id = "apontech-client-";
+    client_id += String(WiFi.macAddress());  // Cria id único usando endereço MAC
+    Serial.printf("Tentando conectar as %s ao MQTT broker...\n", client_id.c_str());
+    if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
+      Serial.println("Connectado ao MQTT broker.");
+      client.publish(topico, "Dispositivo Apontech conectado!");
+      client.subscribe(topico);
+      Serial.println("Subscrito ao tópico.");
+      offlineMode = 0;
+    } else {
+      Serial.println("Falha ao conectar ao MQTT broker.");
+      ++retryCount;
+    }
+  }
+}
 
 
 
@@ -490,27 +489,6 @@ void setup() {
 
   client.setServer(mqtt_broker, mqtt_port);
 
-  // while (!client.connected()) {
-  //     String client_id = "esp32-client-";
-  //     client_id += String(WiFi.macAddress()); // Define um ID único para o cliente MQTT
-  //     Serial.printf("Cliente %s conectado ao public MQTT broker\n", client_id.c_str());
-
-  //     if (client.connect(client_id.c_str())) {
-  //         Serial.println("Conectado ao Public EMQX MQTT broker");
-  //         client.publish(topic, "ESP32 conectado"); // Envia mensagem inicial de conexão
-  //         client.subscribe(topic); // Subscreve ao tópico MQTT configurado
-  //     } else {
-  //         Serial.print("Falha: ");
-  //         Serial.print(client.state()); // Exibe o estado do cliente MQTT no console
-  //         wait(5000); // Aguarda antes de tentar reconectar
-  //     }
-  // }
-  //client.setServer(mqtt_broker, mqtt_port);
-  //conectarMQTT(client, topic);
-  //conectarMQTT(client, topico_cadastro);
-  //conectarMQTT(client, topico_acessos);
-  //espClient.setInsecure();
-
   lcd.inicializar();
   lcd.clear();
   lcd.mensagemInicial();
@@ -537,28 +515,26 @@ void setup() {
 void loop() {
   client.loop();
 
-  // if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
-  //   if (WiFi.status() != WL_CONNECTED) {
-  //     retryMillis = millis();
-  //     Serial.println("Wi-Fi lost. Reconnecting...");
-  //     conectarWiFi();
-  //   };
-  //   if (!client.connected()) {
-  //     retryMillis = millis();
-  //     // conectarMQTT(client, topico);
-  //     // conectarMQTT(client, topico_cadastro);
-  //     // conectarMQTT(client, topico_acessos);
-  //   } else {
-  //     retryCount = 0;
-  //     retryMillis = millis();
-  //   };
-  // };
-  // if (retryCount >= retryMax) {
-  //   offlineMode = 1;
-  // }
-  // if (client.connected()) {
-  //   client.loop();  // Mantém a conexão MQTT
-  // };
+  if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
+    if (WiFi.status() != WL_CONNECTED) {
+      retryMillis = millis();
+      Serial.println("Wi-Fi lost. Reconnecting...");
+      conectarWiFi();
+    };
+    if (!client.connected()) {
+      retryMillis = millis();
+      conectarMQTT(client, topico);
+    } else {
+      retryCount = 0;
+      retryMillis = millis();
+    };
+  };
+  if (retryCount >= retryMax) {
+    offlineMode = 1;
+  }
+  if (client.connected()) {
+    client.loop();  // Mantém a conexão MQTT
+  };
 
   //tecla = teclado.obterTecla();
 

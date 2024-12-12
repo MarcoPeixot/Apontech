@@ -1,93 +1,182 @@
-/* Container principal que engloba o sidebar e o conteúdo */
+/* Container principal que engloba a sidebar e o conteúdo */
 .professores-container {
-    display: flex; /* Permite que o sidebar e o conteúdo fiquem lado a lado */
-    min-height: 100vh; /* Altura mínima para preencher a tela */
+  display: flex; /* Sidebar e conteúdo ficam lado a lado */
+  min-height: 100vh; /* Altura total da tela */
+  background-color: #f4f4f4;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px; /* Largura fixa */
+  flex-shrink: 0; /* Impede que a largura seja reduzida */
+  background-color: #a52828;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  border-right: 1px solid #ddd; /* Linha separadora */
+  position: sticky; /* Fixa a sidebar ao lado esquerdo */
+  top: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar li .icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.sidebar li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+}
+
+.sidebar li a:hover {
+  text-decoration: underline;
+  color: #f1f1f1;
+}
+
+/* Conteúdo Principal */
+.main-content-professores {
+  flex: 1; /* Faz o conteúdo ocupar o restante da largura */
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-x: auto; /* Garante que a tabela não quebre o layout */
+}
+
+.main-content-professores h1 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #333;
+}
+
+/* Container do filtro e botão */
+.filter-and-button-container {
+  display: flex;
+  justify-content: space-between; /* Separa o botão do input */
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-and-button-container .filter-input {
+  flex: 1; /* O input ocupa o máximo de espaço */
+  margin-right: 10px; /* Espaçamento entre input e botão */
+}
+
+.filter-and-button-container .create-button {
+  background-color: #b31419;
+  color: white;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.filter-and-button-container .create-button:hover {
+  background-color: #930f14;
+}
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+th {
+  background-color: #e9e8e8;
+  font-weight: bold;
+}
+
+td {
+  background-color: #fff;
+}
+
+.icon-button {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.icon-button:hover {
+  transform: scale(1.2);
+}
+
+/* Responsividade */
+
+/* Para telas menores */
+@media (max-width: 1024px) {
+  .filter-and-button-container {
+    flex-direction: column;
+    align-items: stretch; /* Faz o botão e o input ocuparem toda a largura */
   }
-  
-  /* Estilo do Sidebar */
+
+  .filter-and-button-container .filter-input {
+    margin-right: 0;
+    margin-bottom: 10px; /* Espaço entre input e botão */
+  }
+}
+
+@media (max-width: 768px) {
   .sidebar {
-    width: 250px; /* Largura fixa do menu lateral */
-    background-color: #a52828; /* Cor de fundo (vermelho) */
-    color: white; /* Texto branco */
-    padding: 20px;
-    border-right: 1px solid #ddd; /* Linha de separação entre o menu e o conteúdo */
+    width: 100%; /* Sidebar ocupa toda a largura */
+    height: auto;
+    position: relative; /* Remove o sticky para evitar problemas */
+    border-right: none; /* Remove linha separadora */
+    border-bottom: 1px solid #ddd; /* Adiciona linha separadora abaixo */
   }
-  
-  .sidebar ul {
-    list-style: none;
-    padding: 0;
+
+  .main-content-professores {
+    padding: 15px;
   }
-  
+
+  .main-content-professores h1 {
+    font-size: 1.8rem;
+  }
+
+  table th,
+  table td {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
   .sidebar li {
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
+    font-size: 0.9rem;
   }
-  
+
   .sidebar li .icon {
-    margin-right: 10px; /* Espaçamento entre o ícone e o texto */
-    font-size: 18px;
+    font-size: 1rem;
   }
-  
-  .sidebar a {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    transition: color 0.3s;
+
+  .main-content-professores h1 {
+    font-size: 1.5rem;
   }
-  
-  /* Estilo do Conteúdo Principal */
-  .main-content-presenca {
-    flex: 1; /* Faz o conteúdo ocupar o restante do espaço */
-    margin-top: 0; /* Reduz o espaço acima do conteúdo principal */
-    background-color: #f4f4f4; /* Cor de fundo cinza claro */
-    margin-top: 0; /* Certifique-se de que não há margem superior */ 
-    padding: 190px; /* Espaçamento interno */
-   
-    
+
+  table th,
+  table td {
+    font-size: 0.8rem;
+    padding: 8px;
   }
-  
-  .main-content-presenca h1 {
-    margin-bottom: 20px;
-    font-size: 50px;
-    color: #333;
-    margin-top: -50px;
-  }
-  
-  /* Estilo da Tabela */
-  table {
-     /* Espaço acima da tabela */
-    margin-left: auto; /* Centraliza horizontalmente a tabela */
-    margin-right: auto; /* Centraliza horizontalmente a tabela */
-    width: 900%; /* Reduz a largura da tabela para não ocupar 100% da tela */
-    border-collapse: collapse;
-    margin-top: 2;
-  }
-  
-  th,
-  td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-    
-  }
-  
-  th {
-    background-color: #e9e8e8;
-    
-  }
-  
-  td {
-    background-color: #fff;
-  }
-  
-  .icon-button {
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  
-  .icon-button:hover {
-    transform: scale(1.2);
-  }
-  
-  
+}

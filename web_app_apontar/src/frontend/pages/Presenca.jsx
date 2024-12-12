@@ -7,21 +7,10 @@ import {
   TableHead,
   TableRow,
   Paper,
-  IconButton,
-  Button,
-  TextField,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
 } from "@mui/material";
-import { Delete, Edit, Add } from "@mui/icons-material";
-import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import {
   FaHome,
-  FaChartBar,
   FaUserGraduate,
-  FaUnlockAlt,
   FaChalkboardTeacher,
   FaClock,
   FaUserFriends,
@@ -30,49 +19,43 @@ import {
 import { Link } from "react-router-dom";
 import "../../assets/styles/Presenca.css";
 
-const Professores = () => {
-  const [professores, setProfessores] = useState([
+const Presenca = () => {
+  const [filter, setFilter] = useState("");
+  const [alunos, setAlunos] = useState([
     {
-      id: "#10101",
-      nome: "Maria Silva",
-      dataRegistro: "2023-12-01",
-      horarioEntrada: "08:00",
-      horarioSaida: "16:00",
+      id: "#73003",
+      nome: "Pedro José",
+      dataRegistro: "12/11/2024",
+      horarioEntrada: "08:43:12",
+      horarioSaida: "17:43:12",
+      presenca: true,
     },
     {
-      id: "#20202",
-      nome: "João Pereira",
-      dataRegistro: "2023-12-02",
-      horarioEntrada: "09:00",
-      horarioSaida: "",
-    
+      id: "#73004",
+      nome: "Maria Clara",
+      dataRegistro: "12/11/2024",
+      horarioEntrada: "08:43:12",
+      horarioSaida: "17:43:12",
+      presenca: false,
     },
   ]);
 
-  const [filter, setFilter] = useState(""); // Estado para filtro
-  const [open, setOpen] = useState(false); // Controle do modal
-  const [isEditing, setIsEditing] = useState(false); // Indica se estamos editando
-  const [novoProfessor, setNovoProfessor] = useState({
-    id: "",
-    nome: "",
-  });
-
- 
-  
-  // Fechar o modal
-  const handleClose = () => setOpen(false);
- 
-
-
-  // Filtrar professores por nome ou CPF
-  const professoresFiltrados = professores.filter(
-    (professor) =>
-      professor.nome.toLowerCase().includes(filter.toLowerCase()) ||
-      professor.cpf.includes(filter)
+  // Filtro para pesquisa
+  const alunosFiltrados = alunos.filter((aluno) =>
+    aluno.nome.toLowerCase().includes(filter.toLowerCase())
   );
 
+  // Alternar presença
+  const togglePresenca = (id) => {
+    setAlunos((prevAlunos) =>
+      prevAlunos.map((aluno) =>
+        aluno.id === id ? { ...aluno, presenca: !aluno.presenca } : aluno
+      )
+    );
+  };
+
   return (
-    <div className="professores-container">
+    <div className="presenca-container">
       {/* Sidebar */}
       <aside className="sidebar">
         <ul>
@@ -80,15 +63,7 @@ const Professores = () => {
             <FaHome className="icon" /> <Link to="/home">Home</Link>
           </li>
           <li>
-            <FaChartBar className="icon" />{" "}
-            <Link to="/dashboard">Dashboard</Link>
-          </li>
-          <li>
             <FaUserGraduate className="icon" /> <Link to="/alunos">Alunos</Link>
-          </li>
-          <li>
-            <FaUnlockAlt className="icon" />{" "}
-            <Link to="/liberacao">Liberação de Acesso</Link>
           </li>
           <li>
             <FaChalkboardTeacher className="icon" />{" "}
@@ -107,51 +82,60 @@ const Professores = () => {
           </li>
         </ul>
       </aside>
-{/*MAINNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN*/} 
-      {/* Conteúdo Principal */}
-      <main className="main-content-professores">
-        <h1>Marcação de Presença</h1>
-     
-        
 
-        {/* Tabela de Professores */}
+      {/* Conteúdo Principal */}
+      <main className="main-content">
+        <h1>Marcação de Presença</h1>
+        <div className="search-bar-container">
+          <input
+            type="text"
+            className="search-bar"
+            placeholder="Pesquisar"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
         <TableContainer component={Paper}>
           <Table>
             <TableHead>
               <TableRow>
                 <TableCell style={{ fontWeight: "bold" }}>ID</TableCell>
                 <TableCell style={{ fontWeight: "bold" }}>Nome</TableCell>
-                <TableCell style={{ fontWeight: "bold" }}>Data de Registro</TableCell>
-                <TableCell style={{ fontWeight: "bold" }}>Horário Entrada</TableCell>
-                <TableCell style={{ fontWeight: "bold" }}>Horário Saída</TableCell>
+                <TableCell style={{ fontWeight: "bold" }}>
+                  Data Registro
+                </TableCell>
+                <TableCell style={{ fontWeight: "bold" }}>
+                  Horário Entrada
+                </TableCell>
+                <TableCell style={{ fontWeight: "bold" }}>
+                  Horário Saída
+                </TableCell>
                 <TableCell style={{ fontWeight: "bold" }}>Presença</TableCell>
-                
               </TableRow>
             </TableHead>
             <TableBody>
-              {professoresFiltrados.map((professor) => (
-                <TableRow key={professor.id}>
-                  <TableCell>{professor.id}</TableCell>
-                  <TableCell>{professor.nome}</TableCell>
-                  <TableCell>{professor.dataRegistro}</TableCell>
+              {alunosFiltrados.map((aluno) => (
+                <TableRow key={aluno.id}>
+                  <TableCell>{aluno.id}</TableCell>
+                  <TableCell>{aluno.nome}</TableCell>
+                  <TableCell>{aluno.dataRegistro}</TableCell>
+                  <TableCell>{aluno.horarioEntrada}</TableCell>
+                  <TableCell>{aluno.horarioSaida}</TableCell>
                   <TableCell>
-                    {professor.horarioEntrada || "Não registrado"}
-                  </TableCell>
-                  <TableCell>
-                    {professor.horarioSaida || "Não registrado"}
-                 
-                 
+                    <input
+                      type="checkbox"
+                      checked={aluno.presenca}
+                      onChange={() => togglePresenca(aluno.id)}
+                    />
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </TableContainer>
-
-       
       </main>
     </div>
   );
 };
 
-export default Professores;
+export default Presenca;

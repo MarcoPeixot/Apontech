@@ -1,75 +1,140 @@
 /* Container Principal */
 .home-container {
   display: flex;
-  height: 100vh; /* Ocupa toda a altura da tela */
-  background-color: #eae9e9; /* Fundo cinza claro */
+  min-height: 100vh;
+  background-color: #eae9e9;
 }
 
-/* Sidebar (Menu Lateral) */
+/* Sidebar */
 .sidebar {
-  background-color: #b22222; /* Cor de fundo vermelha */
-  width: 200px; /* Largura fixa */
+  background-color: #b22222;
+  width: 250px; /* Largura fixa */
+  flex-shrink: 0; /* Evita que a sidebar encolha */
   padding: 20px;
-  color: white; /* Cor padrão do texto */
+  color: white;
+  box-sizing: border-box;
+  position: fixed; /* Torna a sidebar fixa na lateral */
+  height: 100vh; /* Altura total da tela */
+  overflow-y: auto; /* Permite rolagem se necessário */
 }
 
 .sidebar ul {
-  list-style: none; /* Remove os marcadores da lista */
+  list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .sidebar li {
-  display: flex; /* Coloca ícone e texto lado a lado */
-  align-items: center; /* Centraliza verticalmente */
-  margin: 29px 0; /* Espaçamento entre os itens */
-  font-size: 20px; /* Tamanho do texto */
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
 }
 
 .sidebar li .icon {
-  margin-right: 10px; /* Espaço entre o ícone e o texto */
-  font-size: 20px; /* Tamanho do ícone */
-  color: white; /* Cor dos ícones */
+  margin-right: 10px;
+  font-size: 1.2rem;
 }
 
 .sidebar li a {
-  text-decoration: none; /* Remove o sublinhado dos links */
-  color: white; /* Cor do texto */
-  font-size: 16px; /* Tamanho do texto */
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
 }
 
 .sidebar li a:hover {
-  text-decoration: underline; /* Adiciona sublinhado ao passar o mouse */
-  color: #f1f1f1; /* Cor mais clara ao passar o mouse */
+  text-decoration: underline;
+  color: #f1f1f1;
 }
 
 /* Conteúdo Principal */
 .main-content {
-  flex: 1; /* Ocupa o espaço restante */
-  padding: 20px; /* Espaçamento interno */
-  border-left: 2px solid #ddd; /* Linha separadora */
+  flex: 1;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-left: 250px; /* Adiciona espaço para a sidebar fixa */
 }
 
-/* Boas-vindas */
+/* Mensagem de boas-vindas */
 .welcome-message {
-  margin-top: 50px; /* Espaçamento acima */
-  text-align: center; /* Centraliza o texto */
-  color: #333; /* Cor do texto */
+  text-align: center;
+  color: #333;
 }
 
 .welcome-message h1 {
-  font-size: 70px; /* Tamanho do texto */
-  margin-bottom: 20px; /* Espaçamento abaixo */
-  margin-left: -580px;
-  margin-top: 250px;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
 }
 
 /* Imagem de boas-vindas */
 .home-image-container img {
-  max-width: 40%; /* Adapta ao tamanho do container */
+  max-width: 50%;
   height: auto;
   border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra leve */
-  margin-top: -350px;
-  margin-left: 670px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  display: block;
+}
+
+/* Responsividade */
+
+/* Para telas de até 1024px */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+  }
+
+  .welcome-message h1 {
+    font-size: 2rem;
+  }
+
+  .home-image-container img {
+    max-width: 70%;
+  }
+}
+
+/* Para telas de até 768px */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%; /* Sidebar ocupa toda a largura */
+    height: auto;
+    padding: 15px;
+    position: relative; /* Remove posição fixa */
+    border-bottom: 2px solid #ddd;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.8rem;
+  }
+
+  .home-image-container img {
+    max-width: 80%;
+  }
+}
+
+/* Para telas de até 480px */
+@media (max-width: 480px) {
+  .sidebar li {
+    font-size: 0.9rem;
+  }
+
+  .sidebar li .icon {
+    font-size: 1rem;
+  }
+
+  .welcome-message h1 {
+    font-size: 1.5rem;
+  }
+
+  .home-image-container img {
+    max-width: 90%;
+  }
 }

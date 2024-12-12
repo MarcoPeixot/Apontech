@@ -15,11 +15,9 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import { Delete, Edit, Add } from "@mui/icons-material";
-import FingerprintIcon from "@mui/icons-material/Fingerprint";
+import { Delete, Edit } from "@mui/icons-material";
 import { FaHome, FaUserGraduate, FaChalkboardTeacher, FaClock, FaUserFriends, FaSignOutAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { fetchAlunos, createAluno, updateAluno, deleteAluno } from "../../data/services/alunoServices";
 import "../../assets/styles/Alunos.css";
 
 export const Alunos = () => {
@@ -38,16 +36,14 @@ export const Alunos = () => {
     digitais: [],
   });
 
-  // Carregar alunos do backend ao montar o componente
   useEffect(() => {
     const loadAlunos = async () => {
-      const data = await fetchAlunos();
+      const data = []; // Substituir por fetchAlunos
       setAlunos(data || []);
     };
     loadAlunos();
   }, []);
 
-  // Abrir o modal para criar um novo aluno
   const handleOpen = () => {
     setNovoAluno({
       id: "",
@@ -63,45 +59,33 @@ export const Alunos = () => {
     setOpen(true);
   };
 
-  // Abrir o modal para editar um aluno existente
   const handleEdit = (aluno) => {
     setNovoAluno(aluno);
     setIsEditing(true);
     setOpen(true);
   };
 
-  // Fechar o modal
   const handleClose = () => setOpen(false);
 
-  // Salvar ou editar aluno
   const handleSaveAluno = async () => {
-    if (isEditing) {
-      await updateAluno(novoAluno.id, novoAluno); // Atualizar aluno existente
-    } else {
-      await createAluno(novoAluno); // Criar um novo aluno
-    }
-    const updatedAlunos = await fetchAlunos(); // Atualizar a lista de alunos
+    const updatedAlunos = []; // Substituir por lógica de salvar
     setAlunos(updatedAlunos);
     handleClose();
   };
 
-  // Atualizar os campos do formulário
   const handleChange = (e) => {
     const { name, value } = e.target;
     setNovoAluno((prevState) => ({ ...prevState, [name]: value }));
   };
 
-  // Excluir aluno com confirmação
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm("Tem certeza que deseja excluir este aluno?");
     if (confirmDelete) {
-      await deleteAluno(id); // Excluir aluno no banco
-      const updatedAlunos = await fetchAlunos(); // Recarregar os alunos
+      const updatedAlunos = []; // Substituir por lógica de deletar
       setAlunos(updatedAlunos);
     }
   };
 
-  // Filtrar alunos por nome ou CPF
   const alunosFiltrados = alunos.filter(
     (aluno) =>
       aluno.nome.toLowerCase().includes(filter.toLowerCase()) ||
@@ -139,36 +123,28 @@ export const Alunos = () => {
 
       {/* Conteúdo Principal */}
       <main className="main-content-aluno">
-        <h1>Gestão de Alunos</h1>
-
-        {/* Campo de Filtro */}
-        <TextField
-          label="Buscar por nome ou CPF"
-          variant="outlined"
-          style={{
-            marginBottom: "10px",
-            width: "80%",
-          }}
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        />
-
-        {/* Botão para criar novo aluno */}
-        <Button
-          variant="contained"
-          style={{
-            backgroundColor: "#B31419",
-            color: "white",
-            marginLeft: "83.5%",
-            marginBottom: "1%",
-          }}
-          onClick={handleOpen}
-        >
-          Criar Novo Aluno
-        </Button>
+        <div className="header">
+          <h1>Gestão de Alunos</h1>
+          <div className="search-and-button">
+            <TextField
+              label="Buscar por nome ou CPF"
+              variant="outlined"
+              className="search-bar"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            />
+            <Button
+              variant="contained"
+              className="add-aluno-button"
+              onClick={handleOpen}
+            >
+              Criar Novo Aluno
+            </Button>
+          </div>
+        </div>
 
         {/* Tabela de Alunos */}
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} className="alunos-table">
           <Table>
             <TableHead>
               <TableRow>

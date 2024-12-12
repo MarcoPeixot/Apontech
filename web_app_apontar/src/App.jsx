@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { supabase } from "../src/data/services/createClient.js";
+//import { supabase } from "../src/data/services/createClient.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
@@ -10,6 +10,9 @@ import Home from "./frontend/pages/Home.jsx";
 import Login from "./frontend/pages/Login.jsx";
 import Professores from "./frontend/pages/Professor.jsx";
 import Professor from "./frontend/pages/Presenca.jsx";
+import Visitas from "./frontend/pages/Visitas.jsx"
+import AdicionarVisita from "./frontend/pages/AdicionarVisita.jsx";
+import Presenca from "./frontend/pages/Presenca.jsx";
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -70,6 +73,9 @@ const App = () => {
         <Route path="/Acesso" element={<Acesso />} />
         <Route path="/CadastroAlunos" element={<CadastroAlunos />} />
         <Route path="/Professor" element={<Professor />} />
+        <Route path="/visitas" element={<Visitas />} />
+        <Route path="/adicionarvisita" element={<AdicionarVisita />} />
+        <Route path="/Presenca" element={<Presenca />} />
         
       </Routes>
     </Router>

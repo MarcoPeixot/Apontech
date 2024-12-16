@@ -50,7 +50,7 @@ export default function Cadastro() {
 
       {/* Imagem */}
       <div className="image-container">
-        <img src="/cadastro.png" alt="Sala" />
+        <img src="../../src/assets/images/cadastro.png" alt="Sala" />
       </div>
     </div>
   );

@@ -48,8 +48,8 @@ export default function Home() {
           </h1>
           <div className="home-image-container">
             <img
-              src="../assets/images/instituto-apontar.png.webp"
-              alt="Equipe Apontech"
+              src="../../assets/images/instituto-apontar.png"
+              alt="Equipe Apontar"
             />
           </div>
         </div>

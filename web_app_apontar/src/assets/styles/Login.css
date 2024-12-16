@@ -119,7 +119,7 @@ body {
 /* Para telas de até 1024px */
 @media (max-width: 1024px) {
   .form-container {
-    max-width: 90%;
+
   }
 
   .logo {

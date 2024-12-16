@@ -1716,7 +1716,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
   
   <sup>Figura X - Camadas da Arquitetura<sup>
   
-  <img src="../assets/infograficoArquitetura.png" alt="Camadas da Arquitetura">
+  <img src="../assets/infografico_solucao.png" alt="Camadas da Arquitetura">
   
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
@@ -1736,7 +1736,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
   
   <sup>Figura X - Esquema da Solução<sup>
   
-  <img src="../assets/Esquema da Solução.png" alt="Esquema da Solução">
+  <img src="../assets/esquema_solucao.png" alt="Esquema da Solução">
   
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
@@ -1748,7 +1748,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
   
   <sup>Figura X - Camada do Dispositivo Físico<sup>
   
-  <img src="../assets/Dispositivo Físico.png" alt="Camada do Dispositivo Físico">
+  <img src="../assets/dispositivo_fisico.png" alt="Camada do Dispositivo Físico">
   
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
@@ -1757,20 +1757,17 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 **1. Microcontroladores**
 
-- **ESP32**: Processa as autenticações dos usuários utilizando os dados do sensor biométricos, RFID e teclado matricial. Aciona os atuadores, como o relé e a fechadura, após validar os dados. E apresenta as seguintes especificações:
-    - Clock de até 240 MHz, ideal para processar múltiplas autenticações simultaneamente.
-    - Memória RAM de 520 KB, com suporte a sistemas embarcados complexos.
-    - Pinos GPIO configuráveis para entrada/saída, usados para conectar sensores e atuadores.
+-  Processa as autenticações dos usuários utilizando os dados do sensor biométricos, RFID e teclado matricial. Aciona os atuadores, como o relé e a fechadura, após validar os dados. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, ele se conecta diretamente aos sensores e atuadores, enviando dados ao Broker MQTT para comunicação com o sistema central.
 
 **2. Sensores**
-- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, o usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no ESP32 ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
+- **Sensor Biométrico de Impressão Digital**: Captura e valida as impressões digitais dos usuários para autenticação. Sendo que, o usuário posiciona o dedo no sensor, que gera uma imagem e a converte em um padrão digital, no qual é comparado com um banco de dados local no microcontrolador ou validado via sistema remoto. Esse sensor, apresenta as seguintes especificações:
   - Resolução de 508 DPI para captura de detalhes.
   - Tempo médio de resposta de 300 ms.
   - Capacidade de armazenar até 200 identificadores locais, permitindo operação offline. 
 
-- **Leitor RFID**: Realiza autenticação via cartões RFID, identificando usuários previamente cadastrados. Sendo assim, o leitor verifica o UID do cartão e o envia ao ESP32 para autenticação no banco de dados, além disso, esse leitor segue as seguintes especificações:
+- **Leitor RFID**: Realiza autenticação via cartões RFID, identificando usuários previamente cadastrados. Sendo assim, o leitor verifica o UID do cartão e o envia ao microcontrolador para autenticação no banco de dados, além disso, esse leitor segue as seguintes especificações:
   - Frequência de operação de 13,56 MHz.
   - Distância de leitura de até 5 cm.
   - Capacidade de ler tags compatíveis com o padrão ISO/IEC 14443.
@@ -1781,8 +1778,8 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 
 **3. Atuadores**
-- **Relé**:  O ESP32 envia um pulso elétrico para o relé, que ativa a fechadura por um período configurável quando a autenticação é validada. Apresentando as seguintes especificações:
-  - Tensão de operação de 5V, controlada por um pino GPIO do ESP32.
+- **Relé**:  O microcontrolador envia um pulso elétrico para o relé, que ativa a fechadura por um período configurável quando a autenticação é validada. Apresentando as seguintes especificações:
+  - Tensão de operação de 5V, controlada por um pino GPIO do microcontrolador.
   - Corrente suportada: até 10A, suficiente para a maioria das fechaduras elétricas.
 - **Fechadura Solenoide**: tem como função desbloquear o acesso físico ao local, no qual quando ativada pelo relé, a fechadura destrava a porta e permanece aberta até o término do pulso elétrico.
   - Alimentação de 12V.
@@ -1799,28 +1796,25 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 - **LEDs**: Indicadores visuais de conectividade e status do sistema.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador ESP32, com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além disso, há a camada de Comunicação e Rede que é responsável por interligar o dispositivo físico, que utiliza o microcontrolador com o restante da solução. Essa comunicação é realizada utilizando protocolos para dispositivos IoT, como o MQTT, através de uma conexão sem fio via Wi-Fi. Essa abordagem elimina a necessidade de cabos físicos, proporcionando flexibilidade na instalação e operação do sistema, conforme consta abaixo:
 
 <div align="center">
   
   <sup>Figura X - Camada de Comunicação e Rede<sup>
   
-  <img src="../assets/comunicação e rede.png" alt="Camada de Comunicação e Rede">
+  <img src="../assets/conexao_broker.png" alt="Camada de Comunicação e Rede">
   
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
 </div>
 
-**Conexão via Wi-Fi**: A conexão sem fio utiliza a tecnologia Wi-Fi para transmitir dados entre o ESP32 e o Broker MQTT. Essa comunicação é usada para garantir a transmissão de informações do dispositivo físico para a aplicação web de maneira rápida e sem a necessidade de fios, oferecendo:
+**Conexão via Wi-Fi**: A conexão sem fio utiliza a tecnologia Wi-Fi para transmitir dados entre o dispositivo e o Broker MQTT. Essa comunicação é usada para garantir a transmissão de informações do dispositivo físico para a aplicação web de maneira rápida e sem a necessidade de fios, oferecendo:
   - Flexibilidade: Permite que o dispositivo seja instalado em locais de difícil acesso, sem a necessidade de cabeamento físico.
   - Escalabilidade: Facilita a adição de novos dispositivos à rede sem grandes alterações na infraestrutura.
   - Eficiência: Minimiza latências na transmissão de dados para o sistema.
 
-**Broker MQTT (HiveMQ)**: Atua como intermediário na comunicação entre o ESP32 e o servidor da aplicação web, gerenciando a troca de mensagens entre os dispositivos e os sistemas de monitoramento e controle. No qual, 
-  - Utiliza o protocolo MQTT, projetado para comunicação de dispositivos IoT.
-  - Oferece suporte a múltiplos tópicos para organizar e segmentar mensagens.
-  - Implementa níveis de qualidade de serviço (QoS) para garantir a entrega de mensagens críticas.
-  - Suporte à encriptação (SSL/TLS) para garantir a segurança dos dados transmitidos.
+**Broker MQTT**: Atua como intermediário na comunicação entre o dispositivo e o servidor da aplicação web, gerenciando a troca de mensagens entre os dispositivos e os sistemas de monitoramento e controle. No qual, 
+
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por fim, a última camada é a Aplicação Web que é o ponto de interação do usuário com o sistema, para isso essa aplicação é composta por três componentes principais: o Front-End, o Back-End (API) e o Banco de Dados, que trabalham em conjunto para fornecer acesso a informações, gerenciar usuários e monitorar atividades do sistema de controle de acesso.
 
@@ -1828,19 +1822,19 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
   
   <sup>Figura X - Camada da Aplicação Web<sup>
   
-  <img src="../assets/Aplicacao Web.png" alt="Camada da Aplicação Web">
+  <img src="../assets/aplicacao_web.png" alt="Camada da Aplicação Web">
   
   <sup>Fonte: Material produzido pelos autores (2024)<sup>
 
 </div>
 
-**1. Front-End**: O front-end é desenvolvido utilizando React e Tailwind CSS, tecnologias que proporcionam uma interface moderna, responsiva e fácil de usar. E apresenta como funcionalidades: 
+**1. Front-End**: O front-end desenvolvido utilizando tecnologias que proporcionam uma interface moderna, responsiva e fácil de usar. Apresentando como funcionalidades: 
   - Exibir registros de acesso e logs de autenticação em tempo real.
   - Permitir que administradores cadastrem novos usuários e gerenciem permissões.
   - Apresentar gráficos e relatórios detalhados para análises de padrões de comportamento e frequência.
 
 
-**2. API (Back-End)**: A API é o núcleo de comunicação entre o front-end e o banco de dados, sendo desenvolvida em JavaScript, sua função é garantir que todas as operações sejam realizadas de forma segura e eficiente. E possui as seguintes funcionalidade:
+**2. API (Back-End)**: A API é o núcleo de comunicação entre o front-end e o banco de dados, sua função é garantir que todas as operações sejam realizadas de forma segura e eficiente. E possui as seguintes funcionalidade:
   - Receber requisições do front-end para operações de cadastro, consulta e atualização de dados.
   - Gerenciar autenticação e permissões dos usuários do sistema.
   - Conectar-se ao Broker MQTT para obter dados de dispositivos físicos, integrando essas informações à interface web.
@@ -1850,7 +1844,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
   - Armazenar informações de usuários cadastrados, como dados pessoais e permissões.
   - Permitir consultas rápidas para geração de relatórios e auditorias.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador ESP32. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Além dessas arquiteturas, foi feito um diagrama para complementar a arquitetura anterior, visando detalhar as conexões físicas e lógicas entre os componentes do sistema, e especificando os tipos de comunicação (com fio e sem fio) utilizados no projeto, demonstrando como os sensores, atuadores e interfaces de usuário estão conectados ao microcontrolador microcontrolador. Além de também apresentar o papel do roteador e do Broker MQTT na comunicação com a aplicação web, garantindo a transmissão eficiente de dados para o banco de dados e o dashboard. 
 
 <div align="center">
   
@@ -1869,17 +1863,17 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 | **Item**                         | **Descrição da Função**                                                                                                                                                                                                                                                                   | **Tipo**                              |
 |----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
-| **Sensor Biométrico**  | Captura impressões digitais dos usuários com alta precisão e envia os dados para o ESP32, que realiza a validação com base nas informações armazenadas no sistema.                                                                                                                        | Componente - Entrada                 |
-| **Leitor RFID**       | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o ESP32, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
-| **Teclado Matricial**  | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao ESP32 para processamento.                                                                                                       | Componente - Entrada                 |
-| **Display LCD**        | Exibe mensagens informativas como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao ESP32 via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
-| **LED RGB**            | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo ESP32 para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
-| **Buzzer**             | Emite sinais sonoros para alertar o usuário sobre eventos como autenticação bem-sucedida ou falhas no sistema. É configurado pelo ESP32 para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
-| **Relé**              | Aciona a fechadura solenoide quando o ESP32 valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
-| **Fechadura Solenoide** | Dispositivo de segurança que libera ou bloqueia o acesso físico à porta. É acionada pelo relé sob controle do ESP32 após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
-| **ESP32** | Microcontrolador responsável por coordenar a comunicação entre todos os componentes do sistema, realizar o processamento local de dados de autenticação, interagir com a rede Wi-Fi e enviar/receber mensagens ao Broker MQTT.                                                        | Componente - Central                 |
-| **Roteador**           | Estabelece conexão sem fio entre o ESP32 e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
-| **Broker MQTT**       | Gerencia a troca de mensagens entre o ESP32 e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Conexão - Sem fio                    |
+| **Sensor Biométrico**  | Captura impressões digitais dos usuários com alta precisão e envia os dados para o microcontrolador, que realiza a validação com base nas informações armazenadas no sistema.                                                                                                                        | Componente - Entrada                 |
+| **Leitor RFID**       | Lê o UID dos cartões RFID utilizados para autenticação de usuários. Envia as informações lidas para o microcontrolador, que verifica a permissão de acesso com base no banco de dados.                                                                                                             | Componente - Entrada                 |
+| **Teclado Matricial**  | Recebe senhas numéricas ou comandos do usuário, permitindo tanto a autenticação como a interação com menus e configurações. Envia os dados digitados ao microcontrolador para processamento.                                                                                                       | Componente - Entrada                 |
+| **Display LCD**        | Exibe mensagens informativas como "Acesso Concedido", "Senha Incorreta" ou "Erro no Sistema". Está conectado ao microcontrolador via protocolo I2C e serve como principal canal de feedback visual para o usuário.                                                                                  | Componente - Saída                   |
+| **LED RGB**            | Indica o status do sistema por meio de cores (ex.: verde para sucesso, vermelho para erro e azul para alerta). É controlado pelo microcontrolador para fornecer feedback visual imediato ao usuário ou ao administrador.                                                                             | Componente - Saída                   |
+| **Buzzer**             | Emite sinais sonoros para alertar o usuário sobre eventos como autenticação bem-sucedida ou falhas no sistema. É configurado pelo microcontrolador para diferentes tonalidades e padrões de som, dependendo do evento.                                                                               | Componente - Saída                   |
+| **Relé**              | Aciona a fechadura solenoide quando o microcontrolador valida a autenticação do usuário. É projetado para ativar/desativar correntes elétricas que controlam o mecanismo de destravamento físico da porta.                                                                                          | Componente - Atuador                 |
+| **Fechadura Solenoide** | Dispositivo de segurança que libera ou bloqueia o acesso físico à porta. É acionada pelo relé sob controle do microcontrolador após validação bem-sucedida do usuário.                                                                                                                             | Componente - Atuador                 |
+| **Microcontrolador** | Ele é responsável por coordenar a comunicação entre todos os componentes do sistema, realizar o processamento local de dados de autenticação, interagir com a rede Wi-Fi e enviar/receber mensagens ao Broker MQTT.                                                        | Componente - Central                 |
+| **Roteador**           | Estabelece conexão sem fio entre o microcontrolador e o Broker MQTT, permitindo que os dados do dispositivo sejam enviados ao sistema central para processamento e armazenamento.                                                                                                                   | Conexão - Sem fio                    |
+| **Broker MQTT**       | Gerencia a troca de mensagens entre o microcontrolador e a API do sistema. Utiliza o protocolo MQTT para comunicação eficiente e de baixa latência, garantindo a sincronização entre dispositivos e o sistema web.                                                                                     | Conexão - Sem fio                    |
 | **Front-End**         | Interface web desenvolvida com React e Tailwind, permite que administradores visualizem logs de acesso, configurem dispositivos e gerenciem usuários de forma remota.                                                                                                                     | Componente - Interface |
 | **API**               | Camada intermediária que processa solicitações do front-end e se comunica com o banco de dados. É responsável por garantir a segurança e integridade dos dados ao enviar e recuperar informações.                                                                                          | Componente - Back-end |
 | **Banco de Dados**    | Armazena informações de autenticação, logs de acesso e configurações do sistema. Permite consultas para análise e auditoria de atividades, garantindo segurança e integridade dos dados.                                                                                                   | Componente - Armazenamento |
@@ -1918,17 +1912,17 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 | **Requisito Funcional** | **Como a arquitetura atende** |
 |--------------------------|-------------------------------|
-| **RF01 - Coleta de dados biométricos para autenticação** | O **Sensor biométrico** coleta a digital e envia ao **ESP32** via comunicação I2C. O **ESP32** processa os dados e utiliza a **API**, conectada via **Broker MQTT**, para validar a digital no banco de dados. Apenas digitais cadastradas são autenticadas. |
-| **RF02 - Registro de horário de entrada e saída** | Após a validação da digital, o **ESP32** registra automaticamente os horários no banco de dados utilizando a **API** via **Broker MQTT**. As informações são exibidas no **Dashboard** em tempo real para consulta administrativa. |
+| **RF01 - Coleta de dados biométricos para autenticação** | O **Sensor biométrico** coleta a digital e envia ao **microcontrolador** via comunicação I2C. O **microcontrolador** processa os dados e utiliza a **API**, conectada via **Broker MQTT**, para validar a digital no banco de dados. Apenas digitais cadastradas são autenticadas. |
+| **RF02 - Registro de horário de entrada e saída** | Após a validação da digital, o **microcontrolador** registra automaticamente os horários no banco de dados utilizando a **API** via **Broker MQTT**. As informações são exibidas no **Dashboard** em tempo real para consulta administrativa. |
 | **RF03 - Envio dos dados para a planilha** | Após o registro dos horários no banco de dados, a **API** é utilizada para enviar os dados de entrada e saída para um armazenamento remoto (como planilhas ou outro sistema), garantindo persistência e segurança das informações. |
-| **RF04 - Tratamento de ausência de registro de saída** | O **ESP32**, conectado ao banco de dados via **API**, analisa inconsistências, como a ausência de registro de saída. O sistema alerta os administradores no **Dashboard**, permitindo a correção manual. |
+| **RF04 - Tratamento de ausência de registro de saída** | O **microcontrolador**, conectado ao banco de dados via **API**, analisa inconsistências, como a ausência de registro de saída. O sistema alerta os administradores no **Dashboard**, permitindo a correção manual. |
 | **RF05 - Consulta de registros em tempo real** | A **Aplicação Web**, por meio de um **Dashboard**, se comunica com o banco de dados através da **API**, permitindo que administradores consultem os registros de entrada e saída em tempo real. |
 | **RF06 - Alerta de falta de registro de saída** | O **Banco de Dados**, acessado pela **API**, monitora registros de saída. Caso o horário limite seja excedido sem registro, o sistema gera alertas automáticos exibidos no **Dashboard** para os administradores. |
 | **RF07 - Alerta de ausência de registro de entrada por dias** | A **API**, conectada ao banco de dados, verifica padrões de entrada. Se nenhum registro for detectado em um período definido, o sistema notifica o administrador por meio do **Dashboard**. |
-| **RF08 - Destravar porta de entrada para colaboradores** | O **Sensor biométrico** valida a digital do colaborador. O **ESP32** aciona o **Relé** via GPIO, que destrava a porta. A **API** verifica o horário permitido de acesso no banco de dados para autorizar a liberação. |
+| **RF08 - Destravar porta de entrada para colaboradores** | O **Sensor biométrico** valida a digital do colaborador. O **microcontrolador** aciona o **Relé** via GPIO, que destrava a porta. A **API** verifica o horário permitido de acesso no banco de dados para autorizar a liberação. |
 | **RF09 - Validação de presença por professor** | O **Dashboard** permite que professores validem manualmente a presença de alunos no sistema, acessando os registros do banco de dados por meio da **API**. Essa funcionalidade é usada para corrigir ausências de registro de entrada. |
-| **RF10 - Notificação e abertura emergencial de portas** | O **ESP32** registra eventos de emergência e notifica o professor ou administrador via **Dashboard**. A abertura remota da porta é autorizada no **Front-End**, que aciona a **API**, conectada ao **ESP32**, para liberar a porta. |
-| **RF11 - Cadastro de usuários no sistema** | O **Sensor biométrico**, conectado ao **ESP32** via I2C, captura a digital durante o processo de cadastro. Os dados pessoais e biométricos são enviados à **API**, que os armazena de forma segura no banco de dados. |
+| **RF10 - Notificação e abertura emergencial de portas** | O **microcontrolador** registra eventos de emergência e notifica o professor ou administrador via **Dashboard**. A abertura remota da porta é autorizada no **Front-End**, que aciona a **API**, conectada ao **microcontrolador**, para liberar a porta. |
+| **RF11 - Cadastro de usuários no sistema** | O **Sensor biométrico**, conectado ao **microcontrolador** via I2C, captura a digital durante o processo de cadastro. Os dados pessoais e biométricos são enviados à **API**, que os armazena de forma segura no banco de dados. |
 | **RF12 - Alteração e exclusão de cadastros** | A **Aplicação Web**, por meio do **Dashboard**, permite que administradores realizem alterações ou exclusões de cadastros no banco de dados. A **API** registra essas ações para fins de auditoria. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
@@ -1939,13 +1933,13 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 | **Requisito Não Funcional** | **Como a arquitetura atende** |
 |-----------------------------|-------------------------------|
-| **RNF01 - Taxa de precisão mínima de 93% na identificação das digitais** | O **Sensor biométrico**, conectado ao **ESP32** via I2C, captura as digitais e realiza a validação com alta precisão no banco de dados utilizando a **API** via **Broker MQTT**. O processamento eficiente minimiza erros, assegurando a confiabilidade e a segurança no controle de acesso. |
-| **RNF02 - Alteração rápida do LED** | Após a verificação de uma digital, o **ESP32** controla os LEDs conectados diretamente por GPIO, garantindo a mudança do LED vermelho para verde em menos de 2 segundos. Isso é realizado através de processamento em tempo real, assegurando resposta imediata. |
-| **RNF03 - Registro confiável de dados** | O **ESP32** realiza salvamentos automáticos dos registros no banco de dados através da **API**, mesmo durante falhas no sistema, como quedas de conexão. Esse recurso permite recuperação completa e garante integridade dos dados de presença armazenados. |
-| **RNF04 - Feedback visual para visitantes** | O **Display LCD**, conectado ao **ESP32** via I2C, exibe mensagens claras como "Aguarde" para informar o status do sistema. A mensagem é gerada automaticamente pelo sistema e configurada para fácil leitura, otimizando a interação do usuário com o sistema. |
+| **RNF01 - Taxa de precisão mínima de 93% na identificação das digitais** | O **Sensor biométrico**, conectado ao **microcontrolador** via I2C, captura as digitais e realiza a validação com alta precisão no banco de dados utilizando a **API** via **Broker MQTT**. O processamento eficiente minimiza erros, assegurando a confiabilidade e a segurança no controle de acesso. |
+| **RNF02 - Alteração rápida do LED** | Após a verificação de uma digital, o **microcontrolador** controla os LEDs conectados diretamente por GPIO, garantindo a mudança do LED vermelho para verde em menos de 2 segundos. Isso é realizado através de processamento em tempo real, assegurando resposta imediata. |
+| **RNF03 - Registro confiável de dados** | O **microcontrolador** realiza salvamentos automáticos dos registros no banco de dados através da **API**, mesmo durante falhas no sistema, como quedas de conexão. Esse recurso permite recuperação completa e garante integridade dos dados de presença armazenados. |
+| **RNF04 - Feedback visual para visitantes** | O **Display LCD**, conectado ao **microcontrolador** via I2C, exibe mensagens claras como "Aguarde" para informar o status do sistema. A mensagem é gerada automaticamente pelo sistema e configurada para fácil leitura, otimizando a interação do usuário com o sistema. |
 | **RNF05 - Privacidade dos dados biométricos** | Os dados biométricos capturados pelo **Sensor biométrico** são transmitidos de forma segura ao banco de dados utilizando a **API**, com suporte a criptografia. Essa implementação atende às normas da LGPD, protegendo informações sensíveis contra acessos não autorizados. |
-| **RNF06 - Mensagens de erro claras** | Em casos de erro, como digitais não reconhecidas, o **ESP32** utiliza o **Display LCD** para exibir mensagens específicas como "Digital não reconhecida" e instruções como "Tente novamente ou registre sua digital". Esse feedback visual simplifica a interação e reduz o suporte técnico necessário. |
-| **RNF07 - Integração com sistemas externos** | O **ESP32**, através da **API**, integra-se ao Google Workspace para registro e compartilhamento de dados em planilhas, além de permitir integração com sistemas de gerenciamento de visitantes, otimizando a operação do controle de acesso. |
+| **RNF06 - Mensagens de erro claras** | Em casos de erro, como digitais não reconhecidas, o **microcontrolador** utiliza o **Display LCD** para exibir mensagens específicas como "Digital não reconhecida" e instruções como "Tente novamente ou registre sua digital". Esse feedback visual simplifica a interação e reduz o suporte técnico necessário. |
+| **RNF07 - Integração com sistemas externos** | O **microcontrolador**, através da **API**, integra-se ao Google Workspace para registro e compartilhamento de dados em planilhas, além de permitir integração com sistemas de gerenciamento de visitantes, otimizando a operação do controle de acesso. |
 
 <sup>Fonte: Material produzido pelos autores (2024).</sup>
 </div>
@@ -2028,7 +2022,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
   - Tempo de reconhecimento: < 1 segundo.
 
 
-**3. ESP32-WROOM-32U**
+**3. "ESP32"-WROOM-32U**
 - **Descrição**: Microcontrolador com Wi-Fi e Bluetooth integrados. Possui alta capacidade de processamento e suporte a vários protocolos de comunicação.
 - **Função**: Processamento de dados, comunicação com sensores e atuadores, e integração com o Broker MQTT.
 - **Especificações Técnicas**:

@@ -50,9 +50,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[3.3. Solução Técnica](#33-solução-técnica)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.1. Requisitos Funcionais](#331-requisitos-funcionais)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.2. Requisitos Não Funcionais](#332-requisitos-não-funcionais)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.4. Arquitetura da Solução](#334-arquitetura-da-solução)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.5. Arquitetura do Protótipo](#335-arquitetura-do-protótipo)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.6. Arquitetura Refinada da Solução](#336-arquitetura-refinada-da-solução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.3. Arquitetura da Solução](#334-arquitetura-da-solução)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.4. Arquitetura do Protótipo](#335-arquitetura-do-protótipo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.3.5. Arquitetura Refinada da Solução](#336-arquitetura-refinada-da-solução)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[3.4. Resultados](#34-resultados)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi](#341protótipo-inicial-do-projeto-usando-o-simulador-wokwi)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.1.1. Explicação Técnica](#3411-explicação-técnica)<br>
@@ -1693,7 +1693,7 @@ colaboradores e alunos |
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O cuidado e a atenção aos requisitos não funcionais elevam a sustentabilidade e adaptabilidade do sistema, resultando em um produto final eficiente e preparado para responder a necessidades e demandas futuras. Com isso, a equipe garante que o sistema esteja alinhado aos melhores padrões de qualidade, capaz de se adaptar e evoluir com segurança e eficiência.
 
 
-### 3.3.4. Arquitetura da Solução
+### 3.3.3. Arquitetura da Solução
 
 _Vídeo de explicação sobre a arquitetura da solução: [Vídeo](https://drive.google.com/drive/folders/1qjc2Q2h90f_GrbRa9lIZUZGgHgkev-ay?usp=sharing)_
 
@@ -1710,7 +1710,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 4. **Escalabilidade e Manutenção**: Projetar a solução de forma que possa crescer e se adaptar às futuras demandas do negócio, facilitando também a manutenção e a atualização dos sistemas.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criado a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando esses fatores e visando criar um sistema de acesso e frequência para o Instituto Apontar, foi criada a arquitetura da solução, conforme consta abaixo. A arquitetura apresentada neste infográfico é composta por três camadas principais que colaboram de forma integrada para garantir o funcionamento do sistema.
 
 <div align="center">
   
@@ -1975,7 +1975,7 @@ A segurança do sistema é garantida por meio dos seguintes aspectos:
   - **Visual**: O display LCD exibe mensagens em tempo real, como "Acesso Concedido" ou "Digital Não Reconhecida", além de mudanças no LED (verde para sucesso, vermelho para erro).
   - **Mensagens de Erro**: Instruções claras, como "Tente Novamente" ou "Registre sua Digital", são fornecidas para guiar o usuário em caso de falhas.
 
-### 3.3.5. Arquitetura do Protótipo
+### 3.3.4. Arquitetura do Protótipo
 
 Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.google.com/drive/folders/151T7CNZkSD1MPyL0Fgu4aZv9iv5QVg_f
 
@@ -2277,13 +2277,61 @@ Além disso, cada um dos componentes descritos anteriormente, se conectam no ESP
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Considerando a arquitetura apresentada para implementar um sistema robusto de controle de acesso e frequência, é possível identificar a integração entre os dispositivos físicos, como sensores biométricos, leitores RFID, teclado matricial, e os atuadores, como o relé e a fechadura solenoide. Além do uso de comunicação via MQTT, em conjunto com um front-end desenvolvido em React e Tailwind, possibilitando um gerenciamento centralizado e monitoramento remoto, garantindo escalabilidade e flexibilidade.
 
-### 3.3.6. Arquitetura Refinada da Solução	
+### 3.3.5. Arquitetura Refinada da Solução	
+No intuito de aperfeiçoar a arquitetura do projeto, esta seção é destinada à aplicação dos feedbacks que foram apontados pelos professores, de forma a aprimorar a solução do grupo Apontech.
 
-_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+Nesse sentido, a sugestão feita foi a adição da fonte de alimentação no do dispositivo físico, permitindo o seu funcionamento contínuo. A partir disso, a arquitetura foi atualizada, conforme a seguinte imagem.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+<div align="center">
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
+  <sub>Figura X- Arquitetura refinada da solução  </sub>
+
+<img src="../assets/arquitetura_refinada.png" alt="canvas">
+
+<sup>Fonte: Material produzido pelo grupo X (2024)</sup>
+
+</div>
+
+
+A arquitetura revisada apresenta a inclusão de uma fonte de alimentação de 9V bivolt (110V-220V) conectada a um regulador de tensão LM317L. A fonte foi adicionada para fornecer alimentação estável e contínua ao ESP32 e aos demais periféricos do sistema, como sensores biométricos, leitores RFID e atuadores. A implementação da fonte de alimentação garante a estabilidade do sistema, prevenindo falhas causadas por quedas de tensão ou fornecimento inadequado de energia.
+
+Esse ajuste foi feito para atender aos requisitos não funcionais relacionados à confiabilidade (RNF03) e eficiência de desempenho (RNF02), além de suportar o correto funcionamento dos requisitos funcionais (RF01 a RF12). Com uma alimentação adequada, o sistema assegura o desempenho consistente dos componentes, contribuindo diretamente para a continuidade operacional e a integridade dos registros.
+
+## Revisão dos pontos ajustados na arquitetura:
+A principal revisão na arquitetura foi a adição de uma fonte de alimentação dedicada e a inclusão de um regulador de tensão LM317L. Essa alteração garante que o ESP32 e os periféricos associados recebam energia estável, minimizando falhas no funcionamento dos sensores e atuadores.
+
+A fonte de alimentação é conectada diretamente ao regulador, que ajusta a tensão para os níveis necessários. Isso assegura o funcionamento contínuo de componentes essenciais, como:
+
+
+Sensor Biométrico DY50, Leitor RFID e Teclado Matricial, responsáveis pela captura de entradas.
+Rele 1 Canal 5V, Fechadura Solenoide, LED Verde e Buzzer, responsáveis pelo controle de acesso e feedback ao usuário.
+Display LCD 16x2, responsável por exibir mensagens e alertas.
+Com a energia fornecida de maneira estável, a arquitetura revisada atende aos requisitos funcionais relacionados ao registro de entrada/saída (RF02), destravamento automático da porta (RF08), e alertas de inconsistência (RF04, RF06). Além disso, suporta requisitos não funcionais como confiabilidade (RNF03) e tempo de resposta (RNF02), garantindo um sistema robusto e confiável.
+
+Assim, foi possível realizar as seguintes correlações e justificativas para a implementação da fonte de alimentação a partir dos requisitos funcionais e não funcionais:
+
+### Justificativa Requisitos Funcionais
+
+| **Requisito Funcional** | **Impacto da Revisão** |
+|------------------------|------------------------|
+| **RF01**: Coleta de digitais biométricas | A fonte assegura energia estável para o Sensor Biométrico DY50, garantindo a leitura precisa das digitais. |
+| **RF02**: Registro de horário de entrada/saída | A estabilidade da alimentação previne falhas no registro, garantindo o armazenamento correto no banco de dados. |
+| **RF03**: Envio dos dados ao armazenamento | Com energia contínua, a comunicação entre ESP32, Broker MQTT HiveMQ e API Node.js ocorre sem interrupções. |
+| **RF04/RF06**: Alerta de ausência de registros | A alimentação contínua permite que o ESP32 mantenha a lógica de alertas ativa. |
+| **RF05**: Consulta em tempo real | Evita falhas no envio de dados ao banco Supabase, garantindo a integridade da consulta. |
+| **RF08**: Destravamento automático da porta | O fornecimento contínuo de energia ao Rele 1 Canal 5V garante o acionamento correto da Fechadura Solenoide. |
+| **RF10**: Abertura emergencial de portas | Energia ininterrupta assegura que, mesmo em situações críticas, o destravamento funcione. |
+
+### Justificativa Requisitos Não Funcionais
+
+| **Requisito Não Funcional** | **Impacto da Revisão** |
+|---------------------------|------------------------|
+| **RNF01**: Precisão na Identificação | O fornecimento de energia estável evita interferências nos sensores, aumentando a precisão na leitura. |
+| **RNF02**: Tempo de resposta | A alimentação adequada assegura que o tempo de resposta, especialmente nos LEDs e na fechadura, ocorra em menos de 2 segundos. |
+| **RNF03**: Confiabilidade no registro | O sistema mantém a integridade dos registros de presença mesmo em operação contínua. |
+| **RNF05**: Segurança dos dados | A estabilidade energética garante que não haja interrupções durante o envio de dados sensíveis para o banco Supabase. |
+| **RNF06**: Exibição de erros | A alimentação constante evita falhas no Display LCD, permitindo mensagens claras e legíveis. |
+
 
 
 ## 3.4. Resultados	

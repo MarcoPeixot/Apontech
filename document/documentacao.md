@@ -224,6 +224,13 @@
 ## 3.1. Domínio de Fundamentos de Negócio
 
 ### 3.1.1. Contexto da Indústria
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar é uma instituição dedicada a transformar a vida de crianças e adolescentes de baixa renda que possuem traços de altas habilidades ou superdotação. Seu principal objetivo é identificar e potencializar o talento desses jovens, oferecendo um ambiente favorável ao desenvolvimento de suas competências individuais.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, o Instituto possui diversos programas, como o Programa Arcos, que seleciona alunos do 4º e 5º anos matriculados em escolas públicas municipais. Esses estudantes, ao demonstrarem indícios de superdotação, são inseridos no Instituto para participar de atividades especialmente desenvolvidas para aprimorar suas habilidades cognitivas, sociais e emocionais.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No entanto, uma das principais dificuldades enfrentadas pelo Instituto Apontar é encontrar parceiros e apoiadores que possam contribuir para a ampliação de seus programas. Isso impacta diretamente sua capacidade de alcançar mais crianças com potencial e expandir o alcance das atividades realizadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Diante desse desafio, é fundamental buscar soluções que promovam maior visibilidade ao Instituto, garantindo que suas ações e impactos positivos sejam reconhecidos por potenciais parceiros, colaboradores e pela sociedade como um todo. O crescimento do Instituto Apontar representa não apenas uma oportunidade para atender mais alunos capacitados, mas também um investimento em um futuro onde jovens talentosos possam transformar suas realidades e contribuir significativamente para a sociedade.
 
 ### Análise 5 Forças de Porter
 

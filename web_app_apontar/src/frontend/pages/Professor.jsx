@@ -1,82 +1,67 @@
 import React from "react";
-import "../../assets/styles/Professor.css"; // Importa o CSS do Webcrumbs
-
+import "../../assets/styles/Professor.css"; // Importação do CSS ajustado
 
 const Professor = () => {
   return (
-    <div id="webcrumbs">
-      <div className="w-[1280px] bg-neutral-50 shadow rounded-lg mx-auto mt-6">
-        <div className="flex">
-          {/* Sidebar */}
-          <aside className="w-[250px] bg-red-600 text-white p-[20px] border-r border-neutral-200">
-            <ul className="list-none p-0">
-              <li className="mb-[20px] flex items-center">
-                <span className="material-symbols-outlined mr-[10px] text-white">
-                  home
-                </span>
-                <a href="/home" className="font-bold no-underline text-white hover:text-neutral-200">
-                  Home
-                </a>
-              </li>
-              <li className="mb-[20px] flex items-center">
-                <span className="material-symbols-outlined mr-[10px] text-white">
-                  school
-                </span>
-                <a href="/alunos" className="font-bold no-underline text-white hover:text-neutral-200">
-                  Alunos
-                </a>
-              </li>
-              <li className="mb-[20px] flex items-center">
-                <span className="material-symbols-outlined mr-[10px] text-white">
-                  person_2
-                </span>
-                <a href="/professores" className="font-bold no-underline text-white hover:text-neutral-200">
-                  Professores
-                </a>
-              </li>
-            </ul>
-          </aside>
+    <div id="webcrumbs" className="flex">
+      {/* Conteúdo Principal */}
+      <main className="w-full p-6 flex flex-col ml-[250px]">
+        <header className="flex justify-between items-center mb-6">
+          <div className="flex gap-4">
+            <select className="border rounded-md px-4 py-2 bg-white text-neutral-700">
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+            </select>
+            <input
+              type="text"
+              placeholder="Pesquisar por Nome ou CPF"
+              className="border rounded-md px-4 py-2 bg-white text-neutral-700"
+            />
+            <button className="bg-primary-500 text-primary-50 rounded-md px-4 py-2">Filtrar</button>
+          </div>
+          <button className="bg-red-500 text-neutral-50 rounded-md flex items-center px-4 py-2">
+            <span className="material-symbols-outlined mr-2">add</span>
+            Add Professor
+          </button>
+        </header>
 
-          {/* Conteúdo Principal */}
-          <main className="w-full p-6">
-            <header className="flex justify-between items-center mb-6">
-              <h1 className="text-2xl font-bold">Gestão de Professores</h1>
-              <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-700">
-                + Adicionar Professor
-              </button>
-            </header>
-
-            <div className="bg-white shadow rounded-lg p-4">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="bg-gray-200">
-                    <th className="p-3 text-left">ID</th>
-                    <th className="p-3 text-left">Nome</th>
-                    <th className="p-3 text-left">Responsável</th>
-                    <th className="p-3 text-left">Contato</th>
-                    <th className="p-3 text-left">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Array.from({ length: 8 }).map((_, index) => (
-                    <tr key={index} className={index % 2 === 0 ? "bg-neutral-100" : "bg-neutral-50"}>
-                      <td className="p-3">#73003</td>
-                      <td className="p-3">Zé da Manga</td>
-                      <td className="p-3">12/11/2024</td>
-                      <td className="p-3">08:43 - 16:34</td>
-                      <td className="p-3">
-                        <button className="text-blue-500 hover:text-blue-700">Editar</button>
-                        <button className="text-red-500 hover:text-red-700 ml-2">Excluir</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </main>
+        {/* Tabela */}
+        <div className="bg-white shadow rounded-lg p-4">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b">
+                <th className="px-4 py-2 text-left font-semibold text-neutral-700">ID</th>
+                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Nome</th>
+                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Data</th>
+                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Horários/Matéria</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: 8 }).map((_, index) => (
+                <tr key={index} className={index % 2 === 0 ? "bg-neutral-100" : "bg-neutral-50"}>
+                  <td className="px-4 py-2">#73003</td>
+                  <td className="px-4 py-2">Zé da Manga</td>
+                  <td className="px-4 py-2">12/11/2024</td>
+                  <td className="px-4 py-2 flex gap-2">
+                    <span>08:43:12</span>
+                    <span>16:34:48</span>
+                  </td>
+                  <td className="px-4 py-2 flex justify-start items-center gap-4">
+                    <span className="text-green-500 bg-green-100 rounded-md px-2 py-1">História A</span>
+                    <button className="ml-8">
+                      <span className="material-symbols-outlined text-primary-500">edit</span>
+                    </button>
+                    <button>
+                      <span className="material-symbols-outlined text-red-500">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <footer className="bg-neutral-100 text-center p-4 text-gray-600">APONTECH</footer>
-      </div>
+      </main>
     </div>
   );
 };

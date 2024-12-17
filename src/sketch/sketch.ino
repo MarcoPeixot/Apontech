@@ -16,7 +16,7 @@
 #include "buzzer.h"
 #include "lcd.h"
 #include "teclado.h"
-
+#include "conexao.h"
 
 // Configurações de Wi-Fi e URL do Google Sheets
 const char *ssid = "Sophia's Galaxy";
@@ -24,23 +24,13 @@ const char *password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // MQTT Broker
-const char *mqtt_broker = "test.mosquitto.org";
-const char *topic = "apontech";
-const int mqtt_port = 1883;
-WiFiClient espClient;
+const char *mqtt_broker = "wss://36d9e00a808c47b8b761d63a78047315.s1.eu.hivemq.cloud:8884/mqtt";
+const char *mqtt_username = "GustavoBrabo";
+const char *mqtt_password = "Astalavista123";
+const char *topico = "apontech";
+const int mqtt_port = 8883;
+WiFiClientSecure espClient;
 PubSubClient client(espClient);
-
-
-// MQTT Broker
-// const char *mqtt_broker = "wss://36d9e00a808c47b8b761d63a78047315.s1.eu.hivemq.cloud:8884/mqtt";
-// const char *mqtt_username = "GustavoBrabo";
-// const char *mqtt_password = "Astalavista123";
-// const char *topico = "apontech";
-// const char *topico_cadastro = "apontech/cadastro";
-// const char *topico_acessos = "apontech/dados";
-// const int mqtt_port = 8883;
-// WiFiClientSecure espClient;
-// PubSubClient client(espClient);
 
 // Definições de pinos
 const int PINO_RELE = 2;
@@ -49,8 +39,8 @@ const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-const int LED_VERDE = 25;
-const int LED_VERMELHO = 32;
+const int LED_VERDE = 26;
+const int LED_VERMELHO = 25;
 const int LDR_PIN = 33;
 const int BUZZER_PIN = 27;
 
@@ -63,6 +53,7 @@ Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
 Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
+Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
 
 // Declaração de variáveis para controle de componentes
 static unsigned long lastInteractionTime;
@@ -70,46 +61,12 @@ static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
 static unsigned long tempoLEDVermelho;
 static unsigned long tempoBuzzer;
-unsigned long retryMillis = 0;
-const int intervalRetry = 10000;
-const int intervalOffline = 10000;
-unsigned long retryCount = 0;
-const int retryMax = 20;
 String modoAcesso;
 String senhaAtual = "";
 bool offlineMode = 0;
-
 static unsigned long lastKeyPressTime = 0;
 const unsigned long debounceDelay = 200;  // Delay para debounce em milissegundos
 static char lastPressedKey = '\0';
-
-
-// Remover toda essa parte depois
-I2CKeyPad keyPad(0x20);
-
-
-
-//Remover essa parte depois
-void inicializarTeclado() {
-  Wire.begin();
-  Wire.setClock(400000);  // Aumenta a frequência do I2C
-
-  if (!keyPad.begin()) {
-    Serial.println("ERRO: não foi possível comunicar com o teclado.");
-    while (1)
-      ;
-  }
-
-  keyPad.loadKeyMap("123A456B789C*0#DNF");
-}
-
-//Remover essa parte depois
-char obterTecla() {
-  if (keyPad.isPressed()) {
-    return keyPad.getChar();
-  }
-  return '\0';
-}
 
 // Valida acesso por senha usando o teclado matricial
 void validarAcessoSenhaTeclado() {
@@ -118,8 +75,8 @@ void validarAcessoSenhaTeclado() {
     if (tecla && tecla != 'C') {
       if (tecla == '#') {
         if (senhaAtual == "1234") {
-          googleSheets.enviarDados("Senha", "1234");
-          enviarAcessoMQTT(senhaAtual, "Senha");
+          googleSheets.enviarDados("Senha", senhaAtual);
+          conexao.enviarAcessoMQTT(senhaAtual, "Senha");
           liberarAcesso();
           senhaAtual = "";
         } else {
@@ -159,39 +116,7 @@ void validarAcessoSenhaTeclado() {
   }
 }
 
-
-
-void conectarWiFi() {
-  Serial.println("Conectando ao Wi-Fi...");
-  WiFi.begin(ssid, password);
-  WiFi.disconnect();
-  WiFi.reconnect();
-  if (WiFi.status() != WL_CONNECTED) {
-    ++retryCount;
-  }
-}
-
-
-void conectarMQTT(PubSubClient &client, const char *topic) {
-  if (!client.connected()) {
-    String client_id = "apontech-client-";
-    client_id += String(WiFi.macAddress());  // Cria id único usando endereço MAC
-    Serial.printf("Tentando conectar as %s ao MQTT broker...\n", client_id.c_str());
-    if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
-      Serial.println("Connectado ao MQTT broker.");
-      client.publish(topico, "Dispositivo Apontech conectado!");
-      client.subscribe(topico);
-      Serial.println("Subscrito ao tópico.");
-      offlineMode = 0;
-    } else {
-      Serial.println("Falha ao conectar ao MQTT broker.");
-      ++retryCount;
-    }
-  }
-}
-
-
-
+// Função para substituir o delay por millis
 void wait(int tempoDelay) {
   unsigned long tempoInicial = millis();
   tempoAtual = millis();
@@ -200,7 +125,7 @@ void wait(int tempoDelay) {
   }
 }
 
-
+// Função de leitura do monitor serial
 String lerSerial() {
   String comando = "";
   while (Serial.available()) {
@@ -212,6 +137,7 @@ String lerSerial() {
   return comando;
 }
 
+// Função que permite a seleção do modo a ser cadastrado
 void escolherFormaDeAcesso() {
   exibirMenu();
   bool escolhaFeita = false;
@@ -280,6 +206,7 @@ void escolherFormaDeAcesso() {
   }
 }
 
+// Exibe o menu no LCD e no monitor Serial
 void exibirMenu() {
   lcd.clear();
   lcd.print("Modo de Acesso:");
@@ -296,8 +223,10 @@ void exibirMenu() {
   lastInteractionTime = millis();
 }
 
+// Cria um objeto button da classe ControllButton para ativar a função escolherFormaDeAcesso
 ControllButton button(BOTAO_PIN, escolherFormaDeAcesso);
 
+// função que permite o cadastro de um novo cartão
 void cadastrarRFID() {
   lcd.clear();
   lcd.print("Cadastro RFID:");
@@ -316,6 +245,7 @@ void cadastrarRFID() {
   }
 }
 
+// Função que permite cadastrar uma nova digital
 void cadastrarDigital() {
   lcd.clear();
   lcd.print("Cadastro Digital:");
@@ -332,6 +262,7 @@ void cadastrarDigital() {
   }
 }
 
+// Função executada quando o acesso é liberado
 void liberarAcesso() {
   rele.destrancar();
   ledVerde.ligarLED();
@@ -344,6 +275,7 @@ void liberarAcesso() {
   lastInteractionTime = millis();
 }
 
+// Função executada quando o acesso é negado
 void negarAcesso() {
   ledVermelho.ligarLED();
   tempoLEDVermelho = millis();
@@ -355,16 +287,18 @@ void negarAcesso() {
   tempoBuzzer = millis();
 }
 
+// Função que verifica as digitais lidas
 void validarAcessoDigital() {
   int idBiometria = biometria.verificarDigital();
   if (idBiometria != -1) {
     Serial.println("Acesso concedido por digital.");
     googleSheets.enviarDados("Biometria", String(idBiometria));
-    enviarAcessoMQTT(String(idBiometria), "Biometria");
+    conexao.enviarAcessoMQTT(String(idBiometria), "Biometria");
     liberarAcesso();
   }
 }
 
+// Função que verifica os cartões lidos
 void validarAcessoRFID() {
   String uid = rfid.lerUID();
   if (uid != "") {
@@ -376,7 +310,7 @@ void validarAcessoRFID() {
     if (uidsExistentes.indexOf(uidComSeparador) != -1) {
       Serial.println("Cartão reconhecido com UID: " + uid);
       googleSheets.enviarDados("RFID", uid);
-      enviarAcessoMQTT(uid, "RFID");
+      conexao.enviarAcessoMQTT(uid, "RFID");
       liberarAcesso();
     } else {
       Serial.println("Cartão não reconhecido.");
@@ -390,13 +324,14 @@ void validarAcessoRFID() {
   }
 }
 
+// Função que permite o uso de senha
 void validarAcessoSenha() {
   if (Serial.available()) {
     String comando = lerSerial();
     if (comando == "#") {
       if (senhaAtual == "1234") {
         googleSheets.enviarDados("Senha", "1234");
-        enviarAcessoMQTT(senhaAtual, "Senha");
+        conexao.enviarAcessoMQTT(senhaAtual, "Senha");
         liberarAcesso();
         senhaAtual = "";
       } else {
@@ -433,9 +368,10 @@ void validarAcessoSenha() {
   }
 }
 
+// Função que lê as mensagens enviadas no broker MQTT
 void callback(char *topic, byte *message, unsigned int length) {
   Serial.print("Mensagem recebida no tópico: ");
-  Serial.println(topic);
+  Serial.println(topico);
 
   String messageTemp;
   for (int i = 0; i < length; i++) {
@@ -450,22 +386,7 @@ void callback(char *topic, byte *message, unsigned int length) {
   }
 }
 
-void enviarAcessoMQTT(String id, String tipoDeAcesso) {
-  StaticJsonDocument<200> doc;
-  JsonObject data = doc.createNestedObject("data");
-  data["id"] = id;
-  data["tipoDeAcesso"] = tipoDeAcesso;
-  String jsonString;
-  serializeJson(doc, jsonString);
-  Serial.println(jsonString);
-  if (client.connected()) {
-    client.publish(topic, jsonString.c_str());
-    Serial.println("Mensagem enviada!");
-  } else {
-    Serial.println("MQTT não conectado, mensagem não enviada.");
-  }
-}
-
+// Função que checa se o valor lido LDR está abaixo do valor mínimo
 bool ldrCheck() {
   int minimumLight = 1000;
   if (analogRead(LDR_PIN) < minimumLight) {
@@ -485,9 +406,7 @@ void setup() {
   biometria.inicializar();
   button.beginButton();
 
-  conectarWiFi();
-
-  client.setServer(mqtt_broker, mqtt_port);
+  conexao.conectarWiFi();
 
   lcd.inicializar();
   lcd.clear();
@@ -495,7 +414,7 @@ void setup() {
 
   client.setCallback(callback);
 
-  rfid.listarCadastrados();
+  teclado.inicializar();
 
   Serial.println("Sistema pronto. Comandos:");
   Serial.println("No menu de seleção:");
@@ -507,36 +426,11 @@ void setup() {
   Serial.println("# para confirmar");
   Serial.println("* para apagar último dígito");
   Serial.println("X para cancelar");
-
-  //Remover essa parte depois
-  teclado.inicializar();
 }
 
 void loop() {
   client.loop();
-
-  if (!offlineMode && millis() - retryMillis >= intervalRetry || millis() - retryMillis >= intervalOffline) {
-    if (WiFi.status() != WL_CONNECTED) {
-      retryMillis = millis();
-      Serial.println("Wi-Fi lost. Reconnecting...");
-      conectarWiFi();
-    };
-    if (!client.connected()) {
-      retryMillis = millis();
-      conectarMQTT(client, topico);
-    } else {
-      retryCount = 0;
-      retryMillis = millis();
-    };
-  };
-  if (retryCount >= retryMax) {
-    offlineMode = 1;
-  }
-  if (client.connected()) {
-    client.loop();  // Mantém a conexão MQTT
-  };
-
-  //tecla = teclado.obterTecla();
+  conexao.reconectar();
 
   lcd.atualizarDisplay(lastInteractionTime);
   if (ldrCheck()) {

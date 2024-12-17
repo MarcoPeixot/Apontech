@@ -45,15 +45,15 @@ const int LDR_PIN = 33;
 const int BUZZER_PIN = 27;
 
 // Instâncias de componentes usando as bibliotecas
-Teclado teclado;
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
 Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
-Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde);
 Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
+Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao);
 
 // Declaração de variáveis para controle de componentes
 static unsigned long lastInteractionTime;
@@ -67,54 +67,6 @@ bool offlineMode = 0;
 static unsigned long lastKeyPressTime = 0;
 const unsigned long debounceDelay = 200;  // Delay para debounce em milissegundos
 static char lastPressedKey = '\0';
-
-// Valida acesso por senha usando o teclado matricial
-void validarAcessoSenhaTeclado() {
-  char tecla = teclado.obterTecla();
-  if (tecla != '\0') {  //checagem se nenhuma tecla está sendo pressionada
-    if (tecla && tecla != 'C') {
-      if (tecla == '#') {
-        if (senhaAtual == "1234") {
-          googleSheets.enviarDados("Senha", senhaAtual);
-          conexao.enviarAcessoMQTT(senhaAtual, "Senha");
-          liberarAcesso();
-          senhaAtual = "";
-        } else {
-          Serial.println("Senha incorreta.");
-          lcd.clear();
-          lcd.print("Senha incorreta");
-          senhaAtual = "";
-          lastInteractionTime = millis();
-        }
-      } else if (tecla == '*') {
-        if (senhaAtual.length() > 0) {
-          senhaAtual.remove(senhaAtual.length() - 1);
-          lcd.clear();
-          lcd.print("Senha: ");
-          lcd.print(String(senhaAtual.length(), '*'));
-        }
-      } else if (tecla == 'D') {  // Verificação para o botão 'D'
-        Serial.println("Operação cancelada. Retornando ao menu...");
-        senhaAtual = "";
-        lastInteractionTime = millis();
-        lcd.clear();            // Limpa a tela ao retornar ao menu
-        lcd.mensagemInicial();  // Retorna ao menu inicial
-        return;                 // Retorna para o menu sem realizar mais ações
-      } else {
-        senhaAtual += tecla;
-        lcd.clear();
-        lcd.setCursor(0, 0);
-        lcd.print("Senha: ");
-        lcd.setCursor(0, 1);
-        for (int i = 0; i < senhaAtual.length(); i++) {
-          lcd.print("*");
-        }
-      }
-      lastInteractionTime = millis();
-      wait(300);
-    }
-  }
-}
 
 // Função para substituir o delay por millis
 void wait(int tempoDelay) {
@@ -443,5 +395,5 @@ void loop() {
 
   validarAcessoDigital();
   validarAcessoRFID();
-  validarAcessoSenhaTeclado();
+  teclado.validarAcessoSenhaTeclado();
 }

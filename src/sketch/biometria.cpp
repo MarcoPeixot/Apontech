@@ -9,8 +9,8 @@ void esperar (int tempoDelay){
     }
 }
 
-  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* led) 
-      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(led) {  // Inicializa o LCD
+  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde) 
+      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde) {  // Inicializa o LCD
       sensorDigital = new Adafruit_Fingerprint(&serial);
       sensorDigital->begin(57600);
   }

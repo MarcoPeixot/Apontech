@@ -1,10 +1,10 @@
 #include "teclado.h"
 
-
-
 // Construtor da classe Teclado
-Teclado::Teclado() : keyPad(0x20) {  
+Teclado::Teclado(int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao) 
+: keyPad(0x20), rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), conexao(conexao)  {  
   senhaDigitada = "";
+  senhaAtual = "1234";
 }
 
 // Método para obter a tecla pressionada
@@ -48,4 +48,65 @@ String Teclado::getSenhaDigitada() {
 // Método para limpar a senha digitada
 void Teclado::limparSenha() {
   senhaDigitada = "";
+}
+
+// Valida acesso por senha usando o teclado matricial
+void Teclado::validarAcessoSenhaTeclado() {
+  unsigned long ultimaInteracao;
+  char tecla = obterTecla();
+  if (tecla != '\0') {  //checagem se nenhuma tecla está sendo pressionada
+    if (tecla && tecla != 'C') {
+      if (tecla == '#') {
+        if (senhaAtual == "1234") {
+          googleSheets->enviarDados("Senha", senhaAtual);
+          conexao->enviarAcessoMQTT(senhaAtual, "Senha");
+          rele.destrancar();
+          ledVerde->ligarLED();
+          // buzzer->ligarBuzzer();
+          // tempoBuzzer = millis();
+          // tempoDestrancado = millis();
+          Serial.println("Acesso concedido.");
+          lcd->clear();
+          lcd->print("Acesso concedido!");
+          // lastInteractionTime = millis();
+          senhaAtual = "";
+        } else {
+          Serial.println("Senha incorreta.");
+          lcd->clear();
+          lcd->print("Senha incorreta");
+          senhaAtual = "";
+          ultimaInteracao = millis();
+        }
+      } else if (tecla == '*') {
+        if (senhaAtual.length() > 0) {
+          senhaAtual.remove(senhaAtual.length() - 1);
+          lcd->clear();
+          lcd->print("Senha: ");
+          lcd->print(String(senhaAtual.length(), '*'));
+        }
+      } else if (tecla == 'D') {  // Verificação para o botão 'D'
+        Serial.println("Operação cancelada. Retornando ao menu...");
+        senhaAtual = "";
+        ultimaInteracao = millis();
+        lcd->clear();            // Limpa a tela ao retornar ao menu
+        lcd->mensagemInicial();  // Retorna ao menu inicial
+        return;                 // Retorna para o menu sem realizar mais ações
+      } else {
+        senhaAtual += tecla;
+        lcd->clear();
+        lcd->setCursor(0, 0);
+        lcd->print("Senha: ");
+        lcd->setCursor(0, 1);
+        for (int i = 0; i < senhaAtual.length(); i++) {
+          lcd->print("*");
+        }
+      }
+      ultimaInteracao = millis();
+      unsigned long tempoInicial = millis();
+      unsigned long tempoAtual = millis();
+      while (tempoAtual - tempoInicial < 300) {
+        tempoAtual = millis();
+      }
+    }
+  }
 }

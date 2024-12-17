@@ -13,9 +13,10 @@ class Biometria {
     Rele rele;
     LCD* lcd;
     ControlLEDs* ledVermelho;
+    ControlLEDs* ledVerde;
 
   public:
-    Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* ledCtr);
+    Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde);
     bool cadastrarDigital(); 
     int verificarDigital();   
     bool atualizarDigital(int id);

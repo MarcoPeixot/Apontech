@@ -4,17 +4,18 @@ body {
   margin: 0;
   padding: 0;
   background-color: #EAE9E9;
+  overflow: hidden;
 }
 
 /* Container principal */
 .container {
   display: flex;
-  flex-wrap: wrap; /* Permite que os itens se ajustem */
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh; /* Garante altura total */
-  gap: 2rem; /* Espaçamento entre os itens */
-  padding: 1rem;
+  flex-wrap: nowrap; /* Permite quebra em telas pequenas */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  min-height: 100vh; /* Altura total da tela */
+  gap: 2rem; /* Espaço entre os elementos */
+  padding: 1rem; /* Espaçamento interno */
 }
 
 /* Formulário */
@@ -24,9 +25,9 @@ body {
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
-  max-width: 500px; /* Largura máxima */
+  max-width: 450px; /* Largura máxima */
   width: 100%; /* Ajustável */
-  min-height: 600px; /* Altura mínima */
+  min-height: 550px; /* Altura mínima */
 }
 
 /* Inputs */
@@ -74,13 +75,14 @@ body {
   background-color: #8a0000;
 }
 
-/* Imagem */
 .image-container img {
-  max-width: 450px;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+  max-width: 450px; /* Largura máxima da imagem */
+  width: 100%; /* Ajustável para telas menores */
+  height: auto; /* Mantém a proporção original */
+  border-radius: 10px; /* Bordas arredondadas */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55); /* Sombra */
+  height: 100%;
+  max-height: 450px;
 }
 
 /* Inputs com ícones */
@@ -88,7 +90,6 @@ body {
   display: flex;
   align-items: center;
   border-bottom: 2px solid #ccc;
-
 }
 
 .input-with-icon input {

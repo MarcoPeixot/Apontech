@@ -58,6 +58,7 @@
 .welcome-message {
   text-align: center;
   color: #333;
+  min-height: 100%;
 }
 
 .welcome-message h1 {
@@ -68,6 +69,7 @@
 /* Imagem de boas-vindas */
 .home-image-container img {
   max-width: 50%;
+  max-height: 70%;
   height: auto;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);

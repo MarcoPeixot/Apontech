@@ -21,7 +21,7 @@ export default function Home() {
           </h1>
           <div className="home-image-container">
             <img
-              src="../../src/assets/images/instituto-apontar.png"
+              src="../../src/assets/images/Home.png"
               alt="Equipe Apontar"
             />
           </div>

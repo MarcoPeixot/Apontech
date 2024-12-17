@@ -9,6 +9,7 @@
 #include "rele.h"
 #include "lcd.h"
 #include "ControlLEDs.h"
+#include "buzzer.h"
 
 class Teclado {
   private:
@@ -21,10 +22,15 @@ class Teclado {
     GoogleSheets* googleSheets;
     Conexao* conexao;
     String senhaAtual;
+    Buzzer* buzzer;
+    unsigned long ultimaInteracao;
+    unsigned long tempoBuzzer;
+    unsigned long tempoDestrancado;
+    unsigned long tempoLEDVermelho;
 
   public:
     // Construtor
-    Teclado(int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao);
+    Teclado(int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer);
 
     // Métodos
     char obterTecla();

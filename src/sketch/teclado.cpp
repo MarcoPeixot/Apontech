@@ -1,8 +1,9 @@
 #include "teclado.h"
 
 // Construtor da classe Teclado
-Teclado::Teclado(int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao) 
-: keyPad(0x20), rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), conexao(conexao)  {  
+Teclado::Teclado(int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer) 
+: keyPad(0x20), rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), 
+conexao(conexao), buzzer(buzzer)  {  
   senhaDigitada = "";
   senhaAtual = "1234";
 }
@@ -52,7 +53,6 @@ void Teclado::limparSenha() {
 
 // Valida acesso por senha usando o teclado matricial
 void Teclado::validarAcessoSenhaTeclado() {
-  unsigned long ultimaInteracao;
   char tecla = obterTecla();
   if (tecla != '\0') {  //checagem se nenhuma tecla está sendo pressionada
     if (tecla && tecla != 'C') {
@@ -62,18 +62,20 @@ void Teclado::validarAcessoSenhaTeclado() {
           conexao->enviarAcessoMQTT(senhaAtual, "Senha");
           rele.destrancar();
           ledVerde->ligarLED();
-          // buzzer->ligarBuzzer();
-          // tempoBuzzer = millis();
-          // tempoDestrancado = millis();
+          buzzer->ligarBuzzer();
+          tempoBuzzer = millis();
+          tempoDestrancado = millis();
           Serial.println("Acesso concedido.");
           lcd->clear();
           lcd->print("Acesso concedido!");
-          // lastInteractionTime = millis();
+          ultimaInteracao = millis();
           senhaAtual = "";
         } else {
           Serial.println("Senha incorreta.");
           lcd->clear();
           lcd->print("Senha incorreta");
+          ledVermelho->ligarLED();
+          tempoLEDVermelho = millis();
           senhaAtual = "";
           ultimaInteracao = millis();
         }
@@ -109,4 +111,8 @@ void Teclado::validarAcessoSenhaTeclado() {
       }
     }
   }
+  rele.atualizar(tempoDestrancado);
+  lcd->atualizarDisplay(ultimaInteracao);
+  ledVerde->atualizarLED(tempoDestrancado);
+  ledVermelho->atualizarLED(tempoLEDVermelho);
 }

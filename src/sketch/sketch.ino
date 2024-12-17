@@ -53,7 +53,7 @@ ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
 Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde);
 Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
-Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao);
+Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 
 // Declaração de variáveis para controle de componentes
 static unsigned long lastInteractionTime;

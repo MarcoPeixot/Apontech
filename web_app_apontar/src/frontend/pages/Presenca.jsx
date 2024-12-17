@@ -58,7 +58,6 @@ const Presenca = () => {
     <div className="presenca-container">
       {/* Conteúdo Principal */}
       <main className="main-content">
-        <h1>Marcação de Presença</h1>
         <div className="search-bar-container">
           <input
             type="text"

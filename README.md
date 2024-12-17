@@ -51,9 +51,88 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Instalação
 
-Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
+A fim de realizar a instalação do projeto, necessita-se de recursos específicos, os quais, descritos abaixo, possibilitam o funcionamento do sistema. Ademais, as versões de cada um desses recursos utilizadas pelo grupo estão também são apresentadas, dado que garantem a compatibilidade com o ambiente de desenvolvimento.
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
+- **Node.js**: Utilizado para a execução do back-end do projeto.
+   - Versão: v18.18.0
+   - Download [aqui](https://nodejs.org).
+
+- **Arduino IDE**: Software gratuito que facilita a gravação de códigos em microcontroladores.
+   - Versão: 2.2.1
+   - Download [aqui](https://www.arduino.cc/en/software).
+
+- **Git**: Necessário para clonar e gerenciar o repositório do projeto.
+   - Versão: 2.44.0.windows.1
+   - Download [aqui](https://git-scm.com).
+
+- **Visual Studio Code (VSCode)**: Editor de códigos utilizado para desenvolvimento e edições.
+   - Versão: 1.96.0
+   - Download [aqui](https://code.visualstudio.com).
+
+- **Wi-Fi Estável**
+  - Certifique-se de ter uma rede Wi-Fi funcional, com SSID e senha definidos para configuração no ESP32.
+
+
+Após garantir que todos os pré-requisitos estão sendo cumpridos, pode-se iniciar a instalação do projeto, a qual deve abranger os seguintes passos:
+
+1. **Clonando o Projeto**
+   - Abra o terminal e navegue até o diretório desejado:
+     ```bash
+     cd caminho/para/sua/pasta
+     ```
+   - Execute o comando para clonar o repositório:
+     ```bash
+     git clone "URL do Projeto"
+     ```
+
+2. **Instalação do Back-End**
+   - Navegue até o diretório do back-end:
+     ```bash
+     cd src/backend
+     ```
+   - Instale as dependências do Node.js:
+     ```bash
+     npm install
+     ```
+   - Inicie o servidor:
+     ```bash
+     npm start
+     ```
+
+3. **Instalação do Front-End**
+   - Navegue até o diretório do front-end:
+     ```bash
+     cd front-end
+     ```
+   - Instale as dependências:
+     ```bash
+     npm install
+     ```
+   - Execute o front-end em modo de desenvolvimento:
+     ```bash
+     npm run dev
+     ```
+
+4. **Configuração do Arduino IDE**
+   - Instale a IDE do Arduino e configure o suporte ao ESP32:
+     - Adicione a URL de suporte nas preferências:
+       ```
+       https://dl.espressif.com/dl/package_esp32_index.json
+       ```
+   - Instale a placa ESP32 no **Gerenciador de Placas**.
+   - Conecte o ESP32 via USB e selecione a porta correta no menu **Ferramentas**.
+ - Instale as seguintes bibliotecas:
+
+5. **Carregamento do Código no ESP32**
+   - Abra o projeto no Arduino IDE.
+   - Ajuste as credenciais de rede no arquivo `config.h`:
+     ```cpp
+     #define SSID "Sua_Rede_WiFi"
+     #define PASSWORD "Sua_Senha_WiFi"
+     ```
+   - Compile e carregue o código para o ESP32.
+
+Com os pré-requisitos atendidos e a instalação básica concluída, o sistema estará pronto para ser utilizado ou ajustado conforme necessário. Para mais detalhes acesse o manual de instruções [aqui](linkmanual).
 
 
 ## 🗃 Histórico de lançamentos

@@ -560,3 +560,36 @@ select {
 td button {
   margin-left: 8px; /* Espaçamento adicional para alinhamento */
 }
+/* Ajuste específico para a largura das colunas */
+table th,
+table td {
+  padding: 8px; /* Reduz o padding para ocupar menos espaço */
+}
+
+table th.w-\[10\%\],
+table td.w-\[10\%\] {
+  width: 10%;
+}
+
+table th.w-\[15\%\],
+table td.w-\[15\%\] {
+  width: 15%;
+}
+
+table th.w-\[20\%\],
+table td.w-\[20\%\] {
+  width: 20%;
+}
+
+/* Responsividade adicional */
+@media (max-width: 768px) {
+  table th,
+  table td {
+    font-size: 12px; /* Reduz o tamanho da fonte para telas menores */
+  }
+
+  .px-2 {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}

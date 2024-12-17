@@ -69,6 +69,8 @@ A fim de realizar a instalação do projeto, necessita-se de recursos específic
    - Versão: 1.96.0
    - Download [aqui](https://code.visualstudio.com).
 
+- **React**
+
 - **Wi-Fi Estável**
   - Certifique-se de ter uma rede Wi-Fi funcional, com SSID e senha definidos para configuração no ESP32.
 

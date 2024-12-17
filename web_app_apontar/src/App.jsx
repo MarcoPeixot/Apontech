@@ -13,6 +13,7 @@ import Professor from "./frontend/pages/Presenca.jsx";
 import Visitas from "./frontend/pages/Visitas.jsx"
 import AdicionarVisita from "./frontend/pages/AdicionarVisita.jsx";
 import Presenca from "./frontend/pages/Presenca.jsx";
+import Master from "./frontend/components/Master.jsx";
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -66,16 +67,18 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Cadastro />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/alunos" element={<Alunos />} /> 
-        <Route path="/professores" element={<Professores />} />
-        <Route path="/Acesso" element={<Acesso />} />
-        <Route path="/CadastroAlunos" element={<CadastroAlunos />} />
-        <Route path="/Professor" element={<Professor />} />
-        <Route path="/visitas" element={<Visitas />} />
-        <Route path="/adicionarvisita" element={<AdicionarVisita />} />
-        <Route path="/Presenca" element={<Presenca />} />
+        <Route element={<Master/>}>
+          <Route path="/" element={<Cadastro />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/alunos" element={<Alunos />} /> 
+          <Route path="/professores" element={<Professores />} />
+          <Route path="/Acesso" element={<Acesso />} />
+          <Route path="/CadastroAlunos" element={<CadastroAlunos />} />
+          <Route path="/Professor" element={<Professor />} />
+          <Route path="/visitas" element={<Visitas />} />
+          <Route path="/adicionarvisita" element={<AdicionarVisita />} />
+          <Route path="/Presenca" element={<Presenca />} />
+        </Route>
         
       </Routes>
     </Router>

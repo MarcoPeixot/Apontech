@@ -94,33 +94,6 @@ export const Alunos = () => {
 
   return (
     <div className="alunos-container">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <ul>
-          <li>
-            <FaHome className="icon" /> <Link to="/home">Home</Link>
-          </li>
-          <li>
-            <FaUserGraduate className="icon" /> <Link to="/alunos">Alunos</Link>
-          </li>
-          <li>
-            <FaChalkboardTeacher className="icon" />{" "}
-            <Link to="/professores">Professores</Link>
-          </li>
-          <li>
-            <FaClock className="icon" />{" "}
-            <Link to="/presenca">Marcação de Presença</Link>
-          </li>
-          <li>
-            <FaUserFriends className="icon" />{" "}
-            <Link to="/visitantes">Visitantes</Link>
-          </li>
-          <li>
-            <FaSignOutAlt className="icon" /> <Link to="/sair">Sair</Link>
-          </li>
-        </ul>
-      </aside>
-
       {/* Conteúdo Principal */}
       <main className="main-content-aluno">
         <div className="header">

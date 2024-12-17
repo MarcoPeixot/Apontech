@@ -9,9 +9,9 @@ const Professor = () => {
         <header className="flex justify-between items-center mb-6">
           <div className="flex gap-4">
             <select className="border rounded-md px-4 py-2 bg-white text-neutral-700">
-              <option>10 alunos</option>
-              <option>20 alunos</option>
-              <option>50 alunos</option>
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
             </select>
             <input
               type="text"

@@ -4,6 +4,8 @@
   box-sizing: border-box;
   background-color: #ffffff;
   margin-left: 250px;
+  min-height: 100vh;
+
 }
 
 .header-container {
@@ -34,6 +36,7 @@
 
 .table-container {
   margin-top: 20px;
+  overflow-y: auto; /* Evita overflow vertical */
 }
 
 table {
@@ -76,4 +79,7 @@ footer {
 body {
   margin: 0;
   padding: 0;
+  background-color: white;
+  height: 100%;
+
 }

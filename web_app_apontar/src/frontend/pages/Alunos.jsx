@@ -1,208 +1,106 @@
 import React, { useState, useEffect } from "react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  IconButton,
-  Button,
-  TextField,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-} from "@mui/material";
+import { IconButton } from "@mui/material";
 import { Delete, Edit } from "@mui/icons-material";
-import { FaHome, FaUserGraduate, FaChalkboardTeacher, FaClock, FaUserFriends, FaSignOutAlt } from "react-icons/fa";
-import { Link } from "react-router-dom";
 import "../../assets/styles/Alunos.css";
 
-export const Alunos = () => {
-  const [alunos, setAlunos] = useState([]); // Estado para armazenar os alunos
-  const [filter, setFilter] = useState(""); // Estado para armazenar o filtro
-  const [open, setOpen] = useState(false); // Controle do modal
-  const [isEditing, setIsEditing] = useState(false); // Indica se estamos editando um aluno
-  const [novoAluno, setNovoAluno] = useState({
-    id: "",
-    nome: "",
-    cpf: "",
-    data: "",
-    responsavel: "",
-    contato: "",
-    tipo: "",
-    digitais: [],
-  });
+const Alunos = () => {
+  const [filter, setFilter] = useState("");
+  const [alunos, setAlunos] = useState([]);
+
+  const loadAlunos = () => {
+    const data = [
+      { id: "#20462", nome: "Zé da Manga", responsavel: "Maria", contato: "123456789" },
+      { id: "#18933", nome: "Blessed", responsavel: "João", contato: "987654321" },
+      { id: "#145169", nome: "Menino da Porteira", responsavel: "Pedro", contato: "567890123" },
+      { id: "#34304", nome: "Daniel Augusto", responsavel: "Ana", contato: "789012345" },
+      { id: "#17188", nome: "Gustavo Desenhos", responsavel: "Lucas", contato: "345678901" },
+      { id: "#73003", nome: "Sophia Senne", responsavel: "Clara", contato: "901234567" },
+    ];
+    setAlunos(data);
+  };
 
   useEffect(() => {
-    const loadAlunos = async () => {
-      const data = []; // Substituir por fetchAlunos
-      setAlunos(data || []);
-    };
     loadAlunos();
   }, []);
 
-  const handleOpen = () => {
-    setNovoAluno({
-      id: "",
-      nome: "",
-      cpf: "",
-      data: "",
-      responsavel: "",
-      contato: "",
-      tipo: "",
-      digitais: [],
-    });
-    setIsEditing(false);
-    setOpen(true);
-  };
-
-  const handleEdit = (aluno) => {
-    setNovoAluno(aluno);
-    setIsEditing(true);
-    setOpen(true);
-  };
-
-  const handleClose = () => setOpen(false);
-
-  const handleSaveAluno = async () => {
-    const updatedAlunos = []; // Substituir por lógica de salvar
-    setAlunos(updatedAlunos);
-    handleClose();
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setNovoAluno((prevState) => ({ ...prevState, [name]: value }));
-  };
-
-  const handleDelete = async (id) => {
+  const handleDelete = (id) => {
     const confirmDelete = window.confirm("Tem certeza que deseja excluir este aluno?");
     if (confirmDelete) {
-      const updatedAlunos = []; // Substituir por lógica de deletar
-      setAlunos(updatedAlunos);
+      setAlunos(alunos.filter((aluno) => aluno.id !== id));
     }
   };
 
-  const alunosFiltrados = alunos.filter(
-    (aluno) =>
-      aluno.nome.toLowerCase().includes(filter.toLowerCase()) ||
-      aluno.cpf.includes(filter)
+  const alunosFiltrados = alunos.filter((aluno) =>
+    aluno.nome.toLowerCase().includes(filter.toLowerCase())
   );
 
   return (
-    <div className="alunos-container">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <ul>
-          <li>
-            <FaHome className="icon" /> <Link to="/home">Home</Link>
-          </li>
-          <li>
-            <FaUserGraduate className="icon" /> <Link to="/alunos">Alunos</Link>
-          </li>
-          <li>
-            <FaChalkboardTeacher className="icon" />{" "}
-            <Link to="/professores">Professores</Link>
-          </li>
-          <li>
-            <FaClock className="icon" />{" "}
-            <Link to="/presenca">Marcação de Presença</Link>
-          </li>
-          <li>
-            <FaUserFriends className="icon" />{" "}
-            <Link to="/visitantes">Visitantes</Link>
-          </li>
-          <li>
-            <FaSignOutAlt className="icon" /> <Link to="/sair">Sair</Link>
-          </li>
-        </ul>
-      </aside>
-
-      {/* Conteúdo Principal */}
-      <main className="main-content-aluno">
-        <div className="header">
-          <h1>Gestão de Alunos</h1>
-          <div className="search-and-button">
-            <TextField
-              label="Buscar por nome ou CPF"
-              variant="outlined"
-              className="search-bar"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-            />
-            <Button
-              variant="contained"
-              className="add-aluno-button"
-              onClick={handleOpen}
-            >
-              Criar Novo Aluno
-            </Button>
-          </div>
+    <div className="main-content-aluno">
+      <header className="header-container">
+        <div className="filter-container">
+          <select className="border rounded-md px-4 py-2 bg-neutral-50 text-neutral-700">
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+          <input
+            type="text"
+            placeholder="Search..."
+            className="border rounded-md px-4 py-2 bg-neutral-50 text-neutral-700"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
         </div>
+        <button className="add-aluno-button">
+          Adicionar Aluno
+        </button>
+      </header>
 
-        {/* Tabela de Alunos */}
-        <TableContainer component={Paper} className="alunos-table">
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>ID do Aluno</TableCell>
-                <TableCell>Nome Completo</TableCell>
-                <TableCell>CPF</TableCell>
-                <TableCell>Data Nascimento</TableCell>
-                <TableCell>Responsável</TableCell>
-                <TableCell>Contato do Responsável</TableCell>
-                <TableCell>Tipo Acesso</TableCell>
-                <TableCell>Ações</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {alunosFiltrados.map((aluno) => (
-                <TableRow key={aluno.id}>
-                  <TableCell>{aluno.id}</TableCell>
-                  <TableCell>{aluno.nome}</TableCell>
-                  <TableCell>{aluno.cpf}</TableCell>
-                  <TableCell>{aluno.data}</TableCell>
-                  <TableCell>{aluno.responsavel}</TableCell>
-                  <TableCell>{aluno.contato}</TableCell>
-                  <TableCell>{aluno.tipo}</TableCell>
-                  <TableCell>
-                    <IconButton color="primary" onClick={() => handleEdit(aluno)}>
-                      <Edit />
-                    </IconButton>
-                    <IconButton color="error" onClick={() => handleDelete(aluno.id)}>
-                      <Delete />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+      <div className="bg-white shadow rounded-lg p-4 table-container">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr className="border-b bg-neutral-100">
+              <th className="px-4 py-2 text-left font-semibold text-neutral-700 w-[10%]">ID</th>
+              <th className="px-4 py-2 text-left font-semibold text-neutral-700">Nome</th>
+              <th className="px-4 py-2 text-left font-semibold text-neutral-700">Responsável</th>
+              <th className="px-4 py-2 text-left font-semibold text-neutral-700">Contato</th>
+              <th className="px-4 py-2 text-left font-semibold text-neutral-700 w-[15%]">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {alunosFiltrados.map((aluno, index) => (
+              <tr
+                key={aluno.id}
+                className={`${index % 2 === 0 ? "bg-neutral-50" : "bg-neutral-100"}`}
+              >
+                <td className="px-4 py-2">{aluno.id}</td>
+                <td className="px-4 py-2">{aluno.nome}</td>
+                <td className="px-4 py-2">{aluno.responsavel}</td>
+                <td className="px-4 py-2">{aluno.contato}</td>
+                <td className="px-4 py-2 flex justify-start gap-2">
+                  <IconButton color="primary">
+                    <Edit />
+                  </IconButton>
+                  <IconButton color="error" onClick={() => handleDelete(aluno.id)}>
+                    <Delete />
+                  </IconButton>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-        {/* Modal de Criação/Edição */}
-        <Dialog open={open} onClose={handleClose}>
-          <DialogTitle>{isEditing ? "Editar Aluno" : "Criar Novo Aluno"}</DialogTitle>
-          <DialogContent>
-            <TextField name="nome" label="Nome Completo" fullWidth value={novoAluno.nome} onChange={handleChange} />
-            <TextField name="cpf" label="CPF" fullWidth value={novoAluno.cpf} onChange={handleChange} />
-            <TextField name="data" label="Data Nascimento" fullWidth value={novoAluno.data} onChange={handleChange} />
-            <TextField name="responsavel" label="Responsável" fullWidth value={novoAluno.responsavel} onChange={handleChange} />
-            <TextField name="contato" label="Contato" fullWidth value={novoAluno.contato} onChange={handleChange} />
-            <TextField name="tipo" label="Tipo Acesso" fullWidth value={novoAluno.tipo} onChange={handleChange} />
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={handleClose} color="secondary">
-              Cancelar
-            </Button>
-            <Button onClick={handleSaveAluno} color="primary">
-              Salvar
-            </Button>
-          </DialogActions>
-        </Dialog>
-      </main>
+      <footer className="pagination-container">
+        <p className="text-neutral-700">Previous</p>
+        <div className="flex gap-2">
+          <button className="bg-primary-500 w-[40px] h-[40px] text-primary-50 rounded-md">1</button>
+          <button className="bg-neutral-200 w-[40px] h-[40px] text-neutral-700 rounded-md">2</button>
+          <button className="bg-neutral-200 w-[40px] h-[40px] text-neutral-700 rounded-md">3</button>
+        </div>
+        <p className="text-neutral-700">Next</p>
+      </footer>
     </div>
   );
 };

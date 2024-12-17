@@ -1,9 +1,9 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [],
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}", // Caminho correto para analisar os arquivos React
+  ],
   theme: {
     extend: {},
   },
   plugins: [],
-}
-
+};

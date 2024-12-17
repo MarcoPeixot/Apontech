@@ -35,7 +35,6 @@ const Professor = () => {
                 <th className="px-4 py-2 text-left font-semibold text-neutral-700">Nome</th>
                 <th className="px-4 py-2 text-left font-semibold text-neutral-700">Data</th>
                 <th className="px-4 py-2 text-left font-semibold text-neutral-700">Horários/Matéria</th>
-                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Ações</th>
               </tr>
             </thead>
             <tbody>

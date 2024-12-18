@@ -32,10 +32,7 @@
 
 ## 📜 Descrição
 
-Descreva seu projeto. (até 600 palavras)
-
-Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (sprint 5)
-
+O Apontech, projeto apresentado neste repositório, consiste em um sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar, organização sem fins lucrativos que visa a apoiar o desenvolvimento de jovens com altas habilidades. Dessa forma, O sistema integra um dispositivo físico e uma aplicação web, conectados via internet, com funções distribuídas entre hardware e software. Nesse sentido, o dispositivo físico conta com meios de feedback para o usuário, uma fechadura elétrica para trancar e destrancar a porta e três formas de autenticação: biometria, leitor RFID e senha via teclado. Os feedbacks incluem um um display LCD para exibição de mensagens, um LED verde que indica acesso autorizado, um LED vermelho que indica acesso negado e um buzzer para feedback sonoro. Outrossim, a existência das diferentes formas de autenticação foram pensadas para garantir flexibilidade no acesso mantendo a segurança. O uso do leitor biométrico foi o modo pedido pelo instituto e será o principal meio de acesso para alunos e colaboradores. Já o uso do RFID assegura a acessibilidade, dado que algumas pessoas podem não possuir biometria; enquanto o acesso via teclado facilita a entrada de visitantes, devido a possibilidade de envio de senha para estes via e-mail. Ademais, a aplicação web permite a visualização dos dados coletados pelo dispositivo, tornando possível a gestão de acesso por colaboradores do instituto; nesse cenário, os colaboradores, após realizarem seu cadastro e seu login na plataforma, terão acesso a uma dashboard com gráficos que ilustram a quantidade de entradas ao longo da semana, os tipos de acessos utilizados e a distribuição de tipos de pessoas registradas (alunos, colaboradores ou visitantes). Ainda, através da aplicação também é possível realizar o cadastro de novos usuários e editar os existentes, além de  possibilitar a validação da presença dos alunos pelos professores. Portanto, esse projeto busca facilitar a entrada no instituto ao realizar a abertura da porta após a autenticação do usuário além de registrar esses acessos disponibilizando-os na aplicação web.
 
 ## 📁 Estrutura de pastas
 
@@ -69,72 +66,9 @@ A fim de realizar a instalação do projeto, necessita-se de recursos específic
    - Versão: 1.96.0
    - Download [aqui](https://code.visualstudio.com).
 
-- **React**
+- **Wi-Fi Estável**: Certifique-se de ter uma rede Wi-Fi funcional, com SSID e senha definidos para configuração no ESP32.
 
-- **Wi-Fi Estável**
-  - Certifique-se de ter uma rede Wi-Fi funcional, com SSID e senha definidos para configuração no ESP32.
-
-
-Após garantir que todos os pré-requisitos estão sendo cumpridos, pode-se iniciar a instalação do projeto, a qual deve abranger os seguintes passos:
-
-1. **Clonando o Projeto**
-   - Abra o terminal e navegue até o diretório desejado:
-     ```bash
-     cd caminho/para/sua/pasta
-     ```
-   - Execute o comando para clonar o repositório:
-     ```bash
-     git clone "URL do Projeto"
-     ```
-
-2. **Instalação do Back-End**
-   - Navegue até o diretório do back-end:
-     ```bash
-     cd src/backend
-     ```
-   - Instale as dependências do Node.js:
-     ```bash
-     npm install
-     ```
-   - Inicie o servidor:
-     ```bash
-     npm start
-     ```
-
-3. **Instalação do Front-End**
-   - Navegue até o diretório do front-end:
-     ```bash
-     cd front-end
-     ```
-   - Instale as dependências:
-     ```bash
-     npm install
-     ```
-   - Execute o front-end em modo de desenvolvimento:
-     ```bash
-     npm run dev
-     ```
-
-4. **Configuração do Arduino IDE**
-   - Instale a IDE do Arduino e configure o suporte ao ESP32:
-     - Adicione a URL de suporte nas preferências:
-       ```
-       https://dl.espressif.com/dl/package_esp32_index.json
-       ```
-   - Instale a placa ESP32 no **Gerenciador de Placas**.
-   - Conecte o ESP32 via USB e selecione a porta correta no menu **Ferramentas**.
- - Instale as seguintes bibliotecas:
-
-5. **Carregamento do Código no ESP32**
-   - Abra o projeto no Arduino IDE.
-   - Ajuste as credenciais de rede no arquivo `config.h`:
-     ```cpp
-     #define SSID "Sua_Rede_WiFi"
-     #define PASSWORD "Sua_Senha_WiFi"
-     ```
-   - Compile e carregue o código para o ESP32.
-
-Com os pré-requisitos atendidos e a instalação básica concluída, o sistema estará pronto para ser utilizado ou ajustado conforme necessário. Para mais detalhes acesse o manual de instruções [aqui](linkmanual).
+Após garantir que todos os pré-requisitos estão sendo cumpridos, pode-se iniciar a instalação do projeto clonando o repositório, instalando o Back-End, instalando o Front-End, configurando a Arduino IDE e carregando o código no ESP32. Esses passos estão descritos no Manual de Instruções, o qual pode ser acessado clicando [aqui](). No tópico 5 desse documento, denominado 'Guia de Instalação', encontram-se todas as orientações de instalação detalhadas.
 
 
 ## 🗃 Histórico de lançamentos

@@ -143,9 +143,16 @@ bool Biometria::inicializar() {
       lcd->print("Digital cadastrada");
       lcd->setCursor(0, 1);
       lcd->print("com sucesso!");
+      ultimaInteracaoLCD = millis();
       return true;
     } else {
       Serial.println("Erro ao armazenar digital.");
+      lcd->clear();
+      lcd->setCursor(0, 0);
+      lcd->print("Erro ao");
+      lcd->setCursor(0, 1);
+      lcd->print("cadastrar");
+      ultimaInteracaoLCD = millis();
       return false;
     }
   }
@@ -159,8 +166,6 @@ bool Biometria::inicializar() {
           Serial.print("Digital reconhecida! ID: ");
           Serial.println(idBiometria);
           Serial.println("Acesso concedido por digital.");
-          googleSheets->enviarDados("Biometria", String(idBiometria));
-          conexao->enviarAcessoMQTT(String(idBiometria), "Biometria");
           rele.destrancar();
           ledVerde->ligarLED();
           buzzer->ligarBuzzer(1000, 50);
@@ -169,6 +174,8 @@ bool Biometria::inicializar() {
           lcd->clear();
           lcd->print("Acesso concedido!");
           ultimaInteracaoLCD = millis();
+          googleSheets->enviarDados("Biometria", String(idBiometria));
+          conexao->enviarAcessoMQTT(String(idBiometria), "Biometria");
         } else {
           Serial.println("Digital não reconhecida.");
           lcd->clear();
@@ -184,8 +191,6 @@ bool Biometria::inicializar() {
       } else {
         Serial.println("Erro ao processar imagem.");
       }
-    } else {
-      Serial.println("Erro ao capturar imagem.");
     }
   }
 

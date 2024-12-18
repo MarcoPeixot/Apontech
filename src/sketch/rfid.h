@@ -14,7 +14,7 @@
 
 class RFID {
 public:
-    RFID(int ssPin, int rstPin, int btnPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer);
+    RFID(int ssPin, int rstPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer);
 
     void RFIDBegin();
     void initEEPROM();          // Adicionado para inicializar a EEPROM
@@ -35,7 +35,6 @@ public:
 private:
     int SS_PIN;
     int RST_PIN;
-    int BTN_PIN;
     int size;
     MFRC522 mfrc522;
     Rele* rele;

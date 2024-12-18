@@ -48,8 +48,6 @@ void Teclado::validarAcessoSenhaTeclado() {
       buzzer->ligarBuzzer(1000, 50);
       if (tecla == '#') {
         if (senhaDigitada == senhaAtual) {
-          googleSheets->enviarDados("Senha", senhaDigitada);
-          conexao->enviarAcessoMQTT(senhaDigitada, "Senha");
           rele.destrancar();
           ledVerde->ligarLED();
           buzzer->ligarBuzzer(1000, 50);
@@ -59,6 +57,8 @@ void Teclado::validarAcessoSenhaTeclado() {
           lcd->clear();
           lcd->print("Acesso concedido!");
           ultimaInteracaoLCD = millis();
+          googleSheets->enviarDados("Senha", senhaDigitada);
+          conexao->enviarAcessoMQTT(senhaDigitada, "Senha");
           senhaDigitada = "";
         } else {
           Serial.println("Senha incorreta.");

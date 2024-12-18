@@ -1,8 +1,8 @@
 #include "rfid.h"
 #include <EEPROM.h>
 
-RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer)
-    : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), 
+RFID::RFID(int ssPin, int rstPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer)
+    : SS_PIN(ssPin), RST_PIN(rstPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), 
       conexao(conexao), buzzer(buzzer) {}
 
 // Função para inicializar a EEPROM e definir o tamanho desejado

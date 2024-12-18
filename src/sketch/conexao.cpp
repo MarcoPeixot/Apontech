@@ -1,5 +1,16 @@
 #include "conexao.h"
 
+void callbackMQTT(char* topic, byte* payload, unsigned int length) {
+    Serial.print("Mensagem recebida no tópico: ");
+    Serial.println(topic);
+
+    Serial.print("Mensagem: ");
+    for (int i = 0; i < length; i++) {
+        Serial.print((char)payload[i]);
+    }
+    Serial.println();
+}
+
 Conexao::Conexao(const char *ssid, const char *password, const char *mqtt_broker, int mqtt_port,
                  const char *mqtt_username, const char *mqtt_password, const char *topico)
     : client(espClient), ssid(ssid), password(password), mqtt_broker(mqtt_broker), mqtt_port(mqtt_port),
@@ -7,43 +18,41 @@ Conexao::Conexao(const char *ssid, const char *password, const char *mqtt_broker
     retryMillis = 0;
     retryCount = 0;
     offlineMode = false;
-    client.setServer(mqtt_broker, mqtt_port);
+    espClient.setInsecure();
 }
 
 void Conexao::conectarWiFi() {
-    Serial.println("Conectando ao Wi-Fi...");
+    Serial.print("Conectando ao WiFi...");
     WiFi.begin(ssid, password);
-    unsigned long startAttempt = millis();
-    while (WiFi.status() != WL_CONNECTED && millis() - startAttempt < 10000) {
-        delay(500);
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(1000);
         Serial.print(".");
     }
 
-    if (WiFi.status() == WL_CONNECTED) {
-        Serial.println("\nWi-Fi conectado!");
-    } else {
-        Serial.println("\nFalha ao conectar ao Wi-Fi.");
-        retryCount++;
-    }
+    Serial.println("\nWiFi conectado!");
+    Serial.print("Endereço IP: ");
+    Serial.println(WiFi.localIP());
 }
 
 void Conexao::conectarMQTT() {
-    if (!client.connected()) {
-        String client_id = "apontech-client-";
-        client_id += String(WiFi.macAddress());
+    client.setServer(mqtt_broker, mqtt_port);
+    client.setCallback(callbackMQTT);
 
-        Serial.printf("Tentando conectar ao MQTT como %s...\n", client_id.c_str());
+    while (!client.connected()) {
+        Serial.println("Conectando ao MQTT Broker...");
 
-        if (client.connect(client_id.c_str(), mqtt_username, mqtt_password)) {
-            Serial.println("Conectado ao MQTT broker.");
-            client.publish(topico, "Dispositivo Apontech conectado!");
-            client.subscribe(topico);
-            offlineMode = false;
+        if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {
+            Serial.println("Conectado ao MQTT Broker!");
         } else {
-            Serial.println("Falha ao conectar ao MQTT broker.");
-            retryCount++;
+            Serial.print("Falha na conexão. Estado: ");
+            Serial.println(client.state());
+            delay(2000);
         }
     }
+
+    // Subscribing aos tópicos
+    client.subscribe(topico);
 }
 
 void Conexao::enviarAcessoMQTT(const String &id, const String &tipoDeAcesso) {
@@ -88,3 +97,5 @@ void Conexao::reconectar() {
         client.loop();
     }
 }
+
+

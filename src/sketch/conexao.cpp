@@ -1,14 +1,13 @@
 #include "conexao.h"
+#include "globals.h"
 
-void callbackMQTT(char* topic, byte* payload, unsigned int length) {
+void callbackMQTT(char* topic, byte* message, unsigned int length) {
     Serial.print("Mensagem recebida no tópico: ");
     Serial.println(topic);
 
-    Serial.print("Mensagem: ");
     for (int i = 0; i < length; i++) {
-        Serial.print((char)payload[i]);
+      messageTemp += (char)message[i];
     }
-    Serial.println();
 }
 
 Conexao::Conexao(const char *ssid, const char *password, const char *mqtt_broker, int mqtt_port,

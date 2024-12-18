@@ -35,7 +35,7 @@ WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // Definições de pinos
-const int PINO_RELE = 2;
+const int PINO_RELE = 13;
 const int SS_PIN = 5;   // Pino SS do RFID
 const int RST_PIN = 4;  // Pino RST do RFID
 const int PINO_RX_BIOMETRIA = 16;
@@ -78,20 +78,13 @@ String lerSerial() {
 }
 
 // Função que lê as mensagens enviadas no broker MQTT
-void callback(char *topic, byte *message, unsigned int length) {
-  Serial.print("Mensagem recebida no tópico: ");
-  Serial.println(topico);
-
-  String messageTemp;
-  for (int i = 0; i < length; i++) {
-    messageTemp += (char)message[i];
-  }
-  Serial.println("Mensagem: " + messageTemp);
-
+void callback() {
   if (messageTemp == "Cadastrar Digital") {
     biometria.cadastrarDigital();
+    messageTemp = "";
   } else if (messageTemp == "Cadastrar RFID") {
     rfid.cadastrarCartao();
+    messageTemp = "";
   }
 }
 
@@ -112,14 +105,13 @@ void setup() {
   lcd.clear();
   lcd.mensagemInicial();
 
-  client.setCallback(callback);
-
   teclado.inicializar();
 }
 
 void loop() {
   client.loop();
   conexao.reconectar();
+  callback();
 
   rele.atualizar(tempoDestrancado);
   ledVerde.atualizarLED(ultimaInteracaoLEDVerde);

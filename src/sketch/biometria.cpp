@@ -38,6 +38,11 @@ bool Biometria::inicializar() {
   }
 
   bool Biometria::cadastrarDigital() {
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Cadastro de");
+    lcd->setCursor(0, 1);
+    lcd->print("digital");
 
     int id = proximaIdDisponivel();
     if (id == -1) {

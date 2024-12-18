@@ -88,6 +88,8 @@ void Teclado::validarAcessoSenhaTeclado() {
         lcd->clear();            // Limpa a tela ao retornar ao menu
         lcd->mensagemInicial();  // Retorna ao menu inicial
         return;                 // Retorna para o menu sem realizar mais ações
+      } else if (tecla == 'A') { // Verificação para o botão 'D'
+        conexao->botaoReconectar();
       } else {
         senhaDigitada += tecla;
         lcd->clear();

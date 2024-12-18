@@ -18,10 +18,11 @@
 #include "conexao.h"
 #include "globals.h"
 #include <WiFiClientSecure.h>
+#include <Wire.h>
 
 // Configurações de Wi-Fi e URL do Google Sheets
-const char *ssid = "Sophia's Galaxy";
-const char *password = "sophia05";
+const char *ssid = "Gustavo Hotspot";
+const char *password = "2532767652";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // Configurações WiFi e MQTT
@@ -50,7 +51,7 @@ Rele rele(PINO_RELE, &lcd);
 Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
-Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
+Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico, &lcd);
 Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde, &buzzer, &conexao, &googleSheets);
 RFID rfid(SS_PIN, RST_PIN, &rele, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
@@ -95,6 +96,9 @@ void setup() {
   Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
 
   // Inicialização dos componentes
+  Wire.begin();
+  Wire.setClock(400000);
+
   SPI.begin();
   rfid.RFIDBegin();
   rfid.initEEPROM();
@@ -103,14 +107,14 @@ void setup() {
   biometria.inicializar();
   teclado.inicializar();
 
+  // inicialização do LCD
+  lcd.inicializar();
+  lcd.clear();
+
   // Conexão com WiFi e MQTT
   conexao.conectarWiFi();
   conexao.conectarMQTT();
 
-  // inicialização do LCD
-  lcd.inicializar();
-  lcd.clear();
-  lcd.mensagemInicial();
 }
 
 void loop() {

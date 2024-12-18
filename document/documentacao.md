@@ -4356,7 +4356,15 @@ Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+&nbsp;&nbsp;&nbsp;&nbsp;À vista do apresentado, o Instituto Apontar - organização que busca transformar vidas de crianças e adolescentes de baixa renda com traços de altas habilidades a partir da assistência social - trouxe uma questão enfrentada em relação ao controle de acesso ao instituto. Essa questão envolve a abertura da porta, a qual precisa ser destrancada manualmente todas as vezes que alguma pessoa chega à sede da instituição, além do registro dos acessos para controle de frequência de alunos e colaboradores.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Dessa forma, a solução proposta pelo grupo Apontech é um dispositivo IoT integrado a uma aplicação web. O dispositivo utiliza leitura biométrica, sensor RFID e um teclado para identificação de alunos, colaboradores e visitantes, permitindo a liberação automática da porta em casos de autorização. Além disso, os dados de acesso e frequência são registrados automaticamente em uma planilha no Google Workspace e no banco de dados. Ademais, os dados coletados também podem ser visualizados nas diferentes telas da aplicação, entre as quais estão diferentes tabelas e uma *dashboard* com gráficos, facilitando a gestão e o monitoramento da frequência por parte dos professores e demais colaboradores.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse sentido, a solução solucionou as questões apresentadas ao eliminar a necessidade de destrancar manualmente a porta, automatizando o processo de abertura para acessos autorizados e reduzindo o tempo gasto pelos funcionários nessa tarefa. O sistema também aprimorou o controle de frequência, permitindo um registro mais preciso e automatizado, o que proporciona maior organização e eficiência no acompanhamento da presença de alunos e colaboradores.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, recomenda-se ao parceiro que utilize a solução conforme projetada, realizando a instalação do dispositivo IoT ao lado da porta da sede. Recomenda-se também que o Instituto ofereça um treinamento inicial aos usuários do sistema, garantindo que todos saibam como utilizá-lo adequadamente. Ainda, a manutenção periódica do dispositivo e da aplicação web será fundamental para preservar o bom funcionamento do sistema a longo prazo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Embora os resultados apresentados tenham sido satisfatórios, há espaço para aprimoramento da solução. Recomenda-se, por exemplo, a implementação de um sistema de backup para os dados registrados, garantindo maior segurança em casos de falhas no sistema ou na conexão com a internet. Além disso, 
 
 ## <a name="c5"></a>5. Referências
 

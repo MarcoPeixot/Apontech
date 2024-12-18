@@ -4364,9 +4364,9 @@ Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https
 
 &nbsp;&nbsp;&nbsp;&nbsp;Assim, recomenda-se ao parceiro que utilize a solução conforme projetada, realizando a instalação do dispositivo IoT ao lado da porta da sede. Recomenda-se também que o Instituto ofereça um treinamento inicial aos usuários do sistema, garantindo que todos saibam como utilizá-lo adequadamente. Ainda, a manutenção periódica do dispositivo e da aplicação web será fundamental para preservar o bom funcionamento do sistema a longo prazo.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Embora os resultados apresentados tenham sido satisfatórios, há espaço para aprimoramento da solução. Recomenda-se, por exemplo, a implementação de um sistema de backup para os dados registrados, garantindo o armazenamento deles em casos de falhas no sistema ou na conexão com a internet. Além disso, outra recomendação é a implementação de 
+&nbsp;&nbsp;&nbsp;&nbsp;Embora os resultados apresentados tenham sido satisfatórios, há espaço para aprimoramento da solução. Recomenda-se, por exemplo, a implementação de um sistema de backup para os dados registrados, garantindo o armazenamento deles em casos de falhas no sistema ou na conexão com a internet. Além disso, outra recomendação é a configuração do sistema para bloquear acessos fora do período autorizado para colaboradores, alunos ou visitantes. Outrossim, pode-se instalar um sistema de alimentação por bateria ou fonte de energia secundária, garantindo funcionamento em caso de quedas de energia elétrica.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Logo, ao longo do documento, demonstrou-se que a solução proposta atende às demandas apresentadas pelo Instituto Apontar, 
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, ao longo do documento, demonstrou-se todo o processo de elaboração da solução, tanto em relação à idealização quanto à execução. Ademais, os dados apresentados corroboram o fato de que a solução proposta atende às demandas apresentadas pelo Instituto Apontar: facilitar o controle de acesso e frequência em sua sede. Portanto, depreende-se que o dispositivo IoT integrado à aplicação web é uma solução alinhada às necessidades do Instituto, automatizando os processos de liberação da porta e registro de acessos, o que promove maior organização e segurança.
 
 ## <a name="c5"></a>5. Referências
 

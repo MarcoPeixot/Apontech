@@ -4338,13 +4338,20 @@ Identificar quais categorias possuem maior ou menor representação.
 
 #### 3.4.5.2. Código do dispositivo
 
-&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;Assim como na montagem do protótipo, buscou-se aprimorar o código do projeto. As principais mudanças foram a criação de uma função para reconexão com WiFi e com o broker MQTT, a criação de variáveis globais acessíveis em todas os arquivos e a refatoração do arquivo [sketch.ino]().  
 
-Código de reconexão
+- **Código de reconexão**
+``` cpp
 
-criação de globals
+```
 
-Reorganização de sketch.ino
+- **Criação de variáveis globais**: Foram criados dois arquivos 
+
+``` cpp
+
+```
+
+- **Refatoração de sketch.ino**
 
 
 

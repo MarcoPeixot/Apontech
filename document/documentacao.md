@@ -4300,9 +4300,7 @@ Identificar quais categorias possuem maior ou menor representação.
 
 #### 3.4.5.1. Protótipo Físico
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. O objetivo ao soldar 
-
-O início do processo de solda do ESP32 na placa pode ser visualizado na Figura X.
+&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. A decisão pela solda deu-se, principalmente, devido a dois fatores em comparação com a protoboard: ao soldar em uma placa ilhada, as conexões elétricas são fixas e estáveis, reduzindo problemas de mau contato; além de permitir organizar o circuito de maneira mais compacta, economizando espaço. Desse jeito, o início do processo de solda do ESP32 na placa pode ser visualizado na Figura X.
 
 <div align="center">
 <sub>Figura X - Solda inicial do Protótipo</sub>
@@ -4322,23 +4320,21 @@ O início do processo de solda do ESP32 na placa pode ser visualizado na Figura 
 
 <div align="center">
 <sub>Figura X - Protótipo Soldado</sub>
-<img src="../assets" width="100%">
+<img src="../assets/solda_completa.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Logo, conforme pode ser visto na Figura X
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, a Figura X mostra o protótipo soldado na placa ilhada e os componentes conectados a ele. O lado esquerdo da figura representa a visão frontal dos componentes conectados por meio de fios e headers; enquanto o lado direito da figura apresenta a vista traseira da placa ilhada, com os fios e componentes conectados por meio de soldas. Ainda, é possível ver que a soldagem segue as ilhas da placa para criar conexões específicas entre os pinos do ESP32, módulos e outros componentes.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a case foi cortada em acrílico e montada
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a *case*, isto é, a estrutura que abriga o projeto, foi cortada em acrílico vermelho e montada para comportar todos os componentes eletrônicos do protótipo. Ela foi projetada para garantir proteção física, organização dos componentes e facilidade de acesso para manutenção ou ajustes.
 
 <div align="center">
 <sub>Figura X - Case</sub>
-<img src="../assets" width="100%">
+<img src="../assets/case.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a case concluída, conforme pode ser visto na Figura X, 
-
-&nbsp;&nbsp;&nbsp;&nbsp;Dessarte, nenhuma nova funcionalidade foi adicionada nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas.
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a *case* concluída, conforme pode ser visto na Figura X, os LEDs, o display LCD, o teclado matricial, o sensor biométrico e o leitor RFID foram fixados nela para que fossem acessíveis aos usuários. Dessarte, nenhum novo componente foi adicionado nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas: todos os componentes foram soldados e dispostos na *case*.
 
 #### 3.4.5.2. Código do dispositivo
 

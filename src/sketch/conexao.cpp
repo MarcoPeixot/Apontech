@@ -1,6 +1,7 @@
 #include "conexao.h"
 #include "globals.h"
 
+// Função que lê as mensagens recebidas no tópico
 void callbackMQTT(char* topic, byte* message, unsigned int length) {
     Serial.print("Mensagem recebida no tópico: ");
     Serial.println(topic);
@@ -10,6 +11,7 @@ void callbackMQTT(char* topic, byte* message, unsigned int length) {
     }
 }
 
+// Construtor da classe conexao
 Conexao::Conexao(const char *ssid, const char *password, const char *mqtt_broker, int mqtt_port,
                  const char *mqtt_username, const char *mqtt_password, const char *topico)
     : client(espClient), ssid(ssid), password(password), mqtt_broker(mqtt_broker), mqtt_port(mqtt_port),
@@ -20,6 +22,7 @@ Conexao::Conexao(const char *ssid, const char *password, const char *mqtt_broker
     espClient.setInsecure();
 }
 
+// Método que realiza a conexão do WiFi
 void Conexao::conectarWiFi() {
     Serial.print("Conectando ao WiFi...");
     WiFi.begin(ssid, password);
@@ -34,6 +37,7 @@ void Conexao::conectarWiFi() {
     Serial.println(WiFi.localIP());
 }
 
+// Método que realiza a conexão com o broker MQTT
 void Conexao::conectarMQTT() {
     client.setServer(mqtt_broker, mqtt_port);
     client.setCallback(callbackMQTT);
@@ -54,6 +58,7 @@ void Conexao::conectarMQTT() {
     client.subscribe(topico);
 }
 
+// Método para envio de dados de acesso via MQTT
 void Conexao::enviarAcessoMQTT(const String &id, const String &tipoDeAcesso) {
     if (client.connected()) {
         StaticJsonDocument<200> doc;
@@ -70,6 +75,7 @@ void Conexao::enviarAcessoMQTT(const String &id, const String &tipoDeAcesso) {
     }
 }
 
+// Método para reconexão com o WiFi e com o MQTT
 void Conexao::reconectar() {
     if ((millis() - retryMillis >= intervalRetry) || (offlineMode && millis() - retryMillis >= intervalOffline)) {
         retryMillis = millis();
@@ -96,5 +102,3 @@ void Conexao::reconectar() {
         client.loop();
     }
 }
-
-

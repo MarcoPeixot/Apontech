@@ -12,7 +12,6 @@
 #include <SPI.h>
 #include <PubSubClient.h>
 #include <string>
-#include "controllButton.h"
 #include "buzzer.h"
 #include "lcd.h"
 #include "teclado.h"
@@ -89,35 +88,44 @@ void callback() {
 }
 
 void setup() {
+  // Inicialização do monitor Serial
   Serial.begin(115200);
+
+  // Inicialização da comunicação serial com o sensor biométrico
   Serial2.begin(57600, SERIAL_8N1, PINO_RX_BIOMETRIA, PINO_TX_BIOMETRIA);
+
+  // Inicialização dos componentes
   SPI.begin();
   rfid.RFIDBegin();
   rfid.initEEPROM();
   ledVerde.begin();
   ledVermelho.begin();
   biometria.inicializar();
+  teclado.inicializar();
 
+  // Conexão com WiFi e MQTT
   conexao.conectarWiFi();
   conexao.conectarMQTT();
 
+  // inicialização do LCD
   lcd.inicializar();
   lcd.clear();
   lcd.mensagemInicial();
-
-  teclado.inicializar();
 }
 
 void loop() {
+  // Leitura e reconexão com o tópico MQTT 
   client.loop();
   conexao.reconectar();
   callback();
 
+  // Atuzalização dos componentes de acordo com o tempo em determinado estado
   rele.atualizar(tempoDestrancado);
   ledVerde.atualizarLED(ultimaInteracaoLEDVerde);
   ledVermelho.atualizarLED(ultimaInteracaoLEDVermelho);
   lcd.atualizarDisplay(ultimaInteracaoLCD);
 
+  // Verificação das formas de acesso
   biometria.verificarDigital();
   rfid.validarAcessoRFID();
   teclado.validarAcessoSenhaTeclado();

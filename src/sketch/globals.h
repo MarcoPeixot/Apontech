@@ -9,4 +9,5 @@ extern unsigned long ultimaInteracaoLEDVermelho;
 extern unsigned long ultimaInteracaoLEDVerde;
 extern unsigned long tempoDestrancado;
 extern String messageTemp;
+
 #endif

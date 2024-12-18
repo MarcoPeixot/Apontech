@@ -1,6 +1,7 @@
 #include "rfid.h"
 #include <EEPROM.h>
 
+// Construtor da classe RFID
 RFID::RFID(int ssPin, int rstPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer)
     : SS_PIN(ssPin), RST_PIN(rstPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), 
       conexao(conexao), buzzer(buzzer) {}
@@ -11,6 +12,7 @@ void RFID::initEEPROM() {
     EEPROM.begin(size);
 }
 
+// Método que busca espaço livre na EEPROM
 int RFID::findFreeEEPROMSpace(int length) {
     for (int addr = 0; addr <= EEPROM.length() - length; addr++) {
         if (EEPROM.read(addr) == 255) {  // EEPROM vazio retorna 255
@@ -29,6 +31,7 @@ int RFID::findFreeEEPROMSpace(int length) {
     return -1;  // EEPROM cheio
 }
 
+// Método que salva o UID na EEPROM
 void RFID::saveUIDtoEEPROM(const String& uid) {
     // Verifica se o UID já existe antes de salvar
     String uids = lerTodosCartoesCadastrados();
@@ -163,6 +166,7 @@ String RFID::lerUID() {
     return uid;
 }
 
+// Método para atualizar um cartão já cadastrado
 bool RFID::atualizarCartao(String uid) {
     if (deletarCartao()) {
         return cadastrarCartao();
@@ -185,6 +189,7 @@ bool RFID::deletarCartao() {
     return true;
 }
 
+// Método para deletar um cartão já cadastrado
 bool RFID::deletarCartao(String uidParaExcluir) {
     // Lê todos os UIDs cadastrados
     String uids = lerTodosCartoesCadastrados();
@@ -225,6 +230,7 @@ bool RFID::deletarCartao(String uidParaExcluir) {
     return true;
 }
 
+// Método que lê todos os UID armazenados na EEPROM
 String RFID::lerTodosCartoesCadastrados() {
     String uids = "";
     String uidAtual = "";

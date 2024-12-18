@@ -108,6 +108,7 @@ void Teclado::validarAcessoSenhaTeclado() {
     }
 }
 
+// Método que reinicia a senha para vazio após 1 min sem interagir com o teclado
 void Teclado::atualizarTeclado(){
   if (millis() - tempoTeclado >= 60000) {
     senhaDigitada = "";

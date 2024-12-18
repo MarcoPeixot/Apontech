@@ -1,7 +1,9 @@
 #include "GoogleSheets.h"
 
+// Construtor da Classe GoogleSheets
 GoogleSheets::GoogleSheets(const char* url) : scriptURL(url) {}
 
+// Método para envio de dados para o Google Sheets
 void GoogleSheets::enviarDados(String tipoAcesso, String id) {
     if (WiFi.status() == WL_CONNECTED) {
         HTTPClient http;

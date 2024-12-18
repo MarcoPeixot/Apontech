@@ -1,5 +1,6 @@
 #include "lcd.h"
 
+// Método para inicialização do display
 void LCD::inicializar() {
     init();
     backlight();
@@ -24,25 +25,6 @@ void LCD::atualizarDisplaySenha(const String &senhaDigitada) {
     for (size_t i = 0; i < senhaDigitada.length(); i++) {
         print('*');
     }
-}
-
-
-
-// Mensagens padrão para diferentes acessos
-// Exemplo: i = 1; mensagem: Aluno \n aguarde!
-void LCD::atualizarDisplayTipoAcesso(int i) {
-    const char* messages[4][2] = {
-        {"Colaborador ", "Bem-vindo!"},
-        {"Aluno ", "Aguarde!"},
-        {"Digital não", "reconhecida"},
-        {"Aluno", "Acesso liberado"}
-    };
-
-    clear();
-    setCursor(0, 0);
-    print(messages[i][0]);
-    setCursor(0, 1);
-    print(messages[i][1]);
 }
 
 // Retorna ao estado padrão após screenTimeout

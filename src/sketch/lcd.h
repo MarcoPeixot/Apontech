@@ -9,7 +9,6 @@ public:
     void inicializar();
     void mensagemInicial(); // Mensagem de estado padrão do LCD
     void atualizarDisplaySenha(const String &senhaDigitada); // Atualiza display para senha digitada
-    void atualizarDisplayTipoAcesso(int i); // Mensagens padrão para diferentes acessos, determinados por i
     void atualizarDisplay(unsigned long lastInteractionTime); // Retorna ao estado padrão após screenTimeout
 };
 

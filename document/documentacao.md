@@ -4364,7 +4364,9 @@ Os outros testes e anotações podem ser encontrados aqui: [Link do teste](https
 
 &nbsp;&nbsp;&nbsp;&nbsp;Assim, recomenda-se ao parceiro que utilize a solução conforme projetada, realizando a instalação do dispositivo IoT ao lado da porta da sede. Recomenda-se também que o Instituto ofereça um treinamento inicial aos usuários do sistema, garantindo que todos saibam como utilizá-lo adequadamente. Ainda, a manutenção periódica do dispositivo e da aplicação web será fundamental para preservar o bom funcionamento do sistema a longo prazo.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Embora os resultados apresentados tenham sido satisfatórios, há espaço para aprimoramento da solução. Recomenda-se, por exemplo, a implementação de um sistema de backup para os dados registrados, garantindo maior segurança em casos de falhas no sistema ou na conexão com a internet. Além disso, 
+&nbsp;&nbsp;&nbsp;&nbsp;Embora os resultados apresentados tenham sido satisfatórios, há espaço para aprimoramento da solução. Recomenda-se, por exemplo, a implementação de um sistema de backup para os dados registrados, garantindo o armazenamento deles em casos de falhas no sistema ou na conexão com a internet. Além disso, outra recomendação é a implementação de 
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, ao longo do documento, demonstrou-se que a solução proposta atende às demandas apresentadas pelo Instituto Apontar, 
 
 ## <a name="c5"></a>5. Referências
 

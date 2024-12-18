@@ -1,28 +1,70 @@
-import React from "react";
-import "../../assets/styles/Professor.css"; // Importação do CSS ajustado
+import React, { useState } from "react";
+import "../../assets/styles/Professor.css"; // Seu CSS original
+import { Edit, Delete } from "@mui/icons-material"; // Ícones originais
+import Modal from "../components/ModalProf"; // Importação do modal
 
 const Professor = () => {
+  const [professores, setProfessores] = useState([
+    { id: "#73003", nome: "Zé da Manga", data: "12/11/2024", horarios: ["08:43:12", "16:34:48"]},
+    { id: "#73004", nome: "Maria Clara", data: "12/11/2024", horarios: ["10:00:00", "18:00:00"]},
+  ]);
+  const [filter, setFilter] = useState("");
+  const [filteredProfessores, setFilteredProfessores] = useState(professores);
+  const [showModal, setShowModal] = useState(false);
+  const [editProfessor, setEditProfessor] = useState(null);
+
+  const handleDelete = (id) => {
+    if (window.confirm("Deseja realmente excluir este professor?")) {
+      setFilteredProfessores(filteredProfessores.filter((prof) => prof.id !== id));
+    }
+  };
+
+  const handleEdit = (professor) => {
+    setEditProfessor(professor);
+    setShowModal(true);
+  };
+
+  const handleAdd = () => {
+    setEditProfessor(null);
+    setShowModal(true);
+  };
+
+  const handleFilter = () => {
+    const result = professores.filter((prof) => prof.materia.toLowerCase().includes(filter.toLowerCase()));
+    setFilteredProfessores(result);
+  };
+
+  const handleSave = (data) => {
+    if (editProfessor) {
+      const updated = filteredProfessores.map((prof) =>
+        prof.id === editProfessor.id ? { ...data, id: prof.id } : prof
+      );
+      setFilteredProfessores(updated);
+    } else {
+      const newProf = { id: `#${Math.random().toFixed(5).slice(2)}`, ...data };
+      setFilteredProfessores([...filteredProfessores, newProf]);
+    }
+    setShowModal(false);
+  };
+
   return (
     <div id="webcrumbs" className="flex">
-      {/* Conteúdo Principal */}
       <main className="w-full p-6 flex flex-col ml-[250px]">
         <header className="flex justify-between items-center mb-6">
           <div className="flex gap-4">
-            <select className="border rounded-md px-4 py-2 bg-white text-neutral-700">
-              <option>10</option>
-              <option>20</option>
-              <option>50</option>
-            </select>
             <input
               type="text"
-              placeholder="Pesquisar por Nome ou CPF"
+              placeholder="Pesquisar"
               className="border rounded-md px-4 py-2 bg-white text-neutral-700"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
             />
-            <button className="bg-primary-500 text-primary-50 rounded-md px-4 py-2">Filtrar</button>
+             <button className="button-filter" onClick={handleFilter}>
+                Filtrar
+              </button>
           </div>
-          <button className="bg-red-500 text-neutral-50 rounded-md flex items-center px-4 py-2">
-            <span className="material-symbols-outlined mr-2">add</span>
-            Add Professor
+          <button className="bg-red-500 text-neutral-50 rounded-md px-4 py-2 font-semibold" onClick={handleAdd}>
+            + Add Professor
           </button>
         </header>
 
@@ -30,30 +72,29 @@ const Professor = () => {
         <div className="bg-white shadow rounded-lg p-4">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="border-b">
-                <th className="px-4 py-2 text-left font-semibold text-neutral-700">ID</th>
-                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Nome</th>
-                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Data</th>
-                <th className="px-4 py-2 text-left font-semibold text-neutral-700">Horários/Matéria</th>
+              <tr className="border-b bg-neutral-100">
+                <th className="px-4 py-2">ID</th>
+                <th className="px-4 py-2">Nome</th>
+                <th className="px-4 py-2">Data</th>
+                <th className="px-4 py-2">Horários</th>
+                <th className="px-4 py-2">Ações</th>
               </tr>
             </thead>
             <tbody>
-              {Array.from({ length: 8 }).map((_, index) => (
-                <tr key={index} className={index % 2 === 0 ? "bg-neutral-100" : "bg-neutral-50"}>
-                  <td className="px-4 py-2">#73003</td>
-                  <td className="px-4 py-2">Zé da Manga</td>
-                  <td className="px-4 py-2">12/11/2024</td>
-                  <td className="px-4 py-2 flex gap-2">
-                    <span>08:43:12</span>
-                    <span>16:34:48</span>
+              {filteredProfessores.map((prof, index) => (
+                <tr key={prof.id} className={index % 2 === 0 ? "bg-neutral-50" : "bg-neutral-100"}>
+                  <td className="px-4 py-2">{prof.id}</td>
+                  <td className="px-4 py-2">{prof.nome}</td>
+                  <td className="px-4 py-2">{prof.data}</td>
+                  <td className="px-4 py-2">
+                    {prof.horarios.join(" - ")} <span className="text-green-500 font-semibold">{prof.materia}</span>
                   </td>
-                  <td className="px-4 py-2 flex justify-start items-center gap-4">
-                    <span className="text-green-500 bg-green-100 rounded-md px-2 py-1">História A</span>
-                    <button className="ml-8">
-                      <span className="material-symbols-outlined text-primary-500">edit</span>
+                  <td className="px-4 py-2 flex gap-4">
+                    <button onClick={() => handleEdit(prof)}>
+                      <Edit color="primary" />
                     </button>
-                    <button>
-                      <span className="material-symbols-outlined text-red-500">delete</span>
+                    <button onClick={() => handleDelete(prof.id)}>
+                      <Delete color="error" />
                     </button>
                   </td>
                 </tr>
@@ -61,6 +102,8 @@ const Professor = () => {
             </tbody>
           </table>
         </div>
+
+        {showModal && <Modal professor={editProfessor} onClose={() => setShowModal(false)} onSave={handleSave} />}
       </main>
     </div>
   );

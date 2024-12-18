@@ -52,7 +52,7 @@ Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
 Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
-Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde, &buzzer, &conexao, &googleSheets);
 RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 
@@ -192,25 +192,6 @@ void cadastrarDigital() {
   }
 }
 
-// Função executada quando o acesso é liberado
-void liberarAcesso() {
-  rele.destrancar();
-  ledVerde.ligarLED();
-  buzzer.ligarBuzzer(1000, 50);
-  tempoDestrancado = millis();
-  Serial.println("Acesso concedido.");
-  lcd.clear();
-  lcd.print("Acesso concedido!");
-  ultimaInteracaoLCD = millis();
-}
-
-// Função executada quando o acesso é negado
-void negarAcesso() {
-  ledVermelho.ligarLED();
-  ultimaInteracaoLEDVermelho = millis();
-  buzzer.ligarBuzzer(1000, 50);
-}
-
 // Função que lê as mensagens enviadas no broker MQTT
 void callback(char *topic, byte *message, unsigned int length) {
   Serial.print("Mensagem recebida no tópico: ");
@@ -273,7 +254,8 @@ void loop() {
 
   button.checkButton();
 
-  validarAcessoDigital();
+  biometria.verificarDigital();
   rfid.validarAcessoRFID();
   teclado.validarAcessoSenhaTeclado();
+  teclado.atualizarTeclado();
 }

@@ -41,25 +41,15 @@ void Teclado::apagarUltimaTecla() {
   }
 }
 
-// Método para retornar a senha digitada
-String Teclado::getSenhaDigitada() {
-  return senhaDigitada;
-}
-
-// Método para limpar a senha digitada
-void Teclado::limparSenha() {
-  senhaDigitada = "";
-}
-
 // Valida acesso por senha usando o teclado matricial
 void Teclado::validarAcessoSenhaTeclado() {
   char tecla = obterTecla();
   if (tecla != '\0') {  //checagem se nenhuma tecla está sendo pressionada
-    if (tecla && tecla != 'C') {
+      buzzer->ligarBuzzer(1000, 50);
       if (tecla == '#') {
-        if (senhaAtual == "1234") {
-          googleSheets->enviarDados("Senha", senhaAtual);
-          conexao->enviarAcessoMQTT(senhaAtual, "Senha");
+        if (senhaDigitada == senhaAtual) {
+          googleSheets->enviarDados("Senha", senhaDigitada);
+          conexao->enviarAcessoMQTT(senhaDigitada, "Senha");
           rele.destrancar();
           ledVerde->ligarLED();
           buzzer->ligarBuzzer(1000, 50);
@@ -69,46 +59,57 @@ void Teclado::validarAcessoSenhaTeclado() {
           lcd->clear();
           lcd->print("Acesso concedido!");
           ultimaInteracaoLCD = millis();
-          senhaAtual = "";
+          senhaDigitada = "";
         } else {
           Serial.println("Senha incorreta.");
           lcd->clear();
           lcd->print("Senha incorreta");
+          buzzer->ligarBuzzer(250, 100);
           ledVermelho->ligarLED();
           ultimaInteracaoLEDVermelho = millis();
-          senhaAtual = "";
+          senhaDigitada = "";
           ultimaInteracaoLCD = millis();
         }
       } else if (tecla == '*') {
-        if (senhaAtual.length() > 0) {
-          senhaAtual.remove(senhaAtual.length() - 1);
+        if (senhaDigitada.length() > 0) {
+          senhaDigitada.remove(senhaDigitada.length() - 1);
           lcd->clear();
+          lcd->setCursor(0, 0);
           lcd->print("Senha: ");
-          lcd->print(String(senhaAtual.length(), '*'));
+          lcd->setCursor(0, 1);
+          for (int i = 0; i < senhaDigitada.length(); i++) {
+            lcd->print("*");
+          }
         }
       } else if (tecla == 'D') {  // Verificação para o botão 'D'
         Serial.println("Operação cancelada. Retornando ao menu...");
-        senhaAtual = "";
+        senhaDigitada = "";
         ultimaInteracaoLCD = millis();
         lcd->clear();            // Limpa a tela ao retornar ao menu
         lcd->mensagemInicial();  // Retorna ao menu inicial
         return;                 // Retorna para o menu sem realizar mais ações
       } else {
-        senhaAtual += tecla;
+        senhaDigitada += tecla;
         lcd->clear();
         lcd->setCursor(0, 0);
         lcd->print("Senha: ");
         lcd->setCursor(0, 1);
-        for (int i = 0; i < senhaAtual.length(); i++) {
+        for (int i = 0; i < senhaDigitada.length(); i++) {
           lcd->print("*");
         }
       }
       ultimaInteracaoLCD = millis();
+      tempoTeclado = millis();
       unsigned long tempoInicial = millis();
       unsigned long tempoAtual = millis();
       while (tempoAtual - tempoInicial < 300) {
         tempoAtual = millis();
       }
     }
+}
+
+void Teclado::atualizarTeclado(){
+  if (millis() - tempoTeclado >= 60000) {
+    senhaDigitada = "";
   }
 }

@@ -24,6 +24,7 @@ class Teclado {
     Conexao* conexao;
     String senhaAtual;
     Buzzer* buzzer;
+    unsigned long tempoTeclado;
 
   public:
     // Construtor
@@ -34,9 +35,8 @@ class Teclado {
     bool inicializar();
     void adicionarTecla(char tecla);
     void apagarUltimaTecla();
-    String getSenhaDigitada();
-    void limparSenha();
     void validarAcessoSenhaTeclado();
+    void atualizarTeclado();
 };
 
 #endif

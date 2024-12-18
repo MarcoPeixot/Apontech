@@ -9,8 +9,8 @@ void esperar (int tempoDelay){
     }
 }
 
-  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde) 
-      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde) {  // Inicializa o LCD
+  Biometria::Biometria(HardwareSerial &serial, int pinoRele, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, Buzzer* buzzer, Conexao* conexao, GoogleSheets* googleSheets) 
+      : rele(pinoRele, lcdDisplay), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), buzzer(buzzer), conexao(conexao), googleSheets(googleSheets) {  // Inicializa o LCD
       sensorDigital = new Adafruit_Fingerprint(&serial);
       sensorDigital->begin(57600);
   }
@@ -150,16 +150,25 @@ bool Biometria::inicializar() {
     }
   }
 
-  int Biometria::verificarDigital() {
+  void Biometria::verificarDigital() {
     int p = sensorDigital->getImage();
-    if (p == FINGERPRINT_NOFINGER) {
-      return -1; // Nenhuma digital detectada
-    } else if (p == FINGERPRINT_OK) {
+    if (p == FINGERPRINT_OK) {
       if (sensorDigital->image2Tz() == FINGERPRINT_OK) {
         if (sensorDigital->fingerFastSearch() == FINGERPRINT_OK) {
+          int idBiometria = sensorDigital->fingerID;
           Serial.print("Digital reconhecida! ID: ");
-          Serial.println(sensorDigital->fingerID);
-          return sensorDigital->fingerID;
+          Serial.println(idBiometria);
+          Serial.println("Acesso concedido por digital.");
+          googleSheets->enviarDados("Biometria", String(idBiometria));
+          conexao->enviarAcessoMQTT(String(idBiometria), "Biometria");
+          rele.destrancar();
+          ledVerde->ligarLED();
+          buzzer->ligarBuzzer(1000, 50);
+          tempoDestrancado = millis();
+          Serial.println("Acesso concedido.");
+          lcd->clear();
+          lcd->print("Acesso concedido!");
+          ultimaInteracaoLCD = millis();
         } else {
           Serial.println("Digital não reconhecida.");
           lcd->clear();
@@ -167,9 +176,9 @@ bool Biometria::inicializar() {
           lcd->print("Digital nao");
           lcd->setCursor(0, 1);
           lcd->print("reconhecida.");
+          ultimaInteracaoLCD = millis();
           ledVermelho->ligarLED();
-          esperar(2000);
-          ledVermelho->desligarLED();
+          ultimaInteracaoLEDVermelho = millis();
         }
       } else {
         Serial.println("Erro ao processar imagem.");
@@ -177,7 +186,6 @@ bool Biometria::inicializar() {
     } else {
       Serial.println("Erro ao capturar imagem.");
     }
-    return -1;
   }
 
   bool Biometria::atualizarDigital(int id) {
@@ -205,14 +213,3 @@ bool Biometria::inicializar() {
       return false;
     }
   }
-
-// Função que verifica as digitais lidas
-void validarAcessoDigital() {
-  int idBiometria = biometria.verificarDigital();
-  if (idBiometria != -1) {
-    Serial.println("Acesso concedido por digital.");
-    googleSheets->enviarDados("Biometria", String(idBiometria));
-    conexao->enviarAcessoMQTT(String(idBiometria), "Biometria");
-    liberarAcesso();
-  }
-}

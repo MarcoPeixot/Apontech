@@ -4296,8 +4296,41 @@ Identificar quais categorias possuem maior ou menor representação.
 
 ### 3.4.5. Protótipo Final do Projeto
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o protótipo final do sistema, com destaque às suas principais funcionalidades e com a validação do funcionamento por meio de testes práticos. Desse modo, utilizou-se a modelagem UML, a qual descreve os fluxos de uso e os cenários de teste do sistema. Além disso, também está documentada a Aplicação Web em sua versão final.
+
+#### 3.4.5.1. Protótipo Físico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. O objetivo ao soldar 
+
+O início do processo de solda do ESP32 na placa pode ser visualizado na Figura X.
+
+<div align="center">
+<sub>Figura X - Solda inicial do Protótipo</sub>
+<img src="../assets/solda_inicial.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, está soldado na placa o header, no qual o ESP32 será encaixado. Com o uso desse conector, aumenta-se a modularidade do dispositivo, permitindo a troca de apenas um dos componentes, caso este venha a possuir algum defeito. Nesse sentido os demais componentes também foram soldados seguindo esse princípio, o que pode ser visualizado na Figura X.
+
+<div align="center">
+<sub>Figura X - Modularidade do LCD</sub>
+<img src="../assets" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, conforme é visto na Figura X, a conexão do Display LCD 
+
+#### 3.4.5.2. Aplicação Web
+
+
+
+#### 3.4.5.3. Situações de Uso Revisadas
+
+&nbsp;&nbsp;&nbsp;&nbsp;
+
+#### 3.4.5.4. Conclusão
+
+&nbsp;&nbsp;&nbsp;&nbsp;
 
 ### 3.4.6. Testes de Usabilidade	
 

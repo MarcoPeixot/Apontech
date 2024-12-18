@@ -294,7 +294,14 @@ void RFID::validarAcessoRFID() {
       Serial.println("Cartão reconhecido com UID: " + uid);
       googleSheets->enviarDados("RFID", uid);
       conexao->enviarAcessoMQTT(uid, "RFID");
-      // liberarAcesso();
+      rele->destrancar();
+          ledVerde->ligarLED();
+          buzzer->ligarBuzzer(1000, 50);
+          tempoDestrancado = millis();
+          Serial.println("Acesso concedido.");
+          lcd->clear();
+          lcd->print("Acesso concedido!");
+          ultimaInteracaoLCD = millis();
     } else {
       Serial.println("Cartão não reconhecido.");
       lcd->clear();
@@ -303,6 +310,9 @@ void RFID::validarAcessoRFID() {
       lcd->setCursor(0, 1);
       lcd->print("reconhecido.");
       ultimaInteracaoLCD = millis();
+        ledVermelho->ligarLED();
+        ultimaInteracaoLEDVermelho = millis();
+        buzzer->ligarBuzzer(500, 70);
     }
   }
 }

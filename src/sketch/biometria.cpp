@@ -179,6 +179,7 @@ bool Biometria::inicializar() {
           ultimaInteracaoLCD = millis();
           ledVermelho->ligarLED();
           ultimaInteracaoLEDVermelho = millis();
+          buzzer->ligarBuzzer(500, 70);
         }
       } else {
         Serial.println("Erro ao processar imagem.");

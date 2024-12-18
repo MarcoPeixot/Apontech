@@ -135,6 +135,7 @@ void Conexao::reconectar() {
 
 void Conexao::botaoReconectar() {
     if (!offlineMode) {
+    lcd->clear();
     lcd->setCursor(0, 0);
     lcd->print("Dispositivo");
     lcd->setCursor(0, 1);
@@ -147,5 +148,26 @@ void Conexao::botaoReconectar() {
     retryMillis = millis() - intervalRetry;
     offlineMode = 0;
     retryCount = 4;
+  }
+}
+
+void Conexao::rssi() {
+  if (WiFi.status() == WL_CONNECTED) {
+    int32_t rssi = WiFi.RSSI();
+    String rssiMessage = String(rssi) + " dBm";
+    Serial.println(rssiMessage);
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Forca do sinal:");
+    lcd->setCursor(0, 1);
+    lcd->print(rssiMessage);
+    delay(2000);
+  } else {
+    lcd->clear();
+    lcd->setCursor(0, 0);
+    lcd->print("Dispositivo");
+    lcd->setCursor(0, 1);
+    lcd->print("nao conectado.");
+    delay(2000);
   }
 }

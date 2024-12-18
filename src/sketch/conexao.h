@@ -36,6 +36,7 @@ public:
     void enviarAcessoMQTT(const String &id, const String &tipoDeAcesso);
     void reconectar();
     void botaoReconectar();
+    void rssi();
 };
 
 #endif

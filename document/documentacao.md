@@ -4314,21 +4314,53 @@ O início do processo de solda do ESP32 na placa pode ser visualizado na Figura 
 
 <div align="center">
 <sub>Figura X - Modularidade do LCD</sub>
+<img src="../assets/modularidade_lcd.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, na Figura X, a imagem superior mostra o display desconectado e a imagem inferior, conectado. Desse modo, o fios conectado ao header estão soldados na placa. Nesse cenário, na Figura X é possível visualizar que todos os demais componentes também estão conectados na placa da mesma forma que o LCD.
+
+<div align="center">
+<sub>Figura X - Protótipo Soldado</sub>
 <img src="../assets" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Portanto, conforme é visto na Figura X, a conexão do Display LCD 
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, conforme pode ser visto na Figura X
 
-#### 3.4.5.2. Aplicação Web
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a case foi cortada em acrílico e montada
 
+<div align="center">
+<sub>Figura X - Case</sub>
+<img src="../assets" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
 
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a case concluída, conforme pode ser visto na Figura X, 
 
-#### 3.4.5.3. Situações de Uso Revisadas
+&nbsp;&nbsp;&nbsp;&nbsp;Dessarte, nenhuma nova funcionalidade foi adicionada nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas.
+
+#### 3.4.5.2. Código do dispositivo
 
 &nbsp;&nbsp;&nbsp;&nbsp;
 
-#### 3.4.5.4. Conclusão
+Código de reconexão
+
+criação de globals
+
+Reorganização de sketch.ino
+
+
+
+#### 3.4.5.3. Aplicação Web
+
+
+
+#### 3.4.5.4. Situações de Uso Revisadas
+
+&nbsp;&nbsp;&nbsp;&nbsp;
+
+#### 3.4.5.5. Conclusão
 
 &nbsp;&nbsp;&nbsp;&nbsp;
 

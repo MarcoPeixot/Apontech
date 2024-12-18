@@ -205,3 +205,14 @@ bool Biometria::inicializar() {
       return false;
     }
   }
+
+// Função que verifica as digitais lidas
+void validarAcessoDigital() {
+  int idBiometria = biometria.verificarDigital();
+  if (idBiometria != -1) {
+    Serial.println("Acesso concedido por digital.");
+    googleSheets->enviarDados("Biometria", String(idBiometria));
+    conexao->enviarAcessoMQTT(String(idBiometria), "Biometria");
+    liberarAcesso();
+  }
+}

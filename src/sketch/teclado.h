@@ -10,6 +10,7 @@
 #include "lcd.h"
 #include "ControlLEDs.h"
 #include "buzzer.h"
+#include "globals.h"
 
 class Teclado {
   private:
@@ -23,10 +24,6 @@ class Teclado {
     Conexao* conexao;
     String senhaAtual;
     Buzzer* buzzer;
-    unsigned long ultimaInteracao;
-    unsigned long tempoBuzzer;
-    unsigned long tempoDestrancado;
-    unsigned long tempoLEDVermelho;
 
   public:
     // Construtor

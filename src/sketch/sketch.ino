@@ -17,6 +17,7 @@
 #include "lcd.h"
 #include "teclado.h"
 #include "conexao.h"
+#include "globals.h"
 
 // Configurações de Wi-Fi e URL do Google Sheets
 const char *ssid = "Sophia's Galaxy";
@@ -39,28 +40,24 @@ const int RST_PIN = 4;  // Pino RST do RFID
 const int BOTAO_PIN = 35;
 const int PINO_RX_BIOMETRIA = 16;
 const int PINO_TX_BIOMETRIA = 17;
-const int LED_VERDE = 26;
-const int LED_VERMELHO = 25;
+const int LED_VERDE = 25;
+const int LED_VERMELHO = 26;
 const int LDR_PIN = 33;
 const int BUZZER_PIN = 27;
 
 // Instâncias de componentes usando as bibliotecas
 LCD lcd;
 Rele rele(PINO_RELE, &lcd);
-RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd);
 Buzzer buzzer(BUZZER_PIN);
 ControlLEDs ledVerde(LED_VERDE);
 ControlLEDs ledVermelho(LED_VERMELHO);
-Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde);
 Conexao conexao(ssid, password, mqtt_broker, mqtt_port, mqtt_username, mqtt_password, topico);
+Biometria biometria(Serial2, PINO_RELE, &lcd, &ledVermelho, &ledVerde);
+RFID rfid(SS_PIN, RST_PIN, BOTAO_PIN, &rele, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 Teclado teclado(PINO_RELE, &lcd, &ledVermelho, &ledVerde, &googleSheets, &conexao, &buzzer);
 
 // Declaração de variáveis para controle de componentes
-static unsigned long lastInteractionTime;
-static unsigned long tempoDestrancado;
 static unsigned long tempoAtual;
-static unsigned long tempoLEDVermelho;
-static unsigned long tempoBuzzer;
 String modoAcesso;
 String senhaAtual = "";
 bool offlineMode = 0;
@@ -107,7 +104,7 @@ void escolherFormaDeAcesso() {
         lcd.print("Modo: RFID");
         wait(1000);
         rfid.cadastrarCartao();
-        lastInteractionTime = millis();
+        ultimaInteracaoLCD = millis();
         escolhaFeita = true;
       } else if (comando == "L") {
         lcd.clear();
@@ -172,30 +169,11 @@ void exibirMenu() {
   Serial.println("X - Cancelar");
 
   modoAcesso = "";
-  lastInteractionTime = millis();
+  ultimaInteracaoLCD = millis();
 }
 
 // Cria um objeto button da classe ControllButton para ativar a função escolherFormaDeAcesso
 ControllButton button(BOTAO_PIN, escolherFormaDeAcesso);
-
-// função que permite o cadastro de um novo cartão
-void cadastrarRFID() {
-  lcd.clear();
-  lcd.print("Cadastro RFID:");
-  String uid = rfid.lerUID();
-  if (uid != "" && rfid.cadastrarCartao()) {
-    rfid.cadastrarCartao();
-    Serial.println("Cartão RFID cadastrado com sucesso.");
-    lcd.clear();
-    lcd.print("RFID cadastrado");
-    lastInteractionTime = millis();
-  } else {
-    Serial.println("Falha no cadastro do cartão.");
-    lcd.clear();
-    lcd.print("Erro no cadastro!");
-    lastInteractionTime = millis();
-  }
-}
 
 // Função que permite cadastrar uma nova digital
 void cadastrarDigital() {
@@ -218,106 +196,19 @@ void cadastrarDigital() {
 void liberarAcesso() {
   rele.destrancar();
   ledVerde.ligarLED();
-  buzzer.ligarBuzzer();
-  tempoBuzzer = millis();
+  buzzer.ligarBuzzer(1000, 50);
   tempoDestrancado = millis();
   Serial.println("Acesso concedido.");
   lcd.clear();
   lcd.print("Acesso concedido!");
-  lastInteractionTime = millis();
+  ultimaInteracaoLCD = millis();
 }
 
 // Função executada quando o acesso é negado
 void negarAcesso() {
   ledVermelho.ligarLED();
-  tempoLEDVermelho = millis();
-  buzzer.ligarBuzzer();
-  wait(300);
-  buzzer.desligarBuzzer();
-  wait(300);
-  buzzer.ligarBuzzer();
-  tempoBuzzer = millis();
-}
-
-// Função que verifica as digitais lidas
-void validarAcessoDigital() {
-  int idBiometria = biometria.verificarDigital();
-  if (idBiometria != -1) {
-    Serial.println("Acesso concedido por digital.");
-    googleSheets.enviarDados("Biometria", String(idBiometria));
-    conexao.enviarAcessoMQTT(String(idBiometria), "Biometria");
-    liberarAcesso();
-  }
-}
-
-// Função que verifica os cartões lidos
-void validarAcessoRFID() {
-  String uid = rfid.lerUID();
-  if (uid != "") {
-    String uidsExistentes = rfid.lerTodosCartoesCadastrados();
-
-    // Adiciona um ; no final para garantir correspondência precisa
-    String uidComSeparador = uid + ";";
-
-    if (uidsExistentes.indexOf(uidComSeparador) != -1) {
-      Serial.println("Cartão reconhecido com UID: " + uid);
-      googleSheets.enviarDados("RFID", uid);
-      conexao.enviarAcessoMQTT(uid, "RFID");
-      liberarAcesso();
-    } else {
-      Serial.println("Cartão não reconhecido.");
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Cartao nao ");
-      lcd.setCursor(0, 1);
-      lcd.print("reconhecido.");
-      lastInteractionTime = millis();
-    }
-  }
-}
-
-// Função que permite o uso de senha
-void validarAcessoSenha() {
-  if (Serial.available()) {
-    String comando = lerSerial();
-    if (comando == "#") {
-      if (senhaAtual == "1234") {
-        googleSheets.enviarDados("Senha", "1234");
-        conexao.enviarAcessoMQTT(senhaAtual, "Senha");
-        liberarAcesso();
-        senhaAtual = "";
-      } else {
-        Serial.println("Senha incorreta.");
-        lcd.clear();
-        lcd.print("Senha incorreta");
-        senhaAtual = "";
-        lastInteractionTime = millis();
-      }
-    } else if (comando == "*") {
-      if (senhaAtual.length() > 0) {
-        senhaAtual.remove(senhaAtual.length() - 1);
-        lcd.clear();
-        lcd.print("Senha: ");
-        lcd.print(String(senhaAtual.length(), '*'));
-      }
-    } else if (comando == "X") {
-      Serial.println("Operação cancelada. Retornando ao menu...");
-      senhaAtual = "";
-      lastInteractionTime = millis();
-      return;
-    } else {
-      senhaAtual += comando;
-      lcd.clear();
-      lcd.setCursor(0, 0);
-      lcd.print("Senha: ");
-      lcd.setCursor(0, 1);
-      for (int i = 0; i < senhaAtual.length(); i++) {
-        lcd.print("*");
-      }
-    }
-    lastInteractionTime = millis();
-    wait(300);
-  }
+  ultimaInteracaoLEDVermelho = millis();
+  buzzer.ligarBuzzer(1000, 50);
 }
 
 // Função que lê as mensagens enviadas no broker MQTT
@@ -336,15 +227,6 @@ void callback(char *topic, byte *message, unsigned int length) {
   } else if (messageTemp == "Cadastro RFID") {
     rfid.cadastrarCartao();
   }
-}
-
-// Função que checa se o valor lido LDR está abaixo do valor mínimo
-bool ldrCheck() {
-  int minimumLight = 1000;
-  if (analogRead(LDR_PIN) < minimumLight) {
-    return true;
-  }
-  return false;
 }
 
 void setup() {
@@ -382,18 +264,16 @@ void setup() {
 
 void loop() {
   client.loop();
-  conexao.reconectar();
+  // conexao.reconectar();
 
-  lcd.atualizarDisplay(lastInteractionTime);
-  if (ldrCheck()) {
-    rele.atualizar(tempoDestrancado);
-  }
-  buzzer.atualizarBuzzer(tempoBuzzer);
+  rele.atualizar(tempoDestrancado);
+  ledVerde.atualizarLED(ultimaInteracaoLEDVerde);
+  ledVermelho.atualizarLED(ultimaInteracaoLEDVermelho);
+  lcd.atualizarDisplay(ultimaInteracaoLCD);
+
   button.checkButton();
-  ledVerde.atualizarLED(tempoDestrancado);
-  ledVermelho.atualizarLED(tempoLEDVermelho);
 
   validarAcessoDigital();
-  validarAcessoRFID();
+  rfid.validarAcessoRFID();
   teclado.validarAcessoSenhaTeclado();
 }

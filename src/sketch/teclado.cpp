@@ -62,22 +62,22 @@ void Teclado::validarAcessoSenhaTeclado() {
           conexao->enviarAcessoMQTT(senhaAtual, "Senha");
           rele.destrancar();
           ledVerde->ligarLED();
-          buzzer->ligarBuzzer();
-          tempoBuzzer = millis();
+          buzzer->ligarBuzzer(1000, 50);
           tempoDestrancado = millis();
+          ultimaInteracaoLEDVerde = millis();
           Serial.println("Acesso concedido.");
           lcd->clear();
           lcd->print("Acesso concedido!");
-          ultimaInteracao = millis();
+          ultimaInteracaoLCD = millis();
           senhaAtual = "";
         } else {
           Serial.println("Senha incorreta.");
           lcd->clear();
           lcd->print("Senha incorreta");
           ledVermelho->ligarLED();
-          tempoLEDVermelho = millis();
+          ultimaInteracaoLEDVermelho = millis();
           senhaAtual = "";
-          ultimaInteracao = millis();
+          ultimaInteracaoLCD = millis();
         }
       } else if (tecla == '*') {
         if (senhaAtual.length() > 0) {
@@ -89,7 +89,7 @@ void Teclado::validarAcessoSenhaTeclado() {
       } else if (tecla == 'D') {  // Verificação para o botão 'D'
         Serial.println("Operação cancelada. Retornando ao menu...");
         senhaAtual = "";
-        ultimaInteracao = millis();
+        ultimaInteracaoLCD = millis();
         lcd->clear();            // Limpa a tela ao retornar ao menu
         lcd->mensagemInicial();  // Retorna ao menu inicial
         return;                 // Retorna para o menu sem realizar mais ações
@@ -103,7 +103,7 @@ void Teclado::validarAcessoSenhaTeclado() {
           lcd->print("*");
         }
       }
-      ultimaInteracao = millis();
+      ultimaInteracaoLCD = millis();
       unsigned long tempoInicial = millis();
       unsigned long tempoAtual = millis();
       while (tempoAtual - tempoInicial < 300) {
@@ -111,8 +111,4 @@ void Teclado::validarAcessoSenhaTeclado() {
       }
     }
   }
-  rele.atualizar(tempoDestrancado);
-  lcd->atualizarDisplay(ultimaInteracao);
-  ledVerde->atualizarLED(tempoDestrancado);
-  ledVermelho->atualizarLED(tempoLEDVermelho);
 }

@@ -6,16 +6,10 @@
 class Buzzer {
   public:
     int buzzerPin;
-    int buzzerState;
-    unsigned long buzzerOnTime;
     unsigned long screenTimeout;
 
     Buzzer(int pin);
-    void begin();
-    void ligarBuzzer();
-    void desligarBuzzer();
-    void atualizarBuzzer(unsigned long tempoLigado);
-    void alternarBuzzer();
+    void ligarBuzzer(int freq, unsigned long tempoLigado);
 };
 
 #endif

@@ -1,8 +1,9 @@
 #include "rfid.h"
 #include <EEPROM.h>
 
-RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel, LCD* lcdDisplay)
-    : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay) {}
+RFID::RFID(int ssPin, int rstPin, int btnPin, Rele* rel, LCD* lcdDisplay, ControlLEDs* ledVermelho, ControlLEDs* ledVerde, GoogleSheets* googleSheets, Conexao* conexao, Buzzer* buzzer)
+    : SS_PIN(ssPin), RST_PIN(rstPin), BTN_PIN(btnPin), mfrc522(ssPin, rstPin), rele(rel), lcd(lcdDisplay), ledVermelho(ledVermelho), ledVerde(ledVerde), googleSheets(googleSheets), 
+      conexao(conexao), buzzer(buzzer) {}
 
 // Função para inicializar a EEPROM e definir o tamanho desejado
 void RFID::initEEPROM() {
@@ -257,6 +258,51 @@ void RFID::listarCadastrados(){
       Serial.print(i);
       Serial.print(": ");
       Serial.println(valor, HEX); // Imprime em hexadecimal (pode ser DEC para decimal)
+    }
+  }
+}
+
+// função que permite o cadastro de um novo cartão
+void RFID::cadastrarRFID() {
+  lcd->clear();
+  lcd->print("Cadastro RFID:");
+  String uid = lerUID();
+  if (uid != "" && cadastrarCartao()) {
+    cadastrarCartao();
+    Serial.println("Cartão RFID cadastrado com sucesso.");
+    lcd->clear();
+    lcd->print("RFID cadastrado");
+    ultimaInteracaoLCD = millis();
+  } else {
+    Serial.println("Falha no cadastro do cartão.");
+    lcd->clear();
+    lcd->print("Erro no cadastro!");
+    ultimaInteracaoLCD = millis();
+  }
+}
+
+// Função que verifica os cartões lidos
+void RFID::validarAcessoRFID() {
+  String uid = lerUID();
+  if (uid != "") {
+    String uidsExistentes = lerTodosCartoesCadastrados();
+
+    // Adiciona um ; no final para garantir correspondência precisa
+    String uidComSeparador = uid + ";";
+
+    if (uidsExistentes.indexOf(uidComSeparador) != -1) {
+      Serial.println("Cartão reconhecido com UID: " + uid);
+      googleSheets->enviarDados("RFID", uid);
+      conexao->enviarAcessoMQTT(uid, "RFID");
+      // liberarAcesso();
+    } else {
+      Serial.println("Cartão não reconhecido.");
+      lcd->clear();
+      lcd->setCursor(0, 0);
+      lcd->print("Cartao nao ");
+      lcd->setCursor(0, 1);
+      lcd->print("reconhecido.");
+      ultimaInteracaoLCD = millis();
     }
   }
 }

@@ -4396,9 +4396,9 @@ Identificar quais categorias possuem maior ou menor representação.
 
 #### 3.4.5.2. Código do dispositivo
 
-&nbsp;&nbsp;&nbsp;&nbsp;Assim como na montagem do protótipo, buscou-se aprimorar o código do projeto. As principais mudanças foram a criação de uma função para reconexão com WiFi e com o broker MQTT, a criação de variáveis globais acessíveis em todas os arquivos e a refatoração do arquivo [sketch.ino]().  
+&nbsp;&nbsp;&nbsp;&nbsp;Assim como na montagem do protótipo, buscou-se aprimorar o código do projeto. As principais mudanças foram a criação de uma função para reconexão com WiFi e com o broker MQTT, a criação de variáveis globais acessíveis em todas os arquivos e a refatoração do arquivo [sketch.ino](..\src\firmware\sketch.ino).  
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para que o arquivo principal (sketch.ino) ficasse mais modularizado e mais organizado, foram criados os arquivos [conexao.h]() e [conexao.cpp](), nos quais as funções relacionadas ao WiFi e ao MQTT, que antes estavam presentes no sketch.ino, foram organizadas dentro da biblioteca "Conexao". Ademais, foi criada a função de reconexão dentro dessa biblioteca, a qual busca se reconectar tanto com WiFi quanto com o Broker MQTT após determinado tempo de funcionamento off-line.
+&nbsp;&nbsp;&nbsp;&nbsp;Para que o arquivo principal (sketch.ino) ficasse mais modularizado e mais organizado, foram criados os arquivos [conexao.h](..\src\firmware\classes\conexao.h) e [conexao.cpp](..\src\firmware\classes\conexao.cpp), nos quais as funções relacionadas ao WiFi e ao MQTT, que antes estavam presentes no sketch.ino, foram organizadas dentro da biblioteca "Conexao". Ademais, foi criada a função de reconexão dentro dessa biblioteca, a qual busca se reconectar tanto com WiFi quanto com o Broker MQTT após determinado tempo de funcionamento off-line.
 
 ``` cpp
 void Conexao::reconectar() {
@@ -4459,7 +4459,7 @@ void callback() {
 }
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;Contudo, para que fosse possível criar essa modularização, algumas variáveis precisam ser acessadas por todos esses arquivos; para solucionar tal demanda, foram criados os arquivos [globals.h]() e [globals.cpp](), cujas variáveis são acessíveis por todos os outros arquivos que realizam a importação desses.
+&nbsp;&nbsp;&nbsp;&nbsp;Contudo, para que fosse possível criar essa modularização, algumas variáveis precisam ser acessadas por todos esses arquivos; para solucionar tal demanda, foram criados os arquivos [globals.h](..\src\firmware\classes\globals.h) e [globals.cpp](..\src\firmware\classes\globals.cpp), cujas variáveis são acessíveis por todos os outros arquivos que realizam a importação desses.
 
 ```cpp
 //globals.h
@@ -4506,7 +4506,7 @@ String messageTemp = "";
 
 #### 3.4.5.4. Situações de Uso Revisadas
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, dois desses diagramas precisam ser atualizados para atenderem ao funcionamento final do sistema. Esses casos são os de cadastro, os quais passaram a ser iniciados por meio da aplicação web. Assim, a Figura X apresenta a versão atualizado do cadastro biométrico.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, dois desses diagramas precisam ser atualizados para atenderem ao funcionamento final do sistema. Esses casos, mostrados no seguinte [vídeo]() são os de cadastro, os quais passaram a ser iniciados por meio da aplicação web. Assim, a Figura X apresenta a versão atualizado do cadastro biométrico.
 
 <div align="center">
 <sub>Figura X - Cadastro de usuário com biometria atualizado</sub>

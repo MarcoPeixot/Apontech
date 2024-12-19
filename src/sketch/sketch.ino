@@ -21,8 +21,8 @@
 #include <Wire.h>
 
 // Configurações de Wi-Fi e URL do Google Sheets
-const char *ssid = "Gustavo Hotspot";
-const char *password = "2532767652";
+const char *ssid = "Sophia's Galaxy";
+const char *password = "sophia05";
 GoogleSheets googleSheets("https://script.google.com/macros/s/AKfycbwaUauLawZlvHnaYk1yeUHD2BqgWP513CjSMEu1EWqlsCwnAdDqepMA5qxlwTFJRlhQTA/exec");
 
 // Configurações WiFi e MQTT

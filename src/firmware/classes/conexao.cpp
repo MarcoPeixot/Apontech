@@ -3,6 +3,7 @@
 
 // Função que lê as mensagens recebidas no tópico
 void callbackMQTT(char* topic, byte* message, unsigned int length) {
+    messageTemp = "";
     Serial.print("Mensagem recebida no tópico: ");
     Serial.println(topic);
 

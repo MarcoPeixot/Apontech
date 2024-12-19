@@ -4506,7 +4506,7 @@ String messageTemp = "";
 
 #### 3.4.5.4. Situações de Uso Revisadas
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, dois desses diagramas precisam ser atualizados para atenderem ao funcionamento final do sistema. Esses casos, mostrados no seguinte [vídeo]() são os de cadastro, os quais passaram a ser iniciados por meio da aplicação web. Assim, a Figura X apresenta a versão atualizado do cadastro biométrico.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrados no seguinte [vídeo]() é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura X apresenta a versão atualizado do cadastro biométrico.
 
 <div align="center">
 <sub>Figura X - Cadastro de usuário com biometria atualizado</sub>
@@ -4514,17 +4514,7 @@ String messageTemp = "";
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura X acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito. Do mesmo modo, a ativação do cadastro com RFID também passou a ser via Aplicação Web, o que pode ser visualizado na Figura X.
-
-<div align="center">
-<sub>Figura X - Cadastro de usuário com RFID atualizado</sub>
-<img src="../assets/cadastro_rfid_revisado.png" width="100%">
-<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
-</div>
-
-&nbsp;&nbsp;&nbsp;&nbsp;Sob essa perspectiva, após o usuário pressionar o botão "Cadastro RFID" na interface, o comando "Cadastrar RFID" é enviado para o Broker MQTT. Essa mensagem é lida pelo dispositivo, o qual inicia o modo de cadastro de cartão do mesmo modo que era realizado anteriormente.
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura X acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
 
 ### 3.4.6. Testes de Usabilidade	
 

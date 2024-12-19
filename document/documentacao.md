@@ -90,6 +90,11 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; Desenvolver um sistema de controle de presença automatizado para o Instituto Apontar, utilizando tecnologia de biometria digital para monitoramento de acesso e frequência dos alunos e colaboradores. Somado a isso, esse sistema deverá integrar-se ao Google Workspace para geração de registros em tempo real, proporcionando maior segurança e precisão nos dados de entrada e saída dos usuários, além de otimizar o controle de frequência.
 
+**Objetivo do Grupo:**
+
+    
+&nbsp;&nbsp;&nbsp;&nbsp;Desenvolver um dispositivo de acesso eficiente que integre biometria digital, leitor de cartão e autenticação por senha para o Instituto Apontar. Além de atender às necessidades específicas do instituto, o projeto visa promover o desenvolvimento acadêmico do grupo, permitindo a aplicação prática dos conhecimentos adquiridos e o aprimoramento das habilidades técnicas dos integrantes.
+
 **Objetivos específicos:**
 
 &nbsp;&nbsp;&nbsp;&nbsp; A partir do objetivo geral estabelecido, é possível determinar os objetivos específicos, sendo esses:
@@ -106,7 +111,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;A solução proposta é um sistema de controle de presença que utiliza dispositivos de IoT e biometria, especificamente um leitor de impressões digitais. Este sistema será responsável por registrar automaticamente os horários de entrada e saída de alunos e colaboradores nas dependências do Instituto Apontar. Cada aluno e colaborador terá sua impressão digital cadastrada no sistema, permitindo que, ao realizar a leitura da digital, seja automaticamente registrado o horário de entrada ou saída no sistema.
 
-&nbsp;&nbsp;&nbsp;&nbsp;O sistema integrará hardware (o leitor biométrico) com um software de gestão de presença, que, por sua vez, será vinculado a uma planilha do Google. Assim, todas as informações capturadas pelo leitor de digitais serão enviadas em tempo real para essa planilha, onde poderão ser acessadas e monitoradas pelos gestores e administradores do Instituto. Esse banco de dados será atualizado continuamente, permitindo consultas detalhadas sobre o tempo de permanência de cada aluno ou colaborador.
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema integrará hardware (o leitor biométrico) com um software de gestão de presença, que, por sua vez, será vinculado a uma planilha do Google. Assim, todas as informações capturadas pelo leitor de digitais serão enviadas em tempo real para essa planilha (Execel), onde poderão ser acessadas e monitoradas pelos gestores e administradores do Instituto. Esse banco de dados será atualizado continuamente, permitindo consultas detalhadas sobre o tempo de permanência de cada aluno ou colaborador.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Além de registrar a frequência, o sistema também permitirá a geração de relatórios automáticos com base nos dados registrados, oferecendo uma visão clara de quantas vezes cada aluno compareceu ao Instituto em uma semana, mês ou ano, assim como possíveis atrasos ou faltas. Para o protótipo inicial, o foco será na implementação do controle de entrada por digital, junto à integração com a planilha de logs de horários.
 
@@ -119,13 +124,14 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;A integração do sistema com o Google Planilhas permite uma gestão eficaz e transparente dos dados, com a vantagem de que todas as informações podem ser acessadas em tempo real por qualquer dispositivo conectado à internet. Essa funcionalidade facilita o acompanhamento diário, semanal e até anual da frequência dos alunos e colaboradores, gerando um histórico completo de acessos.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Além disso, a solução aumenta a segurança do ambiente, uma vez que o controle de acesso é feito de forma biométrica, o que garante que apenas indivíduos autorizados possam entrar nas dependências. Esse controle automatizado ajuda a evitar situações em que os alunos ou colaboradores possam deixar o local sem o devido registro de saída, contribuindo para uma gestão mais eficiente dos espaços.
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, a solução aumenta a segurança do ambiente, uma vez que o controle de acesso é feito de forma biométrica, o que garante que apenas indivíduos autorizados possam entrar nas dependências. Esse controle automatizado ajuda a evitar situações em que os alunos ou colaboradores possam deixar o local sem o devido registro de saída. Com o monitoramento preciso de entradas e saídas, a gestão dos espaços torna-se mais eficiente, pois a administração passa a ter uma visão clara e em tempo real da ocupação dos ambientes, incluindo informações sobre quem está no Instituto, quem está em sala de aula e casos de saída antecipada, facilitando o acompanhamento e a visualização detalhada da movimentação de todos os indivíduos no Instituto.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Por fim, ao oferecer um sistema que pode ser expandido no futuro para outras tecnologias biométricas, como reconhecimento facial, a solução se mostra flexível e adaptável às necessidades futuras do Instituto. O diferencial dessa solução está em sua capacidade de integração com ferramentas já conhecidas pela equipe do Instituto, como o Google Workspace, e em sua potencial escalabilidade para incorporar novos recursos conforme o projeto evolui.
 
 # <a name="c2"></a>2. Metodologia
+&nbsp;&nbsp;&nbsp;&nbsp;Metodologia pode ser entendida como um conjunto de métodos, processos e práticas utilizadas para estruturar, organizar e conduzir um projeto. Ela fornece uma abordagem sistemática que orienta as etapas necessárias para atingir os objetivos estabelecidos. No contexto do desenvolvimento de sistemas, a metodologia é fundamental para garantir que o projeto siga padrões consistentes, desde a fase inicial de análise de requisitos até a implementação final.
 
-&nbsp;&nbsp;&nbsp;&nbsp; O ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [[K]](#k-panigassi-rogério--método-para-especificação-e-modelagem-de-processos-de-fábrica-de-software-usando-rm-odp-e-bpm-2007-httpswwwtesesuspbrtesesdisponiveis33141tde-19072007-151910publicopanigassirdissert2007pdf).
+&nbsp;&nbsp;&nbsp;&nbsp; Para esse projeto, foi utilizado a metologia  ODP (Open Distributed Processing), ou Processamento Distribuído Aberto, é um esforço da ISO (Organização Internacional de Padronização) para criar uma estrutura de padrões voltados ao desenvolvimento de sistemas de informação distribuídos e abertos. Por meio do ODP, a ISO busca garantir que diferentes sistemas distribuídos consigam interoperar, ou seja conversar entre si, com menos barreiras e de forma eficiente [[K]](#k-panigassi-rogério--método-para-especificação-e-modelagem-de-processos-de-fábrica-de-software-usando-rm-odp-e-bpm-2007-httpswwwtesesuspbrtesesdisponiveis33141tde-19072007-151910publicopanigassirdissert2007pdf).
 
 &nbsp;&nbsp;&nbsp;&nbsp; Um dos principais componentes do ODP é o RM-ODP (Reference Model for Open Distributed Processing), que define um modelo de referência para sistemas distribuídos. Esse modelo de referência descreve diretrizes e padrões para projetar sistemas de forma que eles sejam abertos (utilizam padrões abertos que promovem portabilidade e interoperabilidade), integrados (permite a fácil incorporação com outros sistemas), flexíveis (fáceis de serem evoluídos por meio da incorporação de novas tecnologias ou configurações dinâmicas), seguros (utiliza recursos e dados do sistema com segurança), entre outros [[J]](#j-becerra-jorge-lr-et-al-arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissão-de-energia-elétrica-paulista-jan-2016-wwwcgtiorgbrpublicacoeswp-contentuploads201601arquitetura-de-um-middleware-corporativo-na-companhia-de-transmissacc83o-de-energia-elecc81trica-paulistapdf).
 
@@ -146,7 +152,7 @@
 
 <div align="center">
 
-<sub>Figura X - Primeira Representação da Metodologia RM-ODP</sub>
+<sub>Figura 1 - Primeira Representação da Metodologia RM-ODP</sub>
 
 <img src="../assets/metodologiaRM2.png" width="100%">
 
@@ -156,7 +162,7 @@
 
 <div align="center">
 
-<sub>Figura X - Segunda Representação da Metodologia RM-ODP</sub>
+<sub>Figura 2 - Segunda Representação da Metodologia RM-ODP</sub>
 
 <img src="../assets/metodologiaRM.png" width="100%">
 
@@ -218,21 +224,29 @@
 ## 3.1. Domínio de Fundamentos de Negócio
 
 ### 3.1.1. Contexto da Indústria
+&nbsp;&nbsp;&nbsp;&nbsp;O Instituto Apontar é uma instituição dedicada a transformar a vida de crianças e adolescentes de baixa renda que possuem traços de altas habilidades ou superdotação. Seu principal objetivo é identificar e potencializar o talento desses jovens, oferecendo um ambiente favorável ao desenvolvimento de suas competências individuais.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, o Instituto possui diversos programas, como o Programa Arcos, que seleciona alunos do 4º e 5º anos matriculados em escolas públicas municipais. Esses estudantes, ao demonstrarem indícios de superdotação, são inseridos no Instituto para participar de atividades especialmente desenvolvidas para aprimorar suas habilidades cognitivas, sociais e emocionais.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No entanto, uma das principais dificuldades enfrentadas pelo Instituto Apontar é encontrar parceiros e apoiadores que possam contribuir para a ampliação de seus programas. Isso impacta diretamente sua capacidade de alcançar mais crianças com potencial e expandir o alcance das atividades realizadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Diante desse desafio, é fundamental buscar soluções que promovam maior visibilidade ao Instituto, garantindo que suas ações e impactos positivos sejam reconhecidos por potenciais parceiros, colaboradores e pela sociedade como um todo. O crescimento do Instituto Apontar representa não apenas uma oportunidade para atender mais alunos capacitados, mas também um investimento em um futuro onde jovens talentosos possam transformar suas realidades e contribuir significativamente para a sociedade.
 
 ### Análise 5 Forças de Porter
 
 ##### Introdução 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. [[X]](#6-referências)
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo das 5 Forças de Porter é uma forma de análise setorial que visa detalhar a competitividade do mercado e o modo com que fatores como a ameaça de novos produtos ou o poder de barganha dos fornecedores podem influenciar nas atividades da empresa. Utilizando as Forças de Porter, temos uma visão de mercado e de viabilidade econômica mais ampla, podendo assim concluir que a competitividade vai além dos concorrentes diretos, analisando fatores pontuais como a competitividade entre concorrentes, a ameaça de novos entrantes, o poder de barganha dos fornecedores, o poder de barganha dos clientes e a ameaça de produtos ou serviços substitutos. Ao analisar esses elementos, as empresas podem desenvolver estratégias mais eficazes para enfrentar desafios competitivos, explorar oportunidades de mercado e ajustar sua abordagem de acordo com a dinâmica setorial. A seguir uma imagem das 5 Forças de Poter [[X]](#6-referências)
 
 <div align="center">
 
-<sub>Figura 1 - Análise 5 Forças de Porter</sub>
+<sub>Figura 3 - Análise 5 Forças de Porter</sub>
 
 <img src="../assets/5forcasdeporterAPONTAR.png" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 
 </div>
+&nbsp;&nbsp;&nbsp;&nbsp;A partir da imagem, poderá ser feita uma análise mais profunda sobre cada ponto das 5 Forças de Porter:
 
 #### Ameaça de produtos substitutos
 &nbsp;&nbsp;&nbsp;&nbsp;Serviços substitutos seriam outras formas de atendimento a crianças com altas habilidades, como programas online de desenvolvimento, tutoria privada, escolas especializadas, ou mesmo iniciativas governamentais mais abrangentes, porém, devido ao modo com que o Instituto Apontar aborda seus possíveis alunos, elegendo os candidatos viáveis e oferecendo essa oportunidade de desenvolvimento diretamente aos pais e professores, apresentando como uma possibilidade real e visível, é garantido ao Instituto uma posição única nesse setor, se consolidando e diminuindo a ameaça de outros serviços substitutos.
@@ -262,7 +276,7 @@
 
 <div align="center">
 
-<sub>Figura 1 - Análise SWOT do Projeto</sub>
+<sub>Figura 4 - Análise SWOT do Projeto</sub>
 
 <img src="../assets/swot.png" width="100%">
 
@@ -317,13 +331,13 @@
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
 
-&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta visa a automatizar e otimizar o controle de acesso na instalação do Instituto Apontar na Lapa, garantindo maior eficiência na coleta de dados e maior segurança para o prédio. Desse modo, propõe-se o uso de IoT para automatizar o controle do acesso. O novo sistema utilizará um leitor biométrico para identificar alunos, colaboradores e visitantes na entrada e na saída de trechos da instalação. Essa identificação garantirá que o acesso seja exclusivo às pessoas autorizadas, permitindo que elas possam passar dentro de um período determinado. Após a leitura biométrica, os dados de presença e controle de acesso serão automaticamente atualizados em uma planilha no Google Sheets. A proposta inclui, portanto, a implementação de um sistema que integra a leitura biométrica com ferramentas do Google Workspace para automatizar a atualização dos registros de acesso.
+&nbsp;&nbsp;&nbsp;&nbsp;A solução visa a automatizar e otimizar o controle de acesso na instalação do Instituto Apontar na Lapa, garantindo maior eficiência na coleta de dados e maior segurança para o prédio. Desse modo, propõe-se o uso de IoT para automatizar o controle do acesso. O novo sistema utilizará um leitor biométrico para identificar alunos, colaboradores e visitantes na entrada e na saída de trechos da instalação. Essa identificação garantirá que o acesso seja exclusivo às pessoas autorizadas, permitindo que elas possam passar dentro de um período determinado. Após a leitura biométrica, os dados de presença e controle de acesso serão automaticamente atualizados em uma planilha no Google Sheets. A proposta inclui, portanto, a implementação de um sistema que integra a leitura biométrica com ferramentas do Google Workspace para automatizar a atualização dos registros de acesso.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Além de garantir uma coleta de dados mais precisa e confiável, o sistema proposto agiliza a gestão de acesso e frequência. Assim, a automação desse processo deve aumentar a eficiência operacional, pois diminui a necessidade de atuação humana em tarefas operacionais. Com isso, o gerenciamento de acessos torna-se mais inteligente, seguro e eficiente, facilitando o monitoramento das pessoas que estiveram na instalação. Portanto, a solução não apenas moderniza o controle de acessos, como também contribui para a criação de um ambiente mais produtivo e eficiente.
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
-&nbsp;&nbsp;&nbsp;&nbsp;A solução proposta será utilizada com a instalação de dispositivos de leitura biométrica nas portas selecionadas do Instituto Apontar. Esses dispositivos estarão configurados para reconhecer alunos e colaboradores através da impressão digital previamente cadastrada. Ao chegar ao local, cada pessoa deverá posicionar seu dedo no leitor biométrico, que autentica a identidade e captura os dados de acesso. Caso as pessoas não esteja cadastrada ou não esteja no horário permitido, o acesso será negado.
+&nbsp;&nbsp;&nbsp;&nbsp;Será utilizada com a instalação de dispositivos de leitura biométrica nas portas selecionadas do Instituto Apontar. Esses dispositivos estarão configurados para reconhecer alunos e colaboradores através da impressão digital previamente cadastrada. Ao chegar ao local, cada pessoa deverá posicionar seu dedo no leitor biométrico, que autentica a identidade e captura os dados de acesso. Caso as pessoas não esteja cadastrada ou não esteja no horário permitido, o acesso será negado.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Assim que o usuário for identificado, os dados de presença, como horário de entrada e saída, serão automaticamente registrados em uma planilha do Google que será visível às pessoas determinadas. Além disso, o sistema contará com um painel de controle, permitindo que os responsáveis visualizem as informações de frequência e acesso ao prédio. Dessa forma, será possível monitorar e gerenciar a presença de alunos e colaboradores de maneira eficiente.
 
@@ -342,7 +356,7 @@
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
 
-&nbsp;&nbsp;&nbsp;&nbsp;Definir critérios de sucesso e estabelecer métricas para avaliá-los busca assegurar que o projeto alcance seus objetivos. Para o sistema de controle de acesso, propomos os seguintes critérios e medidas:
+&nbsp;&nbsp;&nbsp;&nbsp;Definir critérios de sucesso e suas respectivas métricas é essencial para garantir que o projeto alcance os objetivos propostos. Para o sistema de controle de acesso, sugerimos os seguintes critérios e formas de avaliação:
 - **Funcionamento Eficiente do Sistema**
 	- **Métrica**: Taxa de erros na leitura biométrica.
 	- **Objetivo**: Manter a taxa de erros abaixo de 5%.
@@ -371,13 +385,14 @@
 
 <div align="center">
 
-  <sub>Figura X- Template do Canvas de Proposta de Valor  </sub>
+  <sub>Figura 5- Template do Canvas de Proposta de Valor  </sub>
 
 <img src="../assets/canvas.png" alt="canvas">
 
 <sup>Fonte: Material adaptado do Strategyzer pelo grupo X (2024)</sup>
 
 </div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A partir da imagem apresentada acima, é possível realizar uma análise mais aprofundada do Canvas de Proposta de Valor, permitindo identificar com maior clareza os elementos que compõem as ofertas de valor, os segmentos de clientes e como esses fatores se conectam para atender às necessidades do público-alvo:
 
 #### 1. Tarefas do Cliente 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aqui descrevemos quais são as atividades feitas pelo cliente no seu dia a dia. Isso nos ajuda a entender melhor as necessidades dos clientes e como nosso produto pode ajudá-los.
@@ -433,7 +448,7 @@
 
 <div align="center">
   
-  <sup>Figura X - Matriz de riscos e oportunidades<sup>
+  <sup>Figura 6 - Matriz de riscos e oportunidades<sup>
   
   <img src="../assets/Matriz-de-riscos.png" alt="Matriz de risco e oportunidades">
   
@@ -720,7 +735,7 @@ O compartilhamento de dados será limitado às finalidades estabelecidas neste t
 &nbsp;&nbsp;&nbsp;&nbsp; No contexto desse projeto, o Bill of Materials (BOM) é baseado em componentes eletrônicos para funcionamento de um leitor biométrico conectado a uma rede, permitindo o monitoramento e controle de entradas e saídas, conforme consta na tabela abaixo.
 
 <div align="center">
-<sup>Tabela Y - Bill of Materials</sup>
+<sup>Tabela 1- Bill of Materials</sup>
 
 **Bill of Materials - Controle de Acesso Biométrico**
 
@@ -823,7 +838,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Persona 1 - Ana Carolina - Parte 1  </sub>
+  <sub>Figura 7- Persona 1 - Ana Carolina - Parte 1  </sub>
 <img src="../assets/ana1.png" alt="canvas">
 
 <sup>Fonte: Material produzido pelo grupo X (2024)</sup>
@@ -832,7 +847,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Persona 1 - Ana Carolina - Parte 2  </sub>
+  <sub>Figura 8- Persona 1 - Ana Carolina - Parte 2  </sub>
 
 <img src="../assets/ana2.png" alt="canvas">
 
@@ -843,7 +858,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
+  <sub>Figura 9- Persona 2 - Ezequiel Oliveira  - Parte 1 </sub>
 
 <img src="../assets/e1.png" alt="canvas">
 
@@ -855,7 +870,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
+  <sub>Figura 10- Persona 2 - Ezequiel Oliveira - Parte 2  </sub>
 
 <img src="../assets/e2.png" alt="canvas">
 
@@ -990,7 +1005,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Storyboard 1 - Ezequiel Oliveira  </sub>
+  <sub>Figura 11- Storyboard 1 - Ezequiel Oliveira  </sub>
 
 <img src="../assets/storyboard1.png" alt="canvas">
 
@@ -1008,7 +1023,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Storyboard 2 - Ana Carolina  </sub>
+  <sub>Figura 12- Storyboard 2 - Ana Carolina  </sub>
 
 <img src="../assets/storyboard2.png" alt="canvas">
 
@@ -1023,7 +1038,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
 
-  <sub>Figura X- Storyboard 3 - Ana Carolina  </sub>
+  <sub>Figura 13- Storyboard 3 - Ana Carolina  </sub>
 
 <img src="../assets/storyboard3.png" alt="canvas">
 
@@ -1064,7 +1079,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos funcionais. Para isso, foi seguida a seguinte estrutura:
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela 2 - Exemplo de Tabela de Requisitos Funcionais </sub>
 
 |Requisito Funcional| |
 |---| --- | 
@@ -1086,7 +1101,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 
 <div align="center">
   
-  <sup>Figura X - Matriz de Eisenhower<sup>
+  <sup>Figura 14 - Matriz de Eisenhower<sup>
   
   <img src="../assets/matrizEisenhower.png" alt="Matriz de Eisenhower">
   
@@ -1098,7 +1113,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Por conseguinte, foram desenvolvidos os seguintes Requisitos Funcionais:
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 1 (RF01)</sub>
+<sub>Tabela 3 - Requisito Funcional 1 (RF01)</sub>
 
 |Requisito Funcional 01| |
 |---| --- | 
@@ -1117,7 +1132,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 2 (RF02)</sub>
+<sub>Tabela 4 - Requisito Funcional 2 (RF02)</sub>
 
 |Requisito Funcional 02| |
 |---| --- | 
@@ -1136,7 +1151,7 @@ Para consultar a lista completa dos materiais basta acessar a [planilha do Googl
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 3 (RF03)</sub>
+<sub>Tabela 5 - Requisito Funcional 3 (RF03)</sub>
 
 |Requisito Funcional 03| |
 |---| --- | 
@@ -1156,7 +1171,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 4 (RF04)</sub>
+<sub>Tabela 6 - Requisito Funcional 4 (RF04)</sub>
 
 |Requisito Funcional 04| |
 |---| --- | 
@@ -1175,7 +1190,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 5 (RF05)</sub>
+<sub>Tabela 7 - Requisito Funcional 5 (RF05)</sub>
 
 |Requisito Funcional 05  |  |
 |---| --- | 
@@ -1194,7 +1209,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 6 (RF06)</sub>
+<sub>Tabela 8 - Requisito Funcional 6 (RF06)</sub>
 
 |Requisito Funcional 06 | |
 |---| --- | 
@@ -1213,7 +1228,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 7 (RF07)</sub>
+<sub>Tabela 9 - Requisito Funcional 7 (RF07)</sub>
 
 |Requisito Funcional 07| |
 |---| --- | 
@@ -1232,7 +1247,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 8 (RF08)</sub>
+<sub>Tabela 10 - Requisito Funcional 8 (RF08)</sub>
 
 |Requisito Funcional 08| |
 |---| --- | 
@@ -1251,7 +1266,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 9 (RF09)</sub>
+<sub>Tabela 11 - Requisito Funcional 9 (RF09)</sub>
 
 |Requisito Funcional 09| |
 |---| --- | 
@@ -1270,7 +1285,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 10 (RF10)</sub>
+<sub>Tabela 12 - Requisito Funcional 10 (RF10)</sub>
 
 |Requisito Funcional 10| |
 |---| --- | 
@@ -1289,7 +1304,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 11 (RF11)</sub>
+<sub>Tabela 13 - Requisito Funcional 11 (RF11)</sub>
 
 | Requisito Funcional 11 |  |
 |---| --- | 
@@ -1308,7 +1323,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Requisito Funcional 12 (RF12)</sub>
+<sub>Tabela 14 - Requisito Funcional 12 (RF12)</sub>
 
 | Requisito Funcional 12 |  |
 |---| --- | 
@@ -1331,7 +1346,7 @@ colaboradores e alunos |
 
 <div align="center">
     
-   <sup>Figura X - Matriz de Eisenhower<sup>
+   <sup>Figura 15 - Matriz de Eisenhower<sup>
     
   <img src="../assets/matrizEisenhowerRF.png" alt="Matriz de Eisenhower">
    
@@ -1365,7 +1380,7 @@ colaboradores e alunos |
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logo, visando a criação de um sistema de controle de presença para o Instituto Apontar, foi feita a definição dos requisitos não funcionais. Para isso, foi seguida a seguinte estrutura:
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela 15 - Exemplo de Tabela de Requisitos Funcionais </sub>
 
 |Requisito Não Funcional| |
 |---| --- | 
@@ -1391,7 +1406,7 @@ colaboradores e alunos |
  
 
 <div align="center">
-<sub>Tabela Y - RNF01 - Precisão na Identificação Biométrica </sub>
+<sub>Tabela 16 - RNF01 - Precisão na Identificação Biométrica </sub>
 
 |Requisito Não Funcional 01| |
 |---| --- | 
@@ -1415,7 +1430,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - RNF02 - Tempo de Resposta na Identificação </sub>
+<sub>Tabela 17 - RNF02 - Tempo de Resposta na Identificação </sub>
 
 |Requisito Não Funcional 02| |
 |---| --- | 
@@ -1440,7 +1455,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - RNF03 - Confiabilidade no Registro de Dados </sub>
+<sub>Tabela 18 - RNF03 - Confiabilidade no Registro de Dados </sub>
 
 |Requisito Não Funcional 03| |
 |---| --- | 
@@ -1463,7 +1478,7 @@ colaboradores e alunos |
 
 
 <div align="center">
-<sub>Tabela Y - RNF04 - Feedback Visual para Orientação </sub>
+<sub>Tabela 19 RNF04 - Feedback Visual para Orientação </sub>
 
 |Requisito Não Funcional 04 | |
 |---| --- | 
@@ -1488,7 +1503,7 @@ colaboradores e alunos |
 
 
 <div align="center">
-<sub>Tabela Y -RNF05 - Segurança dos Dados Biométricos </sub>
+<sub>Tabela 20F05 - Segurança dos Dados Biométricos </sub>
 
 |Requisito Não Funcional 05 | |
 |---| --- | 
@@ -1511,7 +1526,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - RNF06 - Exibição e Resolução de Erros </sub>
+<sub>Tabela 21 RNF06 - Exibição e Resolução de Erros </sub>
 
 |Requisito Não Funcional 06 | |
 |---| --- | 
@@ -1534,7 +1549,7 @@ colaboradores e alunos |
 </div>
 
 <div align="center">
-<sub>Tabela Y - Exemplo de Tabela de Requisitos Funcionais </sub>
+<sub>Tabela 22Exemplo de Tabela de Requisitos Funcionais </sub>
 
 |Requisito Não Funcional 07 | |
 |---| --- | 
@@ -1558,7 +1573,7 @@ colaboradores e alunos |
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Com base nessas definições de cada RNF, a Matriz de Eisenhower, mostrada na seção anterior, foi utilizada para avaliação do nível de prioridade de cada Requisito Não Funcional segue a seguinte classificação:
 <div align="center">
   
-  <sup>Figura X - Matriz de Eisenhower<sup>
+  <sup>Figura 16 - Matriz de Eisenhower<sup>
   
   <img src="../assets/matrizRNFF.png" alt="Matriz de Eisenhower">
   
@@ -1714,7 +1729,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Camadas da Arquitetura<sup>
+  <sup>Figura 17 - Camadas da Arquitetura<sup>
   
   <img src="../assets/infografico_solucao.png" alt="Camadas da Arquitetura">
   
@@ -1734,7 +1749,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Esquema da Solução<sup>
+  <sup>Figura 18 - Esquema da Solução<sup>
   
   <img src="../assets/esquema_solucao.png" alt="Esquema da Solução">
   
@@ -1746,7 +1761,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Camada do Dispositivo Físico<sup>
+  <sup>Figura 19 - Camada do Dispositivo Físico<sup>
   
   <img src="../assets/dispositivo_fisico.png" alt="Camada do Dispositivo Físico">
   
@@ -1800,7 +1815,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  <sup>Figura 20 - Camada de Comunicação e Rede<sup>
   
   <img src="../assets/conexao_broker.png" alt="Camada de Comunicação e Rede">
   
@@ -1820,7 +1835,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Camada da Aplicação Web<sup>
+  <sup>Figura 21 - Camada da Aplicação Web<sup>
   
   <img src="../assets/aplicacao_web.png" alt="Camada da Aplicação Web">
   
@@ -1848,7 +1863,7 @@ _Quadro com a arquitetura da solução: [Canva](https://www.canva.com/design/DAG
 
 <div align="center">
   
-  <sup>Figura X - Diagrama da Arquitetura da Solução<sup>
+  <sup>Figura 22 - Diagrama da Arquitetura da Solução<sup>
   
   <img src="../assets/diagramaArquitetura.png" alt="Diagrama da Arquitetura da Solução">
   
@@ -1979,7 +1994,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
 
 <div align="center">
   
-  <sup>Figura X - Arquitetura do Protótipo<sup>
+  <sup>Figura 23 - Arquitetura do Protótipo<sup>
   
   <img src="../assets/EsquemaPrototipo.png" alt="Camadas da Arquitetura">
   
@@ -1992,7 +2007,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
 
 <div align="center">
   
-  <sup>Figura X - Camada de Componentes Físico<sup>
+  <sup>Figura 24 - Camada de Componentes Físico<sup>
   
   <img src="../assets/DispositivoFisicoPrototipo.png" alt="Camadas da Arquitetura">
   
@@ -2110,7 +2125,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
 
 <div align="center">
   
-  <sup>Figura X - Camada de Comunicação e Rede<sup>
+  <sup>Figura 25 - Camada de Comunicação e Rede<sup>
   
   <img src="../assets/comunicacaoRedePrototipo.png" alt="Camadas da Arquitetura">
   
@@ -2134,7 +2149,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
 
 <div align="center">
   
-  <sup>Figura X - Camadas da Aplicação Web<sup>
+  <sup>Figura 26 - Camadas da Aplicação Web<sup>
   
   <img src="../assets/aplicacaoWebPrototipo.png" alt="Camadas da Arquitetura">
   
@@ -2168,7 +2183,7 @@ Vídeo de explicação sobre a arquitetura do protótipo físico: https://drive.
 
 <div align="center">
   
-  <sup>Figura X - Diagrama de Conexões<sup>
+  <sup>Figura 27 - Diagrama de Conexões<sup>
   
   <img src="../assets/DiagramaPrototipo.png" alt="Camadas da Arquitetura">
   
@@ -2334,18 +2349,18 @@ Assim, foi possível realizar as seguintes correlações e justificativas para a
 &nbsp;&nbsp;&nbsp;&nbsp;De acordo com a documentação da própria ferramenta [[X]](#5-referências), o Wokwi é um simulador de eletrônica online que pode ser usado para simular Arduino, ESP32 e outras placas, componentes e sensores populares. Ademais, a plataforma oferece inúmeras vantagens no desenvolvimento dos projetos. Com ela, não há necessidade de possuir os componentes físicos ou baixar softwares — tudo é realizado diretamente no navegador, o que reduz os custos. Além disso, não há riscos de danos, pois os componentes virtuais não podem ser danificados em caso de erros. Outra vantagem é a facilidade de compartilhamento do projeto: basta enviar um link. Portanto, a utilização do simulador é um meio de facilitar a construção futura do hardware do projeto. Acesse o protótipo inicial no Wokwi [aqui](https://wokwi.com/projects/412659390729957377). A montagem dos componentes pode ser visualizadas nas Figuras X, enquanto o código está visível no arquivo [sketch.ino](../src/wokwi_sprint01/sketch.ino).
 
 <div align="center">
-<sub>Figura X - Simulação no wokwi</sub>
+<sub>Figura 28 - Simulação no wokwi</sub>
 
 <img src="../assets/simulacao.png" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura X), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação feita (Figura 28), foram implementados botões e LEDs para simular sensores e atuadores. Esses componentes simulam de forma eficiente a interação com sensores biométricos e atuadores, ajudando a validar a lógica do sistema antes de integrar tecnologias mais avançadas, como os leitores biométricos. Nesse sentido, os três dos botões na direita representam a coleta de biometria de colaboradores, alunos e usuários não cadastrados, e três LEDs indicam se a biometria foi lida com sucesso. Além disso, há um botão para destravamento da porta, localizado no lado esquerdo na parte superior, um LED verde que sinaliza se a porta foi aberta ou não e um LED amarelo que funciona como campainha; quando a biometria de um aluno é coletada, o sistema informa ao funcionário a necessidade de destravar a porta, que é representada pelo mesmo led amarelo da campainha. Ao pressionar o botão de destravamento, o LED que representa a porta acende, e o LED amarelo se apaga.
 
 <div align="center">
 
-<sub>Figura X - Simulação no Wokwi</sub>
+<sub>Figura 29 - Simulação no Wokwi</sub>
 
 <img src="../assets/simulacao_descricao.png" width="100%">
 
@@ -2588,11 +2603,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 #### 3.4.1.4. Simulação Física
 
-&nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras X a X). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;Ademais, iniciamos a montagem desse protótipo na protoboard (Figuras 30 a 32). O resultado encontrado mostrou que o protótipo foi capaz de replicar o comportamento esperado com os componentes físicos. Enquanto a integração dos botões, LEDs e display LCD funcionou conforme simulado, validando as interações e o feedback visual do sistema.
 
 <div align="center">
 
-<sub>Figura X - Protótipo Colaborador</sub>
+<sub>Figura 30 - Protótipo Colaborador</sub>
 
 <img src="../assets/prototipo03.jpg" width="100%">
 
@@ -2602,7 +2617,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 <div align="center">
 
-<sub>Figura X - Protótipo Aluno</sub>
+<sub>Figura 31 - Protótipo Aluno</sub>
 
 <img src="../assets/prototipo02.jpg" width="100%">
 
@@ -2612,7 +2627,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 <div align="center">
 
-<sub>Figura X - Protótipo Acesso não autorizado</sub>
+<sub>Figura 32 - Protótipo Acesso não autorizado</sub>
 
 <img src="../assets/prototipo01.jpg" width="100%">
 
@@ -2624,7 +2639,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 ### 3.4.2. Protótipo Físico do Projeto (offline)	
 
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, apresenta-se o protótipo físico do sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar. O sistema utiliza três métodos de autenticação para garantir flexibilidade: leitura biométrica, RFID e entrada de senha via teclado matricial. A montagem foi realizada com diversos componentes eletrônicos, como o ESP-32 para processamento e o display LCD para fornecer feedback visual aos usuários. A seguir (Quadro X e Figuras X a X), detalha-se esses componentes e sua montagem.
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, apresenta-se o protótipo físico do sistema de controle de acesso e frequência desenvolvido para o Instituto Apontar. O sistema utiliza três métodos de autenticação para garantir flexibilidade: leitura biométrica, RFID e entrada de senha via teclado matricial. A montagem foi realizada com diversos componentes eletrônicos, como o ESP-32 para processamento e o display LCD para fornecer feedback visual aos usuários. A seguir (Quadro X e Figuras 33 a 39), detalha-se esses componentes e sua montagem.
 
 </div>
 <div align="center">
@@ -2652,11 +2667,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra dispostos todos os componentes que foram utilizados para a montagem antes deles serem conectados, incluindo ESP-32, protoboard, jumpers, display LCD, e sensores de autenticação.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 33 mostra dispostos todos os componentes que foram utilizados para a montagem antes deles serem conectados, incluindo ESP-32, protoboard, jumpers, display LCD, e sensores de autenticação.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 1)</sub>
+<sub>Figura 33 - Montagem do Protótipo Físico (Parte 1)</sub>
 
 <img src="../assets/montagem-prototipo01.jpg" width="100%">
 
@@ -2664,12 +2679,12 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X exibe o microcontrolador ESP-32 conectado à protoboard, com as conexões de GND, 5V e 3.3V devidamente distribuídas nas trilhas de energia da protoboard. Essas conexões permitirão a alimentação dos demais componentes do circuito através das linhas de energia e de aterramento da protoboard, facilitando a organização e a distribuição de corrente para todos os dispositivos conectados ao sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 34 exibe o microcontrolador ESP-32 conectado à protoboard, com as conexões de GND, 5V e 3.3V devidamente distribuídas nas trilhas de energia da protoboard. Essas conexões permitirão a alimentação dos demais componentes do circuito através das linhas de energia e de aterramento da protoboard, facilitando a organização e a distribuição de corrente para todos os dispositivos conectados ao sistema.
 
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 2)</sub>
+<sub>Figura 34 - Montagem do Protótipo Físico (Parte 2)</sub>
 
 <img src="../assets/montagem-prototipo03.jpg" width="100%">
 
@@ -2677,11 +2692,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra o sensor biométrico conectado ao ESP-32, com suas saídas ligadas nas portas 16 e 17 do microcontrolador. Além disso, o sensor está conectado às trilhas de energia e terra da protoboard, permitindo que seja alimentado corretamente.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 35  mostra o sensor biométrico conectado ao ESP-32, com suas saídas ligadas nas portas 16 e 17 do microcontrolador. Além disso, o sensor está conectado às trilhas de energia e terra da protoboard, permitindo que seja alimentado corretamente.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 3)</sub>
+<sub>Figura 35 - Montagem do Protótipo Físico (Parte 3)</sub>
 
 <img src="../assets/montagem-prototipo08.jpg" width="100%">
 
@@ -2689,11 +2704,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do teclado matricial com a protoboard, onde os pinos do teclado estão conectados aos pinos do microcontrolador por meio dos jumpers. As linhas do teclado matricial estão conectadas aos pinos 13, 12, 14 e 27 do microcontrolador, enquanto as colunas, aos pinos 26, 25, 33 e 32. Essas conexões permitem que o microcontrolador identifique quais teclas foram pressionadas ao ler a combinação de linhas e colunas.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 36 ilustra a conexão do teclado matricial com a protoboard, onde os pinos do teclado estão conectados aos pinos do microcontrolador por meio dos jumpers. As linhas do teclado matricial estão conectadas aos pinos 13, 12, 14 e 27 do microcontrolador, enquanto as colunas, aos pinos 26, 25, 33 e 32. Essas conexões permitem que o microcontrolador identifique quais teclas foram pressionadas ao ler a combinação de linhas e colunas.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 4)</sub>
+<sub>Figura 36 - Montagem do Protótipo Físico (Parte 4)</sub>
 
 <img src="../assets/montagem-prototipo05.jpg" width="100%">
 
@@ -2701,11 +2716,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X mostra a ligação entre o relé, o circuito integrado (CI) e a fechadura elétrica. Esse conjunto é acionado pelo ESP-32, que controla a liberação física do acesso após autenticação. Nessa montagem, o relé está conectado à fechadura elétrica e ao CI, que por sua vez está ligado ao pino 15 do ESP-32. Essa configuração permite que o microcontrolador acione a fechadura elétrica indiretamente, utilizando o CI para intermediar os sinais de controle necessários para a operação do relé. Quando o ESP-32 envia um sinal ao CI através do pino 15, o CI controla o relé, que então ativa ou desativa a fechadura elétrica.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 37 mostra a ligação entre o relé, o circuito integrado (CI) e a fechadura elétrica. Esse conjunto é acionado pelo ESP-32, que controla a liberação física do acesso após autenticação. Nessa montagem, o relé está conectado à fechadura elétrica e ao CI, que por sua vez está ligado ao pino 15 do ESP-32. Essa configuração permite que o microcontrolador acione a fechadura elétrica indiretamente, utilizando o CI para intermediar os sinais de controle necessários para a operação do relé. Quando o ESP-32 envia um sinal ao CI através do pino 15, o CI controla o relé, que então ativa ou desativa a fechadura elétrica.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 5)</sub>
+<sub>Figura 37 - Montagem do Protótipo Físico (Parte 5)</sub>
 
 <img src="../assets/montagem-prototipo09.jpg" width="100%">
 
@@ -2713,11 +2728,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do display LCD. Nessa montagem, o display está conectado ao ESP-32, com a porta SDA do LCD conectada ao pino 21 do ESP-32 e a porta SCL conectada ao pino 22 do ESP-32. Essas conexões permitem que o microcontrolador envie dados ao display LCD, possibilitando a exibição de mensagens informativas aos usuários. O display é utilizado para fornecer feedback visual, indicando, por exemplo, se a autenticação foi bem-sucedida ou se houve falha na leitura da biometria ou na inserção da senha.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 38 ilustra a conexão do display LCD. Nessa montagem, o display está conectado ao ESP-32, com a porta SDA do LCD conectada ao pino 21 do ESP-32 e a porta SCL conectada ao pino 22 do ESP-32. Essas conexões permitem que o microcontrolador envie dados ao display LCD, possibilitando a exibição de mensagens informativas aos usuários. O display é utilizado para fornecer feedback visual, indicando, por exemplo, se a autenticação foi bem-sucedida ou se houve falha na leitura da biometria ou na inserção da senha.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 6)</sub>
+<sub>Figura 38 - Montagem do Protótipo Físico (Parte 6)</sub>
 
 <img src="../assets/montagem-prototipo11.jpg" width="100%">
 
@@ -2725,11 +2740,11 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a conexão do leitor RFID e do botão com o ESP-32. Nessa montagem, o leitor RFID está conectado ao ESP-32 por meio das conexões necessárias para a comunicação serial, enquanto o botão de alternância de modos está conectado ao pino digital 34. Quando pressionado, o botão envia um sinal ao microcontrolador, que então muda o estado do sistema.
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 39 ilustra a conexão do leitor RFID e do botão com o ESP-32. Nessa montagem, o leitor RFID está conectado ao ESP-32 por meio das conexões necessárias para a comunicação serial, enquanto o botão de alternância de modos está conectado ao pino digital 34. Quando pressionado, o botão envia um sinal ao microcontrolador, que então muda o estado do sistema.
 
 <div align="center">
 
-<sub>Figura X - Montagem do Protótipo Físico (Parte 7)</sub>
+<sub>Figura 39 - Montagem do Protótipo Físico (Parte 7)</sub>
 
 <img src="../assets/montagem-prototipo12.jpg" width="100%">
 
@@ -2737,7 +2752,7 @@ A função `loop()` é executada repetidamente enquanto o programa estiver rodan
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a Figura X ilustra a montagem total do protótipo na Sprint 2, com todos os componentes utilizados até o momento. Para uma demonstração de seu funcionamento, estão disponíveis vídeos nos seguintes links:
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a Figura 39 ilustra a montagem total do protótipo na Sprint 2, com todos os componentes utilizados até o momento. Para uma demonstração de seu funcionamento, estão disponíveis vídeos nos seguintes links:
 
 - Vídeo 1: [Autenticação por Impressão Digital](/document/outros/video_prototipo03.mp4)
 - Vídeo 2: [Cadastramento por RFID](/document/outros/video_prototipo01.mp4)
@@ -3703,7 +3718,7 @@ Desde a sprint passada não houve grandes alterações no protótipo, a não ser
 
 <div align="center">
 
-<sub>Figura X - Protótipo Físico</sub>
+<sub>Figura 40 - Protótipo Físico</sub>
 
 <img src="../assets/vistaSuperiorPrototipo.jpeg" width="100%">
 
@@ -3713,7 +3728,7 @@ Desde a sprint passada não houve grandes alterações no protótipo, a não ser
 
 <div align="center">
 
-<sub>Figura X - Protótipo Físico</sub>
+<sub>Figura 41 - Protótipo Físico</sub>
 
 <img src="../assets/vistaSuperiorPrototipo2.jpeg" width="100%">
 
@@ -3882,7 +3897,7 @@ Sendo assim, para uso do MQTT foi seguidos os seguintes passos e configurações
 
 <div align="center">
 
-<sub>Figura X - Protocolo MQTT</sub>
+<sub>Figura 42 - Protocolo MQTT</sub>
 
 <img src="../assets/mqtt.jpeg" width="100%">
 
@@ -4060,7 +4075,7 @@ Esses casos de teste cobrem todas as funcionalidades do sistema, desde a autenti
 &nbsp;&nbsp;&nbsp;&nbsp;A Figura X ilustra a montagem física atual do protótipo na placa de prototipação. Mais evidências do funcionamento do protótipo podem ser encontradas na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso).Detalhes adicionais sobre a configuração e integração podem ser encontrados no [manual de instruções]().
 
 <div align="center">
-<sub>Figura X - Protótipo Sprint 4</sub>
+<sub>Figura 44 - Protótipo Sprint 4</sub>
 <img src="..\assets\prototipo04.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
@@ -4105,7 +4120,7 @@ src/
 
 <div align="center">
 
-<sub>Figura X - Gráfico de Barras</sub>
+<sub>Figura 45 - Gráfico de Barras</sub>
 
 <img src="../assets/grafico_barra.jpg" width="100%">
 
@@ -4131,7 +4146,7 @@ Identificar padrões e dias de maior movimento no instituto.
 
 <div align="center">
 
-<sub>Figura X - Gráfico de Linhas</sub>
+<sub>Figura 46 - Gráfico de Linhas</sub>
 
 <img src="../assets/grafico_linha.jpg" width="100%">
 
@@ -4165,7 +4180,7 @@ Este gráfico exibe os diferentes tipos de acesso utilizados (Cartão RFID, Biom
 
 <div align="center">
 
-<sub>Figura X - Gráfico Pizza</sub>
+<sub>Figura 47 - Gráfico Pizza</sub>
 
 <img src="../assets/grafico_pizza.jpg" width="100%">
 
@@ -4223,7 +4238,7 @@ Identificar quais categorias possuem maior ou menor representação.
 
 ##### 3.4.4.4.1. Acesso ao Instituto
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras X e X), os atores e componentes considerados são:
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do acesso à sede do instituto (Figuras 48 e 49), os atores e componentes considerados são:
 - **Usuário:** Pessoa que deseja acessar o sistema (aluno ou colaborador).  
 - **Dispositivo Físico:** O dispositivo que possuiu os sensores de leitura biométrica e de leitura de RFID.  
 - **Fechadura Elétrica:** Componente acionado pelo dispositivo físico para destrancar a porta, permitindo o acesso físico ao local.
@@ -4236,12 +4251,12 @@ Identificar quais categorias possuem maior ou menor representação.
 &nbsp;&nbsp;&nbsp;&nbsp;Esse caso aborda o uso da biometria para validar a entrada do usuário e registrar seus dados no sistema, tornando possível a visualização desses dados no Dashboard.
 
 <div align="center">
-<sub>Figura X - Acesso de Usuário com Leitor Biométrico</sub>
+<sub>Figura 48 - Acesso de Usuário com Leitor Biométrico</sub>
 <img src="../assets/acesso_biometria_uml.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura 48 possui as seguintes etapas:
 - 1.1. O usuário insere o dedo no sensor biométrico, iniciando o processo de autenticação.
 - 1.2. O dispositivo físico autentica a biometria do usuário. 
 - 1.3. Se a autenticação for bem-sucedida, o dispositivo envia um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
@@ -4252,19 +4267,19 @@ Identificar quais categorias possuem maior ou menor representação.
 - 1.8. A Dashboard exibe os dados em uma interface gráfica.
 - 1.9. O dispositivo físico informa ao usuário que o acesso foi liberado, através de um display e um LED.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aGJSdeggHRHC3kwY2gZDucAYTXcl3_4a/view?usp=sharing).
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com leitor biométrico representada na Figura 49 foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aGJSdeggHRHC3kwY2gZDucAYTXcl3_4a/view?usp=sharing).
 
 ##### 3.4.4.4.1.2. Acesso de Usuário com Cartão RFID
 
 &nbsp;&nbsp;&nbsp;&nbsp;Neste cenário, o usuário utiliza o cartão RFID para liberar a entrada e registrá-la no sistema, tornando possível a visualização desses dados na Dashboard.
 
 <div align="center">
-<sub>Figura X - Acesso de Usuário com Cartão RFID</sub>
+<sub>Figura 49 - Acesso de Usuário com Cartão RFID</sub>
 <img src="../assets/acesso_rfid_uml.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura 49 possui as seguintes etapas:
 - 2.1. O usuário aproxima o cartão do leitor RFID, iniciando o processo de autenticação.
 - 2.2. O dispositivo físico autentica o cartão do usuário. 
 - 2.3. Se a autenticação for bem-sucedida, o dispositivo enviará um sinal para destrancar a fechadura elétrica. A fechadura elétrica destranca, permitindo o acesso físico do usuário.
@@ -4275,11 +4290,11 @@ Identificar quais categorias possuem maior ou menor representação.
 - 2.8. O dispositivo físico informa, no display LCD e com o acendimento do LED verde, que o acesso foi liberado.
 - 2.9. A Dashboard exibe os dados em uma interface gráfica, permitindo a visualização e análise dos acessos.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com cartão RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aMTK3LuadH2Y_lQxbhKnEiCa1IlabloW/view?usp=sharing).
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de acesso de usuário com cartão RFID representada na Figura 49 foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aMTK3LuadH2Y_lQxbhKnEiCa1IlabloW/view?usp=sharing).
 
 ##### 3.4.4.4.2. Cadastro
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do cadastro de usuários (Figuras X e X), os atores e componentes considerados são:
+&nbsp;&nbsp;&nbsp;&nbsp;Para as duas situações de uso acerca do cadastro de usuários (Figuras 50 e 51), os atores e componentes considerados são:
 - **Usuário:** Pessoa que deseja se cadastrar no sistema (aluno ou colaborador).  
 - **Leitor Biométrico:** Dispositivo responsável por capturar a impressão digital do usuário. Ele converte a imagem da digital em um código único (ID biométrico) que será armazenado para autenticações futuras.
 - **Leitor RFID:** Dispositivo usado para leitura de cartões ou tags RFID (Radio-Frequency Identification). Ele identifica o usuário por meio de um identificador único associado ao cartão/tag e transmite esse dado para o sistema.
@@ -4292,12 +4307,12 @@ Identificar quais categorias possuem maior ou menor representação.
 &nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
 
 <div align="center">
-<sub>Figura X - Cadastro de usuário com Digital</sub>
+<sub>Figura 50 - Cadastro de usuário com Digital</sub>
 <img src="../assets/cadastro_biometria_uml.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura 50 possui as seguintes etapas:
 - 3.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
 - 3.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor biométrico.
 - 3.3. O sistema solicita que o usuário posicione seu dedo no Leitor Biométrico. O Display LCD exibe uma mensagem de orientação: "Posicione o dedo sensor."
@@ -4306,19 +4321,19 @@ Identificar quais categorias possuem maior ou menor representação.
 - 3.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com biometria representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aaUD6Uh4CygorWc8K_Uv-COWfjuBsygk/view?usp=sharing).
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com biometria representada na Figura 50 foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aaUD6Uh4CygorWc8K_Uv-COWfjuBsygk/view?usp=sharing).
 
 ###### 3.4.4.4.2.2. Cadastro de Usuário com Cartão RFID
 
 &nbsp;&nbsp;&nbsp;&nbsp;Na situação de uso apresentada, o usuário realiza cadastro de sua biometria no sistema.
 
 <div align="center">
-<sub>Figura X - Cadastro de usuário com RFID</sub>
+<sub>Figura 51 - Cadastro de usuário com RFID</sub>
 <img src="../assets/cadastro_rfid_uml.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura X possui as seguintes etapas:
+&nbsp;&nbsp;&nbsp;&nbsp;De forma mais detalhada, a Figura 51 possui as seguintes etapas:
 - 4.1. O usuário pressiona o botão no dispositivo para indicar que deseja realizar um novo cadastro.
 - 4.2. O dispositivo reconhece o acionamento do botão e ativa o modo de cadastro do leitor RFID.
 - 4.3. O sistema solicita que o usuário aproxime o cartão do leitor. O Display LCD exibe uma mensagem de orientação.
@@ -4326,7 +4341,7 @@ Identificar quais categorias possuem maior ou menor representação.
 - 4.5. Os dados do cartão são enviados para memória EEPROM.
 - 4.6. O sistema informa por meio de mensagem no display que o cadastro foi realizado com sucesso.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com RFID representada na Figura X foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aal5nvnAsticM5LtYNZ4E6pEV29BlDuZ/view?usp=sharing).
+&nbsp;&nbsp;&nbsp;&nbsp;A situação de cadastro de usuário com RFID representada na Figura 51 foi testada no sistema, o que pode ser visualizado no [vídeo](https://drive.google.com/file/d/1aal5nvnAsticM5LtYNZ4E6pEV29BlDuZ/view?usp=sharing).
 
 ##### 3.4.4.4.5. Caso de Falha
 
@@ -4522,7 +4537,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura X - Roteiro de testes</sub>
+<sub>Figura 52 - Roteiro de testes</sub>
 
 <img src="../assets/roteiro de testes.png" width="100%">
 
@@ -4533,7 +4548,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura X - Testes de usabilidade</sub>
+<sub>Figura 53 - Testes de usabilidade</sub>
 
 <img src="../assets/Testes de usabilidade .png" width="100%">
 
@@ -4541,11 +4556,11 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na figura X, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura 53, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
 
 <div align="center">
 
-<sub>Figura X - Anotação dos testes </sub>
+<sub>Figura 54 - Anotação dos testes </sub>
 
 <img src="../assets/anotações testes.png" width="100%">
 
@@ -4553,7 +4568,7 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 54, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.

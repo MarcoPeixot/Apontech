@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { supabase } from "./supabaseClient.js";
+//import { supabase } from "../src/data/services/createClient.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Acesso from "./frontend/components/Acesso.jsx";
 import CadastroAlunos from "./frontend/components/CadastroAlunos.jsx";
-import Registro from "./frontend/components/MqttClient.jsx"
-import Dashboard from "./frontend/components/Dashboard.jsx";
+import Alunos from "./frontend/pages/Alunos.jsx";
+import Cadastro from "./frontend/pages/Cadastro.jsx";
+import Home from "./frontend/pages/Home.jsx";
+import Login from "./frontend/pages/Login.jsx";
+import Professores from "./frontend/pages/Professor.jsx";
+import Professor from "./frontend/pages/Presenca.jsx";
+import Visitas from "./frontend/pages/Visitas.jsx"
+import AdicionarVisita from "./frontend/pages/AdicionarVisita.jsx";
+import Presenca from "./frontend/pages/Presenca.jsx";
+import Master from "./frontend/components/Master.jsx";
 
 const App = () => {
   const [pessoas, setPessoas] = useState([]);
@@ -58,69 +66,23 @@ const App = () => {
 
   return (
     <Router>
-      <div className="container">
-        <nav>
-          <ul className="nav nav-pills">
-            <li className="nav-item">
-              <Link className="nav-link" to="/">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/acesso">Acesso</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/cadastro">Cadastro de Alunos</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/registro">Registro de presença</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/dashboard">Dashboard</Link>
-            </li>
-          </ul>
-        </nav>
-
-        <Routes>
-          <Route
-            path="/"
-            element={<h1>Bem-vindo ao sistema de gerenciamento de pessoas e registros!</h1>}
-          />
-          <Route
-            path="/acesso"
-            element={
-              <Acesso
-                pessoas={pessoas}
-                deletePessoa={deletePessoa}
-              />
-            }
-          />
-          <Route
-            path="/registro"
-            element={
-              <Registro   
-              />
-            }
-          />
-          <Route
-            path="/dashboard"
-            element={
-              <Dashboard 
-              />
-            }
-          />
-          <Route
-            path="/cadastro"
-            element={
-              <CadastroAlunos
-                pessoa={pessoa}
-                handleChange={handleChange}
-                createPessoa={createPessoa}
-              />
-            }
-            
-          />
-        </Routes>
-      </div>
+      <Routes>
+        <Route element={<Master/>}>
+          <Route path="/" element={<Cadastro />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/alunos" element={<Alunos />} /> 
+          <Route path="/professores" element={<Professores />} />
+          <Route path="/Acesso" element={<Acesso />} />
+          <Route path="/CadastroAlunos" element={<CadastroAlunos />} />
+          <Route path="/Professor" element={<Professor />} />
+          <Route path="/visitas" element={<Visitas />} />
+          <Route path="/adicionarvisita" element={<AdicionarVisita />} />
+          <Route path="/Presenca" element={<Presenca />} />
+        </Route>
+        
+      </Routes>
     </Router>
+
   );
 };
 

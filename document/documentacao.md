@@ -4373,41 +4373,41 @@ Identificar quais categorias possuem maior ou menor representação.
 
 #### 3.4.5.1. Protótipo Físico
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. A decisão pela solda deu-se, principalmente, devido a dois fatores em comparação com a protoboard: ao soldar em uma placa ilhada, as conexões elétricas são fixas e estáveis, reduzindo problemas de mau contato; além de permitir organizar o circuito de maneira mais compacta, economizando espaço. Desse jeito, o início do processo de solda do ESP32 na placa pode ser visualizado na Figura X.
+&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. A decisão pela solda deu-se, principalmente, devido a dois fatores em comparação com a protoboard: ao soldar em uma placa ilhada, as conexões elétricas são fixas e estáveis, reduzindo problemas de mau contato; além de permitir organizar o circuito de maneira mais compacta, economizando espaço. Desse jeito, o início do processo de solda do ESP32 na placa pode ser visualizado na Figura 52.
 
 <div align="center">
-<sub>Figura X - Solda inicial do Protótipo</sub>
+<sub>Figura 52 - Solda inicial do Protótipo</sub>
 <img src="../assets/solda_inicial.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na Figura X, está soldado na placa o header, no qual o ESP32 será encaixado. Com o uso desse conector, aumenta-se a modularidade do dispositivo, permitindo a troca de apenas um dos componentes, caso este venha a possuir algum defeito. Nesse sentido os demais componentes também foram soldados seguindo esse princípio, o que pode ser visualizado na Figura X.
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 52, está soldado na placa o header, no qual o ESP32 será encaixado. Com o uso desse conector, aumenta-se a modularidade do dispositivo, permitindo a troca de apenas um dos componentes, caso este venha a possuir algum defeito. Nesse sentido os demais componentes também foram soldados seguindo esse princípio, o que pode ser visualizado na Figura 53.
 
 <div align="center">
-<sub>Figura X - Modularidade do LCD</sub>
+<sub>Figura 53 - Modularidade do LCD</sub>
 <img src="../assets/modularidade_lcd.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Portanto, na Figura X, a imagem superior mostra o display desconectado e a imagem inferior, conectado. Desse modo, o fios conectado ao header estão soldados na placa. Nesse cenário, na Figura X é possível visualizar que todos os demais componentes também estão conectados na placa da mesma forma que o LCD.
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, na Figura 53, a imagem superior mostra o display desconectado e a imagem inferior, conectado. Desse modo, o fios conectado ao header estão soldados na placa. Nesse cenário, na Figura 54 é possível visualizar que todos os demais componentes também estão conectados na placa da mesma forma que o LCD.
 
 <div align="center">
-<sub>Figura X - Protótipo Soldado</sub>
+<sub>Figura 54 - Protótipo Soldado</sub>
 <img src="../assets/solda_completa.png" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Logo, a Figura X mostra o protótipo soldado na placa ilhada e os componentes conectados a ele. O lado esquerdo da figura representa a visão frontal dos componentes conectados por meio de fios e headers; enquanto o lado direito da figura apresenta a vista traseira da placa ilhada, com os fios e componentes conectados por meio de soldas. Ainda, é possível ver que a soldagem segue as ilhas da placa para criar conexões específicas entre os pinos do ESP32, módulos e outros componentes.
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, a Figura 54 mostra o protótipo soldado na placa ilhada e os componentes conectados a ele. O lado esquerdo da figura representa a visão frontal dos componentes conectados por meio de fios e headers; enquanto o lado direito da figura apresenta a vista traseira da placa ilhada, com os fios e componentes conectados por meio de soldas. Ainda, é possível ver que a soldagem segue as ilhas da placa para criar conexões específicas entre os pinos do ESP32, módulos e outros componentes.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a *case*, isto é, a estrutura que abriga o projeto, foi cortada em acrílico vermelho e montada para comportar todos os componentes eletrônicos do protótipo. Ela foi projetada para garantir proteção física, organização dos componentes e facilidade de acesso para manutenção ou ajustes.
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a *case*, isto é, a estrutura que abriga o projeto, foi cortada em acrílico vermelho e montada para comportar todos os componentes eletrônicos do protótipo. Ela (Figura 55) foi projetada para garantir proteção física, organização dos componentes e facilidade de acesso para manutenção ou ajustes.
 
 <div align="center">
-<sub>Figura X - Case</sub>
+<sub>Figura 55 - Case</sub>
 <img src="../assets/case.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a *case* concluída, conforme pode ser visto na Figura X, os LEDs, o display LCD, o teclado matricial, o sensor biométrico e o leitor RFID foram fixados nela para que fossem acessíveis aos usuários. Dessarte, nenhum novo componente foi adicionado nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas: todos os componentes foram soldados e dispostos na *case*.
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a *case* concluída, conforme pode ser visto na Figura 55, os LEDs, o display LCD, o teclado matricial, o sensor biométrico e o leitor RFID foram fixados nela para que fossem acessíveis aos usuários. Dessarte, nenhum novo componente foi adicionado nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas: todos os componentes foram soldados e dispostos na *case*.
 
 #### 3.4.5.2. Código do dispositivo
 
@@ -4521,15 +4521,15 @@ String messageTemp = "";
 
 #### 3.4.5.4. Situações de Uso Revisadas
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrados no seguinte [vídeo]() é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura X apresenta a versão atualizado do cadastro biométrico.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrados no seguinte [vídeo]() é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura 56 apresenta a versão atualizado do cadastro biométrico.
 
 <div align="center">
-<sub>Figura X - Cadastro de usuário com biometria atualizado</sub>
+<sub>Figura 56 - Cadastro de usuário com biometria atualizado</sub>
 <img src="../assets/cadastro_biometria_revisado.png" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura X acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura 56 acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
 
 ### 3.4.6. Testes de Usabilidade	
 
@@ -4543,7 +4543,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura 52 - Roteiro de testes</sub>
+<sub>Figura 57 - Roteiro de testes</sub>
 
 <img src="../assets/roteiro de testes.png" width="100%">
 
@@ -4554,7 +4554,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura 53 - Testes de usabilidade</sub>
+<sub>Figura 58 - Testes de usabilidade</sub>
 
 <img src="../assets/Testes de usabilidade .png" width="100%">
 
@@ -4562,11 +4562,11 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na figura 53, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura 58, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
 
 <div align="center">
 
-<sub>Figura 54 - Anotação dos testes </sub>
+<sub>Figura 59 - Anotação dos testes </sub>
 
 <img src="../assets/anotações testes.png" width="100%">
 
@@ -4574,7 +4574,7 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 54, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 59, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.

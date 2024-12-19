@@ -4340,20 +4340,107 @@ Identificar quais categorias possuem maior ou menor representação.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Assim como na montagem do protótipo, buscou-se aprimorar o código do projeto. As principais mudanças foram a criação de uma função para reconexão com WiFi e com o broker MQTT, a criação de variáveis globais acessíveis em todas os arquivos e a refatoração do arquivo [sketch.ino]().  
 
-- **Código de reconexão**
-``` cpp
-
-```
-
-- **Criação de variáveis globais**: Foram criados dois arquivos 
+&nbsp;&nbsp;&nbsp;&nbsp;Para que o arquivo principal (sketch.ino) ficasse mais modularizado e mais organizado, foram criados os arquivos [conexao.h]() e [conexao.cpp](), nos quais as funções relacionadas ao WiFi e ao MQTT, que antes estavam presentes no sketch.ino, foram organizadas dentro da biblioteca "Conexao". Ademais, foi criada a função de reconexão dentro dessa biblioteca, a qual busca se reconectar tanto com WiFi quanto com o Broker MQTT após determinado tempo de funcionamento off-line.
 
 ``` cpp
+void Conexao::reconectar() {
+    if ((!offlineMode && millis() - retryMillis >= intervalRetry) || (millis() - retryMillis >= intervalOffline)) {
+        retryMillis = millis();
 
+        if (WiFi.status() != WL_CONNECTED) {
+            Serial.println("Wi-Fi desconectado. Tentando reconectar...");
+            conectarWiFi();
+        } else if (!client.connected()) {
+            Serial.println("MQTT desconectado. Tentando reconectar...");
+            conectarMQTT();
+        } else {
+            retryCount = 0;
+        }
+    }
+
+    if (retryCount >= retryMax && !offlineMode) {
+        offlineMode = true;
+        Serial.println("Modo offline ativado após múltiplas tentativas falhas.");
+        lcd->clear();
+        lcd->setCursor(0, 0);
+        lcd->print("Modo off-line");
+        lcd->setCursor(0, 1);
+        lcd->print("ativado.");
+        delay(3000);
+        lcd->clear();
+        lcd->setCursor(0, 0);
+    }
+
+    if (client.connected()) {
+        client.loop();
+    }
+}
+```
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, o método `Conexao::reconectar()` gerencia a reconexão busca assegurar que após uma queda de conexão, o dispositivo volte a se conectar. Desse jeito, ele verifica periodicamente se há necessidade de reconexão, tentando restabelecer as conexões quando necessário. Caso as tentativas ultrapassem o número máximo, o sistema entra em modo offline, informando o usuário por meio de mensagens no display LCD. Enquanto o cliente MQTT estiver conectado, o método mantém o processamento das mensagens recebidas no tópico `Apontech`.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse contexto, outras funções que antes estavam no arquivo principal também foram transferidas para bibliotecas, como as funções de verificação dos modos de acesso e de cadastro, sendo chamadas na função `loop()` e na função `callback()`.
+
+``` cpp
+  // Verificação das formas de acesso
+  biometria.verificarDigital();
+  rfid.validarAcessoRFID();
+  teclado.validarAcessoSenhaTeclado();
+  teclado.atualizarTeclado();
 ```
 
-- **Refatoração de sketch.ino**
+```cpp
+// Função que lê as mensagens enviadas no broker MQTT
+void callback() {
+  if (messageTemp == "Cadastrar Digital") {
+    biometria.cadastrarDigital();
+    messageTemp = "";
+  } else if (messageTemp == "Cadastrar RFID") {
+    rfid.cadastrarCartao();
+    messageTemp = "";
+  }
+}
+```
 
+&nbsp;&nbsp;&nbsp;&nbsp;Contudo, para que fosse possível criar essa modularização, algumas variáveis precisam ser acessadas por todos esses arquivos; para solucionar tal demanda, foram criados os arquivos [globals.h]() e [globals.cpp](), cujas variáveis são acessíveis por todos os outros arquivos que realizam a importação desses.
 
+```cpp
+//globals.h
+
+#include <Arduino.h>
+
+#ifndef GLOBALS_H
+#define GLOBALS_H
+
+// Declaração das variáveis globais
+extern unsigned long ultimaInteracaoLCD;
+extern unsigned long ultimaInteracaoLEDVermelho;
+extern unsigned long ultimaInteracaoLEDVerde;
+extern unsigned long tempoDestrancado;
+extern String messageTemp;
+
+#endif
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;O arquivo `globals.h` declara as variáveis globais, permitindo que elas sejam acessadas por múltiplos arquivos do programa com o comando `extern`. As variáveisdeclaradas, como `ultimaInteracaoLCD`, `ultimaInteracaoLEDVermelho`, `ultimaInteracaoLEDVerde` e `tempoDestrancado`, armazenam valores de tempo associados a interações com o display LCD e LEDs do sistema para que se saiba quando eles foram ativados, tornando possível a desativação deles após determinado tempo. A variável `messageTemp` é um objeto do tipo `String`, utilizado para manipular mensagens temporárias, as quais são recebidas no tópico MQTT.
+
+```cpp
+// globals.cpp
+
+#include "globals.h"
+
+// inicialização das variávies globais
+unsigned long tempoDestrancado = 0;
+unsigned long ultimaInteracaoLEDVerde = 0;
+unsigned long ultimaInteracaoLEDVermelho = 0;
+unsigned long ultimaInteracaoLCD = 0;
+String messageTemp = "";
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;O arquivo `globals.cpp` é responsável por inicializar as variáveis globais declaradas em `globals.h`. Assim, as variáveis `tempoDestrancado`, `ultimaInteracaoLEDVerde`, `ultimaInteracaoLEDVermelho` e `ultimaInteracaoLCD` são inicializadas com o valor `0`, indicando que, ao iniciar o programa, nenhum evento ou interação com o sistema foi registrado. Enquanto a variável `messageTemp`, do tipo `String`. Desse modo, esse arquivo garante que todas as variáveis globais tenham valores consistentes e previsíveis no início da execução do programa, evitando falhas relacionadas a valores atribuídos automaticamente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além dessas melhorias implementadas, uma das teclas do teclado passou a chamar o método de reconexão; assim, não é preciso esperar o tempo estipulado para realizar a reconexão. Outro ponto que foi adicionado ao código foi a possibilidade de checar a qualidade da conexão WiFi em dBm. Essa funcionalidade também é acionada ao pressionar uma das teclas do teclado e mostra a intensidade do sinal no display LCD.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Destarte, as melhorias realizadas no código do dispositivo proporcionaram maior modularização e organização, dado que a criação das bibliotecas e a transferências das funções para bibliotecas já existentes permitiram centralizar as responsabilidades de cada componente do sistema, facilitando a leitura e manutenção do código. Ainda, a utilização de variáveis globais assegurou a consistência no acesso e inicialização de dados necessários para o funcionamento correto do dispositivo. Além disso, com a introdução de funcionalidades como o modo offline, a verificação da qualidade do sinal WiFi e a possibilidade de forçar a reconexão pelo teclado buscou-se aprimorar a experiência do usuário, tentando facilitar a correção de problemas relacionados à rede.
 
 #### 3.4.5.3. Aplicação Web
 

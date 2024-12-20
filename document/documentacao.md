@@ -4517,19 +4517,122 @@ String messageTemp = "";
 
 #### 3.4.5.3. Aplicação Web
 
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação web, isto é, o software que pode ser acessado e executado do navegador de internet, foi também completamente desenvolvida durante a última Sprint de desenvolvimento. Essa aplicação conta com múltiplas páginas, entre elas a página de Home e a de Gerenciamento de gerenciamento de alunos. A página de Home pode ser vista na Figura 56.
 
+<div align="center">
+<sub>Figura 56 - Home</sub>
+<img src="../assets/gerenciamento_alunos.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 56 é a Home, a porta de entrada do coordenador para fazer o gerenciamento de alunos, professores e visitantes. Nessa página há uma seção de boas vindas, e um menu lateral que contém links clicáveis que direcionam o usuário para as páginas correspondentes, por meio desse menu o usuário consegue acessar: 
+- Página de gerenciamento de alunos
+- Página de gerenciamento de professores 
+- Página de gerenciamento de visitantes
+- Página para marcação de presença 
+- Página de Home 
+- Logout (desconexão do usuário da aplicação)
+&nbsp;&nbsp;&nbsp;&nbsp;Por meio dessas páginas o coordenador terá acesso ao gerenciamento completo das pessoas que irão acessar o instituto apontar, por exemplo a página de Gerenciamento de Alunos, presente na Figura 57.
+
+<div align="center">
+<sub>Figura 57 - Gerenciamento de alunos</sub>
+<img src="../assets/home.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A segunda tela da aplicação consiste na tela de gerenciamento de alunos (Figura 57), por meio dela é possível cadastrar, visualizar, editar e deletar um estudante da base de dados do Instituto. Nessa tela é possível ver o mesmo menu lateral da seção anterior, uma tabela que contém os alunos cadastrados no sistema, e que contém informações como: ID, Nome, Responsável, Contato, Acesso e Ações. Um detalhe em específico é na coluna de Ações, que possuem dois botões, um em formato de lápis para fazer a edição de alunos, e um botão em formato de lixeira para fazer a exclusão desse aluno da base de dados. Por fim, o último elemento é o botão de adicionar aluno, e como o próprio nome diz, ele abre um pop-up com um formulário para inserir dados dos alunos, conforme mostrado na Figura 58.
+
+<div align="center">
+<sub>Figura 58 - Adicionar Aluno</sub>
+<img src="../assets/add_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao clicar no botão de adicionar aluno o usuário irá abrir um pop-up, como está na imagem, na qual ele poderá inserir informações como: Nome, Responsável, Contato e Tipo de Acesso, e então ele terá dois botões: um vermelho para cancelar essa ação, ou um verde para salvar esse aluno na base dados.
+
+<div align="center">
+<sub>Figura 59 - Excluir Aluno</sub>
+<img src="../assets/excluir_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;E caso o usuário deseje excluir um aluno, ele pode clicar no ícone da lixeira descrito anteriormente, e abrirá uma mensagem, como a que está na Figura 59, confirmando essa ação do usuário ou permitindo que ele cancele a operação de excluir o aluno.
+
+<div align="center">
+<sub>Figura 60 - Editar Aluno</sub>
+<img src="../assets/editar_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Mas caso o usuário tenha escrito algum dado diferente do aluno ele pode clicar no ícone do lápis e abrirá o pop-up da Figura 60, que já contém um forms preenchido com os dados dos alunos e permitindo a edição pelo usuário para a inserção dos dados corretos, após isso ainda há dois botões, um vermelho para cancelar essa ação e outro verde para salvar as alterações.
+
+<div align="center">
+<sub>Figura 61 - Gerenciamento de Professores</sub>
+<img src="../assets/professores.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além do gerenciamento dos alunos, também é possível fazer o gerenciamento dos professores, visível na Figura 61, que possui o mesmo funcionamento da página de alunos, mas contém algumas informações diferentes como: ID do professor, Nome  Data de Nascimento, Horários. E assim como na página de alunos é possível adicionar um professor, editar e deletar esses dados por meio dos botões na aplicação.
+
+<div align="center">
+<sub>Figura 62 - Editar professor</sub>
+<img src="../assets/editar_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda, a Figura 62 apresenta um pop-up com o formulário para atualizar dados de um professor.
+
+<div align="center">
+<sub>Figura 63 - Filtrar Professores</sub>
+<img src="../assets/filtrar_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda em relação ao gerenciamneto de professores, a Figura 63 mostra a barra de pesquisa para filtrar os professores cadastrados pelo nome.
+
+<div align="center">
+<sub>Figura 64 - Cadastrar Professor</sub>
+<img src="../assets/add_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Outrossim, há, conforme mostrado na Figura 64, um pop-up com o formulário para cadastro de um novo professor.
+
+<div align="center">
+<sub>Figura 65 - Marcação de Presença</sub>
+<img src="../assets/validar_presenca.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, também há a tela de marcação de presença (Figura 65), na qual é possível verificar todos os acessos de alunos no Instituto apontar, e confirmar essa presença por meio de checkbox. Nessa tela há uma tabela com as seguintes colunas: ID, Nome, Data de Registro, Horário de Entrada, Horário de Saída  e Presença, sendo nessa última coluna que ocorre a marcação de presença.
+
+<div align="center">
+<sub>Figura 66 - Página de Visitantes</sub>
+<img src="../assets/visitantes.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a última página (Figura 66) consiste na de gerenciamento de visitantes, em que é possível visualizar uma tabela com os visitantes cadastrados no sistema, na qual contém os seguintes dados: ID, Nome, Data da Visita, Horários Entrada, Horários Saída, Senha. Além disso  nessa página é possível filtrar os visitantes pelo nome e criar nova visita por meio de um botão no canto superior direito.
+
+<div align="center">
+<sub>Figura 67 - Adicionar Visitante</sub>
+<img src="../assets/add_visitantes.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 67, vê-se o pop-up aberto ao clicar no botão de Criar Nova Visita o usuário, com um formulário de cadastro de Visita, o qual contém os seguintes campos: Nome Completo, CPF e E-mail. Por fim há 3 botões sendo um para geração de senha, salvar esses dados e cancelar a ação.
 
 #### 3.4.5.4. Situações de Uso Revisadas
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrado no seguinte [vídeo](https://drive.google.com/file/d/1oLM4voyojafnBO-N31iJntlAr5arPwGG/view?usp=sharing) é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura 56 apresenta a versão atualizado do cadastro biométrico.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrado no seguinte [vídeo](https://drive.google.com/file/d/1oLM4voyojafnBO-N31iJntlAr5arPwGG/view?usp=sharing) é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura 68 apresenta a versão atualizado do cadastro biométrico.
 
 <div align="center">
-<sub>Figura 56 - Cadastro de usuário com biometria atualizado</sub>
+<sub>Figura 68 - Cadastro de usuário com biometria atualizado</sub>
 <img src="../assets/cadastro_biometria_revisado.png" width="100%">
 <sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura 56 acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura 68 acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
 
 ### 3.4.6. Testes de Usabilidade	
 
@@ -4543,7 +4646,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura 57 - Roteiro de testes</sub>
+<sub>Figura 69 - Roteiro de testes</sub>
 
 <img src="../assets/roteiro de testes.png" width="100%">
 
@@ -4554,7 +4657,7 @@ String messageTemp = "";
 
 <div align="center">
 
-<sub>Figura 58 - Testes de usabilidade</sub>
+<sub>Figura 70 - Testes de usabilidade</sub>
 
 <img src="../assets/Testes de usabilidade .png" width="100%">
 
@@ -4562,11 +4665,11 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na figura 58, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura 69, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
 
 <div align="center">
 
-<sub>Figura 59 - Anotação dos testes </sub>
+<sub>Figura 71 - Anotação dos testes </sub>
 
 <img src="../assets/anotações testes.png" width="100%">
 
@@ -4574,7 +4677,7 @@ String messageTemp = "";
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 59, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 71, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.

@@ -66,7 +66,23 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3. Protótipo do Projeto com MQTT e I2C](#343-protótipo-do-projeto-com-mqtt-e-i2c)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.3.1. Casos de Teste](#3431-casos-de-teste)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4. Protótipo Físico do Projeto (online)](#344-protótipo-físico-do-projeto-online)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.1. Montagem Física](#3441-montagem-física)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.2. Código do Dispositivo Físico](#3442-código-do-dispositivo-físico)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.3. Dashboard](#3443-dashboard)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4. Situações de Uso](#3444-situações-de-uso)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.1. Acesso ao Instituto](#34441-acesso-ao-instituto)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.1.1. Acesso de Usuário com Leitor Biométrico](#344411-acesso-de-usuário-com-leitor-biométrico)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.1.2. Acesso de Usuário com Cartão RFID](#344412-acesso-de-usuário-com-cartão-rfid)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.2. Cadastro](#34442-cadastro)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.2.1. Cadastro de Usuário com Leitor Biométrico](#344421-cadastro-de-usuário-com-leitor-biométrico)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.2.1. Cadastro de Usuário com Cartão RFID](#344422-cadastro-de-usuário-com-cartão-rfid)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.5. Caso de Falha](#34445-caso-de-falha)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.4.4.6. Conclusões das Situações de Uso](#34446-conclusões-das-situações-de-uso)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5. Protótipo Final do Projeto](#345-protótipo-final-do-projeto)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5.1. Protótipo Físico](#3451-protótipo-físico)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5.2. Código do Dispositivo](#3452-código-do-dispositivo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5.3. Aplicação Web](#3453-aplicação-web)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.5.4. Situações de Uso Revisadas](#3454-situações-de-uso-revisadas)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.4.6. Teste de Usabilidade](#346-testes-de-usabilidade)<br>
 
 [4. Conclusões e Recomendações](#4-conclusões-e-recomendações)
@@ -4353,8 +4369,270 @@ Identificar quais categorias possuem maior ou menor representação.
 
 ### 3.4.5. Protótipo Final do Projeto
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentado o protótipo final do sistema, com destaque às suas principais funcionalidades e com a validação do funcionamento por meio de testes práticos. Desse modo, utilizou-se a modelagem UML, a qual descreve os fluxos de uso e os cenários de teste do sistema. Além disso, também está documentada a Aplicação Web em sua versão final.
+
+#### 3.4.5.1. Protótipo Físico
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para a versão final do protótipo físico, realizou-se a solda do circuito utilizando uma placa ilhada. A decisão pela solda deu-se, principalmente, devido a dois fatores em comparação com a protoboard: ao soldar em uma placa ilhada, as conexões elétricas são fixas e estáveis, reduzindo problemas de mau contato; além de permitir organizar o circuito de maneira mais compacta, economizando espaço. Desse jeito, o início do processo de solda do ESP32 na placa pode ser visualizado na Figura 52.
+
+<div align="center">
+<sub>Figura 52 - Solda inicial do Protótipo</sub>
+<img src="../assets/solda_inicial.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 52, está soldado na placa o header, no qual o ESP32 será encaixado. Com o uso desse conector, aumenta-se a modularidade do dispositivo, permitindo a troca de apenas um dos componentes, caso este venha a possuir algum defeito. Nesse sentido os demais componentes também foram soldados seguindo esse princípio, o que pode ser visualizado na Figura 53.
+
+<div align="center">
+<sub>Figura 53 - Modularidade do LCD</sub>
+<img src="../assets/modularidade_lcd.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Portanto, na Figura 53, a imagem superior mostra o display desconectado e a imagem inferior, conectado. Desse modo, o fios conectado ao header estão soldados na placa. Nesse cenário, na Figura 54 é possível visualizar que todos os demais componentes também estão conectados na placa da mesma forma que o LCD.
+
+<div align="center">
+<sub>Figura 54 - Protótipo Soldado</sub>
+<img src="../assets/solda_completa.png" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Logo, a Figura 54 mostra o protótipo soldado na placa ilhada e os componentes conectados a ele. O lado esquerdo da figura representa a visão frontal dos componentes conectados por meio de fios e headers; enquanto o lado direito da figura apresenta a vista traseira da placa ilhada, com os fios e componentes conectados por meio de soldas. Ainda, é possível ver que a soldagem segue as ilhas da placa para criar conexões específicas entre os pinos do ESP32, módulos e outros componentes.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a *case*, isto é, a estrutura que abriga o projeto, foi cortada em acrílico vermelho e montada para comportar todos os componentes eletrônicos do protótipo. Ela (Figura 55) foi projetada para garantir proteção física, organização dos componentes e facilidade de acesso para manutenção ou ajustes.
+
+<div align="center">
+<sub>Figura 55 - Case</sub>
+<img src="../assets/case.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, com a *case* concluída, conforme pode ser visto na Figura 55, os LEDs, o display LCD, o teclado matricial, o sensor biométrico e o leitor RFID foram fixados nela para que fossem acessíveis aos usuários. Dessarte, nenhum novo componente foi adicionado nessa última Sprint de desenvolvimento do projeto; mas todas as *features* foram aprimoradas: todos os componentes foram soldados e dispostos na *case*.
+
+#### 3.4.5.2. Código do dispositivo
+
+&nbsp;&nbsp;&nbsp;&nbsp;Assim como na montagem do protótipo, buscou-se aprimorar o código do projeto. As principais mudanças foram a criação de uma função para reconexão com WiFi e com o broker MQTT, a criação de variáveis globais acessíveis em todas os arquivos e a refatoração do arquivo [sketch.ino](..\src\firmware\sketch.ino).  
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para que o arquivo principal (sketch.ino) ficasse mais modularizado e mais organizado, foram criados os arquivos [conexao.h](..\src\firmware\classes\conexao.h) e [conexao.cpp](..\src\firmware\classes\conexao.cpp), nos quais as funções relacionadas ao WiFi e ao MQTT, que antes estavam presentes no sketch.ino, foram organizadas dentro da biblioteca "Conexao". Ademais, foi criada a função de reconexão dentro dessa biblioteca, a qual busca se reconectar tanto com WiFi quanto com o Broker MQTT após determinado tempo de funcionamento off-line.
+
+``` cpp
+void Conexao::reconectar() {
+    if ((!offlineMode && millis() - retryMillis >= intervalRetry) || (millis() - retryMillis >= intervalOffline)) {
+        retryMillis = millis();
+
+        if (WiFi.status() != WL_CONNECTED) {
+            Serial.println("Wi-Fi desconectado. Tentando reconectar...");
+            conectarWiFi();
+        } else if (!client.connected()) {
+            Serial.println("MQTT desconectado. Tentando reconectar...");
+            conectarMQTT();
+        } else {
+            retryCount = 0;
+        }
+    }
+
+    if (retryCount >= retryMax && !offlineMode) {
+        offlineMode = true;
+        Serial.println("Modo offline ativado após múltiplas tentativas falhas.");
+        lcd->clear();
+        lcd->setCursor(0, 0);
+        lcd->print("Modo off-line");
+        lcd->setCursor(0, 1);
+        lcd->print("ativado.");
+        delay(3000);
+        lcd->clear();
+        lcd->setCursor(0, 0);
+    }
+
+    if (client.connected()) {
+        client.loop();
+    }
+}
+```
+&nbsp;&nbsp;&nbsp;&nbsp;Assim, o método `Conexao::reconectar()` gerencia a reconexão busca assegurar que após uma queda de conexão, o dispositivo volte a se conectar. Desse jeito, ele verifica periodicamente se há necessidade de reconexão, tentando restabelecer as conexões quando necessário. Caso as tentativas ultrapassem o número máximo, o sistema entra em modo offline, informando o usuário por meio de mensagens no display LCD. Enquanto o cliente MQTT estiver conectado, o método mantém o processamento das mensagens recebidas no tópico `Apontech`.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesse contexto, outras funções que antes estavam no arquivo principal também foram transferidas para bibliotecas, como as funções de verificação dos modos de acesso e de cadastro, sendo chamadas na função `loop()` e na função `callback()`.
+
+``` cpp
+  // Verificação das formas de acesso
+  biometria.verificarDigital();
+  rfid.validarAcessoRFID();
+  teclado.validarAcessoSenhaTeclado();
+  teclado.atualizarTeclado();
+```
+
+```cpp
+// Função que lê as mensagens enviadas no broker MQTT
+void callback() {
+  if (messageTemp == "Cadastrar Digital") {
+    biometria.cadastrarDigital();
+    messageTemp = "";
+  } else if (messageTemp == "Cadastrar RFID") {
+    rfid.cadastrarCartao();
+    messageTemp = "";
+  }
+}
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;Contudo, para que fosse possível criar essa modularização, algumas variáveis precisam ser acessadas por todos esses arquivos; para solucionar tal demanda, foram criados os arquivos [globals.h](..\src\firmware\classes\globals.h) e [globals.cpp](..\src\firmware\classes\globals.cpp), cujas variáveis são acessíveis por todos os outros arquivos que realizam a importação desses.
+
+```cpp
+//globals.h
+
+#include <Arduino.h>
+
+#ifndef GLOBALS_H
+#define GLOBALS_H
+
+// Declaração das variáveis globais
+extern unsigned long ultimaInteracaoLCD;
+extern unsigned long ultimaInteracaoLEDVermelho;
+extern unsigned long ultimaInteracaoLEDVerde;
+extern unsigned long tempoDestrancado;
+extern String messageTemp;
+
+#endif
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;O arquivo `globals.h` declara as variáveis globais, permitindo que elas sejam acessadas por múltiplos arquivos do programa com o comando `extern`. As variáveisdeclaradas, como `ultimaInteracaoLCD`, `ultimaInteracaoLEDVermelho`, `ultimaInteracaoLEDVerde` e `tempoDestrancado`, armazenam valores de tempo associados a interações com o display LCD e LEDs do sistema para que se saiba quando eles foram ativados, tornando possível a desativação deles após determinado tempo. A variável `messageTemp` é um objeto do tipo `String`, utilizado para manipular mensagens temporárias, as quais são recebidas no tópico MQTT.
+
+```cpp
+// globals.cpp
+
+#include "globals.h"
+
+// inicialização das variávies globais
+unsigned long tempoDestrancado = 0;
+unsigned long ultimaInteracaoLEDVerde = 0;
+unsigned long ultimaInteracaoLEDVermelho = 0;
+unsigned long ultimaInteracaoLCD = 0;
+String messageTemp = "";
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;O arquivo `globals.cpp` é responsável por inicializar as variáveis globais declaradas em `globals.h`. Assim, as variáveis `tempoDestrancado`, `ultimaInteracaoLEDVerde`, `ultimaInteracaoLEDVermelho` e `ultimaInteracaoLCD` são inicializadas com o valor `0`, indicando que, ao iniciar o programa, nenhum evento ou interação com o sistema foi registrado. Enquanto a variável `messageTemp`, do tipo `String`. Desse modo, esse arquivo garante que todas as variáveis globais tenham valores consistentes e previsíveis no início da execução do programa, evitando falhas relacionadas a valores atribuídos automaticamente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além dessas melhorias implementadas, uma das teclas do teclado passou a chamar o método de reconexão; assim, não é preciso esperar o tempo estipulado para realizar a reconexão. Outro ponto que foi adicionado ao código foi a possibilidade de checar a qualidade da conexão WiFi em dBm. Essa funcionalidade também é acionada ao pressionar uma das teclas do teclado e mostra a intensidade do sinal no display LCD.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Destarte, as melhorias realizadas no código do dispositivo proporcionaram maior modularização e organização, dado que a criação das bibliotecas e a transferências das funções para bibliotecas já existentes permitiram centralizar as responsabilidades de cada componente do sistema, facilitando a leitura e manutenção do código. Ainda, a utilização de variáveis globais assegurou a consistência no acesso e inicialização de dados necessários para o funcionamento correto do dispositivo. Além disso, com a introdução de funcionalidades como o modo offline, a verificação da qualidade do sinal WiFi e a possibilidade de forçar a reconexão pelo teclado buscou-se aprimorar a experiência do usuário, tentando facilitar a correção de problemas relacionados à rede.
+
+#### 3.4.5.3. Aplicação Web
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação web, isto é, o software que pode ser acessado e executado do navegador de internet, foi também completamente desenvolvida durante a última Sprint de desenvolvimento. Essa aplicação conta com múltiplas páginas, entre elas a página de Home e a de Gerenciamento de gerenciamento de alunos. A página de Home pode ser vista na Figura 56.
+
+<div align="center">
+<sub>Figura 56 - Home</sub>
+<img src="../assets/gerenciamento_alunos.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Figura 56 é a Home, a porta de entrada do coordenador para fazer o gerenciamento de alunos, professores e visitantes. Nessa página há uma seção de boas vindas, e um menu lateral que contém links clicáveis que direcionam o usuário para as páginas correspondentes, por meio desse menu o usuário consegue acessar: 
+- Página de gerenciamento de alunos
+- Página de gerenciamento de professores 
+- Página de gerenciamento de visitantes
+- Página para marcação de presença 
+- Página de Home 
+- Logout (desconexão do usuário da aplicação)
+&nbsp;&nbsp;&nbsp;&nbsp;Por meio dessas páginas o coordenador terá acesso ao gerenciamento completo das pessoas que irão acessar o instituto apontar, por exemplo a página de Gerenciamento de Alunos, presente na Figura 57.
+
+<div align="center">
+<sub>Figura 57 - Gerenciamento de alunos</sub>
+<img src="../assets/home.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;A segunda tela da aplicação consiste na tela de gerenciamento de alunos (Figura 57), por meio dela é possível cadastrar, visualizar, editar e deletar um estudante da base de dados do Instituto. Nessa tela é possível ver o mesmo menu lateral da seção anterior, uma tabela que contém os alunos cadastrados no sistema, e que contém informações como: ID, Nome, Responsável, Contato, Acesso e Ações. Um detalhe em específico é na coluna de Ações, que possuem dois botões, um em formato de lápis para fazer a edição de alunos, e um botão em formato de lixeira para fazer a exclusão desse aluno da base de dados. Por fim, o último elemento é o botão de adicionar aluno, e como o próprio nome diz, ele abre um pop-up com um formulário para inserir dados dos alunos, conforme mostrado na Figura 58.
+
+<div align="center">
+<sub>Figura 58 - Adicionar Aluno</sub>
+<img src="../assets/add_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao clicar no botão de adicionar aluno o usuário irá abrir um pop-up, como está na imagem, na qual ele poderá inserir informações como: Nome, Responsável, Contato e Tipo de Acesso, e então ele terá dois botões: um vermelho para cancelar essa ação, ou um verde para salvar esse aluno na base dados.
+
+<div align="center">
+<sub>Figura 59 - Excluir Aluno</sub>
+<img src="../assets/excluir_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;E caso o usuário deseje excluir um aluno, ele pode clicar no ícone da lixeira descrito anteriormente, e abrirá uma mensagem, como a que está na Figura 59, confirmando essa ação do usuário ou permitindo que ele cancele a operação de excluir o aluno.
+
+<div align="center">
+<sub>Figura 60 - Editar Aluno</sub>
+<img src="../assets/editar_aluno.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Mas caso o usuário tenha escrito algum dado diferente do aluno ele pode clicar no ícone do lápis e abrirá o pop-up da Figura 60, que já contém um forms preenchido com os dados dos alunos e permitindo a edição pelo usuário para a inserção dos dados corretos, após isso ainda há dois botões, um vermelho para cancelar essa ação e outro verde para salvar as alterações.
+
+<div align="center">
+<sub>Figura 61 - Gerenciamento de Professores</sub>
+<img src="../assets/professores.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além do gerenciamento dos alunos, também é possível fazer o gerenciamento dos professores, visível na Figura 61, que possui o mesmo funcionamento da página de alunos, mas contém algumas informações diferentes como: ID do professor, Nome  Data de Nascimento, Horários. E assim como na página de alunos é possível adicionar um professor, editar e deletar esses dados por meio dos botões na aplicação.
+
+<div align="center">
+<sub>Figura 62 - Editar professor</sub>
+<img src="../assets/editar_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda, a Figura 62 apresenta um pop-up com o formulário para atualizar dados de um professor.
+
+<div align="center">
+<sub>Figura 63 - Filtrar Professores</sub>
+<img src="../assets/filtrar_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ainda em relação ao gerenciamneto de professores, a Figura 63 mostra a barra de pesquisa para filtrar os professores cadastrados pelo nome.
+
+<div align="center">
+<sub>Figura 64 - Cadastrar Professor</sub>
+<img src="../assets/add_professor.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Outrossim, há, conforme mostrado na Figura 64, um pop-up com o formulário para cadastro de um novo professor.
+
+<div align="center">
+<sub>Figura 65 - Marcação de Presença</sub>
+<img src="../assets/validar_presenca.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Além disso, também há a tela de marcação de presença (Figura 65), na qual é possível verificar todos os acessos de alunos no Instituto apontar, e confirmar essa presença por meio de checkbox. Nessa tela há uma tabela com as seguintes colunas: ID, Nome, Data de Registro, Horário de Entrada, Horário de Saída  e Presença, sendo nessa última coluna que ocorre a marcação de presença.
+
+<div align="center">
+<sub>Figura 66 - Página de Visitantes</sub>
+<img src="../assets/visitantes.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, a última página (Figura 66) consiste na de gerenciamento de visitantes, em que é possível visualizar uma tabela com os visitantes cadastrados no sistema, na qual contém os seguintes dados: ID, Nome, Data da Visita, Horários Entrada, Horários Saída, Senha. Além disso  nessa página é possível filtrar os visitantes pelo nome e criar nova visita por meio de um botão no canto superior direito.
+
+<div align="center">
+<sub>Figura 67 - Adicionar Visitante</sub>
+<img src="../assets/add_visitantes.jpg" width="100%">
+<sup>Fonte: Material produzido pelos autores (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 67, vê-se o pop-up aberto ao clicar no botão de Criar Nova Visita o usuário, com um formulário de cadastro de Visita, o qual contém os seguintes campos: Nome Completo, CPF e E-mail. Por fim há 3 botões sendo um para geração de senha, salvar esses dados e cancelar a ação.
+
+#### 3.4.5.4. Situações de Uso Revisadas
+
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme o apresentado na seção [3.4.4.4. Situações de Uso](#3444-situações-de-uso), os diagramas de sequência são ferramentas para modelagem da interação entre objetos em um sistema ao longo do tempo, demonstrando como mensagens ou eventos são trocados entre as diferentes partes do sistema. Nessa perspectiva, eles foram utilizados para representar algumas situações de uso da solução proposta pelo grupo; contudo, com as alterações realizadas ao longo da última Sprint, um desses diagramas precisou ser atualizado para atender ao funcionamento final do sistema. Esse caso, mostrado no seguinte [vídeo](https://drive.google.com/file/d/1oLM4voyojafnBO-N31iJntlAr5arPwGG/view?usp=sharing) é o de cadastro biométrico, o qual passou a ser iniciado por meio da aplicação web. Assim, a Figura 68 apresenta a versão atualizado do cadastro biométrico.
+
+<div align="center">
+<sub>Figura 68 - Cadastro de usuário com biometria atualizado</sub>
+<img src="../assets/cadastro_biometria_revisado.png" width="100%">
+<sup>Fonte: Material produzido pelos autores com <a href="https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/#why-use-sequence-diagrams">template</a> (2024)</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;Conforme pode ser visto na Figura 68 acima, ao invés de pressionar um botão físico, o usuário passa a utilizar um botão virtual no front da aplicação. Após ser clicado, ocorre o envio da mensagem "Cadastrar Digital" ao broker MQTT no tópico ao qual o dispositivo físico está subscrito.
 
 ### 3.4.6. Testes de Usabilidade	
 
@@ -4368,7 +4646,7 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 
 <div align="center">
 
-<sub>Figura 52 - Roteiro de testes</sub>
+<sub>Figura 69 - Roteiro de testes</sub>
 
 <img src="../assets/roteiro de testes.png" width="100%">
 
@@ -4379,7 +4657,7 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 
 <div align="center">
 
-<sub>Figura 53 - Testes de usabilidade</sub>
+<sub>Figura 70 - Testes de usabilidade</sub>
 
 <img src="../assets/Testes de usabilidade .png" width="100%">
 
@@ -4387,11 +4665,11 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na figura 53, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
+&nbsp;&nbsp;&nbsp;&nbsp;Na figura 69, podemos observar que todos os participantes encontraram dificuldades para entender que era necessário inserir o símbolo "#" no final da senha digitada no teclado, visto que esse símbolo desempenhava a mesma função do "Enter". Esse resultado revela que o uso do símbolo não estava sendo claro para os usuários, o que indica um ponto de melhoria na interface do projeto. Dado que a funcionalidade do "#" não pode ser alterada sem comprometer o funcionamento do sistema, a equipe optou por focar na clareza desta operação no manual de instrução. Será importante que esse tópico seja abordado de forma detalhada e explicativa, para garantir que os usuários compreendam facilmente a necessidade do símbolo e sua aplicação, evitando confusões durante o uso do sistema. Esse ajuste no manual pode ser um passo importante para melhorar a experiência do usuário e reduzir a frustração com o processo de interação, trazendo uma experiência mais agradável no uso.
 
 <div align="center">
 
-<sub>Figura 54 - Anotação dos testes </sub>
+<sub>Figura 71 - Anotação dos testes </sub>
 
 <img src="../assets/anotações testes.png" width="100%">
 
@@ -4399,7 +4677,7 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 54, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
+&nbsp;&nbsp;&nbsp;&nbsp;Na Figura 71, podemos observar que todos os testadores conseguiram completar a tarefa de utilizar a funcionalidade de acesso por digital, uma vez que a coluna "Resultado Geral" exibe a mensagem "sucesso". Vale ressaltar que havia diferentes possibilidades de mensagens que poderiam ser exibidas nessa coluna, dependendo do resultado obtido. Como a etapa foi concluída com êxito por todos os testadores, a palavra "sucesso" foi registrada, mas outras mensagens poderiam aparecer caso o resultado fosse diferente. No entanto, apesar do sucesso geral, alguns participantes não entenderam claramente a funcionalidade na primeira interação, demonstrando um momento de hesitação ou dúvida. Isso ocorreu, provavelmente, porque não estavam completamente seguros de como proceder, o que indica que a interação inicial não foi tão intuitiva quanto deveria ser. Esse ponto precisa ser melhorado para garantir que o processo de cadastramento e acesso seja claro e simples desde o início.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;É importante ressaltar que, durante o processo de cadastro, novos usuários serão acompanhados por um profissional da instituição, que os orientará sobre como registrar suas digitais corretamente. No entanto, após essa etapa inicial, o processo de acesso será realizado de forma independente pelo próprio aluno, o que exige que a interface seja extremamente clara e fácil de entender. A equipe de desenvolvimento está utilizando um sensor biométrico com uma luz interna verde, com o objetivo de tornar o processo mais intuitivo e convidativo. A ideia é que a luz verde chame a atenção do usuário, indicando claramente o local onde ele deve colocar o dedo, criando um ambiente mais seguro e confortável para o usuário. Com isso, espera-se que o aluno consiga realizar o processo de forma natural e sem dificuldades, sentindo-se seguro e confiante ao interagir com a tecnologia.

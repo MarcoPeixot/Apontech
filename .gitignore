@@ -37,4 +37,5 @@
 *.out
 *.app
 
+*.env
 node_modules

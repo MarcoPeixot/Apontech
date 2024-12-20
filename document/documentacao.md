@@ -4521,7 +4521,7 @@ String messageTemp = "";
 
 <div align="center">
 <sub>Figura 56 - Home</sub>
-<img src="../assets/gerenciamento_alunos.jpg" width="100%">
+<img src="../assets/home.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 
@@ -4536,7 +4536,7 @@ String messageTemp = "";
 
 <div align="center">
 <sub>Figura 57 - Gerenciamento de alunos</sub>
-<img src="../assets/home.jpg" width="100%">
+<img src="../assets/gerenciamento_alunos.jpg" width="100%">
 <sup>Fonte: Material produzido pelos autores (2024)</sup>
 </div>
 

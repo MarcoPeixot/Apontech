@@ -1,14 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "../../assets/styles/Home.css";
-import {
-  FaHome,
-  FaUserGraduate,
-  FaChalkboardTeacher,
-  FaClock,
-  FaUserFriends,
-  FaSignOutAlt,
-} from "react-icons/fa";
+
 
 export default function Home() {
   return (

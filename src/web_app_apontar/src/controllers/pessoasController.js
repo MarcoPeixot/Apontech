@@ -1,10 +1,10 @@
 import supabase from '../config/supabaseCliente.js';
-
 import mqtt from 'mqtt';
 
 // Configurações do broker MQTT
 const brokerUrl = 'wss://test.mosquitto.org:8081/mqtt';
 const topic = 'apontech/cadastro';
+
 
 // Conecta ao broker MQTT
 const mqttClient = mqtt.connect(brokerUrl);
@@ -20,25 +20,85 @@ mqttClient.on('error', (err) => {
 
 // Função para publicar mensagem no tópico MQTT
 const publishMessage = (message) => {
-  if (mqttClient.connected && message.trim()) {
-    mqttClient.publish(topic, message);
-    console.log(`Mensagem "${message}" enviada para o tópico "${topic}"`);
+  if (mqttClient.connected && message) {
+    const messageString = JSON.stringify(message);
+    mqttClient.publish(topic, messageString);
+    console.log(`Mensagem enviada para o tópico "${topic}":`, message);
+    return true;
   } else {
     console.warn('Cliente MQTT não conectado ou mensagem vazia');
+    return false;
   }
 };
 
 // Controller para acionar o cadastro de biometria via MQTT
 export const acionarCadastroBiometria = async (req, res) => {
+  const { id_pessoa } = req.body;
+
   try {
-    const message = 'Cadastro Biometria'; // Mensagem padrão para o ESP
-    publishMessage(message); // Envia a mensagem ao broker MQTT
-    res.status(200).json({ success: true, message: 'Ação enviada ao ESP via MQTT' });
+    // Verifica se o ID da pessoa foi fornecido
+    if (!id_pessoa) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'ID da pessoa é obrigatório' 
+      });
+    }
+
+    // Verifica se a pessoa existe no banco
+    const { data: pessoa, error: pessoaError } = await supabase
+      .from('pessoa')
+      .select('*')
+      .eq('id_pessoa', id_pessoa)
+      .single();
+
+    if (pessoaError || !pessoa) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Pessoa não encontrada' 
+      });
+    }
+
+    // Mensagem para o ESP com os dados necessários
+    const message = {
+      action: 'cadastro_biometria',
+      id_pessoa: id_pessoa,
+      nome: pessoa.nome,
+      timestamp: new Date().toISOString()
+    };
+
+    // Publica a mensagem no tópico MQTT
+    const published = publishMessage(message);
+
+    if (!published) {
+      throw new Error('Falha ao publicar mensagem MQTT');
+    }
+
+    // Atualiza o status de cadastro da biometria no banco
+    const { error: updateError } = await supabase
+      .from('pessoa')
+      .update({ biometria_em_cadastro: true })
+      .eq('id_pessoa', id_pessoa);
+
+    if (updateError) {
+      console.error('Erro ao atualizar status de cadastro:', updateError);
+    }
+
+    res.status(200).json({ 
+      success: true, 
+      message: 'Ação de cadastro de biometria iniciada',
+      data: message 
+    });
+
   } catch (err) {
     console.error('Erro ao acionar cadastro de biometria:', err.message);
-    res.status(500).json({ success: false, message: 'Erro ao acionar cadastro de biometria' });
+    res.status(500).json({ 
+      success: false, 
+      message: 'Erro ao acionar cadastro de biometria',
+      error: err.message 
+    });
   }
 };
+
 
 // Listar pessoas filtradas pelo tipo_pessoa (aluno, professor, visitante)
 export const getPessoasByTipo = async (req, res) => {
@@ -70,6 +130,7 @@ export const createPessoa = async (req, res) => {
     tipo_acesso,
     uuid_acesso,
     tipo_pessoa,
+    horarios
   } = req.body; // Obtem os dados do corpo da requisição
 
   try {
@@ -82,6 +143,7 @@ export const createPessoa = async (req, res) => {
       tipo_acesso,
       uuid_acesso,
       tipo_pessoa,
+      horarios
     }]);
 
     if (error) {
@@ -106,6 +168,7 @@ export const updatePessoa = async (req, res) => {
       tipo_acesso,
       uuid_acesso,
       tipo_pessoa,
+      horarios
     } = req.body;
   
     try {
@@ -120,6 +183,7 @@ export const updatePessoa = async (req, res) => {
           tipo_acesso,
           uuid_acesso,
           tipo_pessoa,
+          horarios
         })
         .eq('id_pessoa', id); // Atualiza onde o ID corresponde
   

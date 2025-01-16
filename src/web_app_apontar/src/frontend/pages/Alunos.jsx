@@ -1,36 +1,95 @@
 import React, { useState, useEffect } from "react";
-import { IconButton } from "@mui/material";
-import { Delete, Edit } from "@mui/icons-material";
+import { IconButton, Tooltip, Chip } from "@mui/material";
+import { Delete, Edit, Fingerprint, CheckCircle, Cancel } from "@mui/icons-material";
 import Modal from "../components/ModalAlunos.jsx";
 import "../../assets/styles/Alunos.css";
+
+const API_URL = 'http://localhost:3000/api/pessoas';
 
 const Alunos = () => {
   const [filter, setFilter] = useState("");
   const [alunos, setAlunos] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [editAluno, setEditAluno] = useState(null);
+  const [cadastrando, setCadastrando] = useState(false);
 
-  const loadAlunos = () => {
-    const data = [
-      { id: "#20462", nome: "Zé da Manga", responsavel: "Maria", contato: "123456789" },
-      { id: "#18933", nome: "Blessed", responsavel: "João", contato: "987654321" },
-      { id: "#145169", nome: "Menino da Porteira", responsavel: "Pedro", contato: "567890123" },
-      { id: "#34304", nome: "Daniel Augusto", responsavel: "Ana", contato: "789012345" },
-      { id: "#17188", nome: "Gustavo Desenhos", responsavel: "Lucas", contato: "345678901" },
-      { id: "#73003", nome: "Sophia Senne", responsavel: "Clara", contato: "901234567" },
-    ];
-    setAlunos(data);
+  const loadAlunos = async () => {
+    try {
+      const response = await fetch(`${API_URL}/aluno`);
+      const data = await response.json();
+      setAlunos(data);
+    } catch (error) {
+      console.error('Erro ao carregar alunos:', error);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Tem certeza que deseja excluir este aluno?")) {
+      try {
+        const response = await fetch(`${API_URL}/${id}`, {
+          method: 'DELETE'
+        });
+        if (response.ok) {
+          setAlunos(alunos.filter((aluno) => aluno.id_pessoa !== id));
+        }
+      } catch (error) {
+        console.error('Erro ao deletar aluno:', error);
+      }
+    }
+  };
+
+  const handleCadastroBiometria = async (alunoId) => {
+    try {
+      setCadastrando(true);
+      const response = await fetch('http://localhost:3000/api/pessoas/acionar-cadastro', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id_pessoa: alunoId })
+      });
+
+      if (response.ok) {
+        alert('Cadastro de digital iniciado. Siga as instruções no leitor biométrico.');
+        // Recarrega a lista para atualizar o status
+        loadAlunos();
+      } else {
+        throw new Error('Falha ao iniciar cadastro de digital');
+      }
+    } catch (error) {
+      console.error('Erro ao acionar cadastro de biometria:', error);
+      alert('Erro ao iniciar cadastro de digital. Tente novamente.');
+    } finally {
+      setCadastrando(false);
+    }
+  };
+
+  // Função para renderizar o status da biometria
+  const renderBiometriaStatus = (aluno) => {
+    if (aluno.biometria_em_cadastro === true) {
+      return (
+        <Chip
+          icon={<CheckCircle />}
+          label="Cadastrada"
+          color="success"
+          size="small"
+        />
+      );
+    } else {
+      return (
+        <Chip
+          icon={<Cancel />}
+          label="Não cadastrada"
+          color="error"
+          size="small"
+        />
+      );
+    }
   };
 
   useEffect(() => {
     loadAlunos();
   }, []);
-
-  const handleDelete = (id) => {
-    if (window.confirm("Tem certeza que deseja excluir este aluno?")) {
-      setAlunos(alunos.filter((aluno) => aluno.id !== id));
-    }
-  };
 
   const handleEdit = (aluno) => {
     setEditAluno(aluno);
@@ -40,6 +99,7 @@ const Alunos = () => {
   const handleCloseModal = () => {
     setEditAluno(null);
     setShowModal(false);
+    loadAlunos();
   };
 
   const alunosFiltrados = alunos.filter((aluno) =>
@@ -49,13 +109,13 @@ const Alunos = () => {
   return (
     <div className="main-content-aluno">
       <header className="header-container">
-        <div className="filter-container">
+        <div className="flex gap-4">
           <input
             type="text"
-            placeholder="Search..."
-            className="border rounded-md px-4 py-2 bg-neutral-50 text-neutral-700"
+            placeholder="Filtrar por nome..."
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
+            className="px-4 py-2 border rounded"
           />
         </div>
         <button className="add-aluno-button" onClick={() => setShowModal(true)}>
@@ -69,25 +129,46 @@ const Alunos = () => {
             <tr className="border-b bg-neutral-100">
               <th>ID</th>
               <th>Nome</th>
-              <th>Responsável</th>
-              <th>Contato</th>
+              <th>Nome Emergência</th>
+              <th>Contato Emergência</th>
+              <th>Tipo de Acesso</th>
+              <th>Status Biometria</th>
               <th>Ações</th>
             </tr>
           </thead>
           <tbody>
             {alunosFiltrados.map((aluno) => (
-              <tr key={aluno.id}>
-                <td>{aluno.id}</td>
+              <tr key={aluno.id_pessoa}>
+                <td>{aluno.id_pessoa}</td>
                 <td>{aluno.nome}</td>
-                <td>{aluno.responsavel}</td>
-                <td>{aluno.contato}</td>
+                <td>{aluno.nome_emergencia}</td>
+                <td>{aluno.contato_emergencia}</td>
+                <td>{aluno.tipo_acesso}</td>
+                <td>{renderBiometriaStatus(aluno)}</td>
                 <td>
-                  <IconButton color="primary" onClick={() => handleEdit(aluno)}>
+                  <IconButton 
+                    color="primary" 
+                    onClick={() => handleEdit(aluno)}
+                  >
                     <Edit />
                   </IconButton>
-                  <IconButton color="error" onClick={() => handleDelete(aluno.id)}>
+                  <IconButton 
+                    color="error" 
+                    onClick={() => handleDelete(aluno.id_pessoa)}
+                  >
                     <Delete />
                   </IconButton>
+                  <Tooltip title={aluno.biometria_em_cadastro ? "Biometria já cadastrada" : "Cadastrar biometria"}>
+                    <span>
+                      <IconButton
+                        color="secondary"
+                        onClick={() => handleCadastroBiometria(aluno.id_pessoa)}
+                        disabled={cadastrando || aluno.biometria_em_cadastro}
+                      >
+                        <Fingerprint />
+                      </IconButton>
+                    </span>
+                  </Tooltip>
                 </td>
               </tr>
             ))}

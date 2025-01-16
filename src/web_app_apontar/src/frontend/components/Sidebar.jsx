@@ -20,7 +20,7 @@ const Sidebar = () =>
                 <FaChalkboardTeacher className="icon" /> <Link to="/professores">Professores</Link>
             </li>
             <li>
-                <FaClock className="icon" /> <Link to="/presenca">Marcação de Presença</Link>
+                <FaClock className="icon" /> <Link to="/presenca">Presença no Instituto</Link>
             </li>
             <li>
                 <FaUserFriends className="icon" /> <Link to="/visitas">Visitantes</Link>

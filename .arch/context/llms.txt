@@ -1,0 +1,9 @@
+# apontech
+
+> Arquitetura do workspace “apontech” no Joinlet: 0 diagramas e 0 documentos. Comece por ARCHITECTURE.md.
+
+Os diagramas são JSON: cada item de `nodes` é um componente (com `type: "group"` e `children` para grupos) e cada item de `connections` liga `from` a `to`. As posições do desenho ficam em `.arch/diagrams/*.layout.json` e não mudam o significado. Arquivos gerados a partir de `.arch/`: não edite à mão.
+
+## Arquitetura
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): todos os diagramas, com código, componentes, conexões e documentos ligados
